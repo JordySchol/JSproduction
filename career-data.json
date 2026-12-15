@@ -36,6 +36,15 @@
   },
   "experience": [
     {
+      "start": 2026,
+      "end": 2026,
+      "year": 2026,
+      "title": "Medical English Teaching Assistant (M3)",
+      "place": "Tokai University School of Medicine, Department of Medical Education",
+      "location": "Isehara, Japan",
+      "description": "Supported the December 2026 third-year medical English course, collaborating with Professor Hiroyuki Katoh and the teaching team on interactive clinical English learning activities and classroom instruction."
+    },
+    {
       "start": 2017,
       "end": null,
       "year": 2017,
@@ -338,6 +347,24 @@
         "English: fluent",
         "Japanese: conversational"
       ]
+    }
+  ],
+  "earlyLife": [
+    {
+      "title": "Secondary education",
+      "place": "Johannes Fontanus College (JFC)",
+      "location": "Barneveld, Netherlands",
+      "description": "Secondary school education. Dates and qualification not specified.",
+      "dateLabel": "Before university",
+      "kind": "education"
+    },
+    {
+      "year": 1989,
+      "title": "Born in December 1989",
+      "place": "The Netherlands",
+      "dateLabel": "December 1989",
+      "description": "The beginning of the story.",
+      "kind": "milestone"
     }
   ]
 }
