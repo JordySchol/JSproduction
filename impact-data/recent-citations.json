@@ -1,0 +1,505 @@
+{
+  "source": "OpenAlex",
+  "updated_at": "2026-12-15T14:59:08+00:00",
+  "date_basis": "publication_date",
+  "tracked_works": 49,
+  "citations": [
+    {
+      "openalex_id": "https://openalex.org/W7250412247",
+      "title": "Micro-Fragmented Adipose Tissue (MFAT) as a Regenerative Medicine Strategy for Musculoskeletal Disorders: Current Concepts and Future Perspectives",
+      "date": "2026-12-11",
+      "year": 2026,
+      "authors": [
+        "Tomoaki Kanai",
+        "Koji Akeda",
+        "Ryotaro Kondo",
+        "Kota Hatanaka",
+        "隆介 倉田",
+        "Norihiko Takegami",
+        "Satoshi Sobajima",
+        "Mitsuru Saito",
+        "Masahiro Hasegawa"
+      ],
+      "journal": "Cells",
+      "doi": "https://doi.org/10.3390/cells15242267",
+      "url": "https://doi.org/10.3390/cells15242267",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1348",
+          "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7250274049",
+      "title": "From Hydrogel Design to Clinical Translation: Current Status and Future Directions in Intervertebral Disc Regeneration",
+      "date": "2026-12-10",
+      "year": 2026,
+      "authors": [
+        "Kelun Ni",
+        "Miaojie Fang",
+        "Zilong Li",
+        "Yifeng Shi",
+        "Chi Zhang",
+        "Ning Zhang",
+        "Dongdong Xia"
+      ],
+      "journal": "Bioengineering",
+      "doi": "https://doi.org/10.3390/bioengineering13121524",
+      "url": "https://doi.org/10.3390/bioengineering13121524",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7242141295",
+      "title": "Mechanical Loading Positively Modulates Intervertebral Disc Cell Responses in a Wharton’s Jelly-Based Biomaterial",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Anna Chierici",
+        "Cristina Manferdini",
+        "Letizia Penolazzi",
+        "Giovanni D’Atri",
+        "Elisabetta Lambertini",
+        "Claudio Nastruzzi",
+        "Gina Lisignoli",
+        "Roberta Piva"
+      ],
+      "journal": "ACS Biomaterials Science & Engineering",
+      "doi": "https://doi.org/10.1021/acsbiomaterials.6c01360",
+      "url": "https://doi.org/10.1021/acsbiomaterials.6c01360",
+      "cites": [
+        {
+          "doi": "10.1016/j.redox.2024.103091",
+          "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7249443148",
+      "title": "ISO10993 ‐Compliant Injectable Anti‐Inflammatory Hyaluronic Acid/Collagen‐Based Hydrogel for Intervertebral Disc Repair: Preclinical Safety and Efficacy Studies",
+      "date": "2026-12-01",
+      "year": 2026,
+      "authors": [
+        "Mwafaq Kmail",
+        "Izzat Zulkiflee",
+        "Nurul Fariha Za'aba",
+        "Taty Anna Kamarudin",
+        "Sibylle Grad",
+        "Isma Liza Mohd Isa"
+      ],
+      "journal": "JOR Spine",
+      "doi": "https://doi.org/10.1002/jsp2.70232",
+      "url": "https://doi.org/10.1002/jsp2.70232",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1238",
+          "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7241998952",
+      "title": "Multiphoton Microfabrication and Micropatterning (MMM) technology – A “programmable” cell niche engineering platform",
+      "date": "2026-12-01",
+      "year": 2026,
+      "authors": [
+        "Chen Abigail Dee",
+        "Huang Nan",
+        "Xinna Wang",
+        "Chan Chun Hin Chris",
+        "Razaghzadeh Bidgoli Mina",
+        "Yip Chi Hung Alex",
+        "Chan Pui Barbara"
+      ],
+      "journal": "Advanced Drug Delivery Reviews",
+      "doi": "https://doi.org/10.1016/j.addr.2026.116006",
+      "url": "https://doi.org/10.1016/j.addr.2026.116006",
+      "cites": [
+        {
+          "doi": "10.3390/app11083673",
+          "title": "Screening for Growth-Factor Combinations Enabling Synergistic Differentiation of Human MSC to Nucleus Pulposus Cell-Like Cells"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7241942005",
+      "title": "Functional Disability Outcomes Following Intradiscal Nucleus Pulposus Allograft for Chronic Lumbar Discogenic Pain: Results of a Randomized Sham-Controlled Trial",
+      "date": "2026-11-30",
+      "year": 2026,
+      "authors": [
+        "Vahid Mohabbati",
+        "James Yu",
+        "Matthew Green",
+        "D. Bates",
+        "Harrison Mihailidis",
+        "Marc A. Russo",
+        "Jon E. Block",
+        "Paul Verrills"
+      ],
+      "journal": "The International Journal of Spine Surgery",
+      "doi": "https://doi.org/10.14444/9000",
+      "url": "https://doi.org/10.14444/9000",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.70187",
+          "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7241595468",
+      "title": "The aggrecan remodeling landscape in disc degeneration: from molecular drivers to clinical translation",
+      "date": "2026-11-30",
+      "year": 2026,
+      "authors": [
+        "Shengxin Zhao",
+        "Mingfan Li",
+        "Haitao Deng",
+        "Hongda Xu",
+        "Shuangquan Gong",
+        "Chenglong Wang",
+        "Peidong Qing"
+      ],
+      "journal": "Frontiers in Physiology",
+      "doi": "https://doi.org/10.3389/fphys.2026.1874843",
+      "url": "https://doi.org/10.3389/fphys.2026.1874843",
+      "cites": [
+        {
+          "doi": "10.14245/ns.2551584.792",
+          "title": "The Gut-Disc Axis: Unraveling the Microbiome’s Role in Lumbar Disc Herniation"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7241619250",
+      "title": "GelMA-Mediated Local Delivery of 3,29-Dibenzoyl Rarounitriol Attenuates Intervertebral Disc Degeneration and Suppresses Periostin-Associated NF-κB Signaling",
+      "date": "2026-11-29",
+      "year": 2026,
+      "authors": [
+        "Zhaoxi Wang",
+        "Shijie Chen",
+        "Yong Sun",
+        "Zhaoheng Wang",
+        "Kun Wang",
+        "Xuewen Kang"
+      ],
+      "journal": "Current Issues in Molecular Biology",
+      "doi": "https://doi.org/10.3390/cimb48121296",
+      "url": "https://doi.org/10.3390/cimb48121296",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7240535415",
+      "title": "Oleuropein attenuates nucleus pulposus cell senescence and intervertebral disc degeneration through SIRT1-dependent regulation of H4K12 lactylation",
+      "date": "2026-11-28",
+      "year": 2026,
+      "authors": [
+        "Yifeng Shi",
+        "Yuhang Bao",
+        "Fuqiang Chen",
+        "Yingjie Zhou",
+        "Kelun Ni",
+        "Kaijie Xu",
+        "Yujie Peng",
+        "Rong Xu",
+        "Qianli Gao",
+        "Bin Yu",
+        "Dongdong Xia",
+        "Chi Zhang"
+      ],
+      "journal": "Phytomedicine",
+      "doi": "https://doi.org/10.1016/j.phymed.2026.158994",
+      "url": "https://doi.org/10.1016/j.phymed.2026.158994",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7248865695",
+      "title": "KLINIČKA SLIKA — JE LI KRIŽOBOLJA DRUGAČIJA U PRETILIH BOLESNIKA?",
+      "date": "2026-11-24",
+      "year": 2026,
+      "authors": [
+        "Dražen Kvesić"
+      ],
+      "journal": "Fizikalna i rehabilitacijska medicina",
+      "doi": "https://doi.org/10.21751/frm-40-3/4-9",
+      "url": "https://doi.org/10.21751/frm-40-3/4-9",
+      "cites": [
+        {
+          "doi": "10.3390/app15126660",
+          "title": "The Vicious Cycle of Obesity and Low Back Pain: A Comprehensive Review"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7239719962",
+      "title": "Implant Characteristics in Posterior Pedicle-Screw Fusion for Adolescent Idiopathic Scoliosis: Biomechanical Principles and Clinical Outcomes",
+      "date": "2026-11-24",
+      "year": 2026,
+      "authors": [
+        "Michał Grabala",
+        "Joanna Suszczyńska",
+        "Piotr Kowalski",
+        "Paweł Grabala"
+      ],
+      "journal": "Bioengineering",
+      "doi": "https://doi.org/10.3390/bioengineering13121431",
+      "url": "https://doi.org/10.3390/bioengineering13121431",
+      "cites": [
+        {
+          "doi": "10.3171/2020.9.spine201486",
+          "title": "Cobalt-chromium versus titanium alloy rods for correction of adolescent idiopathic scoliosis based on 1-year follow-up: a multicenter randomized controlled clinical trial"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7237202178",
+      "title": "Oxidative Stress in Intervertebral Disc Degeneration: From Mechanisms to Therapeutic Strategies",
+      "date": "2026-11-20",
+      "year": 2026,
+      "authors": [
+        "RunDong Chai",
+        "Gang Wang",
+        "Bo Hu",
+        "Dong Wang",
+        "Tianhao Yang",
+        "Xin Wang",
+        "Jun Wei",
+        "Yiwen Yan",
+        "Zhiben Li",
+        "Mingzhe Zhang",
+        "Fuxin Wei",
+        "Qiang Yang",
+        "Zhuojing Luo",
+        "Bo Gao"
+      ],
+      "journal": "Medicinal Research Reviews",
+      "doi": "https://doi.org/10.1002/med.70134",
+      "url": "https://doi.org/10.1002/med.70134",
+      "cites": [
+        {
+          "doi": "10.3390/ijms241512289",
+          "title": "Investigation of the Mitigation of DMSO-Induced Cytotoxicity by Hyaluronic Acid following Cryopreservation of Human Nucleus Pulposus Cells"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7236691542",
+      "title": "Host-autonomous regeneration as a goal of cell and gene therapy for intervertebral disc degeneration",
+      "date": "2026-11-19",
+      "year": 2026,
+      "authors": [
+        "Wanxue Wang",
+        "Junmiao Liu",
+        "Minsheng Zhu",
+        "Haowen Lu",
+        "Qinge Guo",
+        "Wei Sheng",
+        "Chao Qi",
+        "Yusen Qiao",
+        "Xia Zhao"
+      ],
+      "journal": "Frontiers in Bioengineering and Biotechnology",
+      "doi": "https://doi.org/10.3389/fbioe.2026.2047254",
+      "url": "https://doi.org/10.3389/fbioe.2026.2047254",
+      "cites": [
+        {
+          "doi": "10.1038/s41536-026-00491-w",
+          "title": "Tie2-enriched nucleus pulposus cell transplantation enables severity-independent disc repair in a canine model with induced and controlled disc degeneration severity"
+        },
+        {
+          "doi": "10.1186/s12929-026-01220-7",
+          "title": "TIE2-positive cells in the nucleus pulposus with a purpose: the who, what and why"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7236082439",
+      "title": "Research progress on the mechanical Stress–ROS axis in intervertebral disc degeneration",
+      "date": "2026-11-18",
+      "year": 2026,
+      "authors": [
+        "Haowei Peng",
+        "Cunxin Zhang",
+        "Chaoliang Lv",
+        "卢公标"
+      ],
+      "journal": "Frontiers in Bioengineering and Biotechnology",
+      "doi": "https://doi.org/10.3389/fbioe.2026.1958807",
+      "url": "https://doi.org/10.3389/fbioe.2026.1958807",
+      "cites": [
+        {
+          "doi": "10.14245/ns.26420332.0166",
+          "title": "Adapt, Mitigate, and Target: The Role of Oxidative Stress in Intervertebral Disc Homeostasis and Disc Degeneration"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7235928629",
+      "title": "Irbesartan-loaded cRGD-modified PLGA nanoparticles attenuate intervertebral disc degeneration through an FGFR1-related mechanism",
+      "date": "2026-11-18",
+      "year": 2026,
+      "authors": [
+        "Xiao-Jun Yu",
+        "Ying-Guang Wang",
+        "Shanxi Wang",
+        "Ling-Jiang Li",
+        "Kai-Yuan Lin",
+        "Ren-Ji Wang",
+        "Rong-Jin Luo",
+        "Jian-Bin Guan",
+        "Si-Bo Wang",
+        "Liang Yan"
+      ],
+      "journal": "Biomarker Research",
+      "doi": "https://doi.org/10.1186/s40364-026-01041-8",
+      "url": "https://doi.org/10.1186/s40364-026-01041-8",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7235533155",
+      "title": "Prevalence of low back pain and associated individual and occupational factors among nurses in Sakaka, Saudi Arabia: a cross-sectional study",
+      "date": "2026-11-17",
+      "year": 2026,
+      "authors": [
+        "Abdulmajeed Alfayyadh",
+        "Mohammad Sidiq",
+        "Sulaiman Alanazi",
+        "Hadeel S. Alsirhani",
+        "Samaher Mohammed Alowaydhah",
+        "Nesma Morgan Allam",
+        "Saif Ullah",
+        "Sultan Ayyadah Alanazi",
+        "Balamurugan Janakiraman",
+        "Marwan Mahmoud Aljohani",
+        "Moiyad Saleh Aljehani"
+      ],
+      "journal": "Frontiers in Public Health",
+      "doi": "https://doi.org/10.3389/fpubh.2026.1980280",
+      "url": "https://doi.org/10.3389/fpubh.2026.1980280",
+      "cites": [
+        {
+          "doi": "10.3390/app15126660",
+          "title": "The Vicious Cycle of Obesity and Low Back Pain: A Comprehensive Review"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7234750747",
+      "title": "Integrative transcriptomic and experimental analyses identify BID as a mitoxyperilysis-related regulator in intervertebral disc degeneration",
+      "date": "2026-11-17",
+      "year": 2026,
+      "authors": [
+        "Zhenyang Wang",
+        "Yongqin Chen",
+        "Ke Li",
+        "Xiangji Guo",
+        "Qianrui Ji",
+        "Jiling Ma",
+        "Yuxuan Yang",
+        "Biteng Xu",
+        "Hou Haocheng",
+        "Xiejia Jiao",
+        "Lei Qi"
+      ],
+      "journal": "European Spine Journal",
+      "doi": "https://doi.org/10.1007/s00586-026-10453-x",
+      "url": "https://doi.org/10.1007/s00586-026-10453-x",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7241988631",
+      "title": "Small-molecule modulation of Mitochondrial dysfunction in Intervertebral Disc degeneration: Molecular targets, mechanistic insights and therapeutic perspectives",
+      "date": "2026-11-14",
+      "year": 2026,
+      "authors": [
+        "Chinmay Pal"
+      ],
+      "journal": "Chemical Biology Letters",
+      "doi": "https://doi.org/10.62110/sciencein.cbl.2026.v13.1783",
+      "url": "https://doi.org/10.62110/sciencein.cbl.2026.v13.1783",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.70187",
+          "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7227953734",
+      "title": "Innovations in advanced cell therapies for intervertebral disc regeneration: a systematic review",
+      "date": "2026-11-14",
+      "year": 2026,
+      "authors": [
+        "Eniola Zainab Otukoya",
+        "Kian Zohrabi",
+        "Nila Salimi",
+        "Ehsan Alimohammadi"
+      ],
+      "journal": "The Egyptian Journal of Neurosurgery : the official publication of the Egyptian Society of Neurological Surgeons/Egyptian journal of neurosurgery",
+      "doi": "https://doi.org/10.1186/s41984-026-00710-y",
+      "url": "https://doi.org/10.1186/s41984-026-00710-y",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1348",
+          "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis"
+        },
+        {
+          "doi": "10.1007/s00264-018-4223-1",
+          "title": "Cell therapy for intervertebral disc herniation and degenerative disc disease: clinical trials"
+        },
+        {
+          "doi": "10.1016/j.jot.2017.02.002",
+          "title": "Cell therapy for intervertebral disc repair: Clinical perspective"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7226008377",
+      "title": "A Rat Tail Cyclic Compression Model for Studying Intervertebral Disc Mechanobiology",
+      "date": "2026-11-13",
+      "year": 2026,
+      "authors": [
+        "Kaixuan Jiang",
+        "Wei Cui",
+        "Yin Zhuang",
+        "Daoguang Tian",
+        "Wei Peng",
+        "Shujun Zhang"
+      ],
+      "journal": "JOR Spine",
+      "doi": "https://doi.org/10.1002/jsp2.70226",
+      "url": "https://doi.org/10.1002/jsp2.70226",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    }
+  ]
+}
