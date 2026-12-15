@@ -11,6 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from html.parser import HTMLParser
 
 from impact_analytics import (
     ORCID, append_snapshot, build_analytics, collect_citing_works, count,
@@ -148,6 +149,62 @@ def curated_papers(data):
     return output
 
 
+
+class ArchiveJournalParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.records = []
+        self.paper = None
+        self.capture = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get("class", "").split()
+        if tag == "article" and attrs.get("data-kind") == "journal" and attrs.get("data-doi"):
+            self.paper = {
+                "doi": normalize_doi(attrs["data-doi"]),
+                "year": int(attrs["data-year"]) if attrs.get("data-year", "").isdigit() else None,
+                "title": "", "journal": "",
+                "tags": [tag for tag in attrs.get("data-tags", "").split("|") if tag],
+            }
+        if self.paper and tag in ("span", "a"):
+            if "pub-title" in classes:
+                self.capture = "title"
+            elif "pub-journal" in classes:
+                self.capture = "journal"
+
+    def handle_data(self, value):
+        if self.paper and self.capture:
+            self.paper[self.capture] += value
+
+    def handle_endtag(self, tag):
+        if self.paper and self.capture and tag in ("a", "span"):
+            self.capture = None
+        if self.paper and tag == "article":
+            p = self.paper
+            p["title"] = p["title"].strip()
+            p["journal"] = p["journal"].strip()
+            if p["doi"] and p["title"] and p["year"]:
+                p["url"] = "https://doi.org/" + p["doi"]
+                self.records.append(p)
+            self.paper = None
+            self.capture = None
+
+
+def sync_archive_to_bibliography(html, bibliography):
+    parser = ArchiveJournalParser()
+    parser.feed(html)
+    papers = curated_papers(bibliography)
+    existing = {p["doi"] for p in papers}
+    added = []
+    for paper in parser.records:
+        if paper["doi"] not in existing:
+            papers.append(paper)
+            added.append(paper["doi"])
+            existing.add(paper["doi"])
+    return papers, added
+
+
 def collect(papers, profile, date=TODAY):
     records, works = {}, []
     for index, paper in enumerate(papers, 1):
@@ -226,7 +283,15 @@ def main():
     BLOCKED_HOSTS.clear()
     FETCH_WARNINGS.clear()
     started_at = utc_now()
-    papers = curated_papers(json.loads(WORKS.read_text(encoding="utf-8")))
+    bibliography = json.loads(WORKS.read_text(encoding="utf-8"))
+    archive = ROOT / "publications.html"
+    if archive.exists():
+        papers, added = sync_archive_to_bibliography(archive.read_text(encoding="utf-8"), bibliography)
+        if added:
+            write_json(WORKS, papers)
+            print("Added journal DOIs from Publications page: " + ", ".join(added))
+    else:
+        papers = curated_papers(bibliography)
     if not papers:
         raise SystemExit("No valid curated DOI records: preserving all existing impact data.")
     history = read_optional(HISTORY, {"schema_version": 1, "snapshots": []})
