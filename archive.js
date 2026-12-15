@@ -1,5 +1,5 @@
-/* Research archive: searchable titles, topic tags, publication types and years.
-   All scholarly records stay in the HTML, and remain readable without JavaScript. */
+/* Research archive: search by text, topic tags and year.
+   Output types are already grouped into separate visible sections. */
 (()=>{
  'use strict';
  const search=document.getElementById('archive-search');
@@ -7,7 +7,6 @@
  const topicSelect=document.getElementById('archive-topic');
  const clear=document.getElementById('archive-clear');
  const count=document.getElementById('archive-count');
- const categories=[...document.querySelectorAll('.archive-filter-tabs [data-category]')];
  const topicPresets=[...document.querySelectorAll('.topic-preset[data-topic]')];
  const sections=[...document.querySelectorAll('.archive-section')];
  const rows=[...document.querySelectorAll('.archive-record')];
@@ -26,28 +25,24 @@
   const option=document.createElement('option');
   option.value=value;option.textContent=value+' ('+tallies.get(value)+')';topicSelect.append(option);
  });
- let category='all';
  let topic='';
  function render(){
   const q=search.value.toLocaleLowerCase().trim();
   const selectedYear=year.value;
   let visible=0;
   rows.forEach(row=>{
-   const belongs=category==='all'||row.closest('.archive-section')?.id===category;
    const yearMatch=!selectedYear||row.dataset.year===selectedYear;
    const textMatch=!q||(row.dataset.search||'').toLocaleLowerCase().includes(q);
    const topicMatch=!topic||tagsOf(row).includes(topic);
-   const show=belongs&&yearMatch&&textMatch&&topicMatch;
+   const show=yearMatch&&textMatch&&topicMatch;
    row.hidden=!show;
    if(show)visible++;
   });
   sections.forEach(section=>{
-   const inCategory=category==='all'||section.id===category;
-   section.hidden=!inCategory;
+   section.hidden=false;
    const note=section.querySelector('.empty-section');
-   if(note)note.hidden=!inCategory||!!section.querySelector('.archive-record:not([hidden])');
+   if(note)note.hidden=!!section.querySelector('.archive-record:not([hidden])');
   });
-  categories.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.category===category)));
   topicPresets.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.topic===topic)));
   document.querySelectorAll('.pub-tag').forEach(button=>{
    button.setAttribute('aria-pressed',String(button.dataset.topic===topic));
@@ -58,22 +53,19 @@
  }
  function chooseTopic(value,{resetOtherFilters=false,scrollToTop=false}={}){
   topic=topic===value?'':value;
-  if(resetOtherFilters){
-   category='all';search.value='';year.value='';
-  }
+  if(resetOtherFilters){search.value='';year.value='';}
   render();
   if(scrollToTop){
    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    document.querySelector('.archive-controls')?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
   }
  }
- categories.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.category;render()}));
  topicPresets.forEach(button=>button.addEventListener('click',()=>chooseTopic(button.dataset.topic,{resetOtherFilters:true})));
  topicSelect.addEventListener('change',()=>{topic=topicSelect.value;render()});
  search.addEventListener('input',render);
  year.addEventListener('change',render);
  clear.addEventListener('click',()=>{
-  search.value='';year.value='';topic='';category='all';render();search.focus();
+  search.value='';year.value='';topic='';render();search.focus();
  });
  document.querySelector('.archive-section')?.parentElement?.addEventListener('click',event=>{
   const button=event.target.closest?.('.pub-tag[data-topic]');
@@ -84,7 +76,8 @@
   link.addEventListener('click',()=>{
    const id=link.getAttribute('href').slice(1);
    if(!sections.some(section=>section.id===id))return;
-   category=id;topic='';search.value='';year.value='';render();
+   // These remain section navigation links, not duplicate type filters.
+   topic='';search.value='';year.value='';render();
   });
  });
  render();
