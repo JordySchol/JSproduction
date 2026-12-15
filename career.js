@@ -120,6 +120,23 @@ function verifiedMonth(item,year,type,dateLookup){
  if(type==='abstract'&&year===2026&&String(item.conference||'').toLowerCase().includes('biospine japan'))return 11;
  return null;
 }
+function completionYear(item){
+ if(item.end===null&&Number.isInteger(Number(item.start))&&Number(item.start)>0)return 9999;
+ if(item.end!==undefined&&item.end!==null&&Number.isInteger(Number(item.end))&&Number(item.end)>0)return Number(item.end);
+ return Number(item.year||item.start)||0;
+}
+function chronologyKey(entry,lookup){
+ const item=entry.item,type=entry.type;
+ if(type==='inpress')return item.acceptedDate||String(item.year||'')+'-00-00';
+ if(type==='paper'){
+  const doi=String(item.doi||'').toLowerCase().replace('https://doi.org/','');
+  const work=lookup.get(doi);
+  if(work?.publication_date&&work.publication_date_precision!=='year')return work.publication_date;
+ }
+ if(type==='abstract'&&item.conferenceEnd)return item.conferenceEnd;
+ if(item.date&&/^\\d{4}-\\d{2}-\\d{2}$/.test(item.date))return item.date;
+ return String(item.year||'0000').padStart(4,'0')+'-'+String(item.endMonth||item.month||0).padStart(2,'0')+'-'+String(item.day||0).padStart(2,'0');
+}
 function careerMonths(data,pubs,outputs,analytics){
  const dates=new Map((analytics?.works||[]).filter(w=>w.doi).map(w=>[w.doi.toLowerCase(),w]));
  const years=new Map();
@@ -173,6 +190,7 @@ function careerMonths(data,pubs,outputs,analytics){
 function renderDynamic(data,pubs,outputs,analytics){
  const host=$('cv-dynamic-track');if(!host)return;
  const groups=careerMonths(data,pubs,outputs,analytics);
+ const dateLookup=new Map((analytics?.works||[]).filter(w=>w.doi).map(w=>[w.doi.toLowerCase(),w]));
  const years=[...groups.keys()].sort((a,b)=>b-a);
  host.replaceChildren();
  years.forEach(year=>{
@@ -194,7 +212,7 @@ function renderDynamic(data,pubs,outputs,analytics){
    if(bucket.right.length){
     right.append(E('h3','cv-side-title','Research & conferences'));
     const rank={inpress:0,paper:1,chapter:2,abstract:3};
-    bucket.right.sort((x,y)=>rank[x.type]-rank[y.type]);
+    bucket.right.sort((x,y)=>chronologyKey(y,dateLookup).localeCompare(chronologyKey(x,dateLookup))||(rank[x.type]-rank[y.type]));
     const grouped=groupConferenceEntries(bucket.right);
     right.append(detailList(grouped,5,x=>x.type==='conference-group'?conferenceGroupItem(x.members):x.type==='inpress'?inPressItem(x.item):scholarlyItem(x.item,x.type),'research outputs'));
    }
@@ -281,13 +299,10 @@ function renderTraditional(data,pubs,outputs){
  const work=cvSection(host,'Professional experience');
  // Lead with the substantive research appointment, then contemporary teaching
  // and earlier biotechnology, internship and leadership positions.
- const experience=[...(data.experience||[])].sort((x,y)=>{
-  const priority=item=>item.title==='Research Fellow'&&item.place.includes('Tokai')?1:0;
-  return priority(y)-priority(x)||(y.start||y.year)-(x.start||x.year);
- });
+ const experience=[...(data.experience||[])].sort((x,y)=>completionYear(y)-completionYear(x)||(Number(y.start||y.year)-Number(x.start||x.year)));
  experience.forEach((item,i)=>work.append(cvResumeRow(item,{description:i<2||/Novumcella|Regience/.test(item.place),compact:i>=5})));
  const education=cvSection(host,'Education & training');
- (data.education||[]).forEach(item=>{
+ [...(data.education||[])].sort((x,y)=>completionYear(y)-completionYear(x)||(Number(y.start||y.year)-Number(x.start||x.year))).forEach(item=>{
   if(item.title==='KUINEP Exchange Program'){
    education.append(cvResumeRow({...item,title:'KUINEP Exchange & Research Internship',
     place:'Kyoto University',location:'Kyoto, Japan',
@@ -295,14 +310,14 @@ function renderTraditional(data,pubs,outputs){
   }else education.append(cvResumeRow(item,{description:false}));
  });
  const grants=cvSection(host,'Selected research grants & fellowships');
- (data.grants||[]).filter(item=>item.year>=2023).forEach(item=>{
+ [...(data.grants||[])].filter(item=>item.year>=2023).sort((x,y)=>completionYear(y)-completionYear(x)).forEach(item=>{
   const title={...item,title:item.title+(item.role?' · '+item.role:'')};
   grants.append(cvResumeRow(title,{compact:true}));
  });
  const awards=cvSection(host,'Selected awards & recognition');
- (data.awards||[]).filter(item=>item.year>=2019).forEach(item=>awards.append(cvResumeRow(item,{compact:true})));
+ [...(data.awards||[])].filter(item=>item.year>=2019).sort((x,y)=>completionYear(y)-completionYear(x)).forEach(item=>awards.append(cvResumeRow(item,{compact:true})));
  const service=cvSection(host,'Academic service & editorial roles');
- (data.service||[]).forEach(item=>service.append(cvResumeRow(item,{compact:true})));
+ [...(data.service||[])].sort((x,y)=>completionYear(y)-completionYear(x)).forEach(item=>service.append(cvResumeRow(item,{compact:true})));
  const patents=cvSection(host,'Intellectual property');
  const patentList=E('div','cv-resume-inline-list');
  (outputs.patents||[]).forEach(item=>{
