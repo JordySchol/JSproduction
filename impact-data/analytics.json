@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-15T16:34:49+00:00",
-  "last_attempt_at": "2026-12-15T16:34:49+00:00",
+  "updated_at": "2026-12-15T16:37:51+00:00",
+  "last_attempt_at": "2026-12-15T16:37:51+00:00",
   "date": "2026-12-15",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-15T16:34:49+00:00",
-    "citing_last_attempt_at": "2026-12-15T16:34:49+00:00"
+    "citing_updated_at": "2026-12-15T16:37:51+00:00",
+    "citing_last_attempt_at": "2026-12-15T16:37:51+00:00"
   },
   "works": [
     {
@@ -2038,6 +2038,252 @@
       }
     },
     {
+      "doi": "10.2106/jbjs.24.01205",
+      "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis",
+      "year": 2025,
+      "openalex_year": 2025,
+      "publication_date": "2025-07-29",
+      "publication_date_precision": "day",
+      "publication_date_basis": "OpenAlex",
+      "openalex_id": "https://openalex.org/W4412721429",
+      "openalex_status": "measured",
+      "type": "review",
+      "tags": [
+        "Osteobiologics",
+        "Spinal Fusion",
+        "Systematic Reviews",
+        "Clinical Outcomes"
+      ],
+      "contribution": null,
+      "author_role": "coauthor",
+      "author_role_source": "openalex_identity",
+      "citations": 13,
+      "fwci": 1.7509,
+      "percentile": 0.83609218,
+      "top_1_percent": false,
+      "top_10_percent": false,
+      "counts_by_year": [
+        {
+          "year": 2025,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2026,
+          "cited_by_count": 11
+        }
+      ],
+      "annual_counts_start": 2012,
+      "annual_counts_end": 2026,
+      "annual_counts_available": true,
+      "annual_counts_unallocated": 0,
+      "authors": [
+        {
+          "id": "https://openalex.org/A5001169392",
+          "name": "Luca Ambrosio",
+          "orcid": "https://orcid.org/0000-0003-2424-1274",
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            },
+            {
+              "id": "https://openalex.org/I155125353",
+              "name": "Università Campus Bio-Medico",
+              "country_code": "IT"
+            },
+            {
+              "id": "https://openalex.org/I4210143387",
+              "name": "Campus Bio Medico University Hospital",
+              "country_code": "IT"
+            }
+          ],
+          "countries": [
+            "IT",
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5026901810",
+          "name": "Jordy Schol",
+          "orcid": "https://orcid.org/0000-0001-5489-2591",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5006526351",
+          "name": "Shota Tamagawa",
+          "orcid": "https://orcid.org/0000-0002-5384-8158",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I34077901",
+              "name": "Juntendo University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5038989817",
+          "name": "Sathish Muthu",
+          "orcid": "https://orcid.org/0000-0002-7143-4354",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210128379",
+              "name": "Orthopaedic Research Group",
+              "country_code": "IN"
+            },
+            {
+              "id": "https://openalex.org/I65220239",
+              "name": "Karpagam Academy of Higher Education",
+              "country_code": "IN"
+            }
+          ],
+          "countries": [
+            "IN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5024382139",
+          "name": "Daisuke Sakai",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5069942057",
+          "name": "Rocco Papalia",
+          "orcid": "https://orcid.org/0000-0001-9566-7243",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I155125353",
+              "name": "Università Campus Bio-Medico",
+              "country_code": "IT"
+            },
+            {
+              "id": "https://openalex.org/I4210143387",
+              "name": "Campus Bio Medico University Hospital",
+              "country_code": "IT"
+            }
+          ],
+          "countries": [
+            "IT"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5018051158",
+          "name": "Gianluca Vadalà",
+          "orcid": "https://orcid.org/0000-0001-7142-1660",
+          "position": "middle",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I155125353",
+              "name": "Università Campus Bio-Medico",
+              "country_code": "IT"
+            },
+            {
+              "id": "https://openalex.org/I4210143387",
+              "name": "Campus Bio Medico University Hospital",
+              "country_code": "IT"
+            }
+          ],
+          "countries": [
+            "IT"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5035737240",
+          "name": "Vincenzo Denaro",
+          "orcid": "https://orcid.org/0000-0003-4739-9795",
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210143387",
+              "name": "Campus Bio Medico University Hospital",
+              "country_code": "IT"
+            }
+          ],
+          "countries": [
+            "IT"
+          ]
+        }
+      ],
+      "authors_truncated": false,
+      "authorships_available": true,
+      "open_access": true,
+      "topics": [
+        {
+          "id": "https://openalex.org/T10238",
+          "name": "Spine and Intervertebral Disc Pathology",
+          "score": 0.9955999851226807
+        },
+        {
+          "id": "https://openalex.org/T11518",
+          "name": "Cervical and Thoracic Myelopathy",
+          "score": 0.001500000013038516
+        },
+        {
+          "id": "https://openalex.org/T10776",
+          "name": "Spinal Fractures and Fixation Techniques",
+          "score": 0.0010000000474974513
+        }
+      ],
+      "study_designs": [
+        {
+          "id": "https://openalex.org/study-designs/systematic-review",
+          "name": "Systematic Review"
+        },
+        {
+          "id": "https://openalex.org/study-designs/meta-analysis",
+          "name": "Meta-Analysis"
+        }
+      ],
+      "study_designs_available": true,
+      "altmetric": {
+        "score": null,
+        "posts": null,
+        "accounts": null,
+        "news": null,
+        "policy": null,
+        "mendeley": null,
+        "details_url": null,
+        "source_counts": {},
+        "status": "not_configured"
+      }
+    },
+    {
       "doi": "10.3390/app15126660",
       "title": "The Vicious Cycle of Obesity and Low Back Pain: A Comprehensive Review",
       "year": 2025,
@@ -2469,252 +2715,6 @@
         {
           "id": "https://openalex.org/study-designs/study-protocol",
           "name": "Study Protocol"
-        }
-      ],
-      "study_designs_available": true,
-      "altmetric": {
-        "score": null,
-        "posts": null,
-        "accounts": null,
-        "news": null,
-        "policy": null,
-        "mendeley": null,
-        "details_url": null,
-        "source_counts": {},
-        "status": "not_configured"
-      }
-    },
-    {
-      "doi": "10.2106/jbjs.24.01205",
-      "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis",
-      "year": 2025,
-      "openalex_year": 2025,
-      "publication_date": "2025-07-29",
-      "publication_date_precision": "day",
-      "publication_date_basis": "OpenAlex",
-      "openalex_id": "https://openalex.org/W4412721429",
-      "openalex_status": "measured",
-      "type": "review",
-      "tags": [
-        "Osteobiologics",
-        "Spinal Fusion",
-        "Systematic Reviews",
-        "Clinical Outcomes"
-      ],
-      "contribution": null,
-      "author_role": "coauthor",
-      "author_role_source": "openalex_identity",
-      "citations": 13,
-      "fwci": 1.7509,
-      "percentile": 0.83609218,
-      "top_1_percent": false,
-      "top_10_percent": false,
-      "counts_by_year": [
-        {
-          "year": 2025,
-          "cited_by_count": 2
-        },
-        {
-          "year": 2026,
-          "cited_by_count": 11
-        }
-      ],
-      "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
-      "annual_counts_available": true,
-      "annual_counts_unallocated": 0,
-      "authors": [
-        {
-          "id": "https://openalex.org/A5001169392",
-          "name": "Luca Ambrosio",
-          "orcid": "https://orcid.org/0000-0003-2424-1274",
-          "position": "first",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            },
-            {
-              "id": "https://openalex.org/I155125353",
-              "name": "Università Campus Bio-Medico",
-              "country_code": "IT"
-            },
-            {
-              "id": "https://openalex.org/I4210143387",
-              "name": "Campus Bio Medico University Hospital",
-              "country_code": "IT"
-            }
-          ],
-          "countries": [
-            "IT",
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5026901810",
-          "name": "Jordy Schol",
-          "orcid": "https://orcid.org/0000-0001-5489-2591",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5006526351",
-          "name": "Shota Tamagawa",
-          "orcid": "https://orcid.org/0000-0002-5384-8158",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I34077901",
-              "name": "Juntendo University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5038989817",
-          "name": "Sathish Muthu",
-          "orcid": "https://orcid.org/0000-0002-7143-4354",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I4210128379",
-              "name": "Orthopaedic Research Group",
-              "country_code": "IN"
-            },
-            {
-              "id": "https://openalex.org/I65220239",
-              "name": "Karpagam Academy of Higher Education",
-              "country_code": "IN"
-            }
-          ],
-          "countries": [
-            "IN"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5024382139",
-          "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0003-4189-9270",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5069942057",
-          "name": "Rocco Papalia",
-          "orcid": "https://orcid.org/0000-0001-9566-7243",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I155125353",
-              "name": "Università Campus Bio-Medico",
-              "country_code": "IT"
-            },
-            {
-              "id": "https://openalex.org/I4210143387",
-              "name": "Campus Bio Medico University Hospital",
-              "country_code": "IT"
-            }
-          ],
-          "countries": [
-            "IT"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5018051158",
-          "name": "Gianluca Vadalà",
-          "orcid": "https://orcid.org/0000-0001-7142-1660",
-          "position": "middle",
-          "is_corresponding": true,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I155125353",
-              "name": "Università Campus Bio-Medico",
-              "country_code": "IT"
-            },
-            {
-              "id": "https://openalex.org/I4210143387",
-              "name": "Campus Bio Medico University Hospital",
-              "country_code": "IT"
-            }
-          ],
-          "countries": [
-            "IT"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5035737240",
-          "name": "Vincenzo Denaro",
-          "orcid": "https://orcid.org/0000-0003-4739-9795",
-          "position": "last",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I4210143387",
-              "name": "Campus Bio Medico University Hospital",
-              "country_code": "IT"
-            }
-          ],
-          "countries": [
-            "IT"
-          ]
-        }
-      ],
-      "authors_truncated": false,
-      "authorships_available": true,
-      "open_access": true,
-      "topics": [
-        {
-          "id": "https://openalex.org/T10238",
-          "name": "Spine and Intervertebral Disc Pathology",
-          "score": 0.9955999851226807
-        },
-        {
-          "id": "https://openalex.org/T11518",
-          "name": "Cervical and Thoracic Myelopathy",
-          "score": 0.001500000013038516
-        },
-        {
-          "id": "https://openalex.org/T10776",
-          "name": "Spinal Fractures and Fixation Techniques",
-          "score": 0.0010000000474974513
-        }
-      ],
-      "study_designs": [
-        {
-          "id": "https://openalex.org/study-designs/systematic-review",
-          "name": "Systematic Review"
-        },
-        {
-          "id": "https://openalex.org/study-designs/meta-analysis",
-          "name": "Meta-Analysis"
         }
       ],
       "study_designs_available": true,
@@ -3622,43 +3622,42 @@
       }
     },
     {
-      "doi": "10.1002/jsp2.1348",
-      "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis",
+      "doi": "10.4103/isj.isj_17_24",
+      "title": "Cell Therapy for Intervertebral Disc Regeneration: Progress and Hurdles in Clinical Translation",
       "year": 2024,
       "openalex_year": 2024,
-      "publication_date": "2024-06-01",
+      "publication_date": "2024-07-01",
       "publication_date_precision": "month",
       "publication_date_basis": "OpenAlex",
-      "openalex_id": "https://openalex.org/W4400013442",
+      "openalex_id": "https://openalex.org/W4401158246",
       "openalex_status": "measured",
-      "type": "review",
+      "type": "article",
       "tags": [
+        "Clinical Translation",
         "Cell Therapy",
-        "Platelet-Rich Plasma",
-        "Systematic Reviews",
-        "Low Back Pain",
+        "Regenerative Medicine",
         "Disc Degeneration"
       ],
-      "contribution": "First author",
-      "author_role": "first",
-      "author_role_source": "curated",
-      "citations": 42,
-      "fwci": 2.8028,
-      "percentile": 0.92511193,
+      "contribution": null,
+      "author_role": "coauthor",
+      "author_role_source": "openalex_identity",
+      "citations": 4,
+      "fwci": 1.0915,
+      "percentile": 0.71282131,
       "top_1_percent": false,
-      "top_10_percent": true,
+      "top_10_percent": false,
       "counts_by_year": [
         {
           "year": 2024,
-          "cited_by_count": 5
+          "cited_by_count": 1
         },
         {
           "year": 2025,
-          "cited_by_count": 17
+          "cited_by_count": 1
         },
         {
           "year": 2026,
-          "cited_by_count": 20
+          "cited_by_count": 2
         }
       ],
       "annual_counts_start": 2012,
@@ -3667,9 +3666,9 @@
       "annual_counts_unallocated": 0,
       "authors": [
         {
-          "id": "https://openalex.org/A5026901810",
-          "name": "Jordy Schol",
-          "orcid": "https://orcid.org/0000-0001-5489-2591",
+          "id": "https://openalex.org/A5006526351",
+          "name": "Shota Tamagawa",
+          "orcid": "https://orcid.org/0000-0002-5384-8158",
           "position": "first",
           "is_corresponding": false,
           "institutions": [
@@ -3679,8 +3678,8 @@
               "country_code": "JP"
             },
             {
-              "id": "https://openalex.org/I4210115139",
-              "name": "Tokai University Hospital",
+              "id": "https://openalex.org/I34077901",
+              "name": "Juntendo University",
               "country_code": "JP"
             }
           ],
@@ -3689,64 +3688,15 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5006526351",
-          "name": "Shota Tamagawa",
-          "orcid": "https://orcid.org/0000-0002-5384-8158",
+          "id": "https://openalex.org/A5026901810",
+          "name": "Jordy Schol",
+          "orcid": "https://orcid.org/0000-0001-5489-2591",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
             {
               "id": "https://openalex.org/I1314466530",
               "name": "Tokai University",
-              "country_code": "JP"
-            },
-            {
-              "id": "https://openalex.org/I34077901",
-              "name": "Juntendo University",
-              "country_code": "JP"
-            },
-            {
-              "id": "https://openalex.org/I4210115139",
-              "name": "Tokai University Hospital",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5070502243",
-          "name": "Tibo Nico Emmie Volleman",
-          "orcid": "https://orcid.org/0000-0001-7293-4054",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            },
-            {
-              "id": "https://openalex.org/I4210115139",
-              "name": "Tokai University Hospital",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5001742512",
-          "name": "Muneaki Ishijima",
-          "orcid": "https://orcid.org/0000-0002-0920-0805",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I34077901",
-              "name": "Juntendo University",
               "country_code": "JP"
             }
           ],
@@ -3765,11 +3715,6 @@
               "id": "https://openalex.org/I1314466530",
               "name": "Tokai University",
               "country_code": "JP"
-            },
-            {
-              "id": "https://openalex.org/I4210115139",
-              "name": "Tokai University Hospital",
-              "country_code": "JP"
             }
           ],
           "countries": [
@@ -3784,25 +3729,20 @@
         {
           "id": "https://openalex.org/T10238",
           "name": "Spine and Intervertebral Disc Pathology",
-          "score": 0.9945999979972839
+          "score": 0.9994999766349792
+        },
+        {
+          "id": "https://openalex.org/T10105",
+          "name": "Osteoarthritis Treatment and Mechanisms",
+          "score": 9.999999747378752e-05
         },
         {
           "id": "https://openalex.org/T10084",
           "name": "Musculoskeletal pain and rehabilitation",
-          "score": 0.0032999999821186066
-        },
-        {
-          "id": "https://openalex.org/T11570",
-          "name": "Periodontal Regeneration and Treatments",
-          "score": 0.0010999999940395355
+          "score": 9.999999747378752e-05
         }
       ],
-      "study_designs": [
-        {
-          "id": "https://openalex.org/study-designs/systematic-review",
-          "name": "Systematic Review"
-        }
-      ],
+      "study_designs": [],
       "study_designs_available": true,
       "altmetric": {
         "score": null,
@@ -4045,42 +3985,43 @@
       }
     },
     {
-      "doi": "10.4103/isj.isj_17_24",
-      "title": "Cell Therapy for Intervertebral Disc Regeneration: Progress and Hurdles in Clinical Translation",
+      "doi": "10.1002/jsp2.1348",
+      "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis",
       "year": 2024,
       "openalex_year": 2024,
-      "publication_date": "2024-07-01",
+      "publication_date": "2024-06-01",
       "publication_date_precision": "month",
       "publication_date_basis": "OpenAlex",
-      "openalex_id": "https://openalex.org/W4401158246",
+      "openalex_id": "https://openalex.org/W4400013442",
       "openalex_status": "measured",
-      "type": "article",
+      "type": "review",
       "tags": [
-        "Clinical Translation",
         "Cell Therapy",
-        "Regenerative Medicine",
+        "Platelet-Rich Plasma",
+        "Systematic Reviews",
+        "Low Back Pain",
         "Disc Degeneration"
       ],
-      "contribution": null,
-      "author_role": "coauthor",
-      "author_role_source": "openalex_identity",
-      "citations": 4,
-      "fwci": 1.0915,
-      "percentile": 0.71282131,
+      "contribution": "First author",
+      "author_role": "first",
+      "author_role_source": "curated",
+      "citations": 42,
+      "fwci": 2.8028,
+      "percentile": 0.92511193,
       "top_1_percent": false,
-      "top_10_percent": false,
+      "top_10_percent": true,
       "counts_by_year": [
         {
           "year": 2024,
-          "cited_by_count": 1
+          "cited_by_count": 5
         },
         {
           "year": 2025,
-          "cited_by_count": 1
+          "cited_by_count": 17
         },
         {
           "year": 2026,
-          "cited_by_count": 2
+          "cited_by_count": 20
         }
       ],
       "annual_counts_start": 2012,
@@ -4089,10 +4030,32 @@
       "annual_counts_unallocated": 0,
       "authors": [
         {
+          "id": "https://openalex.org/A5026901810",
+          "name": "Jordy Schol",
+          "orcid": "https://orcid.org/0000-0001-5489-2591",
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            },
+            {
+              "id": "https://openalex.org/I4210115139",
+              "name": "Tokai University Hospital",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
           "id": "https://openalex.org/A5006526351",
           "name": "Shota Tamagawa",
           "orcid": "https://orcid.org/0000-0002-5384-8158",
-          "position": "first",
+          "position": "middle",
           "is_corresponding": false,
           "institutions": [
             {
@@ -4104,6 +4067,11 @@
               "id": "https://openalex.org/I34077901",
               "name": "Juntendo University",
               "country_code": "JP"
+            },
+            {
+              "id": "https://openalex.org/I4210115139",
+              "name": "Tokai University Hospital",
+              "country_code": "JP"
             }
           ],
           "countries": [
@@ -4111,15 +4079,37 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5026901810",
-          "name": "Jordy Schol",
-          "orcid": "https://orcid.org/0000-0001-5489-2591",
+          "id": "https://openalex.org/A5070502243",
+          "name": "Tibo Nico Emmie Volleman",
+          "orcid": "https://orcid.org/0000-0001-7293-4054",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
             {
               "id": "https://openalex.org/I1314466530",
               "name": "Tokai University",
+              "country_code": "JP"
+            },
+            {
+              "id": "https://openalex.org/I4210115139",
+              "name": "Tokai University Hospital",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5001742512",
+          "name": "Muneaki Ishijima",
+          "orcid": "https://orcid.org/0000-0002-0920-0805",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I34077901",
+              "name": "Juntendo University",
               "country_code": "JP"
             }
           ],
@@ -4138,6 +4128,11 @@
               "id": "https://openalex.org/I1314466530",
               "name": "Tokai University",
               "country_code": "JP"
+            },
+            {
+              "id": "https://openalex.org/I4210115139",
+              "name": "Tokai University Hospital",
+              "country_code": "JP"
             }
           ],
           "countries": [
@@ -4152,20 +4147,25 @@
         {
           "id": "https://openalex.org/T10238",
           "name": "Spine and Intervertebral Disc Pathology",
-          "score": 0.9994999766349792
-        },
-        {
-          "id": "https://openalex.org/T10105",
-          "name": "Osteoarthritis Treatment and Mechanisms",
-          "score": 9.999999747378752e-05
+          "score": 0.9945999979972839
         },
         {
           "id": "https://openalex.org/T10084",
           "name": "Musculoskeletal pain and rehabilitation",
-          "score": 9.999999747378752e-05
+          "score": 0.0032999999821186066
+        },
+        {
+          "id": "https://openalex.org/T11570",
+          "name": "Periodontal Regeneration and Treatments",
+          "score": 0.0010999999940395355
         }
       ],
-      "study_designs": [],
+      "study_designs": [
+        {
+          "id": "https://openalex.org/study-designs/systematic-review",
+          "name": "Systematic Review"
+        }
+      ],
       "study_designs_available": true,
       "altmetric": {
         "score": null,
@@ -4285,345 +4285,6 @@
           "id": "https://openalex.org/T11539",
           "name": "Survey Methodology and Nonresponse",
           "score": 0.004100000020116568
-        }
-      ],
-      "study_designs": [],
-      "study_designs_available": true,
-      "altmetric": {
-        "score": null,
-        "posts": null,
-        "accounts": null,
-        "news": null,
-        "policy": null,
-        "mendeley": null,
-        "details_url": null,
-        "source_counts": {},
-        "status": "not_configured"
-      }
-    },
-    {
-      "doi": "10.1016/j.redox.2024.103091",
-      "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential",
-      "year": 2024,
-      "openalex_year": 2024,
-      "publication_date": "2024-02-19",
-      "publication_date_precision": "day",
-      "publication_date_basis": "OpenAlex",
-      "openalex_id": "https://openalex.org/W4391988582",
-      "openalex_status": "measured",
-      "type": "article",
-      "tags": [
-        "Oxidative Stress",
-        "Cell Signaling",
-        "Disc Degeneration",
-        "Nucleus Pulposus"
-      ],
-      "contribution": null,
-      "author_role": "coauthor",
-      "author_role_source": "openalex_identity",
-      "citations": 60,
-      "fwci": 16.3718,
-      "percentile": 0.99738277,
-      "top_1_percent": true,
-      "top_10_percent": true,
-      "counts_by_year": [
-        {
-          "year": 2024,
-          "cited_by_count": 8
-        },
-        {
-          "year": 2025,
-          "cited_by_count": 24
-        },
-        {
-          "year": 2026,
-          "cited_by_count": 28
-        }
-      ],
-      "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
-      "annual_counts_available": true,
-      "annual_counts_unallocated": 0,
-      "authors": [
-        {
-          "id": "https://openalex.org/A5006526351",
-          "name": "Shota Tamagawa",
-          "orcid": "https://orcid.org/0000-0002-5384-8158",
-          "position": "first",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            },
-            {
-              "id": "https://openalex.org/I34077901",
-              "name": "Juntendo University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5024382139",
-          "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0003-4189-9270",
-          "position": "middle",
-          "is_corresponding": true,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5078929888",
-          "name": "Hidetoshi Nojiri",
-          "orcid": "https://orcid.org/0000-0002-2359-3393",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I34077901",
-              "name": "Juntendo University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5049852777",
-          "name": "Yoshihiko Nakamura",
-          "orcid": "https://orcid.org/0000-0002-2297-2885",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5052827058",
-          "name": "Takayuki Warita",
-          "orcid": null,
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5082361561",
-          "name": "Erika Matsushita",
-          "orcid": null,
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5026901810",
-          "name": "Jordy Schol",
-          "orcid": "https://orcid.org/0000-0001-5489-2591",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5127828733",
-          "name": "Hazuki Soma",
-          "orcid": null,
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5022535742",
-          "name": "Shota Ogasawara",
-          "orcid": null,
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5092783742",
-          "name": "Daiki Munesada",
-          "orcid": "https://orcid.org/0009-0008-9659-1904",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5058983573",
-          "name": "Masato Koike",
-          "orcid": "https://orcid.org/0000-0002-3174-5684",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I34077901",
-              "name": "Juntendo University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5052789879",
-          "name": "Takahiko Shimizu",
-          "orcid": "https://orcid.org/0000-0002-3351-3342",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I4210160102",
-              "name": "National Center for Geriatrics and Gerontology",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5100647942",
-          "name": "Masato Sato",
-          "orcid": "https://orcid.org/0000-0003-4049-7325",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5001742512",
-          "name": "Muneaki Ishijima",
-          "orcid": "https://orcid.org/0000-0002-0920-0805",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I34077901",
-              "name": "Juntendo University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5053575988",
-          "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
-          "position": "last",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        }
-      ],
-      "authors_truncated": false,
-      "authorships_available": true,
-      "open_access": true,
-      "topics": [
-        {
-          "id": "https://openalex.org/T10238",
-          "name": "Spine and Intervertebral Disc Pathology",
-          "score": 0.9961000084877014
-        },
-        {
-          "id": "https://openalex.org/T11884",
-          "name": "Redox biology and oxidative stress",
-          "score": 0.000699999975040555
-        },
-        {
-          "id": "https://openalex.org/T10105",
-          "name": "Osteoarthritis Treatment and Mechanisms",
-          "score": 0.00039999998989515007
         }
       ],
       "study_designs": [],
@@ -5024,6 +4685,345 @@
           "id": "https://openalex.org/T10105",
           "name": "Osteoarthritis Treatment and Mechanisms",
           "score": 0.00139999995008111
+        }
+      ],
+      "study_designs": [],
+      "study_designs_available": true,
+      "altmetric": {
+        "score": null,
+        "posts": null,
+        "accounts": null,
+        "news": null,
+        "policy": null,
+        "mendeley": null,
+        "details_url": null,
+        "source_counts": {},
+        "status": "not_configured"
+      }
+    },
+    {
+      "doi": "10.1016/j.redox.2024.103091",
+      "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential",
+      "year": 2024,
+      "openalex_year": 2024,
+      "publication_date": "2024-02-19",
+      "publication_date_precision": "day",
+      "publication_date_basis": "OpenAlex",
+      "openalex_id": "https://openalex.org/W4391988582",
+      "openalex_status": "measured",
+      "type": "article",
+      "tags": [
+        "Oxidative Stress",
+        "Cell Signaling",
+        "Disc Degeneration",
+        "Nucleus Pulposus"
+      ],
+      "contribution": null,
+      "author_role": "coauthor",
+      "author_role_source": "openalex_identity",
+      "citations": 60,
+      "fwci": 16.3718,
+      "percentile": 0.99738277,
+      "top_1_percent": true,
+      "top_10_percent": true,
+      "counts_by_year": [
+        {
+          "year": 2024,
+          "cited_by_count": 8
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 24
+        },
+        {
+          "year": 2026,
+          "cited_by_count": 28
+        }
+      ],
+      "annual_counts_start": 2012,
+      "annual_counts_end": 2026,
+      "annual_counts_available": true,
+      "annual_counts_unallocated": 0,
+      "authors": [
+        {
+          "id": "https://openalex.org/A5006526351",
+          "name": "Shota Tamagawa",
+          "orcid": "https://orcid.org/0000-0002-5384-8158",
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            },
+            {
+              "id": "https://openalex.org/I34077901",
+              "name": "Juntendo University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5024382139",
+          "name": "Daisuke Sakai",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
+          "position": "middle",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5078929888",
+          "name": "Hidetoshi Nojiri",
+          "orcid": "https://orcid.org/0000-0002-2359-3393",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I34077901",
+              "name": "Juntendo University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5049852777",
+          "name": "Yoshihiko Nakamura",
+          "orcid": "https://orcid.org/0000-0002-2297-2885",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5052827058",
+          "name": "Takayuki Warita",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5082361561",
+          "name": "Erika Matsushita",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5026901810",
+          "name": "Jordy Schol",
+          "orcid": "https://orcid.org/0000-0001-5489-2591",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5127828733",
+          "name": "Hazuki Soma",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5022535742",
+          "name": "Shota Ogasawara",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5092783742",
+          "name": "Daiki Munesada",
+          "orcid": "https://orcid.org/0009-0008-9659-1904",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5058983573",
+          "name": "Masato Koike",
+          "orcid": "https://orcid.org/0000-0002-3174-5684",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I34077901",
+              "name": "Juntendo University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5052789879",
+          "name": "Takahiko Shimizu",
+          "orcid": "https://orcid.org/0000-0002-3351-3342",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210160102",
+              "name": "National Center for Geriatrics and Gerontology",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5100647942",
+          "name": "Masato Sato",
+          "orcid": "https://orcid.org/0000-0003-4049-7325",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5001742512",
+          "name": "Muneaki Ishijima",
+          "orcid": "https://orcid.org/0000-0002-0920-0805",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I34077901",
+              "name": "Juntendo University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5053575988",
+          "name": "Masahiko Watanabe",
+          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        }
+      ],
+      "authors_truncated": false,
+      "authorships_available": true,
+      "open_access": true,
+      "topics": [
+        {
+          "id": "https://openalex.org/T10238",
+          "name": "Spine and Intervertebral Disc Pathology",
+          "score": 0.9961000084877014
+        },
+        {
+          "id": "https://openalex.org/T11884",
+          "name": "Redox biology and oxidative stress",
+          "score": 0.000699999975040555
+        },
+        {
+          "id": "https://openalex.org/T10105",
+          "name": "Osteoarthritis Treatment and Mechanisms",
+          "score": 0.00039999998989515007
         }
       ],
       "study_designs": [],
@@ -5485,224 +5485,6 @@
       }
     },
     {
-      "doi": "10.1016/j.wneu.2023.06.144",
-      "title": "Adolescent Idiopathic Scoliotic Deformity Correction Surgery Assisted by Smart Glasses Can Enhance Correction Outcomes and Accuracy and Also Improve Surgeon Fatigue",
-      "year": 2023,
-      "openalex_year": 2023,
-      "publication_date": "2023-07-07",
-      "publication_date_precision": "day",
-      "publication_date_basis": "OpenAlex",
-      "openalex_id": "https://openalex.org/W4383500714",
-      "openalex_status": "measured",
-      "type": "article",
-      "tags": [
-        "Scoliosis",
-        "Surgical Technology",
-        "Clinical Outcomes"
-      ],
-      "contribution": null,
-      "author_role": "coauthor",
-      "author_role_source": "openalex_identity",
-      "citations": 13,
-      "fwci": 2.2281,
-      "percentile": 0.8802744,
-      "top_1_percent": false,
-      "top_10_percent": false,
-      "counts_by_year": [
-        {
-          "year": 2023,
-          "cited_by_count": 1
-        },
-        {
-          "year": 2024,
-          "cited_by_count": 4
-        },
-        {
-          "year": 2025,
-          "cited_by_count": 5
-        },
-        {
-          "year": 2026,
-          "cited_by_count": 3
-        }
-      ],
-      "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
-      "annual_counts_available": true,
-      "annual_counts_unallocated": 0,
-      "authors": [
-        {
-          "id": "https://openalex.org/A5024382139",
-          "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0003-4189-9270",
-          "position": "first",
-          "is_corresponding": true,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5026901810",
-          "name": "Jordy Schol",
-          "orcid": "https://orcid.org/0000-0001-5489-2591",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5106765286",
-          "name": "Asami Kawachi",
-          "orcid": null,
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5051171856",
-          "name": "Kosuke Sako",
-          "orcid": "https://orcid.org/0000-0002-4305-7774",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5002053406",
-          "name": "Akihiko Hiyama",
-          "orcid": "https://orcid.org/0000-0002-2474-9118",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5070540484",
-          "name": "Hiroyuki Katoh",
-          "orcid": "https://orcid.org/0000-0003-0046-3008",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5100647942",
-          "name": "Masato Sato",
-          "orcid": "https://orcid.org/0000-0003-4049-7325",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5053575988",
-          "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
-          "position": "last",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        }
-      ],
-      "authors_truncated": false,
-      "authorships_available": true,
-      "open_access": true,
-      "topics": [
-        {
-          "id": "https://openalex.org/T11030",
-          "name": "Scoliosis diagnosis and treatment",
-          "score": 0.9369999766349792
-        },
-        {
-          "id": "https://openalex.org/T10888",
-          "name": "Augmented Reality Applications",
-          "score": 0.05490000173449516
-        },
-        {
-          "id": "https://openalex.org/T11984",
-          "name": "Anatomy and Medical Technology",
-          "score": 0.0010000000474974513
-        }
-      ],
-      "study_designs": [],
-      "study_designs_available": true,
-      "altmetric": {
-        "score": null,
-        "posts": null,
-        "accounts": null,
-        "news": null,
-        "policy": null,
-        "mendeley": null,
-        "details_url": null,
-        "source_counts": {},
-        "status": "not_configured"
-      }
-    },
-    {
       "doi": "10.3390/ijms241512289",
       "title": "Investigation of the Mitigation of DMSO-Induced Cytotoxicity by Hyaluronic Acid following Cryopreservation of Human Nucleus Pulposus Cells",
       "year": 2023,
@@ -5940,6 +5722,477 @@
           "id": "https://openalex.org/T11131",
           "name": "Proteoglycans and glycosaminoglycans research",
           "score": 0.019500000402331352
+        }
+      ],
+      "study_designs": [],
+      "study_designs_available": true,
+      "altmetric": {
+        "score": null,
+        "posts": null,
+        "accounts": null,
+        "news": null,
+        "policy": null,
+        "mendeley": null,
+        "details_url": null,
+        "source_counts": {},
+        "status": "not_configured"
+      }
+    },
+    {
+      "doi": "10.1016/j.wneu.2023.06.144",
+      "title": "Adolescent Idiopathic Scoliotic Deformity Correction Surgery Assisted by Smart Glasses Can Enhance Correction Outcomes and Accuracy and Also Improve Surgeon Fatigue",
+      "year": 2023,
+      "openalex_year": 2023,
+      "publication_date": "2023-07-07",
+      "publication_date_precision": "day",
+      "publication_date_basis": "OpenAlex",
+      "openalex_id": "https://openalex.org/W4383500714",
+      "openalex_status": "measured",
+      "type": "article",
+      "tags": [
+        "Scoliosis",
+        "Surgical Technology",
+        "Clinical Outcomes"
+      ],
+      "contribution": null,
+      "author_role": "coauthor",
+      "author_role_source": "openalex_identity",
+      "citations": 13,
+      "fwci": 2.2281,
+      "percentile": 0.8802744,
+      "top_1_percent": false,
+      "top_10_percent": false,
+      "counts_by_year": [
+        {
+          "year": 2023,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 4
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 5
+        },
+        {
+          "year": 2026,
+          "cited_by_count": 3
+        }
+      ],
+      "annual_counts_start": 2012,
+      "annual_counts_end": 2026,
+      "annual_counts_available": true,
+      "annual_counts_unallocated": 0,
+      "authors": [
+        {
+          "id": "https://openalex.org/A5024382139",
+          "name": "Daisuke Sakai",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
+          "position": "first",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5026901810",
+          "name": "Jordy Schol",
+          "orcid": "https://orcid.org/0000-0001-5489-2591",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5106765286",
+          "name": "Asami Kawachi",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5051171856",
+          "name": "Kosuke Sako",
+          "orcid": "https://orcid.org/0000-0002-4305-7774",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5002053406",
+          "name": "Akihiko Hiyama",
+          "orcid": "https://orcid.org/0000-0002-2474-9118",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5070540484",
+          "name": "Hiroyuki Katoh",
+          "orcid": "https://orcid.org/0000-0003-0046-3008",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5100647942",
+          "name": "Masato Sato",
+          "orcid": "https://orcid.org/0000-0003-4049-7325",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5053575988",
+          "name": "Masahiko Watanabe",
+          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        }
+      ],
+      "authors_truncated": false,
+      "authorships_available": true,
+      "open_access": true,
+      "topics": [
+        {
+          "id": "https://openalex.org/T11030",
+          "name": "Scoliosis diagnosis and treatment",
+          "score": 0.9369999766349792
+        },
+        {
+          "id": "https://openalex.org/T10888",
+          "name": "Augmented Reality Applications",
+          "score": 0.05490000173449516
+        },
+        {
+          "id": "https://openalex.org/T11984",
+          "name": "Anatomy and Medical Technology",
+          "score": 0.0010000000474974513
+        }
+      ],
+      "study_designs": [],
+      "study_designs_available": true,
+      "altmetric": {
+        "score": null,
+        "posts": null,
+        "accounts": null,
+        "news": null,
+        "policy": null,
+        "mendeley": null,
+        "details_url": null,
+        "source_counts": {},
+        "status": "not_configured"
+      }
+    },
+    {
+      "doi": "10.1177/21925682221147867",
+      "title": "Low Radiation Protocol for Intraoperative Robotic C-Arm Can Enhance Adolescent Idiopathic Scoliosis Deformity Correction Accuracy and Safety",
+      "year": 2023,
+      "openalex_year": 2023,
+      "publication_date": "2023-01-25",
+      "publication_date_precision": "day",
+      "publication_date_basis": "OpenAlex",
+      "openalex_id": "https://openalex.org/W4317932455",
+      "openalex_status": "measured",
+      "type": "article",
+      "tags": [
+        "Scoliosis",
+        "Surgical Technology",
+        "Radiation Exposure",
+        "Clinical Outcomes"
+      ],
+      "contribution": null,
+      "author_role": "coauthor",
+      "author_role_source": "openalex_identity",
+      "citations": 16,
+      "fwci": 2.7423,
+      "percentile": 0.91071827,
+      "top_1_percent": false,
+      "top_10_percent": true,
+      "counts_by_year": [
+        {
+          "year": 2023,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 4
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 8
+        },
+        {
+          "year": 2026,
+          "cited_by_count": 3
+        }
+      ],
+      "annual_counts_start": 2012,
+      "annual_counts_end": 2026,
+      "annual_counts_available": true,
+      "annual_counts_unallocated": 0,
+      "authors": [
+        {
+          "id": "https://openalex.org/A5102881474",
+          "name": "Masahiro Tanaka",
+          "orcid": "https://orcid.org/0009-0008-9203-8626",
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5026901810",
+          "name": "Jordy Schol",
+          "orcid": "https://orcid.org/0000-0001-5489-2591",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5024382139",
+          "name": "Daisuke Sakai",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
+          "position": "middle",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5051171856",
+          "name": "Kosuke Sako",
+          "orcid": "https://orcid.org/0000-0002-4305-7774",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5102400042",
+          "name": "Kazuyuki Yamamoto",
+          "orcid": "https://orcid.org/0009-0004-5371-6325",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5006923988",
+          "name": "Kensuke Yanagi",
+          "orcid": "https://orcid.org/0000-0002-5286-4535",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5002053406",
+          "name": "Akihiko Hiyama",
+          "orcid": "https://orcid.org/0000-0002-2474-9118",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5070540484",
+          "name": "Hiroyuki Katoh",
+          "orcid": "https://orcid.org/0000-0003-0046-3008",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5100647942",
+          "name": "Masato Sato",
+          "orcid": "https://orcid.org/0000-0003-4049-7325",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5053575988",
+          "name": "Masahiko Watanabe",
+          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        }
+      ],
+      "authors_truncated": false,
+      "authorships_available": true,
+      "open_access": true,
+      "topics": [
+        {
+          "id": "https://openalex.org/T11030",
+          "name": "Scoliosis diagnosis and treatment",
+          "score": 0.5532000064849854
+        },
+        {
+          "id": "https://openalex.org/T10844",
+          "name": "Radiation Dose and Imaging",
+          "score": 0.37380000948905945
+        },
+        {
+          "id": "https://openalex.org/T10776",
+          "name": "Spinal Fractures and Fixation Techniques",
+          "score": 0.042500000447034836
         }
       ],
       "study_designs": [],
@@ -7055,259 +7308,6 @@
           "id": "https://openalex.org/T10105",
           "name": "Osteoarthritis Treatment and Mechanisms",
           "score": 9.999999747378752e-05
-        }
-      ],
-      "study_designs": [],
-      "study_designs_available": true,
-      "altmetric": {
-        "score": null,
-        "posts": null,
-        "accounts": null,
-        "news": null,
-        "policy": null,
-        "mendeley": null,
-        "details_url": null,
-        "source_counts": {},
-        "status": "not_configured"
-      }
-    },
-    {
-      "doi": "10.1177/21925682221147867",
-      "title": "Low Radiation Protocol for Intraoperative Robotic C-Arm Can Enhance Adolescent Idiopathic Scoliosis Deformity Correction Accuracy and Safety",
-      "year": 2023,
-      "openalex_year": 2023,
-      "publication_date": "2023-01-25",
-      "publication_date_precision": "day",
-      "publication_date_basis": "OpenAlex",
-      "openalex_id": "https://openalex.org/W4317932455",
-      "openalex_status": "measured",
-      "type": "article",
-      "tags": [
-        "Scoliosis",
-        "Surgical Technology",
-        "Radiation Exposure",
-        "Clinical Outcomes"
-      ],
-      "contribution": null,
-      "author_role": "coauthor",
-      "author_role_source": "openalex_identity",
-      "citations": 16,
-      "fwci": 2.7423,
-      "percentile": 0.91071827,
-      "top_1_percent": false,
-      "top_10_percent": true,
-      "counts_by_year": [
-        {
-          "year": 2023,
-          "cited_by_count": 1
-        },
-        {
-          "year": 2024,
-          "cited_by_count": 4
-        },
-        {
-          "year": 2025,
-          "cited_by_count": 8
-        },
-        {
-          "year": 2026,
-          "cited_by_count": 3
-        }
-      ],
-      "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
-      "annual_counts_available": true,
-      "annual_counts_unallocated": 0,
-      "authors": [
-        {
-          "id": "https://openalex.org/A5102881474",
-          "name": "Masahiro Tanaka",
-          "orcid": "https://orcid.org/0009-0008-9203-8626",
-          "position": "first",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5026901810",
-          "name": "Jordy Schol",
-          "orcid": "https://orcid.org/0000-0001-5489-2591",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5024382139",
-          "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0003-4189-9270",
-          "position": "middle",
-          "is_corresponding": true,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5051171856",
-          "name": "Kosuke Sako",
-          "orcid": "https://orcid.org/0000-0002-4305-7774",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5102400042",
-          "name": "Kazuyuki Yamamoto",
-          "orcid": "https://orcid.org/0009-0004-5371-6325",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5006923988",
-          "name": "Kensuke Yanagi",
-          "orcid": "https://orcid.org/0000-0002-5286-4535",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5002053406",
-          "name": "Akihiko Hiyama",
-          "orcid": "https://orcid.org/0000-0002-2474-9118",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5070540484",
-          "name": "Hiroyuki Katoh",
-          "orcid": "https://orcid.org/0000-0003-0046-3008",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5100647942",
-          "name": "Masato Sato",
-          "orcid": "https://orcid.org/0000-0003-4049-7325",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5053575988",
-          "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
-          "position": "last",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        }
-      ],
-      "authors_truncated": false,
-      "authorships_available": true,
-      "open_access": true,
-      "topics": [
-        {
-          "id": "https://openalex.org/T11030",
-          "name": "Scoliosis diagnosis and treatment",
-          "score": 0.5532000064849854
-        },
-        {
-          "id": "https://openalex.org/T10844",
-          "name": "Radiation Dose and Imaging",
-          "score": 0.37380000948905945
-        },
-        {
-          "id": "https://openalex.org/T10776",
-          "name": "Spinal Fractures and Fixation Techniques",
-          "score": 0.042500000447034836
         }
       ],
       "study_designs": [],
@@ -9143,54 +9143,6 @@
       ],
       "study_designs": [],
       "study_designs_available": true,
-      "altmetric": {
-        "score": null,
-        "posts": null,
-        "accounts": null,
-        "news": null,
-        "policy": null,
-        "mendeley": null,
-        "details_url": null,
-        "source_counts": {},
-        "status": "not_configured"
-      }
-    },
-    {
-      "doi": "10.3171/2021.3.spine21368",
-      "title": "Response to letter to the editor: Correction of thoracic hypokyphosis in the treatment of scoliosis",
-      "year": 2021,
-      "openalex_year": null,
-      "publication_date": null,
-      "publication_date_precision": null,
-      "publication_date_basis": "year_only",
-      "openalex_id": null,
-      "openalex_status": "unavailable",
-      "type": null,
-      "tags": [
-        "Scoliosis",
-        "Spinal Fusion",
-        "Clinical Commentary"
-      ],
-      "contribution": null,
-      "author_role": "unknown",
-      "author_role_source": "unknown",
-      "citations": null,
-      "fwci": null,
-      "percentile": null,
-      "top_1_percent": null,
-      "top_10_percent": null,
-      "counts_by_year": [],
-      "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
-      "annual_counts_available": false,
-      "annual_counts_unallocated": null,
-      "authors": [],
-      "authors_truncated": false,
-      "authorships_available": false,
-      "open_access": null,
-      "topics": [],
-      "study_designs": [],
-      "study_designs_available": false,
       "altmetric": {
         "score": null,
         "posts": null,
@@ -11096,6 +11048,54 @@
       }
     },
     {
+      "doi": "10.3171/2021.3.spine21368",
+      "title": "Response to letter to the editor: Correction of thoracic hypokyphosis in the treatment of scoliosis",
+      "year": 2021,
+      "openalex_year": null,
+      "publication_date": null,
+      "publication_date_precision": null,
+      "publication_date_basis": "year_only",
+      "openalex_id": null,
+      "openalex_status": "unavailable",
+      "type": null,
+      "tags": [
+        "Scoliosis",
+        "Spinal Fusion",
+        "Clinical Commentary"
+      ],
+      "contribution": null,
+      "author_role": "unknown",
+      "author_role_source": "unknown",
+      "citations": null,
+      "fwci": null,
+      "percentile": null,
+      "top_1_percent": null,
+      "top_10_percent": null,
+      "counts_by_year": [],
+      "annual_counts_start": 2012,
+      "annual_counts_end": 2026,
+      "annual_counts_available": false,
+      "annual_counts_unallocated": null,
+      "authors": [],
+      "authors_truncated": false,
+      "authorships_available": false,
+      "open_access": null,
+      "topics": [],
+      "study_designs": [],
+      "study_designs_available": false,
+      "altmetric": {
+        "score": null,
+        "posts": null,
+        "accounts": null,
+        "news": null,
+        "policy": null,
+        "mendeley": null,
+        "details_url": null,
+        "source_counts": {},
+        "status": "not_configured"
+      }
+    },
+    {
       "doi": "10.14245/ns.2040040.020",
       "title": "Wnt3a and wnt5a as Potential Chondrogenic Stimulators for Nucleus Pulposus Cell Induction: A Comprehensive Review",
       "year": 2020,
@@ -11251,216 +11251,6 @@
           "id": "https://openalex.org/T10176",
           "name": "Mesenchymal stem cell research",
           "score": 0.011099999770522118
-        }
-      ],
-      "study_designs": [],
-      "study_designs_available": true,
-      "altmetric": {
-        "score": null,
-        "posts": null,
-        "accounts": null,
-        "news": null,
-        "policy": null,
-        "mendeley": null,
-        "details_url": null,
-        "source_counts": {},
-        "status": "not_configured"
-      }
-    },
-    {
-      "doi": "10.22603/ssrr.2019-0019",
-      "title": "Minimal Sustainability of Dedifferentiation by ROCK Inhibitor on Rat Nucleus Pulposus Cells In Vitro",
-      "year": 2019,
-      "openalex_year": 2019,
-      "publication_date": "2019-08-15",
-      "publication_date_precision": "day",
-      "publication_date_basis": "OpenAlex",
-      "openalex_id": "https://openalex.org/W2968174457",
-      "openalex_status": "measured",
-      "type": "article",
-      "tags": [
-        "Cell Culture",
-        "ROCK Signaling",
-        "Nucleus Pulposus",
-        "Cell Biology"
-      ],
-      "contribution": null,
-      "author_role": "coauthor",
-      "author_role_source": "openalex_identity",
-      "citations": 10,
-      "fwci": 1.1264,
-      "percentile": 0.73172685,
-      "top_1_percent": false,
-      "top_10_percent": false,
-      "counts_by_year": [
-        {
-          "year": 2020,
-          "cited_by_count": 2
-        },
-        {
-          "year": 2021,
-          "cited_by_count": 2
-        },
-        {
-          "year": 2022,
-          "cited_by_count": 1
-        },
-        {
-          "year": 2023,
-          "cited_by_count": 3
-        },
-        {
-          "year": 2024,
-          "cited_by_count": 1
-        },
-        {
-          "year": 2026,
-          "cited_by_count": 1
-        }
-      ],
-      "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
-      "annual_counts_available": true,
-      "annual_counts_unallocated": 0,
-      "authors": [
-        {
-          "id": "https://openalex.org/A5004361310",
-          "name": "Tadashi Nukaga",
-          "orcid": null,
-          "position": "first",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5024382139",
-          "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0003-4189-9270",
-          "position": "middle",
-          "is_corresponding": true,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5026901810",
-          "name": "Jordy Schol",
-          "orcid": "https://orcid.org/0000-0001-5489-2591",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5029580324",
-          "name": "Kaori Suyama",
-          "orcid": "https://orcid.org/0000-0001-5532-2216",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5103135324",
-          "name": "Tomoko Nakai",
-          "orcid": "https://orcid.org/0000-0003-2800-8568",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5002053406",
-          "name": "Akihiko Hiyama",
-          "orcid": "https://orcid.org/0000-0002-2474-9118",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5053575988",
-          "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
-          "position": "last",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I1314466530",
-              "name": "Tokai University",
-              "country_code": "JP"
-            }
-          ],
-          "countries": [
-            "JP"
-          ]
-        }
-      ],
-      "authors_truncated": false,
-      "authorships_available": true,
-      "open_access": true,
-      "topics": [
-        {
-          "id": "https://openalex.org/T10238",
-          "name": "Spine and Intervertebral Disc Pathology",
-          "score": 0.9980000257492065
-        },
-        {
-          "id": "https://openalex.org/T10105",
-          "name": "Osteoarthritis Treatment and Mechanisms",
-          "score": 0.0007999999797903001
-        },
-        {
-          "id": "https://openalex.org/T11518",
-          "name": "Cervical and Thoracic Myelopathy",
-          "score": 0.0003000000142492354
         }
       ],
       "study_designs": [],
@@ -11829,6 +11619,216 @@
           "id": "https://openalex.org/T10105",
           "name": "Osteoarthritis Treatment and Mechanisms",
           "score": 0.004699999932199717
+        }
+      ],
+      "study_designs": [],
+      "study_designs_available": true,
+      "altmetric": {
+        "score": null,
+        "posts": null,
+        "accounts": null,
+        "news": null,
+        "policy": null,
+        "mendeley": null,
+        "details_url": null,
+        "source_counts": {},
+        "status": "not_configured"
+      }
+    },
+    {
+      "doi": "10.22603/ssrr.2019-0019",
+      "title": "Minimal Sustainability of Dedifferentiation by ROCK Inhibitor on Rat Nucleus Pulposus Cells In Vitro",
+      "year": 2019,
+      "openalex_year": 2019,
+      "publication_date": "2019-08-15",
+      "publication_date_precision": "day",
+      "publication_date_basis": "OpenAlex",
+      "openalex_id": "https://openalex.org/W2968174457",
+      "openalex_status": "measured",
+      "type": "article",
+      "tags": [
+        "Cell Culture",
+        "ROCK Signaling",
+        "Nucleus Pulposus",
+        "Cell Biology"
+      ],
+      "contribution": null,
+      "author_role": "coauthor",
+      "author_role_source": "openalex_identity",
+      "citations": 10,
+      "fwci": 1.1264,
+      "percentile": 0.73172685,
+      "top_1_percent": false,
+      "top_10_percent": false,
+      "counts_by_year": [
+        {
+          "year": 2020,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2021,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2022,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 3
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2026,
+          "cited_by_count": 1
+        }
+      ],
+      "annual_counts_start": 2012,
+      "annual_counts_end": 2026,
+      "annual_counts_available": true,
+      "annual_counts_unallocated": 0,
+      "authors": [
+        {
+          "id": "https://openalex.org/A5004361310",
+          "name": "Tadashi Nukaga",
+          "orcid": null,
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5024382139",
+          "name": "Daisuke Sakai",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
+          "position": "middle",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5026901810",
+          "name": "Jordy Schol",
+          "orcid": "https://orcid.org/0000-0001-5489-2591",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5029580324",
+          "name": "Kaori Suyama",
+          "orcid": "https://orcid.org/0000-0001-5532-2216",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5103135324",
+          "name": "Tomoko Nakai",
+          "orcid": "https://orcid.org/0000-0003-2800-8568",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5002053406",
+          "name": "Akihiko Hiyama",
+          "orcid": "https://orcid.org/0000-0002-2474-9118",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5053575988",
+          "name": "Masahiko Watanabe",
+          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1314466530",
+              "name": "Tokai University",
+              "country_code": "JP"
+            }
+          ],
+          "countries": [
+            "JP"
+          ]
+        }
+      ],
+      "authors_truncated": false,
+      "authorships_available": true,
+      "open_access": true,
+      "topics": [
+        {
+          "id": "https://openalex.org/T10238",
+          "name": "Spine and Intervertebral Disc Pathology",
+          "score": 0.9980000257492065
+        },
+        {
+          "id": "https://openalex.org/T10105",
+          "name": "Osteoarthritis Treatment and Mechanisms",
+          "score": 0.0007999999797903001
+        },
+        {
+          "id": "https://openalex.org/T11518",
+          "name": "Cervical and Thoracic Myelopathy",
+          "score": 0.0003000000142492354
         }
       ],
       "study_designs": [],
@@ -147293,5 +147293,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-15T16:34:07+00:00"
+  "collection_started_at": "2026-12-15T16:37:17+00:00"
 }
