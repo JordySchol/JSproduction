@@ -47,6 +47,13 @@ function scholarlyItem(item,type){
  row.append(E('span','cv-scholarly-meta',[item.journal||item.conference||item.publisher||item.family,item.country,meetingDate].filter(Boolean).join(' · ')));
  return row;
 }
+function inPressItem(item){
+ const row=E('article','cv-scholarly-entry cv-inpress-entry');
+ row.append(E('span','cv-paper-type','IN PRESS · '+(item.abbreviation||item.journal)));
+ row.append(E('span','cv-scholarly-title',item.title));
+ row.append(E('span','cv-scholarly-meta','Accepted '+(item.acceptedDate||item.year)+' · '+item.journal+' · '+(item.manuscript||'Manuscript awaiting publication')));
+ return row;
+}
 function conferenceGroupItem(entries){
  const first=entries[0].item;
  const details=E('details','cv-scholarly-entry cv-conference-entry cv-conference-group');
@@ -160,6 +167,7 @@ function careerMonths(data,pubs,outputs,analytics){
  pubs.forEach(item=>add(item,item.year,'right','paper'));
  (outputs.abstracts||[]).forEach(item=>add(item,item.year,'right','abstract'));
  (outputs.chapters||[]).forEach(item=>add(item,item.year,'right','chapter'));
+ (outputs.inPress||[]).forEach(item=>add(item,item.year,'right','inpress'));
  return years;
 }
 function renderDynamic(data,pubs,outputs,analytics){
@@ -185,10 +193,10 @@ function renderDynamic(data,pubs,outputs,analytics){
    }
    if(bucket.right.length){
     right.append(E('h3','cv-side-title','Research & conferences'));
-    const rank={paper:0,chapter:1,abstract:2};
+    const rank={inpress:0,paper:1,chapter:2,abstract:3};
     bucket.right.sort((x,y)=>rank[x.type]-rank[y.type]);
     const grouped=groupConferenceEntries(bucket.right);
-    right.append(detailList(grouped,5,x=>x.type==='conference-group'?conferenceGroupItem(x.members):scholarlyItem(x.item,x.type),'research outputs'));
+    right.append(detailList(grouped,5,x=>x.type==='conference-group'?conferenceGroupItem(x.members):x.type==='inpress'?inPressItem(x.item):scholarlyItem(x.item,x.type),'research outputs'));
    }
    row.append(left,right);section.append(row);
   });
@@ -312,7 +320,12 @@ function renderTraditional(data,pubs,outputs){
  if(languages)skills.append(E('p','cv-resume-languages',languages.items.join(' · ')));
  const output=cvSection(host,'Research output');
  output.append(E('p','cv-resume-summary',
-  pubs.length+' peer-reviewed journal publications · '+(outputs.chapters||[]).length+' book chapters · '+(outputs.abstracts||[]).length+' conference abstracts · '+(outputs.patents||[]).length+' patent families.'));
+  pubs.length+' published journal articles · '+(outputs.inPress||[]).length+' in press · '+(outputs.chapters||[]).length+' book chapters · '+(outputs.abstracts||[]).length+' conference abstracts · '+(outputs.patents||[]).length+' patent families.'));
+ (outputs.inPress||[]).forEach(item=>{
+  const accepted=E('p','cv-resume-inpress');
+  accepted.append(E('strong','','In press: '),E('span','',item.title+' ('+(item.abbreviation||item.journal)+', accepted '+item.year+').'));
+  output.append(accepted);
+ });
  const connections=E('p','cv-resume-research-links');
  connections.append(link('Complete publication list ↗','https://jordyschol.github.io/JSproduction/publications.html'));
  const scholar=data.profile.profiles.find(p=>p.name==='Google Scholar');
