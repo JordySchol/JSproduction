@@ -1553,7 +1553,7 @@
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
       "authorSourceType": "ResearchGate visible author preview",
-      "meetingStatus": "Programmed conference, postponed due to COVID-19; not verified as presented"
+      "meetingStatus": "Scheduled program; meeting postponed/cancelled in 2020. Presentation not verified."
     },
     {
       "year": 2020,
@@ -1574,7 +1574,7 @@
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
       "authorSourceType": "ResearchGate visible author preview",
-      "meetingStatus": "Programmed conference, postponed due to COVID-19; not verified as presented"
+      "meetingStatus": "Scheduled program; meeting postponed/cancelled in 2020. Presentation not verified."
     },
     {
       "year": 2020,
@@ -1595,7 +1595,7 @@
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
       "authorSourceType": "ResearchGate visible author preview",
-      "meetingStatus": "Programmed conference, postponed due to COVID-19; not verified as presented"
+      "meetingStatus": "Scheduled program; meeting postponed/cancelled in 2020. Presentation not verified."
     },
     {
       "year": 2020,
@@ -1616,7 +1616,7 @@
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
       "authorSourceType": "ResearchGate visible author preview",
-      "meetingStatus": "Programmed conference, postponed due to COVID-19; not verified as presented"
+      "meetingStatus": "Scheduled program; meeting postponed/cancelled in 2020. Presentation not verified."
     },
     {
       "year": 2020,
@@ -1677,13 +1677,19 @@
     {
       "year": 2019,
       "title": "Identification of nucleus pulposus cell master regulator transcription factors by consecutive screening approaches",
-      "country": "Online",
+      "country": "France",
       "conference": "ISCoS",
       "tags": [
         "Cell Reprogramming",
         "Transcription Factors",
         "Nucleus Pulposus"
-      ]
+      ],
+      "conferenceStart": "2019-11-05",
+      "conferenceEnd": "2019-11-07",
+      "month": 11,
+      "conferenceDateSource": "https://www.iscos.org.uk/page/ISCoS-abstracts",
+      "datePrecision": "meeting",
+      "location": "Nice, France"
     },
     {
       "year": 2019,
@@ -1798,7 +1804,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-05-09",
+      "conferenceEnd": "2019-05-12",
+      "month": 5,
+      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/171219Annual%20Meetings.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2019,
@@ -1818,7 +1829,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-05-09",
+      "conferenceEnd": "2019-05-12",
+      "month": 5,
+      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/171219Annual%20Meetings.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2019,
@@ -2081,7 +2097,12 @@
         "Cryopreservation",
         "Cell Therapy",
         "Preclinical Models"
-      ]
+      ],
+      "conferenceStart": "2017-10-26",
+      "conferenceEnd": "2017-10-27",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/170526Annual%20Meetings.pdf",
+      "datePrecision": "meeting"
     }
   ]
 }
