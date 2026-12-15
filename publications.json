@@ -95,6 +95,19 @@
   },
   {
     "year": 2025,
+    "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis",
+    "journal": "JBJS",
+    "url": "https://doi.org/10.2106/JBJS.24.01205",
+    "doi": "10.2106/JBJS.24.01205",
+    "tags": [
+      "Osteobiologics",
+      "Spinal Fusion",
+      "Systematic Reviews",
+      "Clinical Outcomes"
+    ]
+  },
+  {
+    "year": 2025,
     "title": "The Vicious Cycle of Obesity and Low Back Pain: A Comprehensive Review",
     "journal": "Appl Sci",
     "url": "https://doi.org/10.3390/app15126660",
@@ -116,19 +129,6 @@
       "Forgotten Spine Score",
       "Patient-Reported Outcomes",
       "Spinal Fusion",
-      "Clinical Outcomes"
-    ]
-  },
-  {
-    "year": 2025,
-    "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis",
-    "journal": "JBJS",
-    "url": "https://doi.org/10.2106/JBJS.24.01205",
-    "doi": "10.2106/JBJS.24.01205",
-    "tags": [
-      "Osteobiologics",
-      "Spinal Fusion",
-      "Systematic Reviews",
       "Clinical Outcomes"
     ]
   },
@@ -172,18 +172,16 @@
   },
   {
     "year": 2024,
-    "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis",
-    "journal": "JOR Spine",
-    "url": "https://doi.org/10.1002/jsp2.1348",
-    "doi": "10.1002/jsp2.1348",
+    "title": "Cell Therapy for Intervertebral Disc Regeneration: Progress and Hurdles in Clinical Translation",
+    "journal": "Indian Spine Journal",
+    "url": "https://doi.org/10.4103/isj.isj_17_24",
+    "doi": "10.4103/isj.isj_17_24",
     "tags": [
+      "Clinical Translation",
       "Cell Therapy",
-      "Platelet-Rich Plasma",
-      "Systematic Reviews",
-      "Low Back Pain",
+      "Regenerative Medicine",
       "Disc Degeneration"
-    ],
-    "contribution": "First author"
+    ]
   },
   {
     "year": 2024,
@@ -201,16 +199,18 @@
   },
   {
     "year": 2024,
-    "title": "Cell Therapy for Intervertebral Disc Regeneration: Progress and Hurdles in Clinical Translation",
-    "journal": "Indian Spine Journal",
-    "url": "https://doi.org/10.4103/isj.isj_17_24",
-    "doi": "10.4103/isj.isj_17_24",
+    "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis",
+    "journal": "JOR Spine",
+    "url": "https://doi.org/10.1002/jsp2.1348",
+    "doi": "10.1002/jsp2.1348",
     "tags": [
-      "Clinical Translation",
       "Cell Therapy",
-      "Regenerative Medicine",
+      "Platelet-Rich Plasma",
+      "Systematic Reviews",
+      "Low Back Pain",
       "Disc Degeneration"
-    ]
+    ],
+    "contribution": "First author"
   },
   {
     "year": 2024,
@@ -222,19 +222,6 @@
       "Health Literacy",
       "Patient-Reported Outcomes",
       "Research Methods"
-    ]
-  },
-  {
-    "year": 2024,
-    "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential",
-    "journal": "Redox Biology",
-    "url": "https://doi.org/10.1016/j.redox.2024.103091",
-    "doi": "10.1016/j.redox.2024.103091",
-    "tags": [
-      "Oxidative Stress",
-      "Cell Signaling",
-      "Disc Degeneration",
-      "Nucleus Pulposus"
     ]
   },
   {
@@ -255,6 +242,19 @@
       "ISSLS Prize in Basic Science (2024)"
     ],
     "contribution": "Co-first author (equal contribution)"
+  },
+  {
+    "year": 2024,
+    "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential",
+    "journal": "Redox Biology",
+    "url": "https://doi.org/10.1016/j.redox.2024.103091",
+    "doi": "10.1016/j.redox.2024.103091",
+    "tags": [
+      "Oxidative Stress",
+      "Cell Signaling",
+      "Disc Degeneration",
+      "Nucleus Pulposus"
+    ]
   },
   {
     "year": 2023,
@@ -283,6 +283,19 @@
   },
   {
     "year": 2023,
+    "title": "Investigation of the Mitigation of DMSO-Induced Cytotoxicity by Hyaluronic Acid following Cryopreservation of Human Nucleus Pulposus Cells",
+    "journal": "IJMS",
+    "url": "https://doi.org/10.3390/ijms241512289",
+    "doi": "10.3390/ijms241512289",
+    "tags": [
+      "Cryopreservation",
+      "Hyaluronic Acid",
+      "Nucleus Pulposus",
+      "Cell Therapy"
+    ]
+  },
+  {
+    "year": 2023,
     "title": "Adolescent Idiopathic Scoliotic Deformity Correction Surgery Assisted by Smart Glasses Can Enhance Correction Outcomes and Accuracy and Also Improve Surgeon Fatigue",
     "journal": "World Neurosurgery",
     "url": "https://doi.org/10.1016/j.wneu.2023.06.144",
@@ -295,15 +308,15 @@
   },
   {
     "year": 2023,
-    "title": "Investigation of the Mitigation of DMSO-Induced Cytotoxicity by Hyaluronic Acid following Cryopreservation of Human Nucleus Pulposus Cells",
-    "journal": "IJMS",
-    "url": "https://doi.org/10.3390/ijms241512289",
-    "doi": "10.3390/ijms241512289",
+    "title": "Low Radiation Protocol for Intraoperative Robotic C-Arm Can Enhance Adolescent Idiopathic Scoliosis Deformity Correction Accuracy and Safety",
+    "journal": "Global Spine J",
+    "url": "https://doi.org/10.1177/21925682221147867",
+    "doi": "10.1177/21925682221147867",
     "tags": [
-      "Cryopreservation",
-      "Hyaluronic Acid",
-      "Nucleus Pulposus",
-      "Cell Therapy"
+      "Scoliosis",
+      "Surgical Technology",
+      "Radiation Exposure",
+      "Clinical Outcomes"
     ]
   },
   {
@@ -330,19 +343,6 @@
       "Clinical Trials",
       "Low Back Pain",
       "Clinical Translation"
-    ]
-  },
-  {
-    "year": 2023,
-    "title": "Low Radiation Protocol for Intraoperative Robotic C-Arm Can Enhance Adolescent Idiopathic Scoliosis Deformity Correction Accuracy and Safety",
-    "journal": "Global Spine J",
-    "url": "https://doi.org/10.1177/21925682221147867",
-    "doi": "10.1177/21925682221147867",
-    "tags": [
-      "Scoliosis",
-      "Surgical Technology",
-      "Radiation Exposure",
-      "Clinical Outcomes"
     ]
   },
   {
@@ -420,18 +420,6 @@
       "Preclinical Models",
       "Research Methods",
       "Disc Degeneration"
-    ]
-  },
-  {
-    "year": 2021,
-    "title": "Response to letter to the editor: Correction of thoracic hypokyphosis in the treatment of scoliosis",
-    "journal": "JNS Spine",
-    "url": "https://doi.org/10.3171/2021.3.SPINE21368",
-    "doi": "10.3171/2021.3.SPINE21368",
-    "tags": [
-      "Scoliosis",
-      "Spinal Fusion",
-      "Clinical Commentary"
     ]
   },
   {
@@ -523,6 +511,18 @@
     ]
   },
   {
+    "year": 2021,
+    "title": "Response to letter to the editor: Correction of thoracic hypokyphosis in the treatment of scoliosis",
+    "journal": "JNS Spine",
+    "url": "https://doi.org/10.3171/2021.3.SPINE21368",
+    "doi": "10.3171/2021.3.SPINE21368",
+    "tags": [
+      "Scoliosis",
+      "Spinal Fusion",
+      "Clinical Commentary"
+    ]
+  },
+  {
     "year": 2020,
     "title": "Wnt3a and wnt5a as Potential Chondrogenic Stimulators for Nucleus Pulposus Cell Induction: A Comprehensive Review",
     "journal": "Neurospine",
@@ -537,19 +537,6 @@
   },
   {
     "year": 2019,
-    "title": "Minimal Sustainability of Dedifferentiation by ROCK Inhibitor on Rat Nucleus Pulposus Cells In Vitro",
-    "journal": "SSRR",
-    "url": "https://doi.org/10.22603/ssrr.2019-0019",
-    "doi": "10.22603/ssrr.2019-0019",
-    "tags": [
-      "Cell Culture",
-      "ROCK Signaling",
-      "Nucleus Pulposus",
-      "Cell Biology"
-    ]
-  },
-  {
-    "year": 2019,
     "title": "Fluorescence-Activated Cell Sorting Is More Potent to Fish Intervertebral Disk Progenitor Cells Than Magnetic and Beads-Based Methods",
     "journal": "Tissue Eng Part C",
     "url": "https://doi.org/10.1089/ten.TEC.2018.0375",
@@ -559,6 +546,19 @@
       "Cell Sorting",
       "Cell Isolation",
       "Nucleus Pulposus"
+    ]
+  },
+  {
+    "year": 2019,
+    "title": "Minimal Sustainability of Dedifferentiation by ROCK Inhibitor on Rat Nucleus Pulposus Cells In Vitro",
+    "journal": "SSRR",
+    "url": "https://doi.org/10.22603/ssrr.2019-0019",
+    "doi": "10.22603/ssrr.2019-0019",
+    "tags": [
+      "Cell Culture",
+      "ROCK Signaling",
+      "Nucleus Pulposus",
+      "Cell Biology"
     ]
   },
   {
