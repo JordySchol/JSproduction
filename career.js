@@ -132,10 +132,32 @@ function renderDynamic(data,pubs,outputs,analytics){
    const dateEl=entry.querySelector('.cv-date');if(dateEl)dateEl.textContent=label;
    left.append(entry);section.append(left,E('div','cv-side cv-science'));host.append(section);
  });
- const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('cv-visible');observer.unobserve(entry.target);}
- }),{threshold:.06}):null;
- host.querySelectorAll('.cv-year').forEach(el=>observer?observer.observe(el):el.classList.add('cv-visible'));
+ // Reversible reveal on both scroll directions. Observe individual entries rather
+ // than entire years, since some years extend well beyond one viewport.
+ host.querySelectorAll('.cv-year').forEach(el=>el.classList.add('cv-visible'));
+ const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ if(!reducedMotion&&typeof IntersectionObserver!=='undefined'){
+  const entries=[...host.querySelectorAll('.cv-month-row .cv-event-card, .cv-month-row .cv-scholarly-entry, .cv-month-marker, .cv-year-marker, .cv-early-year .cv-event-card')];
+  const revealObserver=new IntersectionObserver(changes=>{
+   const height=window.innerHeight||document.documentElement.clientHeight;
+   changes.forEach(({target,isIntersecting,boundingClientRect})=>{
+    const visible=isIntersecting&&boundingClientRect.bottom>0&&boundingClientRect.top<height;
+    target.classList.toggle('cv-in-view',visible);
+    target.classList.toggle('cv-past',!visible&&boundingClientRect.bottom<=0);
+    target.classList.toggle('cv-future',!visible&&boundingClientRect.top>=height);
+   });
+  },{rootMargin:'0px 0px 0px 0px',threshold:[0,.02,.2]});
+  // Start in a known state, and keep observing so scrolling up restores entries.
+  entries.forEach(el=>{
+   const rect=el.getBoundingClientRect(),height=window.innerHeight||document.documentElement.clientHeight;
+   const visible=rect.bottom>0&&rect.top<height;
+   el.classList.add('cv-motion-item');
+   el.classList.toggle('cv-in-view',visible);
+   el.classList.toggle('cv-past',!visible&&rect.bottom<=0);
+   el.classList.toggle('cv-future',!visible&&rect.top>=height);
+   revealObserver.observe(el);
+  });
+ }
  const meta=$('cv-timeline-meta');
  if(meta)meta.textContent=years.length+' years with recorded milestones · '+pubs.length+' journal papers · '+(outputs.abstracts||[]).length+' conference abstracts';
 }
