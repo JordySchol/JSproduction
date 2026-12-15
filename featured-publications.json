@@ -1,0 +1,80 @@
+[
+  {
+    "doi": "10.1038/s41536-026-00491-w",
+    "kicker": "Cell therapy / 2026",
+    "summary": "A controlled canine study exploring Tie2-enriched nucleus pulposus cell transplantation across different induced degeneration severities.",
+    "title": "Tie2-enriched nucleus pulposus cell transplantation enables severity-independent disc repair in a canine model with induced and controlled disc degeneration severity",
+    "year": 2026,
+    "journal": "NPJ Regen Med",
+    "url": "https://doi.org/10.1038/s41536-026-00491-w",
+    "tags": [
+      "Tie2+ Progenitors",
+      "Cell Therapy"
+    ]
+  },
+  {
+    "doi": "10.1007/s00586-024-08163-3",
+    "kicker": "ISSLS Basic Science Prize / 2024",
+    "summary": "Award-winning comparison of nucleus pulposus and mesenchymal stromal cell-derived extracellular vesicles in a preclinical disc degeneration model.",
+    "title": "ISSLS PRIZE in Basic Science 2024: superiority of nucleus pulposus cell- versus mesenchymal stromal cell-derived extracellular vesicles in attenuating disc degeneration and alleviating pain",
+    "year": 2024,
+    "journal": "ESJ",
+    "url": "https://doi.org/10.1007/s00586-024-08163-3",
+    "tags": [
+      "Extracellular Vesicles",
+      "Tie2+ Progenitors"
+    ]
+  },
+  {
+    "doi": "10.3389/fsurg.2025.1547829",
+    "kicker": "Patient-centered outcomes / 2025",
+    "summary": "Introducing the Forgotten Spine Score framework for assessing spine awareness after lumbar fusion.",
+    "title": "The forgotten spine score: study protocol for a novel patient-centered outcome measure in lumbar spine fusion surgery",
+    "year": 2025,
+    "journal": "Front Surg",
+    "url": "https://doi.org/10.3389/fsurg.2025.1547829",
+    "tags": [
+      "Forgotten Spine Score",
+      "Patient-Reported Outcomes"
+    ]
+  },
+  {
+    "doi": "10.1007/s00586-026-10373-w",
+    "kicker": "Reporting standards / 2026",
+    "summary": "The ISSLS VERTEBRA initiative to strengthen transparency and consistency in regenerative spine medicine trials.",
+    "title": "The ISSLS VERTEBRA initiative: establishing reporting standards for regenerative medicine trials in disc degeneration and low back pain",
+    "year": 2026,
+    "journal": "ESJ",
+    "url": "https://doi.org/10.1007/s00586-026-10373-w",
+    "tags": [
+      "Reporting Standards",
+      "Clinical Trials"
+    ]
+  },
+  {
+    "doi": "10.3390/ijms242316713",
+    "kicker": "Nucleus pulposus biology / 2023",
+    "summary": "Investigating recombinant laminin-511 as a culture surface to support maintenance of human nucleus pulposus progenitor cells.",
+    "title": "Recombinant Laminin-511 Fragment (iMatrix-511) Coating Supports Maintenance of Human Nucleus Pulposus Progenitor Cells In Vitro",
+    "year": 2023,
+    "journal": "IJMS",
+    "url": "https://doi.org/10.3390/ijms242316713",
+    "tags": [
+      "Extracellular Matrix",
+      "Cell Culture"
+    ]
+  },
+  {
+    "doi": "10.1002/jsp2.1238",
+    "kicker": "Research methods / 2023",
+    "summary": "International harmonization of nucleus pulposus cell extraction and culture methods to support reproducible research.",
+    "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods",
+    "year": 2023,
+    "journal": "JOR Spine",
+    "url": "https://doi.org/10.1002/jsp2.1238",
+    "tags": [
+      "Cell Culture",
+      "Research Methods"
+    ]
+  }
+]
