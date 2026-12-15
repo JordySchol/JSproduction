@@ -26,14 +26,39 @@
     }
   }
 
-  /* Strip publisher XML/HTML while retaining readable paragraph breaks.
-     Render via textContent only, never insert third-party markup into the page. */
+  /* Normalize publisher XML/JATS/HTML to text. Closing <p> elements previously
+     injected newlines, even when a publisher used them around an italic P value.
+     That split "P < 0.0001" into separate lines. Treat tag boundaries as spaces,
+     then collapse whitespace, preserving all mathematical operators and numbers. */
   function plainText(value) {
     if (typeof value !== 'string' || !value.trim()) return '';
-    let input = value.replace(/<\/(?:p|h[1-6]|section|abstract|jats:p|jats:title)>/gi, '\n\n');
+    const input = value.replace(/<\/?(?:(?:jats:)?(?:p|sec|title|abstract)|h[1-6]|div|br|article)\b[^>]*>/gi, ' ');
     const doc = new DOMParser().parseFromString(input, 'text/html');
-    return (doc.body.textContent || '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ')
-      .replace(/\s*\n\s*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    return (doc.body.textContent || '')
+      .replace(/\u00a0/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* When an abstract has clearly labeled sections, display them as readable
+     blocks. All labels and content come verbatim from the source metadata. */
+  function abstractSections(text) {
+    const pattern = /\b(Study Design|Materials and Methods|Background|Objectives?|Methods|Results|Conclusions?|Purpose)\b(?=\s|:)/g;
+    const markers = [...text.matchAll(pattern)].filter(match => {
+      const prefix = text.slice(0, match.index);
+      return !prefix.trim() || /[.!?]\s*$/.test(prefix);
+    });
+    if (markers.length < 3 || markers[0].index !== 0) return null;
+    const unique = new Set(markers.map(m => m[1].toLowerCase()));
+    if (unique.size < 3) return null;
+    const sections = [];
+    for (let i = 0; i < markers.length; i++) {
+      const match = markers[i];
+      const boundary = i + 1 < markers.length ? markers[i + 1].index : text.length;
+      const content = text.slice(match.index + match[0].length, boundary).replace(/^\s*:\s*/, '').trim();
+      if (content) sections.push({heading: match[1], content});
+    }
+    return sections.length >= 3 ? sections : null;
   }
 
   async function fromEuropePMC(doi) {
@@ -91,7 +116,22 @@
       panel.dataset.abstractState = 'unavailable';
       return;
     }
-    status.textContent = result.text;
+    const sections = abstractSections(result.text);
+    if (sections) {
+      const fragment = document.createDocumentFragment();
+      sections.forEach(section => {
+        const heading = document.createElement('strong');
+        heading.className = 'abstract-section-heading';
+        heading.textContent = section.heading;
+        const body = document.createElement('span');
+        body.className = 'abstract-section-copy';
+        body.textContent = section.content;
+        fragment.append(heading, body);
+      });
+      status.replaceChildren(fragment);
+    } else {
+      status.textContent = result.text;
+    }
     status.classList.add('abstract-text');
     if (source) {
       const link = document.createElement('a');
