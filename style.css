@@ -778,3 +778,38 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
  .archive-record>.pub-expanders>details.pub-citation{display:none}
 }
 @media(prefers-reduced-motion:reduce){.featured-carousel .featured-figure img{transition:none!important}}
+
+/* Publication grid repair: cards with a trophy keep metadata in their main column.
+   Explicitly place rows instead of allowing auto-placement to fragment them. */
+.archive-record[data-kind="journal"]{grid-template-columns:66px minmax(0,1fr) 160px;column-gap:20px;row-gap:7px;align-items:start}
+.archive-record[data-kind="journal"]>.pub-year{grid-column:1;grid-row:1;margin-top:5px}
+.archive-record[data-kind="journal"]>.pub-year+div{grid-column:2;grid-row:1;min-width:0}
+.archive-record[data-kind="journal"]>.pub-metrics{grid-column:3;grid-row:1;align-self:start}
+.archive-record[data-kind="journal"]>.pub-expanders{grid-column:2 / 4;grid-row:2;min-width:0;display:flex;flex-wrap:wrap;gap:7px 22px;margin-top:0}
+.archive-record[data-kind="journal"] .pub-byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;min-width:0;margin-top:7px}
+.archive-record[data-kind="journal"] .pub-byline .pub-authors{display:inline;flex:0 1 auto;min-width:0;overflow-wrap:break-word}
+.archive-record[data-kind="journal"] .pub-byline .pub-journal{display:inline;flex:0 0 auto;margin:0}
+.archive-record[data-kind="journal"] .pub-resource-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.archive-record[data-kind="journal"] .pub-resource-row .pub-open-access{flex:0 0 auto;width:auto;max-width:100%;margin:0}
+.archive-record[data-kind="journal"] .pub-resource-row .pub-tags{display:flex;flex:0 1 auto;flex-wrap:wrap;min-width:0;margin:0}
+.archive-record[data-kind="journal"] .pub-expanders>details[open]{order:2;flex-basis:100%}
+.archive-record[data-kind="journal"] .pub-expanders>details:not([open]){order:1}
+@media(max-width:580px){
+ .archive-record[data-kind="journal"]{grid-template-columns:45px minmax(0,1fr);column-gap:10px}
+ .archive-record[data-kind="journal"]>.pub-year+div{grid-column:2;grid-row:1}
+ .archive-record[data-kind="journal"]>.pub-metrics{grid-column:2;grid-row:2;justify-content:flex-start}
+ .archive-record[data-kind="journal"]>.pub-expanders{grid-column:2;grid-row:3}
+ .archive-record[data-kind="journal"] .pub-expanders>.pub-citation{display:none}
+}
+/* Figure framing: preserve complete scientific panels with breathing room.
+   Avoid zoom/cropping of labels, legends and peripheral figure elements. */
+.featured-carousel .featured-figure{background:#e9f0f2;padding:0 0 50px}
+.featured-carousel .featured-figure img,
+.featured-carousel .featured-figure.figure-wide img,
+.featured-carousel .featured-figure.figure-wide-strong img{
+ position:absolute;top:0;left:1%;right:1%;bottom:50px;
+ width:98%;height:calc(100% - 50px);
+ object-fit:contain;object-position:center;transform:none;max-height:none;
+}
+.featured-carousel .featured-figure:hover img{transform:none}
+.featured-carousel .featured-figure.figure-local-fallback img{left:0;right:0;width:100%;object-fit:cover}
