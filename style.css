@@ -387,3 +387,23 @@ a.pub-title:hover{color:var(--accent)}
  .news-grid.news-archive .news-content{padding:10px}
  .news-grid.news-archive .news-card p{display:none}
 }
+
+
+/* DOI-backed, expandable journal abstracts. Native details remain usable without JavaScript. */
+.pub-abstract{grid-column:2 / -1;min-width:0;margin-top:-9px;padding-top:3px}
+.pub-abstract summary{display:inline-flex;align-items:center;gap:9px;min-height:35px;cursor:pointer;list-style:none;color:var(--accent);font-size:.82rem;font-weight:800;letter-spacing:.01em;user-select:none}
+.pub-abstract summary::-webkit-details-marker{display:none}
+.pub-abstract summary::marker{content:""}
+.pub-abstract summary:hover{color:#b0fff2}
+.pub-abstract summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.abstract-chevron{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(104,224,211,.38);background:rgba(104,224,211,.095);transition:transform .22s ease,border-color .22s ease}
+.pub-abstract[open] .abstract-chevron{transform:rotate(180deg);border-color:rgba(104,224,211,.72);background:rgba(104,224,211,.16)}
+.pub-abstract[open] summary{color:#b0fff2}
+.abstract-body{margin:12px 0 5px;padding:21px 25px 19px;border:1px solid rgba(181,229,240,.19);border-left:2px solid var(--accent);border-radius:0 12px 12px 0;background:linear-gradient(115deg,rgba(29,63,80,.38),rgba(10,28,42,.57));color:#d7e4ec;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.abstract-status{font-size:.9rem;line-height:1.8;margin:0 0 14px;white-space:pre-line;color:var(--muted)}
+.abstract-text{color:#dcebf2}
+.abstract-source{color:var(--muted);font-size:.75rem;line-height:1.5;margin:10px 0 0}
+.abstract-source a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(104,224,211,.3);text-underline-offset:3px}
+.abstract-source a:hover{text-decoration-color:var(--accent)}
+@media(max-width:580px){.pub-abstract{grid-column:2;grid-row:auto;margin-top:0}.pub-abstract summary{font-size:.8rem;min-height:36px}.abstract-body{padding:16px;margin-top:8px}.abstract-status{font-size:.83rem;line-height:1.68}}
+@media(prefers-reduced-motion:reduce){.abstract-chevron{transition:none!important}}
