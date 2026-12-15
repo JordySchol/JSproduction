@@ -102,3 +102,5 @@
 .impact-heatmap td:first-child,.impact-heatmap th:first-child{width:265px;min-width:225px;max-width:320px;text-align:left;position:sticky;left:0;background:#102b3e;line-height:1.4}
 .impact-heatmap th{position:sticky;top:0;background:#102b3e;color:#9ee4dc}
 @media(max-width:620px){.impact-mini-grid{grid-template-columns:1fr 1fr}.impact-bar-row{grid-template-columns:minmax(80px,2fr) 56px minmax(50px,2fr);gap:8px}}
+
+.impact-world-map{display:block;width:100%;max-width:900px;margin:20px auto 26px;border:1px solid rgba(148,211,223,.16);border-radius:12px;background:radial-gradient(ellipse at 35% 30%,rgba(32,89,109,.4),rgba(7,27,42,.65));padding:12px;overflow:visible}
