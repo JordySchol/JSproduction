@@ -99,3 +99,11 @@ Checks target missing data, DOI matching, duplicate citing works/affiliations, i
 - [OpenAlex study designs](https://help.openalex.org/data/study-designs/)
 - [Altmetric Counts API](https://docs.altmetric.com/details-page-api/endpoints/counts/)
 - [Natural Earth public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/)
+
+## December 2026 dashboard presentation changes
+
+The statistics dashboard displays citation metrics only. Altmetric score cards, table columns, attention panels, and scheduled Altmetric API retrieval have been removed. Previously archived historical data is retained without generating new Altmetric values. Public Altmetric badges on the separate Publications page are unaffected.
+
+Publication impact heatmap cells show **0** for published years with no indexed citations when OpenAlex annual data are available, and remain blank before publication. Explicit early online-first citation bins remain visible. Publication tables and heatmap columns have clickable descending/ascending sorting, while non-integer derived metrics are displayed with two decimal places and counts without decimals.
+
+Authorship-trend and collaboration-network cards were removed at the owner's request. Citing-geography and frequent-citing-researcher sections remain available.
