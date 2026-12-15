@@ -866,3 +866,33 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
   color:#aef3e6;border:1px solid rgba(113,218,202,.42);
   background:rgba(38,123,109,.14);border-radius:999px;cursor:default;
 }
+
+/* Special chips: exact typography and dimensions of standard topic tags, retained accent colors. */
+.archive-record .pub-tags .pub-tag-authorship,
+.archive-record .pub-resource-row .pub-open-access.pub-tag-oa{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ padding:5px 10px;margin:0;border-radius:999px;
+ font:700 .7rem/1.35 'DM Sans',sans-serif;letter-spacing:.005em;
+ min-height:0;box-sizing:border-box;text-decoration:none;
+}
+.archive-record .pub-tags .pub-tag-authorship{
+ color:#aef3e6;border:1px solid rgba(113,218,202,.42);
+ background:rgba(38,123,109,.14);
+}
+.archive-record .pub-tags .pub-tag-authorship:hover,
+.archive-record .pub-tags .pub-tag-authorship[aria-pressed="true"]{
+ color:#d4fff6;border-color:#79dcca;background:rgba(55,149,130,.24);
+}
+.archive-record .pub-resource-row .pub-open-access.pub-tag-oa{
+ color:#86e2ca;border:1px solid rgba(92,202,168,.36);
+ background:rgba(40,117,94,.13);
+}
+.archive-record .pub-resource-row .pub-open-access.pub-tag-oa:hover{
+ color:#b4ffe3;background:rgba(50,141,102,.24);
+}
+@media(max-width:580px){
+ .archive-record .pub-tags .pub-tag-authorship,
+ .archive-record .pub-resource-row .pub-open-access.pub-tag-oa{
+  font-size:.67rem;padding:5px 9px;
+ }
+}
