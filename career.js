@@ -56,51 +56,88 @@ function renderProfiles(profile){
   a.prepend(img);host.append(a);
  });
 }
-function renderDynamic(data,pubs,outputs){
+
+const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function verifiedMonth(item,year,type,dateLookup){
+ const month=Number(item.month);
+ if(Number.isInteger(month)&&month>=1&&month<=12)return month;
+ if(type==='paper'){
+  const doi=String(item.doi||'').toLowerCase().replace('https://doi.org/','');
+  const work=dateLookup.get(doi);
+  const date=work?.publication_date||'';
+  if(work&&work.publication_date_precision!=='year'&&date.length>=7&&Number(date.slice(0,4))===year){
+   const m=Number(date.slice(5,7));if(m>=1&&m<=12)return m;
+  }
+ }
+ if(type==='abstract'&&year===2026&&String(item.conference||'').toLowerCase().includes('biospine japan'))return 11;
+ return null;
+}
+function careerMonths(data,pubs,outputs,analytics){
+ const dates=new Map((analytics?.works||[]).filter(w=>w.doi).map(w=>[w.doi.toLowerCase(),w]));
+ const years=new Map();
+ function add(item,year,side,type){
+  year=Number(year);if(!Number.isInteger(year))return;
+  const month=verifiedMonth(item,year,type,dates)||0;
+  if(!years.has(year))years.set(year,new Map());
+  const months=years.get(year);
+  if(!months.has(month))months.set(month,{left:[],right:[]});
+  months.get(month)[side].push({item,type});
+ }
+ [['experience','position'],['education','education'],['service','service'],['awards','award'],['grants','grant']].forEach(([key,type])=>
+  (data[key]||[]).forEach(item=>add(item,item.year||item.start,'left',type)));
+ (outputs.patents||[]).forEach(item=>add({title:item.title,year:item.year,place:item.family,url:item.url,month:item.month},item.year,'left','patent'));
+ pubs.forEach(item=>add(item,item.year,'right','paper'));
+ (outputs.abstracts||[]).forEach(item=>add(item,item.year,'right','abstract'));
+ (outputs.chapters||[]).forEach(item=>add(item,item.year,'right','chapter'));
+ return years;
+}
+function renderDynamic(data,pubs,outputs,analytics){
  const host=$('cv-dynamic-track');if(!host)return;
- const groups=new Map();
- function group(year){if(!groups.has(year))groups.set(year,{left:[],right:[]});return groups.get(year);}
- [['experience','Position'],['education','Education'],['service','Service'],['awards','Award'],['grants','Grant']].forEach(([key,kind])=>
-  (data[key]||[]).forEach(item=>group(item.year||item.start).left.push({item,kind})));
- (outputs.patents||[]).forEach(item=>group(item.year).left.push({item:{title:item.title,year:item.year,place:item.family,url:item.url},kind:'Patent'}));
- pubs.forEach(p=>{if(p.year)group(p.year).right.push({item:p,type:'paper'});});
- (outputs.abstracts||[]).forEach(p=>{if(p.year)group(p.year).right.push({item:p,type:'abstract'});});
- (outputs.chapters||[]).forEach(p=>{if(p.year)group(p.year).right.push({item:p,type:'chapter'});});
- const years=[...groups.keys()].filter(Number.isInteger).sort((a,b)=>b-a);
+ const groups=careerMonths(data,pubs,outputs,analytics);
+ const years=[...groups.keys()].sort((a,b)=>b-a);
  host.replaceChildren();
  years.forEach(year=>{
-  const g=groups.get(year),section=E('section','cv-year');
-  section.id='cv-year-'+year;
-  const mark=E('div','cv-year-marker',year===years[0]?'NOW · '+year:String(year));section.append(mark);
-  const left=E('div','cv-side cv-life'),right=E('div','cv-side cv-science');
-  left.append(E('h2','cv-side-title','Career & milestones'));
-  if(g.right.length)right.append(E('h2','cv-side-title','Research & conferences'));
-  if(g.left.length)left.append(detailList(g.left,5,x=>infoItem(x.item,x.kind.toLowerCase()),'milestones'));
-  else left.append(E('p','cv-year-empty','Research in progress'));
-  g.right.sort((a,b)=>({'paper':0,'chapter':1,'abstract':2}[a.type]-{'paper':0,'chapter':1,'abstract':2}[b.type]));
-  if(g.right.length)right.append(detailList(g.right,4,x=>scholarlyItem(x.item,x.type),'research outputs'));
-  section.append(left,right);host.append(section);
+  const section=E('section','cv-year cv-year-monthly');section.id='cv-year-'+year;
+  section.append(E('div','cv-year-marker',year===years[0]?'NOW · '+year:String(year)));
+  const months=groups.get(year);
+  [...months.keys()].sort((a,b)=>b-a).forEach(month=>{
+   const bucket=months.get(month),row=E('div','cv-month-row');
+   if(!month)row.classList.add('cv-undated-month');
+   const label=month?MONTH_NAMES[month-1]:'Month not recorded';
+   const pill=E('div','cv-month-marker',label);
+   pill.setAttribute('aria-label',month?label+' '+year:label+' for '+year);
+   row.append(pill);
+   const left=E('div','cv-side cv-life'),right=E('div','cv-side cv-science');
+   if(bucket.left.length){
+    left.append(E('h3','cv-side-title','Career & milestones'));
+    left.append(detailList(bucket.left,5,x=>infoItem(x.item,x.type),'milestones'));
+   }
+   if(bucket.right.length){
+    right.append(E('h3','cv-side-title','Research & conferences'));
+    const rank={paper:0,chapter:1,abstract:2};
+    bucket.right.sort((x,y)=>rank[x.type]-rank[y.type]);
+    right.append(detailList(bucket.right,5,x=>scholarlyItem(x.item,x.type),'research outputs'));
+   }
+   row.append(left,right);section.append(row);
+  });
+  host.append(section);
  });
- // Early education and personal origin close the reverse-chronological story.
- // Do not assign an invented year to secondary school attendance.
  (data.earlyLife||[]).forEach(item=>{
    const section=E('section','cv-year cv-early-year');
-   const yearLabel=item.dateLabel||String(item.year||'Early years');
+   const label=item.dateLabel||String(item.year||'Early years');
    section.id=item.year?'cv-year-'+item.year:'cv-year-early';
    section.append(E('div','cv-year-marker',item.year?String(item.year):'EARLY YEARS'));
-   const left=E('div','cv-side cv-life');
-   left.append(E('h2','cv-side-title',item.year?'Origins':'Education'));
+   const left=E('div','cv-side cv-life');left.append(E('h2','cv-side-title',item.year?'Origins':'Education'));
    const entry=infoItem({...item,year:item.year||null},item.kind||'milestone');
-   const dateEl=entry.querySelector('.cv-date');if(dateEl)dateEl.textContent=yearLabel;
-   left.append(entry);
-   section.append(left,E('div','cv-side cv-science'));
-   host.append(section);
+   const dateEl=entry.querySelector('.cv-date');if(dateEl)dateEl.textContent=label;
+   left.append(entry);section.append(left,E('div','cv-side cv-science'));host.append(section);
  });
  const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){entry.target.classList.add('cv-visible');observer.unobserve(entry.target);}
  }),{threshold:.06}):null;
  host.querySelectorAll('.cv-year').forEach(el=>observer?observer.observe(el):el.classList.add('cv-visible'));
- const now=$('cv-timeline-meta');if(now)now.textContent=years.length+' years with recorded milestones · '+pubs.length+' journal papers · '+(outputs.abstracts||[]).length+' conference abstracts';
+ const meta=$('cv-timeline-meta');
+ if(meta)meta.textContent=years.length+' years with recorded milestones · '+pubs.length+' journal papers · '+(outputs.abstracts||[]).length+' conference abstracts';
 }
 function renderTraditional(data,pubs,outputs){
  const host=$('cv-traditional-sections');if(!host)return;
@@ -147,16 +184,18 @@ function switchView(view){
  const url=new URL(location.href);url.searchParams.set('view',mode);history.replaceState(null,'',url);
 }
 async function init(){
- let data,publications,outputs;
+ let data,publications,outputs,analytics;
  try{
   const urls=['career-data.json','publications.json','scholarly-outputs.json'];
   const responses=await Promise.all(urls.map(path=>fetch(path,{cache:'no-store'})));
   if(responses.some(r=>!r.ok))throw Error('Unable to load career data');
   [data,publications,outputs]=await Promise.all(responses.map(r=>r.json()));
+  const extra=await fetch('impact-data/analytics.json',{cache:'no-store'}).catch(()=>null);
+  analytics=extra?.ok?await extra.json():null;
  }catch(e){const el=$('cv-data-status');if(el)el.textContent='Career details unavailable. Please refresh the page.';return;}
  if($('cv-profiles'))renderProfiles(data.profile);
  renderTraditional(data,publications,outputs);
- if($('cv-dynamic-track'))renderDynamic(data,publications,outputs);
+ if($('cv-dynamic-track'))renderDynamic(data,publications,outputs,analytics);
  const meta=$('cv-data-status');if(meta)meta.textContent='Career record updated '+data.updated+'. Publication and presentation listings are drawn from the research archive.';
  ['dynamic','traditional'].forEach(key=>{const b=$('cv-tab-'+key);if(b)b.addEventListener('click',()=>switchView(key));});
  if($('cv-dynamic')&&$('cv-traditional'))switchView(new URLSearchParams(location.search).get('view'));
