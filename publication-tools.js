@@ -27,14 +27,7 @@
       content.insertBefore(resources,oa);
       resources.append(oa,tags);
     }
-    /* Display first-authorship as an ordinary tag in the research-tag row. */
-    const contribution=content.querySelector('.pub-contribution');
-    const topicTags=content.querySelector('.pub-tags');
-    if(contribution&&topicTags&&contribution.textContent.trim()==='First author'){
-      contribution.classList.add('pub-tag','pub-tag-authorship');
-      topicTags.append(contribution);
-    }
-    const abstract=row.querySelector(':scope > .pub-abstract');
+      const abstract=row.querySelector(':scope > .pub-abstract');
     const cite=row.querySelector(':scope > .pub-citation');
     if(abstract&&cite){
       const expanders=document.createElement('div');
@@ -267,12 +260,36 @@
     const holder=row.querySelector('.pub-open-access');
     if(!holder)return;
     const url=oaLocation(item,row.dataset.doi);
-    if(!url){holder.hidden=true;return}
+    if(!url){
+      holder.hidden=true;
+      row.dataset.oaChecked='1';
+      document.dispatchEvent(new CustomEvent('archive:oa-updated'));
+      return;
+    }
     holder.href=url.href;
     holder.textContent=url.label+' ↗';
     holder.title='Open-access location indexed by OpenAlex; availability may vary';
     holder.hidden=false;
+    row.dataset.oaChecked='1';
+    const tags=new Set((row.dataset.tags||'').split('|').filter(Boolean));
+    tags.add('Open-access PDF');
+    row.dataset.tags=[...tags].join('|');
+    row.dataset.search=(row.dataset.search||'')+' open-access pdf';
+    holder.classList.add('pub-tag','pub-tag-oa');
+    document.dispatchEvent(new CustomEvent('archive:oa-updated'));
   }
+  let oaScanStarted=false;
+  async function scanOpenAccess(){
+    if(oaScanStarted)return;
+    oaScanStarted=true;
+    await ready;
+    await Promise.all(rows.filter(row=>row.dataset.oaChecked!=='1').map(async row=>{
+      const result=await openalex(row.dataset.doi);
+      fillOA(row,result);
+    }));
+    document.dispatchEvent(new CustomEvent('archive:oa-updated'));
+  }
+  document.addEventListener('archive:scan-oa',scanOpenAccess);
   async function hydrateRow(row){
     if(row.dataset.metaRequested)return;
     row.dataset.metaRequested='1';
