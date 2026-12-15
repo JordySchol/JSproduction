@@ -41,7 +41,7 @@ jobs:
       - name: Validate metric calculations and collector failure handling
         run: |
           python -m unittest discover -s tests -p 'test_impact_analytics.py' -v
-          node --test tests/impact-analytics.test.cjs
+          node --test tests/impact-analytics.test.cjs tests/impact-readership.test.cjs
       - name: Collect citation and attention snapshots
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
