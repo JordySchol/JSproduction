@@ -2112,5 +2112,37 @@
       "conferenceDateSource": "https://www.joa.or.jp/english/pdf/170526Annual%20Meetings.pdf",
       "datePrecision": "meeting"
     }
+  ],
+  "inPress": [
+    {
+      "year": 2026,
+      "month": 11,
+      "acceptedDate": "2026-11-26",
+      "title": "Effect of Confined Tissue Culture on Extracellular Matrix Turnover and Cytokine Production in Human Degenerated Nucleus Pulposus Explant Cultures",
+      "journal": "European Cells & Materials",
+      "abbreviation": "eCM",
+      "status": "in press",
+      "manuscript": "eCM0547",
+      "articleType": "Original Article",
+      "authors": [
+        "Yeter Dilek",
+        "Jie Du",
+        "Anita Krouwels",
+        "Jordy Schol",
+        "Stijn P. E. van Breda Vriesman",
+        "Keita Ito",
+        "Joao Pedro Garcia",
+        "Laura B. Creemers"
+      ],
+      "doi": null,
+      "url": null,
+      "tags": [
+        "Nucleus Pulposus",
+        "Tissue Culture",
+        "Extracellular Matrix",
+        "Cytokines"
+      ],
+      "note": "Accepted November 26, 2026; proofs under review as of December 14, 2026. No DOI assigned yet."
+    }
   ]
 }
