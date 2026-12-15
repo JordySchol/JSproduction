@@ -15,7 +15,7 @@ function detailList(items,limit,render,label){
 }
 const describeDate=item=>item.start?item.start+(item.end===null?' – present':item.end===item.start?'':' – '+item.end):String(item.year||'');
 function infoItem(item,kind){
- const card=E('article','cv-event-card cv-'+kind);
+ const card=E('article','cv-event-card cv-'+kind+(item.milestonePhase?' cv-phase-'+item.milestonePhase:''));
  const top=E('div','cv-card-meta');
  const typeLabel=E('span','cv-type',kind.replace(/-/g,' '));
  if(kind==='award'){
@@ -27,7 +27,7 @@ function infoItem(item,kind){
   grantIcon.setAttribute('aria-hidden','true');
   typeLabel.prepend(grantIcon);
  }
- top.append(typeLabel,E('span','cv-date',describeDate(item)));
+ top.append(typeLabel,E('span','cv-date',item.dateLabel||describeDate(item)));
  card.append(top);
  const heading=E('h3','',item.title);
  if(item.url)card.append(link(item.title,item.url,'cv-title-link'));else card.append(heading);
@@ -83,8 +83,38 @@ function careerMonths(data,pubs,outputs,analytics){
   if(!months.has(month))months.set(month,{left:[],right:[]});
   months.get(month)[side].push({item,type});
  }
+ // A multi-year appointment or degree is represented by two separate milestones.
+ // Explicitly distinguish its entrance from its completion; never infer unknown months.
+ const kyotoExchange=(data.education||[]).find(item=>item.title==='KUINEP Exchange Program');
+ const kyotoInternship=(data.experience||[]).find(item=>item.place==='Kyoto University'&&item.title==='Research intern');
+ const mergedKyoto=kyotoExchange&&kyotoInternship&&kyotoExchange.start===kyotoInternship.start&&kyotoExchange.end===kyotoInternship.end
+  ?{...kyotoExchange,title:'KUINEP Exchange & Research Internship',place:'Kyoto University',
+    location:'Kyoto, Japan',description:'International exchange program with research in planarian neuronal determination and bHLH-related developmental biology.'}
+  :null;
+ function addMilestones(item,type){
+  const start=Number(item.start),end=Number(item.end),hasStart=Number.isInteger(start)&&start>0;
+  const hasEnd=item.end!==null&&item.end!==undefined&&Number.isInteger(end)&&end>=start;
+  const startMonth=item.startMonth??(hasStart&&!hasEnd?item.month:null);
+  const endMonth=item.endMonth??null;
+  if(hasStart&&(hasEnd&&(end>start||startMonth&&endMonth&&startMonth!==endMonth))){
+   const starting={...item,year:start,month:startMonth,
+     title:'Started: '+item.title,dateLabel:'Start · '+start,
+     milestonePhase:'start',originalTitle:item.title};
+   const finishing={...item,year:end,month:endMonth,
+     title:(type==='education'?'Completed: ':'Finished: ')+item.title,
+     dateLabel:'Finish · '+end,milestonePhase:'finish',originalTitle:item.title};
+   // Full project description is shown at the start; the exit event stays concise.
+   finishing.description='';
+   add(starting,start,'left',type);
+   add(finishing,end,'left',type);
+  }else add(item,item.year||item.start,'left',type);
+ }
  [['experience','position'],['education','education'],['service','service'],['awards','award'],['grants','grant']].forEach(([key,type])=>
-  (data[key]||[]).forEach(item=>add(item,item.year||item.start,'left',type)));
+  (data[key]||[]).forEach(item=>{
+   if(mergedKyoto&&(item===kyotoExchange||item===kyotoInternship))return;
+   addMilestones(item,type);
+  }));
+ if(mergedKyoto)addMilestones(mergedKyoto,'education');
  (outputs.patents||[]).forEach(item=>add({title:item.title,year:item.year,place:item.family,url:item.url,month:item.month},item.year,'left','patent'));
  pubs.forEach(item=>add(item,item.year,'right','paper'));
  (outputs.abstracts||[]).forEach(item=>add(item,item.year,'right','abstract'));
