@@ -7,6 +7,7 @@ A static GitHub Pages website for Jordy Schol, biomedical researcher in regenera
 - Research narrative: `research.html`
 - About: `about.html`
 - Publications: `publications.html`
+- Research news and awards: `news.html`
 - Career: `career.html`
 - Contact: `contact.html`
 - Privacy information: `privacy.html`
@@ -22,3 +23,9 @@ The source records are also retained in `publications.json` (journal papers) and
 The deep-navy/turquoise palette and scientific editorial layout are in `style.css`. Shared navigation, accessible scroll reveals, and glass motion are in `app.js`. Motion is reduced for visitors preferring reduced motion. No build step or server-side application is required.
 
 GitHub Pages should deploy branch `main` from the repository root. Deployments can be monitored under Actions.
+
+## News and updates
+
+The website includes a curated news archive covering 2019 to 2026. Edit `updates.json` to add or revise entries. Each item must include a date in `YYYY-MM` format, a category (Awards, Publications, Conferences, or Grants), headline, concise summary, relevant supporting URL, call-to-action label, and local illustration path with descriptive alt text. `news.html` has an accessible static snapshot, and `updates.js` replaces it from JSON when available. The homepage shows the three most recent items through the same data feed. When updating an entry, also regenerate static HTML snapshots so the news remains available if JavaScript or fetch is disabled.
+
+The illustration assets are original editorial SVG artwork in `news-images/`, not photographs or original microscope images. If adding real photographs, verify image rights and captions. Do not invent dates, prizes, or publication status.
