@@ -42,7 +42,8 @@
       "title": "Medical English Teaching Assistant (M3)",
       "place": "Tokai University School of Medicine, Department of Medical Education",
       "location": "Isehara, Japan",
-      "description": "Supported the December 2026 third-year medical English course, collaborating with Professor Hiroyuki Katoh and the teaching team on interactive clinical English learning activities and classroom instruction."
+      "description": "Supported the December 2026 third-year medical English course, collaborating with Professor Hiroyuki Katoh and the teaching team on interactive clinical English learning activities and classroom instruction.",
+      "month": 12
     },
     {
       "start": 2017,
@@ -141,7 +142,8 @@
       "title": "Doctoral thesis submitted",
       "place": "Tokai University School of Medicine",
       "description": "Development and Translation of Nucleus Pulposus Cell-Based Regenerative Therapies for Intervertebral Disc Degeneration. Defense scheduled for December 24, 2026; degree not yet awarded.",
-      "status": "pending"
+      "status": "pending",
+      "month": 10
     },
     {
       "start": 2014,
@@ -202,7 +204,8 @@
       "year": 2026,
       "title": "BioSpine Japan Outstanding Mini-Oral Presentation Award",
       "place": "BioSpine Japan",
-      "description": "Comparative evaluation of Tie2-enriched nucleus pulposus cells and extracellular vesicles."
+      "description": "Comparative evaluation of Tie2-enriched nucleus pulposus cells and extracellular vesicles.",
+      "month": 11
     },
     {
       "year": 2026,
@@ -364,7 +367,8 @@
       "place": "The Netherlands",
       "dateLabel": "December 1989",
       "description": "The beginning of the story.",
-      "kind": "milestone"
+      "kind": "milestone",
+      "month": 12
     }
   ]
 }
