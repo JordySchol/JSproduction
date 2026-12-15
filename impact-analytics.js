@@ -166,6 +166,67 @@
       fwciCount: row.fwci.length, meanFwci: mean(row.fwci)}));
   }
 
+
+  function concentration(works,n) {
+    const counts=works.map(w=>valid(w.citations)).filter(v=>v!==null).sort((a,b)=>b-a),total=sum(counts);
+    return {share:total?sum(counts.slice(0,n))/total*100:null,total,measured:counts.length};
+  }
+  function citationIndependence(works,citing,focus) {
+    const authorsByDoi=new Map(),knownInstitutions=new Set();
+    works.forEach(w=>{
+      authorsByDoi.set(doiKey(w.doi),new Set((w.authors||[]).map(p=>shortId(p.id)).filter(Boolean)));
+      (w.authors||[]).forEach(p=>(p.institutions||[]).forEach(inst=>{if(inst.id)knownInstitutions.add(shortId(inst.id));}));
+    });
+    const res={total:0,personal:0,coauthor:0,independent:0,unknown:0,outside:0,inside:0,unknownInstitution:0};
+    uniqueCitingWorks(citing).forEach(w=>{
+      res.total++;
+      const ids=new Set((w.authors||[]).map(p=>shortId(p.id)).filter(Boolean));
+      const cites=(w.cites||[]).map(doiKey).filter(d=>authorsByDoi.has(d));
+      const personal=w.is_self_citation===true||(focus?.id&&ids.has(shortId(focus.id)))||(focus?.orcid&&(w.authors||[]).some(p=>shortId(p.orcid)===shortId(focus.orcid)));
+      const overlap=cites.some(doi=>[...ids].some(id=>authorsByDoi.get(doi).has(id)));
+      if(personal)res.personal++;
+      else if(overlap)res.coauthor++;
+      else if(!ids.size||!cites.length||w.authors_truncated)res.unknown++;
+      else res.independent++;
+      const affiliations=new Set((w.authors||[]).flatMap(p=>(p.institutions||[]).map(inst=>shortId(inst.id)).filter(Boolean)));
+      if(!affiliations.size)res.unknownInstitution++;
+      else if([...affiliations].some(id=>knownInstitutions.has(id)))res.inside++;
+      else res.outside++;
+    });
+    return res;
+  }
+  function topicTrajectory(works,year,field='tags') {
+    const groups=new Map(),years=annualRows(works,year).map(r=>r.year);
+    works.forEach(w=>new Set(field==='tags'?(w.tags||[]):(w.topics||[]).map(t=>t.name).filter(Boolean)).forEach(tag=>{
+      if(!groups.has(tag))groups.set(tag,[]);
+      groups.get(tag).push(w);
+    }));
+    return [...groups].map(([name,members])=>{
+      let cumulative=0;
+      const points=years.map(y=>{
+        const eligible=members.filter(w=>(number(w.openalex_year)??number(w.year)??9999)<=y);
+        const values=eligible.map(w=>annualValue(w,y,year));
+        const complete=eligible.length>0&&values.every(v=>v!==null);
+        if(complete)cumulative+=sum(values);
+        return {date:y+'-12-31',value:complete?cumulative:null,count:values.filter(v=>v!==null).length};
+      });
+      return {name,papers:members.length,total:cumulative,points};
+    }).sort((x,y)=>y.total-x.total);
+  }
+  function impactCohorts(works,year) {
+    const eligible=works.filter(w=>valid(w.citations)!==null);
+    const sustained=eligible.filter(w=>year-(number(w.openalex_year)??number(w.year)??year)>=5).map(work=>{
+      const bins=(work.counts_by_year||[]).filter(r=>r.year<=year&&valid(r.cited_by_count)!==null);
+      const peak=Math.max(0,...bins.map(r=>r.cited_by_count));
+      const recent=[year-1,year-2].map(y=>annualValue(work,y,year)).filter(v=>v!==null);
+      return {work,recent:recent.length?mean(recent):null,ratio:peak&&recent.length?mean(recent)/peak*100:null};
+    }).filter(r=>r.ratio!==null).sort((x,y)=>y.ratio-x.ratio||y.recent-x.recent);
+    const emerging=eligible.filter(w=>year-(number(w.openalex_year)??number(w.year)??0)<=3)
+      .map(work=>({work,age:publicationAge(work,year+'-12-16')})).filter(r=>r.age&&r.age.years>=.25)
+      .map(r=>({...r,rate:r.work.citations/Math.max(1,r.age.years)})).sort((x,y)=>y.rate-x.rate);
+    return {sustained,emerging};
+  }
+
   function uniqueCitingWorks(works, excludeSelf = false) {
     const seen = new Map();
     (works || []).forEach(work => {
@@ -345,7 +406,13 @@
         });
         th.append(button);tr.append(th);
       });
-      head.append(tr);draw(rows);result.append(head,body);wrapper.append(result);parent.append(wrapper);
+      head.append(tr);
+      let allVisible=rows.length<=15;
+      const show=el('button','impact-action impact-action-secondary ia-table-more','Show all '+rows.length+' rows');
+      function page(data){draw(allVisible?data:data.slice(0,15));show.hidden=allVisible;}
+      headings.forEach((heading,i)=>tr.children[i].querySelector('button').addEventListener('click',()=>page(sortRows(rows,orderColumn,orderDirection))));
+      show.addEventListener('click',()=>{allVisible=!allVisible;show.textContent=allVisible?'Show fewer rows':'Show all '+rows.length+' rows';page(orderColumn<0?rows:sortRows(rows,orderColumn,orderDirection));});
+      page(rows);result.append(head,body);wrapper.append(result);parent.append(wrapper);if(rows.length>15)parent.append(show);
     };
 
     const control = (parent, title, id, choices, initial, onChange) => {
@@ -507,6 +574,37 @@
       });
     });
     root.append(nav); Object.values(panels).forEach(panel => root.append(panel));
+
+
+    const concentrationCard=section(panels.publications,'ia-concentration','QUALITY / CITATION CONCENTRATION','How broadly is impact distributed?',
+      'Share of current indexed citations attributable to the most-cited papers.', ['calculated']);
+    const c5=concentration(works,5),c10=concentration(works,10);
+    stats(concentrationCard,[['Top 5 papers',c5.share===null?'N/A':fmt(c5.share,1)+'%','Of '+fmt(c5.total)+' OpenAlex citations'],
+      ['Top 10 papers',c10.share===null?'N/A':fmt(c10.share,1)+'%',c10.measured+'/'+works.length+' papers measured']]);
+    concentrationCard.append(note('Current indexed totals, not a historical observation. Papers without citation readings are excluded, never treated as zero.'));
+
+    const longevity=section(panels.publications,'ia-impact-cohorts','QUALITY / LONGEVITY AND MOMENTUM','Sustained and emerging paper impact.',
+      'Distinguishes continued influence from early citation uptake.', ['calculated','estimated','backfill']);
+    const cohorts=impactCohorts(works,asOfYear),pair=el('div','ia-two'),older=el('div'),newer=el('div');
+    older.append(el('h3','','Sustained influence (5+ years)'));
+    table(older,['Publication','Recent annual mean','% of annual peak'],cohorts.sustained.slice(0,10).map(r=>[paperLink(r.work),fmt(r.recent),fmt(r.ratio,1)+'%']),{empty:'No comparable annual records yet.'});
+    newer.append(el('h3','','Emerging influence (last 3 years)'));
+    table(newer,['Publication','Citations per age-year','Total citations'],cohorts.emerging.slice(0,10).map(r=>[paperLink(r.work),fmt(r.rate),fmt(r.work.citations)]),{empty:'No comparable recent papers.'});
+    pair.append(older,newer);longevity.append(pair);
+    longevity.append(note('Sustained: mean citations in the two most recent completed calendar years relative to a paper\'s peak annual citations. Emerging: lifetime citations divided by approximate publication age (minimum one year). These rankings are descriptive, not field-normalized. Annual data are retrospective backfills.'));
+
+    const trajectories=section(panels.publications,'ia-topic-trajectory','QUALITY / TOPIC TRAJECTORIES','How your research directions evolved.',
+      'Cumulative citation-year histories reconstructed by tagged research portfolio.', ['backfill','calculated']);
+    const trajectoryControls=el('div','ia-controls');trajectories.append(trajectoryControls);
+    const trajectoryBody=el('div');trajectories.append(trajectoryBody);
+    const renderTrajectories=field=>{
+      trajectoryBody.replaceChildren();
+      const series=topicTrajectory(works,asOfYear,field).filter(r=>r.points.some(p=>p.value!==null)).slice(0,5).map((r,i)=>({name:r.name+' ('+r.papers+' papers)',color:COLORS[i],points:r.points}));
+      lineChart(trajectoryBody,series,'Cumulative OpenAlex citations by topic');
+      trajectoryBody.append(note('Five highest-cited topics. Overlapping tags mean curves cannot be summed. Missing annual coverage leaves gaps. '+asOfYear+' is incomplete. Values are retrospectively reconstructed, not historical snapshots.'));
+    };
+    control(trajectoryControls,'Topics','ia-trajectory-source',[['tags','Curated tags'],['topics','OpenAlex model topics']],'tags',renderTrajectories);
+    renderTrajectories('tags');
 
     const momentum = panels.momentum;
     const velocity = section(momentum, 'ia-velocity', '06 / CITATION VELOCITY', 'How quickly citations are changing.',
@@ -726,6 +824,20 @@
         (unknown ? ' · ' + unknown + ' papers with unresolved self-citation status retained' : '') + '.';
       return selected;
     }
+
+    const independenceCard=section(networks,'ia-independence','QUALITY / INDEPENDENT CITATIONS','Impact beyond your co-author network.',
+      'Resolved authorship and affiliations across unique OpenAlex citing publications.', ['calculated']);
+    const independenceBody=el('div');independenceCard.append(independenceBody);
+    const independenceResult=citationIndependence(works,data.citing_works||[],focus);
+    const known=independenceResult.personal+independenceResult.coauthor+independenceResult.independent;
+    const knownInst=independenceResult.outside+independenceResult.inside;
+    stats(independenceBody,[
+      ['No personal self-citation',known?fmt(100*(known-independenceResult.personal)/known,1)+'%':'N/A',independenceResult.personal+' personally self-citing works'],
+      ['No cited-paper co-author overlap',known?fmt(100*independenceResult.independent/known,1)+'%':'N/A',independenceResult.coauthor+' author-overlap works'],
+      ['Outside known institutions',knownInst?fmt(100*independenceResult.outside/knownInst,1)+'%':'N/A',independenceResult.outside+'/'+knownInst+' with resolved affiliations']
+    ]);
+    independenceBody.append(note(independenceResult.total+' unique indexed citing publications; '+independenceResult.unknown+' unresolved author cases, '+independenceResult.unknownInstitution+' missing affiliation cases. Institutional reach compares citing affiliations against institutions on your indexed bibliography; this is an institutional overlap proxy, not verified prior collaboration history. Author overlap is assessed for each cited paper. Indexed citing-work coverage: '+(coverage.citing_status||'unknown')+'.'));
+
     const mapCard = section(networks, 'ia-geography', '14 / GLOBAL CITATION MAP', 'Where citing research comes from.',
       'Countries attached to the institutional affiliations of authors of citing publications.', ['measured', 'calculated']);
     const mapBody = el('div'); mapCard.append(mapBody);
@@ -796,5 +908,5 @@
 
   return {valid, dailySnapshots, compareSnapshots, velocityRows, indices, snapshotIndices, milestoneRows,
     annualValue, annualRows, publicationAge, topicRows, uniqueCitingWorks, countryRows, frequentResearchers,
-    networkData, authorshipRows, observedSeries, sortRows, init};
+    networkData, authorshipRows, observedSeries, sortRows, concentration, citationIndependence, topicTrajectory, impactCohorts, init};
 });
