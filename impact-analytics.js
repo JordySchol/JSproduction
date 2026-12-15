@@ -574,6 +574,19 @@
       });
     });
     root.append(nav); Object.values(panels).forEach(panel => root.append(panel));
+    document.querySelectorAll('[data-impact-tab]').forEach(anchor => {
+      anchor.addEventListener('click', event => {
+        const tab = document.getElementById('ia-tab-' + anchor.getAttribute('data-impact-tab'));
+        if (!tab) return;
+        tab.click();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+      });
+    });
+    if (location.hash && document.querySelector(location.hash)?.closest('.ia-panel')) {
+      const panel=document.querySelector(location.hash).closest('.ia-panel');
+      document.getElementById('ia-tab-'+panel.id.replace('ia-panel-',''))?.click();
+    }
 
 
     const concentrationCard=section(panels.publications,'ia-concentration','QUALITY / CITATION CONCENTRATION','How broadly is impact distributed?',
