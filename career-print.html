@@ -9,11 +9,11 @@
 <meta name="description" content="Print-friendly academic curriculum vitae of Jordy Schol, including career appointments, education, grants, recognition and selected scholarly output.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=glass-sweep-double-20261215">
-<link rel="stylesheet" href="career.css?v=20261216conferencedates">
+<link rel="stylesheet" href="career.css?v=20261216resumev2">
 <style>
 .cv-print-page{margin-bottom:80px}
-.cv-print-page .cv-traditional-layout{columns:2;column-gap:24px}
-.cv-print-page .cv-trad-card{display:inline-block;vertical-align:top;width:100%}
+.cv-print-page .cv-traditional-layout{display:block;columns:auto;column-gap:0}
+
 .cv-print-head{border-bottom:2px solid #2c8992;padding:0 0 22px;margin-bottom:22px}
 .cv-print-head h1{font-size:2.2rem;color:#17303b;letter-spacing:-.045em;margin:0 0 7px}
 .cv-print-head p{font-size:.86rem;color:#54707b;line-height:1.5;margin:0}
@@ -38,7 +38,7 @@
 <div class="shell cv-print-intro">
  <div class="kicker">Academic curriculum vitae</div>
  <h1 style="font-size:clamp(2.6rem,5vw,4.3rem);margin:15px 0">Printable<br><span class="text-accent">career record.</span></h1>
- <p class="lede">A light-background version prepared for academic review, recruitment, and A4 printing. Use your browser's print dialog to save it as a PDF.</p>
+ <p class="lede">A clean, single-column resume prepared for recruitment and A4 printing. Use your browser to save a PDF.</p>
  <div class="cv-print-actions"><button class="btn" type="button" onclick="window.print()">Print / Save as PDF ↗</button><a class="btn outline" href="career.html?view=traditional">Back to Career ↗</a></div>
 </div>
 <div class="shell cv-print-page">
@@ -53,17 +53,7 @@
  </div>
 </div>
 </main>
-<script src="career.js?v=20261216conferencedates" defer></script>
-<script>
-window.addEventListener('load',function(){
-  // The printable edition expands its bibliography once the shared career data is rendered.
-  const observer=new MutationObserver(function(){
-    const details=document.querySelector('.cv-print-page .cv-bibliography-details');
-    if(details){details.open=true;observer.disconnect();}
-  });
-  observer.observe(document.getElementById('cv-traditional-sections'),{childList:true,subtree:true});
-  const details=document.querySelector('.cv-print-page .cv-bibliography-details');if(details){details.open=true;observer.disconnect();}
-});
-</script>
+<script src="career.js?v=20261216resumev2" defer></script>
+
 </body>
 </html>
