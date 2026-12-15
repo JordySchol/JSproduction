@@ -654,3 +654,31 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
  .footer .footer-legal{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.footer .footer-contact,.footer .footer-link-group a{transition:none}}
+
+/* Refined scientific figure framing: no cropped plots, responsive and consistent. */
+.featured-carousel .featured-figure{
+ height:300px;
+ padding:14px 14px 53px;
+ margin-bottom:12px;
+ background:#f8fafb;
+ border-color:rgba(183,235,237,.35);
+}
+.featured-carousel .featured-figure img{
+ width:100%;height:100%;object-fit:contain;object-position:center;
+}
+.featured-carousel .featured-figure-caption{
+ min-height:53px;display:flex;align-items:center;
+ font-size:.75rem;line-height:1.45;
+}
+.featured-carousel .featured-figure.figure-unavailable{
+ background:linear-gradient(130deg,#153447,#0c2434);color:#cbe4e9;
+ border-color:rgba(104,224,211,.34);
+}
+.featured-carousel .featured-figure.figure-unavailable .featured-figure-fallback{
+ display:grid!important;align-items:center;justify-items:center;gap:4px;
+ min-height:155px;color:#cbe4e9;padding:16px;
+}
+.featured-carousel .featured-figure.figure-unavailable .featured-figure-fallback span{
+ color:var(--accent);
+}
+@media(max-width:700px){.featured-carousel .featured-figure{height:270px}}
