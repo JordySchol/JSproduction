@@ -43,4 +43,21 @@ jobs:
             exit 0
           fi
           git commit -m "Update weekly research impact history"
-          git push
+          # Other site edits may have landed during metric collection.
+          # Rebase this data-only commit and retry rather than force-pushing.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || {
+              git rebase --abort || true
+              echo "Cannot automatically reconcile impact-history changes"
+              exit 1
+            }
+            if git push origin HEAD:main; then
+              echo "Impact history published"
+              exit 0
+            fi
+            echo "Remote changed during attempt $attempt; retrying"
+            sleep 2
+          done
+          echo "Could not publish snapshot after five safe retries"
+          exit 1
