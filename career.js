@@ -53,7 +53,7 @@ function conferenceGroupItem(entries){
  const identity=E('span','cv-conference-identity');
  identity.append(E('span','cv-paper-type','CONFERENCE'));
  identity.append(E('span','cv-conference-name',first.conference||'Conference'));
- identity.append(E('span','cv-conference-location',first.country||first.location||'Location not specified'));
+ identity.append(E('span','cv-conference-location',String(first.country||first.location||'Location not specified').replace('South-Africa','South Africa')));
  const right=E('span','cv-conference-summary-end');
  right.append(E('span','cv-conference-count',entries.length+' '+(entries.length===1?'abstract':'abstracts')));
  const chevron=E('span','cv-conference-chevron','⌄');chevron.setAttribute('aria-hidden','true');right.append(chevron);
@@ -76,7 +76,8 @@ function groupConferenceEntries(entries){
  entries.forEach(entry=>{
   if(entry.type!=='abstract'){result.push(entry);return;}
   const p=entry.item;
-  const key=[p.year,p.conference||'',p.country||p.location||'',p.conferenceStart||''].join('|').toLowerCase();
+  const country=String(p.country||p.location||'').trim().toLowerCase().replace(/[-_]/g,' ').replace(/\\s+/g,' ');
+  const key=[p.year,p.conference||'',country,p.conferenceStart||''].join('|').toLowerCase();
   let group=meetings.get(key);
   if(!group){group={type:'conference-group',members:[]};meetings.set(key,group);result.push(group);}
   group.members.push(entry);
