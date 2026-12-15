@@ -42,9 +42,10 @@
  if(!search||!year||!topicSelect||!count||!rows.length)return;
  const collator=new Intl.Collator('en',{sensitivity:'base'});
  const tagsOf=row=>(row.dataset.tags||'').split('|').filter(Boolean);
+ const OA_TOPIC='Open-access PDF';
  const tallies=new Map();
  rows.forEach(row=>tagsOf(row).forEach(tag=>tallies.set(tag,(tallies.get(tag)||0)+1)));
- const tags=[...tallies.keys()].sort(collator.compare);
+ const tags=[...new Set([...tallies.keys(),OA_TOPIC])].sort(collator.compare);
  const years=[...new Set(rows.map(row=>row.dataset.year).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
  years.forEach(value=>{
   const option=document.createElement('option');
@@ -55,6 +56,14 @@
   option.value=value;option.textContent=value+' ('+tallies.get(value)+')';topicSelect.append(option);
  });
  let topic='';
+ function maybeScanOA(){
+  if(topic===OA_TOPIC||/open[\s-]*access|\bpdf\b/i.test(search.value))document.dispatchEvent(new Event('archive:scan-oa'));
+ }
+ function refreshOACount(){
+  const option=[...topicSelect.options].find(x=>x.value===OA_TOPIC);
+  if(option)option.textContent=OA_TOPIC+' ('+rows.filter(row=>tagsOf(row).includes(OA_TOPIC)).length+')';
+ }
+ document.addEventListener('archive:oa-updated',()=>{refreshOACount();render()});
  function render(){
   const q=search.value.toLocaleLowerCase().trim();
   const selectedYear=year.value;
@@ -87,15 +96,15 @@
  function chooseTopic(value,{resetOtherFilters=false,scrollToTop=false}={}){
   topic=topic===value?'':value;
   if(resetOtherFilters){search.value='';year.value='';}
-  render();
+  render();maybeScanOA();
   if(scrollToTop){
    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    document.querySelector('.archive-controls')?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
   }
  }
  topicPresets.forEach(button=>button.addEventListener('click',()=>chooseTopic(button.dataset.topic,{resetOtherFilters:true})));
- topicSelect.addEventListener('change',()=>{topic=topicSelect.value;render()});
- search.addEventListener('input',render);
+ topicSelect.addEventListener('change',()=>{topic=topicSelect.value;render();maybeScanOA()});
+ search.addEventListener('input',()=>{render();maybeScanOA()});
  year.addEventListener('change',render);
  clear.addEventListener('click',()=>{
   search.value='';year.value='';topic='';render();search.focus();
