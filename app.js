@@ -1,58 +1,60 @@
 /* Site interaction and atmospheric motion. All content remains readable without JS. */
 (()=>{
  'use strict';
- /* All outbound HTTP(S) links, including dynamically embedded publication badges,
-    open in a separate tab. On-site links retain normal same-tab navigation. */
+ /* Keep the portfolio in the current tab. Every outbound HTTP(S) link,
+    including links inserted later by a third-party script, opens separately.
+    Normal on-site navigation and page anchors stay in this tab. */
  const siteScript=document.querySelector('script[src*="app.js"]');
- const siteRoot=new URL('.',siteScript?siteScript.src:window.location.href);
- const sitePath=siteRoot.pathname.endsWith('/')?siteRoot.pathname:siteRoot.pathname+'/';
- function isExternalLink(link){
+ const siteRoot=new URL('.',siteScript?.src||document.baseURI);
+ const sitePrefix=siteRoot.pathname.endsWith('/')?siteRoot.pathname:siteRoot.pathname+'/';
+ function isOutbound(link){
+   if(!link?.matches?.('a[href]'))return false;
    const href=link.getAttribute('href');
-   if(!href||href.startsWith('#')||/^(?:mailto|tel|sms|javascript|data|blob):/i.test(href))return false;
-   let url;
-   try{url=new URL(href,document.baseURI)}catch(_){return false}
-   if(url.protocol!=='http:'&&url.protocol!=='https:')return false;
-   return url.origin!==siteRoot.origin||
-     (url.pathname!==sitePath.slice(0,-1)&&!url.pathname.startsWith(sitePath));
+   if(!href||href[0]==='#'||/^(?:mailto|tel|sms|javascript|data|blob):/i.test(href))return false;
+   try{
+     const url=new URL(href,document.baseURI);
+     if(url.protocol!=='https:'&&url.protocol!=='http:')return false;
+     return url.origin!==siteRoot.origin||
+       (url.pathname!==sitePrefix.slice(0,-1)&&!url.pathname.startsWith(sitePrefix));
+   }catch(_){return false}
  }
- function configureOutboundLink(link){
-   if(!link||!link.matches('a[href]')||!isExternalLink(link))return;
-   if(link.getAttribute('target')!=='_blank')link.setAttribute('target','_blank');
+ function ensureOutboundTarget(link){
+   if(!isOutbound(link))return;
+   if(link.target!=='_blank')link.setAttribute('target','_blank');
    const rel=new Set((link.getAttribute('rel')||'').split(/\s+/).filter(Boolean));
    if(!rel.has('noopener')||!rel.has('noreferrer')){
      rel.add('noopener');rel.add('noreferrer');
      link.setAttribute('rel',[...rel].join(' '));
    }
  }
- document.querySelectorAll('a[href]').forEach(configureOutboundLink);
- /* External providers may insert badges after load, so normalize anchors as soon
-    as they arrive, without blocking browser-native link activation. */
+ document.querySelectorAll('a[href]').forEach(ensureOutboundTarget);
  if('MutationObserver' in window){
-   const badgeLinksObserver=new MutationObserver(records=>{
-     records.forEach(record=>{
-       if(record.type==='attributes'){
-         configureOutboundLink(record.target);
-         return;
+   const observer=new MutationObserver(mutations=>{
+     for(const change of mutations){
+       if(change.type==='attributes'){
+         ensureOutboundTarget(change.target);
+       }else{
+         for(const node of change.addedNodes){
+           if(node.nodeType!==1)continue;
+           ensureOutboundTarget(node);
+           node.querySelectorAll('a[href]').forEach(ensureOutboundTarget);
+         }
        }
-       record.addedNodes.forEach(node=>{
-         if(node.nodeType!==1)return;
-         if(node.matches('a[href]'))configureOutboundLink(node);
-         node.querySelectorAll('a[href]').forEach(configureOutboundLink);
-       });
-     });
+     }
    });
-   badgeLinksObserver.observe(document.body,{
-     childList:true,subtree:true,attributes:true,attributeFilter:['href']
+   observer.observe(document.body,{
+     childList:true,subtree:true,attributes:true,
+     attributeFilter:['href','target','rel']
    });
  }
- function normalizeLinkOnActivation(event){
-   const target=event.target;
-   const element=target?.nodeType===1?target:target?.parentElement;
-   const anchor=element?.closest?.('a[href]');
-   if(anchor)configureOutboundLink(anchor);
- }
- document.addEventListener('click',normalizeLinkOnActivation,true);
- document.addEventListener('auxclick',normalizeLinkOnActivation,true);
+ const normalizeOutboundEvent=event=>{
+   const target=event.target?.nodeType===1?event.target:event.target?.parentElement;
+   const anchor=target?.closest?.('a[href]');
+   if(anchor)ensureOutboundTarget(anchor);
+ };
+ document.addEventListener('pointerdown',normalizeOutboundEvent,true);
+ document.addEventListener('click',normalizeOutboundEvent,true);
+ document.addEventListener('auxclick',normalizeOutboundEvent,true);
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  const header=document.querySelector('.site-header');
  const toggle=document.querySelector('.nav-toggle');
