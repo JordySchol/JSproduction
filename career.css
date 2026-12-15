@@ -113,3 +113,32 @@ a.cv-scholarly-title:hover{color:#75e4d8}
  .cv-event-card.cv-award,.cv-event-card.cv-grant{background:white!important;box-shadow:none!important;border-color:#d7e4e9!important}
  .cv-event-card.cv-award h3,.cv-event-card.cv-grant h3{color:#1d2a34!important}
 }
+
+/* Month-segmented dynamic timeline. Dated entries sit in reverse calendar order. */
+.cv-track>.cv-year-monthly{display:block;padding:75px 0 22px;min-height:0}
+.cv-year-monthly>.cv-year-marker{top:13px}
+.cv-month-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:74px;min-height:128px;padding:29px 0 15px}
+.cv-month-row+.cv-month-row{border-top:1px solid rgba(121,193,201,.12)}
+.cv-month-marker{position:absolute;left:50%;top:17px;transform:translateX(-50%);z-index:3;border:1px solid rgba(107,214,207,.44);border-radius:999px;background:#102e40;color:#b3ebe2;font:800 .69rem 'DM Sans',sans-serif;letter-spacing:.035em;padding:7px 13px;text-align:center;white-space:nowrap;box-shadow:0 0 0 5px #080e19}
+.cv-month-row .cv-side{padding-top:21px}
+.cv-month-row .cv-life{grid-column:1;text-align:right}
+.cv-month-row .cv-science{grid-column:2}
+.cv-month-row .cv-side:empty{min-height:0}
+.cv-undated-month>.cv-month-marker{color:#9cb4c1;border-style:dashed;border-color:rgba(131,178,187,.4);font-size:.64rem;background:#152838}
+.cv-undated-month{opacity:.93}
+.cv-undated-month .cv-side-title{color:#a6b8c3}
+.cv-month-row .cv-card-meta .cv-date{font-size:.68rem}
+@media(max-width:900px){
+ .cv-track>.cv-year-monthly{padding:75px 0 12px 0}
+ .cv-month-row{display:block;padding:36px 0 20px 72px;min-height:85px}
+ .cv-month-marker{left:34px;top:12px;transform:translateX(-50%);max-width:105px;white-space:normal;font-size:.61rem;line-height:1.2;padding:6px 8px}
+ .cv-month-row .cv-life{grid-column:auto;text-align:left}
+ .cv-month-row .cv-science{grid-column:auto;margin-top:14px}
+ .cv-month-row .cv-side{padding-top:17px}
+ .cv-month-row .cv-life .cv-card-meta{justify-content:space-between}
+}
+@media(max-width:560px){
+ .cv-month-row{padding-left:59px}
+ .cv-month-marker{left:27px}
+}
+@media print{.cv-month-row{break-inside:avoid}.cv-month-marker{box-shadow:none}}
