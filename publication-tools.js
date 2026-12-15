@@ -136,6 +136,47 @@
   const ready=loadLocalMetadata();
   const isSchol=author=>/^\s*Schol\s*$/i.test(author?.family||'')&&/^\s*J(?:ordy)?\b/i.test(author?.given||'J');
   const displayName=a=>[a.given,a.family].filter(Boolean).join(' ').trim()||a.name||'';
+  /* Co-first authorship curated from the published papers' explicit author notes.
+     Keep names and order together. Unverified equal contributions are not tagged. */
+  const sharedFirstAuthors={
+    '10.1002/jsp2.1018':['Daisuke Sakai','Jordy Schol','Frances C. Bach'],
+    '10.3390/ijms25158335':['Yuto Otani','Jordy Schol'],
+    '10.1007/s00586-024-08163-3':['Luca Ambrosio','Jordy Schol'],
+    '10.3389/fsurg.2025.1547829':['Luca Ambrosio','Jordy Schol'],
+    '10.1007/s00586-026-10373-w':['Jordy Schol','Luca Ambrosio'],
+    '10.1002/jsp2.70187':['Luca Ambrosio','Jordy Schol'],
+    '10.14245/ns.26420332.0166':['Shota Tamagawa','Jordy Schol']
+  };
+  const normalizeAuthor=name=>String(name||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\\s+/g,' ').trim();
+  function appendAuthorBand(target,names,makeAuthor){
+    const band=text('span','pub-shared-first-band','');
+    band.setAttribute('aria-label','Shared first authorship: '+names.map(n=>typeof n==='string'?n:displayName(n)).join(', '));
+    band.title='These authors contributed equally and share first authorship';
+    names.forEach((a,i)=>{
+      if(i)band.append(document.createTextNode(' · '));
+      band.append(makeAuthor(a));
+    });
+    target.append(band);
+  }
+  /* Display verified co-first names even when third-party author metadata fails. */
+  rows.forEach(row=>{
+    const group=sharedFirstAuthors[doiNorm(row.dataset.doi)];
+    const target=row.querySelector('.pub-authors');
+    if(!group||!target)return;
+    target.replaceChildren(text('span','pub-authors-label','Authors · '));
+    appendAuthorBand(target,group,name=>text(normalizeAuthor(name)==='jordy schol'?'strong':'span',normalizeAuthor(name)==='jordy schol'?'pub-author-self':'',name));
+    target.dataset.source='Published author notes';
+    target.hidden=false;
+    const distinction=row.querySelector('.pub-contribution');
+    if(!distinction){
+      const badge=text('span','pub-contribution pub-contribution-equal','Shared first authorship');
+      badge.title='Equal first contribution, verified in the published article';
+      row.querySelector('.pub-byline')?.after(badge);
+    }else{
+      distinction.textContent='Shared first authorship';
+      distinction.classList.add('pub-contribution-equal');
+    }
+  });
   function fillAuthors(row,work){
     const target=row.querySelector('.pub-authors');
     if(!target||!work||!Array.isArray(work.author)||!work.author.length)return;
@@ -155,7 +196,17 @@
         container.append(text(isSchol(a)?'strong':'span',isSchol(a)?'pub-author-self':'',displayName(a)));
       });
     };
-    names(short,target);
+    const group=sharedFirstAuthors[doiNorm(row.dataset.doi)];
+    const verifiedBand=group&&people.length>=group.length&&group.every((n,i)=>normalizeAuthor(n)===normalizeAuthor(displayName(people[i])));
+    if(verifiedBand){
+      appendAuthorBand(target,people.slice(0,group.length),a=>text(isSchol(a)?'strong':'span',isSchol(a)?'pub-author-self':'',displayName(a)));
+      if(short.length>group.length){
+        target.append(document.createTextNode(', '));
+        names(short.slice(group.length),target);
+      }
+    }else{
+      names(short,target);
+    }
     if(people.length>6){
       const d=document.createElement('details');d.className='pub-all-authors';
       const summary=text('summary','','All '+people.length+' authors');
