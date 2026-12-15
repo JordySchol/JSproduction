@@ -1552,13 +1552,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview",
-      "meetingStatus": "Scheduled program; meeting postponed/cancelled in 2020. Presentation not verified."
+      "authorSourceType": "ResearchGate visible author preview"
     },
     {
       "year": 2020,
       "title": "Master regulator transcription factor-mediated direct reprogramming towards a nucleus pulposus cell phenotype",
-      "country": "Australia",
+      "country": "Virtual",
       "conference": "ISSLS",
       "tags": [
         "Cell Reprogramming",
@@ -1574,13 +1573,15 @@
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
       "authorSourceType": "ResearchGate visible author preview",
-      "meetingStatus": "2020 ISSLS virtual activities took place, but the planned SpineWeek annual meeting was postponed; presentation of this accepted abstract has not been independently verified.",
-      "conferenceDateSource": "https://www.issls.org/previous-meetings"
+      "conferenceDateSource": "https://www.issls.org/s/prel-program-spineweek.pdf",
+      "month": 4,
+      "location": "Virtual",
+      "datePrecision": "original-program-month"
     },
     {
       "year": 2020,
       "title": "Identification of nucleus pulposus cell master regulator transcription factors by consecutive screening approaches",
-      "country": "Australia",
+      "country": "Virtual",
       "conference": "ISSLS",
       "tags": [
         "Cell Reprogramming",
@@ -1596,13 +1597,15 @@
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
       "authorSourceType": "ResearchGate visible author preview",
-      "meetingStatus": "2020 ISSLS virtual activities took place, but the planned SpineWeek annual meeting was postponed; presentation of this accepted abstract has not been independently verified.",
-      "conferenceDateSource": "https://www.issls.org/previous-meetings"
+      "conferenceDateSource": "https://www.issls.org/s/prel-program-spineweek.pdf",
+      "month": 4,
+      "location": "Virtual",
+      "datePrecision": "original-program-month"
     },
     {
       "year": 2020,
       "title": "Intervertebral disc regeneration effectuated by cellular homing of vertebrally delivered cells: a proof-of-concept study",
-      "country": "Australia",
+      "country": "Virtual",
       "conference": "ISSLS",
       "tags": [
         "Cell Homing",
@@ -1618,8 +1621,10 @@
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
       "authorSourceType": "ResearchGate visible author preview",
-      "meetingStatus": "2020 ISSLS virtual activities took place, but the planned SpineWeek annual meeting was postponed; presentation of this accepted abstract has not been independently verified.",
-      "conferenceDateSource": "https://www.issls.org/previous-meetings"
+      "conferenceDateSource": "https://www.issls.org/s/prel-program-spineweek.pdf",
+      "month": 4,
+      "location": "Virtual",
+      "datePrecision": "original-program-month"
     },
     {
       "year": 2020,
