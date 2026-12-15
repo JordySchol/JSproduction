@@ -147,7 +147,7 @@
     '10.1002/jsp2.70187':['Luca Ambrosio','Jordy Schol'],
     '10.14245/ns.26420332.0166':['Shota Tamagawa','Jordy Schol']
   };
-  const normalizeAuthor=name=>String(name||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\\s+/g,' ').trim();
+  const normalizeAuthor=name=>String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
   function appendAuthorBand(target,names,makeAuthor){
     const band=text('span','pub-shared-first-band','');
     band.setAttribute('aria-label','Shared first authorship: '+names.map(n=>typeof n==='string'?n:displayName(n)).join(', '));
