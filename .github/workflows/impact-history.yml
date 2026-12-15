@@ -44,7 +44,6 @@ jobs:
       - name: Collect citation and attention snapshots
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-          ALTMETRIC_API_KEY: ${{ secrets.ALTMETRIC_API_KEY }}
           ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
         run: python scripts/collect_impact.py
       - name: Commit timestamped snapshot to the website
