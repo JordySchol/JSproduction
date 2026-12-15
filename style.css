@@ -317,3 +317,17 @@ a.pub-title:hover{color:var(--accent)}
 @media(max-width:860px){.news-grid.news-archive .news-card-featured .news-card-link{grid-template-columns:1fr 1fr}.news-grid.news-archive .news-card-featured .news-media{min-height:350px}}
 @media(max-width:700px){.news-card-link,.news-grid.news-archive .news-card-link{min-height:0}.news-grid.news-archive .news-card-featured{grid-column:auto}.news-grid.news-archive .news-card-featured .news-card-link{display:flex;flex-direction:column}.news-grid.news-archive .news-card-featured .news-media{height:auto;min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid rgba(174,228,234,.16)}.news-grid.news-archive .news-card-featured .news-content{padding:24px}.news-content{padding:24px}.news-toolbar{padding:16px}.news-filter-buttons{gap:6px}.news-filter-buttons button{padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.news-media::after,.news-media img,.news-filter-buttons button{transition:none!important}.news-card:hover .news-media::after,.news-card:hover .news-media img{transform:none!important}}
+
+
+/* News archive visibility: every story receives an equal card, so the featured
+   announcement never occupies the entire first screen on desktop. */
+.news-grid.news-archive .news-card-featured{grid-column:auto}
+.news-grid.news-archive .news-card-featured .news-card-link{display:flex;flex-direction:column}
+.news-grid.news-archive .news-card-featured .news-media{height:auto;min-height:0;aspect-ratio:16/9;border:0;border-bottom:1px solid rgba(174,228,234,.17)}
+.news-grid.news-archive .news-card-featured .news-content{padding:25px 28px 29px;justify-content:flex-start}
+.news-grid.news-archive .news-card-featured h3{font-size:clamp(1.09rem,1.55vw,1.45rem)}
+.news-grid.news-archive .news-card-featured p{font-size:.87rem}
+.news-section .section-heading>div:last-child .text-link{margin-top:3px}
+.news-intro .lede strong{color:var(--ink)}
+.news-results{font-weight:800;color:var(--accent);font-size:.88rem}
+@media(max-width:700px){.news-grid.news-archive .news-card-featured .news-content{padding:24px}}
