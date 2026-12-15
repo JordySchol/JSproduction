@@ -1,4 +1,4 @@
-/* Accessible, native-scrolling carousel for curated publication figures. */
+/* Accessible single-card publication carousel with gentle, pause-on-interaction autoplay. */
 (() => {
   'use strict';
   const carousel=document.querySelector('.featured-carousel');
@@ -8,30 +8,61 @@
   const prev=document.querySelector('.featured-carousel-prev');
   const next=document.querySelector('.featured-carousel-next');
   const count=document.querySelector('.featured-carousel-counter');
+  const region=carousel.closest('.featured-publications')||carousel.parentElement;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let index=0;
+  const DELAY=9000;
+  let index=0,timer=0,hovered=false,focused=false,visible=true;
   const clamp=n=>Math.max(0,Math.min(slides.length-1,n));
-  const update=i=>{
+  function update(i){
     index=clamp(i);
     dots.forEach((dot,n)=>dot.setAttribute('aria-current',n===index?'true':'false'));
     if(count)count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
     if(prev)prev.disabled=index===0;
     if(next)next.disabled=index===slides.length-1;
-  };
-  const go=i=>{
+  }
+  function go(i){
     const n=clamp(i);
     carousel.scrollTo({left:slides[n].offsetLeft-slides[0].offsetLeft,behavior:reduce.matches?'auto':'smooth'});
     update(n);
-  };
-  prev?.addEventListener('click',()=>go(index-1));
-  next?.addEventListener('click',()=>go(index+1));
-  dots.forEach((dot,i)=>dot.addEventListener('click',()=>go(i)));
+  }
+  function pause(){if(timer){clearInterval(timer);timer=0}}
+  function mayPlay(){
+    return slides.length>1&&!reduce.matches&&!hovered&&!focused&&visible&&
+      !document.hidden&&!region.hidden;
+  }
+  function sync(){
+    pause();
+    if(mayPlay())timer=window.setInterval(()=>{
+      if(!mayPlay()){pause();return}
+      go((index+1)%slides.length);
+    },DELAY);
+  }
+  function manual(i){go(i);sync()}
+  prev?.addEventListener('click',()=>manual(index-1));
+  next?.addEventListener('click',()=>manual(index+1));
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>manual(i)));
   carousel.addEventListener('keydown',event=>{
     if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
-      event.preventDefault();go(index+(event.key==='ArrowRight'?1:-1));
-    }else if(event.key==='Home'){event.preventDefault();go(0)}
-    else if(event.key==='End'){event.preventDefault();go(slides.length-1)}
+      event.preventDefault();manual(index+(event.key==='ArrowRight'?1:-1));
+    }else if(event.key==='Home'){event.preventDefault();manual(0)}
+    else if(event.key==='End'){event.preventDefault();manual(slides.length-1)}
   });
+  region.addEventListener('pointerenter',()=>{hovered=true;sync()});
+  region.addEventListener('pointerleave',()=>{hovered=false;sync()});
+  region.addEventListener('focusin',()=>{focused=true;sync()});
+  region.addEventListener('focusout',event=>{
+    if(!event.relatedTarget||!region.contains(event.relatedTarget)){focused=false;sync()}
+  });
+  region.addEventListener('touchstart',()=>{hovered=true;sync()},{passive:true});
+  region.addEventListener('touchend',()=>{hovered=false;sync()},{passive:true});
+  document.addEventListener('visibilitychange',sync);
+  reduce.addEventListener?.('change',sync);
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{
+      visible=entries[0]?.isIntersecting??true;sync();
+    },{threshold:0.1});
+    io.observe(region);
+  }
   let scheduled=false;
   carousel.addEventListener('scroll',()=>{
     if(scheduled)return;
@@ -51,11 +82,11 @@
       img.style.display='none';
       img.setAttribute('aria-hidden','true');
       const fallback=img.parentElement.querySelector('.featured-figure-fallback');
-      if(fallback){fallback.hidden=false;fallback.style.display='grid';}
+      if(fallback){fallback.hidden=false;fallback.style.display='grid'}
       img.parentElement.classList.add('figure-unavailable');
     };
     img.addEventListener('error',showFallback);
     if(img.complete&&!img.naturalWidth)showFallback();
   });
-  update(0);
+  update(0);sync();
 })();
