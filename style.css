@@ -204,9 +204,9 @@ a.pub-title:hover{color:var(--accent)}
 .archive-note{display:block;font-size:.79rem;margin-top:5px;color:var(--muted)}
 .empty-section{padding:25px 0;color:var(--muted)}
 .empty-section[hidden]{display:none}
-.archive-filter-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.archive-filter-tabs button{border:1px solid var(--line);background:rgba(16,43,58,.5);padding:8px 14px;border-radius:99px;color:var(--muted);font-size:.76rem;font-weight:800}
-.archive-filter-tabs button:hover,.archive-filter-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+
+
+
 .archive-section[hidden]{display:none}
 .pills{display:flex;flex-wrap:wrap;gap:9px}
 .footer{border-top:1px solid var(--line);padding:63px 0 34px;margin-top:70px;background:rgba(5,12,23,.29)}
