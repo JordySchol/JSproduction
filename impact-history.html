@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#081522">
+<title>Research impact history | Jordy Schol</title>
+<meta name="description" content="Unlisted, historical bibliography impact monitoring dashboard.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=glass-sweep-double-20261215">
+<link rel="stylesheet" href="impact-dashboard.css?v=20261215a">
+</head>
+<body class="impact-page">
+<div class="glass-atmosphere" aria-hidden="true"><div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div></div>
+<header class="impact-header shell">
+ <a class="impact-back" href="publications.html">← Publications</a>
+ <span class="impact-eyebrow">RESEARCH INTELLIGENCE / UNLISTED</span>
+ <a class="impact-home" href="index.html">Jordy<span>.</span>Schol</a>
+</header>
+<main class="shell impact-main" id="content">
+ <section class="impact-intro">
+  <div class="kicker">Historical publication intelligence</div>
+  <h1>Research impact<span class="impact-accent">, over time.</span></h1>
+  <p>Weekly snapshots of citation counts and attention scores across my publication collection, with comparable monthly views and separate author-profile totals. Every plotted point represents a dated observation, never an invented estimate.</p>
+  <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span id="impact-status" role="status">Loading citation history…</span><span id="impact-last-update"></span></div>
+ </section>
+ <section aria-label="Impact overview" class="impact-kpis" id="impact-kpis">
+  <div class="impact-kpi"><div class="impact-kpi-label">Dimensions citations <span>Collection</span></div><strong id="kpi-dim">—</strong><small id="kpi-dim-note">Awaiting verified observations</small></div>
+  <div class="impact-kpi"><div class="impact-kpi-label">OpenAlex citations <span>Collection</span></div><strong id="kpi-openalex">—</strong><small id="kpi-openalex-note">Awaiting verified observations</small></div>
+  <div class="impact-kpi"><div class="impact-kpi-label">Altmetric Attention Score <span>Sum of scores</span></div><strong id="kpi-alt">—</strong><small id="kpi-alt-note">API key needed</small></div>
+  <div class="impact-kpi"><div class="impact-kpi-label">Tracked papers <span>DOI-linked</span></div><strong id="kpi-papers">50</strong><small id="kpi-papers-note">Current curated bibliography</small></div>
+ </section>
+ <section class="impact-card" aria-labelledby="paper-trend-title">
+  <div class="impact-card-header"><div><span class="impact-overline">01 / PAPER-LEVEL METRICS</span><h2 id="paper-trend-title">Citation and attention history.</h2><p>Choose the entire curated collection or focus on any individual publication.</p></div><div class="impact-controls"><label>Metric<select id="impact-metric"><option value="dimensions_citations">Dimensions citations</option><option value="openalex_citations">OpenAlex citations</option><option value="altmetric_score">Altmetric score</option></select></label><label>Frequency<select id="impact-frequency"><option value="weekly">Weekly observations</option><option value="monthly">Monthly (last observation)</option></select></label></div></div>
+  <label class="impact-paper-picker">Publication<select id="impact-paper"><option value="all">Entire collection (all tracked DOI papers)</option></select></label>
+  <div id="impact-collection-notice" class="impact-hint"></div>
+  <div class="impact-graph-area" id="impact-graph-area"><svg id="impact-plot" viewBox="0 0 960 350" role="img" aria-label="Historical impact line graph"></svg><div class="impact-graph-empty" id="impact-plot-empty">Waiting for the first verified snapshot.</div></div>
+  <div class="impact-chart-foot"><span id="impact-trend-legend">Dimensions · citation count</span><span id="impact-trend-period">Recorded observations</span></div>
+ </section>
+ <section class="impact-card" aria-labelledby="profile-trend-title">
+  <div class="impact-card-header"><div><span class="impact-overline">02 / CITATION SOURCE COMPARISON</span><h2 id="profile-trend-title">Citations across platforms.</h2><p>Google Scholar, ResearchGate, Dimensions, Scopus and OpenAlex, tracked independently.</p></div><label class="impact-frequency-label">Frequency<select id="profile-frequency"><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label></div>
+  <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="google_scholar" checked> <span class="impact-dot scholar"></span>Google Scholar</label><label><input type="checkbox" value="researchgate" checked> <span class="impact-dot rg"></span>ResearchGate</label><label><input type="checkbox" value="scopus" checked> <span class="impact-dot scopus"></span>Scopus</label></div>
+  <div class="impact-graph-area"><svg id="impact-profile-plot" viewBox="0 0 960 350" role="img" aria-label="Citation counts across providers"></svg><div class="impact-graph-empty" id="impact-profile-empty">Series appear as their first verified observations are recorded.</div></div>
+  <p class="impact-hint">Dimensions and OpenAlex display the sum across the DOI collection. Google Scholar, ResearchGate and Scopus display author-profile totals. Different coverage and citation matching methods mean these are not identical populations.</p>
+ </section>
+ <section class="impact-card" aria-labelledby="paper-table-title">
+  <div class="impact-card-header"><div><span class="impact-overline">03 / YOUR BIBLIOGRAPHY</span><h2 id="paper-table-title">Latest measurements by paper.</h2><p>Every article stays in the list, including those not yet indexed by a provider.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
+  <div class="impact-table-scroll"><table class="impact-table"><thead><tr><th>Publication</th><th>Year</th><th>Dimensions</th><th>OpenAlex</th><th>Altmetric</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="5">Loading bibliography…</td></tr></tbody></table></div>
+ </section>
+ <section class="impact-card impact-guide" aria-labelledby="impact-manage-title">
+  <div><span class="impact-overline">04 / DATA SOURCES & MAINTENANCE</span><h2 id="impact-manage-title">How the history stays current.</h2><p>The weekly GitHub Actions collector saves immutable dated snapshots. The monthly view selects the last observation in each calendar month. A data-provider outage leaves a missing value, not zero.</p><div class="impact-pillrow"><span>Dimensions: automatic</span><span>OpenAlex: automatic</span><span>Altmetric: API key</span><span>Scopus: API key</span><span>Scholar / ResearchGate: CSV</span></div><p class="impact-hint">For past Google Scholar, ResearchGate or Scopus totals, add dated observations to <code>impact-data/manual-profile-totals.csv</code>. Existing Excel history can be exported as CSV with columns date, google_scholar, researchgate, scopus, notes. Do not add credentials to public files.</p><p class="impact-warning">Unlisted does not mean private: this page and its JSON history are publicly accessible to anyone who knows the URL. For truly confidential tracking, use a private repository with authenticated hosting.</p></div>
+  <div class="impact-guide-actions"><button class="impact-action" id="impact-download-profile" type="button">Export comparison CSV ↓</button><a class="impact-action impact-action-secondary" href="https://github.com/JordySchol/JSproduction/actions/workflows/impact-history.yml" target="_blank" rel="noopener noreferrer">Collector workflow ↗</a><a class="impact-action impact-action-secondary" href="https://github.com/JordySchol/JSproduction/blob/main/impact-data/manual-profile-totals.csv" target="_blank" rel="noopener noreferrer">Edit historical totals ↗</a></div>
+ </section>
+</main>
+<footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, OpenAlex, optional Altmetric and Scopus, manually recorded Scholar and ResearchGate totals.</span></footer>
+<script src="impact-dashboard.js?v=20261215a" defer></script>
+</body>
+</html>
