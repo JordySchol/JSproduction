@@ -142,3 +142,16 @@ a.cv-scholarly-title:hover{color:#75e4d8}
  .cv-month-marker{left:27px}
 }
 @media print{.cv-month-row{break-inside:avoid}.cv-month-marker{box-shadow:none}}
+
+/* Conference abstracts: muted graphite, visibly distinct from journal publication cards. */
+.cv-scholarly-entry:has(.cv-paper-type){transition:background .2s,border-color .2s}
+.cv-scholarly-entry.cv-conference-entry{background:linear-gradient(135deg,rgba(95,110,122,.19),rgba(48,62,77,.36));border-color:rgba(172,189,200,.23);box-shadow:inset 3px 0 0 rgba(148,168,179,.48)}
+.cv-scholarly-entry.cv-conference-entry:hover{border-color:rgba(194,209,218,.56);background:linear-gradient(135deg,rgba(109,124,136,.27),rgba(55,70,86,.46))}
+.cv-conference-entry .cv-paper-type{color:#aebdc9}
+.cv-conference-entry .cv-scholarly-title{color:#d0d9df;font-weight:670}
+.cv-conference-entry a.cv-scholarly-title:hover{color:#f1f5f7}
+.cv-conference-entry .cv-scholarly-meta{color:#98a9b7}
+.cv-year-monthly .cv-undated-month .cv-month-marker{padding:7px 12px}
+.cv-print-page .cv-conference-entry{box-shadow:none;background:transparent;border-bottom:1px solid #dbe2e6}
+.cv-print-page .cv-conference-entry .cv-scholarly-title{color:#374b57}
+@media print{.cv-conference-entry{background:white!important;border-color:#d6dde2!important;box-shadow:none!important}}
