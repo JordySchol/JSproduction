@@ -218,3 +218,7 @@
 .impact-heatmap thead th:first-child{z-index:4}
 .impact-card,.impact-analytics-card{scroll-margin-top:24px}
 @media(max-width:620px){.ia-quicknav{gap:6px}.ia-quicknav a{padding:7px 11px;font-size:.7rem}.ia-two{grid-template-columns:1fr}.impact-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Three overview metrics should occupy all available space, without an empty fourth grid track. */
+.impact-page .impact-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.impact-page .impact-kpis{grid-template-columns:1fr}}
