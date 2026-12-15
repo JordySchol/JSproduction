@@ -9,7 +9,7 @@
 <meta name="description" content="Unlisted, historical bibliography impact monitoring dashboard.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=glass-sweep-double-20261215">
-<link rel="stylesheet" href="impact-dashboard.css?v=20261215b">
+<link rel="stylesheet" href="impact-dashboard.css?v=20261215c">
 </head>
 <body class="impact-page">
 <div class="glass-atmosphere" aria-hidden="true"><div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div></div>
@@ -53,12 +53,14 @@
   <div class="impact-recent-list" id="impact-recent-list" aria-live="polite"><p class="impact-hint">Loading citing publications…</p></div>
   <p class="impact-hint">Updated with the citation collector every Monday. OpenAlex indexing can lag publication, and this is not necessarily a complete citation list.</p>
  </section>
+ <div id="impact-extended" aria-label="Extended research bibliometrics"><p class="impact-hint">Loading additional bibliometric analyses…</p></div>
  <section class="impact-card impact-guide" aria-labelledby="impact-manage-title">
-  <div><span class="impact-overline">05 / DATA SOURCES & MAINTENANCE</span><h2 id="impact-manage-title">How the history stays current.</h2><p>The weekly GitHub Actions collector saves immutable dated snapshots. The monthly view selects the last observation in each calendar month. A data-provider outage leaves a missing value, not zero.</p><div class="impact-pillrow"><span>Dimensions: automatic</span><span>OpenAlex: automatic</span><span>Altmetric: API key</span><span>Scopus: API key</span><span>Scholar / ResearchGate: CSV</span></div><p class="impact-hint">For past Google Scholar, ResearchGate or Scopus totals, add dated observations to <code>impact-data/manual-profile-totals.csv</code>. Existing Excel history can be exported as CSV with columns date, google_scholar, researchgate, scopus, notes. Do not add credentials to public files.</p><p class="impact-warning">Unlisted does not mean private: this page and its JSON history are publicly accessible to anyone who knows the URL. For truly confidential tracking, use a private repository with authenticated hosting.</p></div>
+  <div><span class="impact-overline">18 / DATA SOURCES & MAINTENANCE</span><h2 id="impact-manage-title">How the history stays current.</h2><p>The weekly GitHub Actions collector saves immutable dated snapshots. The monthly view selects the last observation in each calendar month. A data-provider outage leaves a missing value, not zero.</p><div class="impact-pillrow"><span>Dimensions: automatic</span><span>OpenAlex: automatic</span><span>Altmetric: API key</span><span>Scopus: API key</span><span>Scholar / ResearchGate: CSV</span></div><p class="impact-hint">For past Google Scholar, ResearchGate or Scopus totals, add dated observations to <code>impact-data/manual-profile-totals.csv</code>. Existing Excel history can be exported as CSV with columns date, google_scholar, researchgate, scopus, notes. Do not add credentials to public files.</p><p class="impact-warning">Unlisted does not mean private: this page and its JSON history are publicly accessible to anyone who knows the URL. For truly confidential tracking, use a private repository with authenticated hosting.</p></div>
   <div class="impact-guide-actions"><button class="impact-action" id="impact-download-profile" type="button">Export comparison CSV ↓</button><a class="impact-action impact-action-secondary" href="https://github.com/JordySchol/JSproduction/actions/workflows/impact-history.yml" target="_blank" rel="noopener noreferrer">Collector workflow ↗</a><a class="impact-action impact-action-secondary" href="https://github.com/JordySchol/JSproduction/blob/main/impact-data/manual-profile-totals.csv" target="_blank" rel="noopener noreferrer">Edit historical totals ↗</a></div>
  </section>
 </main>
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, OpenAlex, optional Altmetric and Scopus, manually recorded Scholar and ResearchGate totals.</span></footer>
 <script src="impact-dashboard.js?v=20261215b" defer></script>
+<script src="impact-analytics.js?v=20261215a" defer></script>
 </body>
 </html>
