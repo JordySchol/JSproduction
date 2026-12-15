@@ -71,6 +71,31 @@
       }));
     }
   });
+  /* Keep the author disclosure trigger inline; expand a separate panel below the
+     entire byline so the journal and author names never jump on toggle. */
+  function addAuthorDisclosure(row,target,full,count){
+    const byline=target.closest('.pub-byline');
+    if(!byline)return;
+    const id=(row.id||'pub-'+row.dataset.doi.replace(/[^a-z0-9]/gi,'-'))+'-authors';
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='pub-all-authors-toggle';
+    button.textContent='All '+count+' authors';
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-controls',id);
+    const panel=document.createElement('div');
+    panel.className='pub-all-authors-panel pub-author-full';
+    panel.id=id;
+    panel.hidden=true;
+    panel.append(full);
+    button.addEventListener('click',()=>{
+      const open=panel.hidden;
+      panel.hidden=!open;
+      button.setAttribute('aria-expanded',String(open));
+    });
+    target.append(document.createTextNode(' '),button);
+    byline.after(panel);
+  }
   /* The published 2021 reply and original scoliosis study share these seven authors.
      Keep the verified reply byline visible even if Crossref omits the author list. */
   const replyDoi='10.3171/2021.3.spine21368';
@@ -92,15 +117,9 @@
         });
       };
       appendNames(target,replyAuthors.slice(0,5));
-      const more=document.createElement('details');
-      more.className='pub-all-authors';
-      const summary=document.createElement('summary');
-      summary.textContent='All 7 authors';
       const expanded=document.createElement('span');
-      expanded.className='pub-author-full';
       appendNames(expanded,replyAuthors);
-      more.append(summary,expanded);
-      target.append(more);
+      addAuthorDisclosure(replyRow,target,expanded,replyAuthors.length);
       target.dataset.source='Published 2021 response letter';
       target.hidden=false;
     }
@@ -267,10 +286,9 @@
       names(short,target);
     }
     if(people.length>6){
-      const d=document.createElement('details');d.className='pub-all-authors';
-      const summary=text('summary','','All '+people.length+' authors');
-      const full=text('span','pub-author-full','');names(people,full);
-      d.append(summary,full);target.append(d);
+      const full=document.createElement('span');
+      names(people,full);
+      addAuthorDisclosure(row,target,full,people.length);
     }
     target.dataset.source='Crossref';
     target.hidden=false;
