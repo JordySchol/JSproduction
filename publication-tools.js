@@ -173,6 +173,7 @@
   /* Co-first authorship curated from the published papers' explicit author notes.
      Keep names and order together. Unverified equal contributions are not tagged. */
   const sharedFirstAuthors={
+    '10.3390/diagnostics12020551':['Masahiro Kuroiwa','Jordy Schol'],
     '10.1002/jsp2.1018':['Daisuke Sakai','Jordy Schol','Frances C. Bach'],
     '10.3390/ijms25158335':['Yuto Otani','Jordy Schol'],
     '10.1007/s00586-024-08163-3':['Luca Ambrosio','Jordy Schol'],
