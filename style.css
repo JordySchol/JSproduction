@@ -743,3 +743,38 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
  margin-top:9px;padding:3px 0;color:var(--accent);font-size:.76rem;
  font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .archive-record .conference-source-link:hover{color:#c8fff8}
+
+/* Consistent, image-led framing. Fill the white panel, preserve access to uncropped originals. */
+.featured-carousel .featured-figure{position:relative;isolation:isolate;background:#eaf1f2;padding:0 0 50px;overflow:hidden}
+.featured-carousel .featured-figure img,
+.featured-carousel .featured-figure.figure-wide img,
+.featured-carousel .featured-figure.figure-wide-strong img{
+ display:block;position:absolute;inset:0 0 50px;width:100%;height:calc(100% - 50px);
+ max-height:none;max-width:none;min-width:0;object-fit:cover;object-position:center;
+ transform:none;transition:transform .3s ease;
+}
+.featured-carousel .featured-figure:hover img{transform:scale(1.025)}
+.featured-carousel .featured-figure.figure-local-fallback{background:#102638}
+.featured-carousel .featured-figure.figure-local-fallback img{object-fit:cover;transform:none}
+.featured-carousel .featured-figure-caption{z-index:1}
+@media(max-width:620px){
+ .featured-carousel .featured-figure img,
+ .featured-carousel .featured-figure.figure-wide img,
+ .featured-carousel .featured-figure.figure-wide-strong img{object-fit:contain;background:#edf3f5}
+ .featured-carousel .featured-figure.figure-local-fallback img{object-fit:cover;background:#102638}
+}
+/* Normalize publication card rows, prevent expanding metadata from distorting adjacent columns. */
+.archive-record{min-width:0}
+.archive-record>.pub-metrics{min-width:0;align-self:start}
+.archive-record>.pub-expanders{grid-column:2/-1;min-width:0;margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 20px}
+.archive-record>.pub-expanders>details{min-width:0;max-width:100%;margin:0}
+.archive-record>.pub-expanders>details[open]{flex:1 1 100%;order:0}
+.archive-record>.pub-expanders>details:not([open]){flex:0 0 auto;order:0}
+.archive-record .abstract-body,.archive-record .citation-body{max-width:100%;box-sizing:border-box}
+.archive-record .pub-resource-row{max-width:100%}
+.archive-record .pub-resource-row .pub-tags{min-width:0}
+@media(max-width:580px){
+ .archive-record>.pub-expanders{grid-column:2;gap:0}
+ .archive-record>.pub-expanders>details.pub-citation{display:none}
+}
+@media(prefers-reduced-motion:reduce){.featured-carousel .featured-figure img{transition:none!important}}
