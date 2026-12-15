@@ -651,7 +651,7 @@
       const years = annualRows(works, asOfYear).map(row => row.year);
       if (!years.length) {empty(heatmapBody, 'Annual publication counts are awaiting a successful metadata collection.'); return;}
       const ordered = works.slice().sort((a, b) => (valid(b.citations) ?? -1) - (valid(a.citations) ?? -1));
-      const selected = heatmapLimit ? ordered.slice(0, heatmapLimit) : ordered;
+      const selected = (heatmapLimit ? ordered.slice(0, heatmapLimit) : ordered).sort((a,b) => (Number(b.openalex_year ?? b.year) || 0) - (Number(a.openalex_year ?? a.year) || 0) || (a.title || '').localeCompare(b.title || ''));
       const max = Math.max(1, ...selected.flatMap(work => years.map(year => annualValue(work, year, asOfYear)).filter(value => value !== null)));
       const scroll = el('div', 'impact-heatmap-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', 'Publication citation heatmap, horizontally scrollable');
       const grid = el('table', 'impact-heatmap'), head = el('thead'), top = el('tr'), body = el('tbody');
@@ -670,12 +670,12 @@
         });
       };
       const title=el('th');title.scope='col';
-      const titleButton=el('button','ia-sort-header','Publication ↕');titleButton.type='button';title.append(titleButton);top.append(title);
+      const titleButton=el('button','ia-sort-header','Publication year ↓');titleButton.type='button';title.append(titleButton);top.append(title);
       titleButton.addEventListener('click',()=>{
-        sortDescending=sortYear==='title'?!sortDescending:false;sortYear='title';
+        sortDescending=sortYear==='title'?!sortDescending:true;sortYear='title';
         top.querySelectorAll('th').forEach(th=>th.removeAttribute('aria-sort'));
         title.setAttribute('aria-sort',sortDescending?'descending':'ascending');
-        renderHeatRows(selected.slice().sort((a,b)=>(sortDescending?-1:1)*(a.title||'').localeCompare(b.title||'')));
+        renderHeatRows(selected.slice().sort((a,b)=>(sortDescending?-1:1)*((Number(a.openalex_year??a.year)||0)-(Number(b.openalex_year??b.year)||0)) || (a.title||'').localeCompare(b.title||'')));
       });
       years.forEach(year=>{
         const th=el('th');th.scope='col';const button=el('button','ia-sort-header',year+(year===asOfYear?'*':'')+' ↕');button.type='button';th.append(button);top.append(th);
@@ -683,7 +683,7 @@
           sortDescending=sortYear===year?!sortDescending:true;sortYear=year;
           top.querySelectorAll('th').forEach(cell=>cell.removeAttribute('aria-sort'));
           th.setAttribute('aria-sort',sortDescending?'descending':'ascending');
-          top.querySelectorAll('button').forEach((btn,i)=>btn.textContent=(i===0?'Publication':years[i-1]+(years[i-1]===asOfYear?'*':''))+' ↕');
+          top.querySelectorAll('button').forEach((btn,i)=>btn.textContent=(i===0?'Publication year':years[i-1]+(years[i-1]===asOfYear?'*':''))+' ↕');
           button.textContent=year+(year===asOfYear?'*':'')+(sortDescending?' ↓':' ↑');
           renderHeatRows(selected.slice().sort((a,b)=>{
             const av=annualValue(a,year,asOfYear),bv=annualValue(b,year,asOfYear);
