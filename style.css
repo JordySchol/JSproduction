@@ -407,3 +407,11 @@ a.pub-title:hover{color:var(--accent)}
 .abstract-source a:hover{text-decoration-color:var(--accent)}
 @media(max-width:580px){.pub-abstract{grid-column:2;grid-row:auto;margin-top:0}.pub-abstract summary{font-size:.8rem;min-height:36px}.abstract-body{padding:16px;margin-top:8px}.abstract-status{font-size:.83rem;line-height:1.68}}
 @media(prefers-reduced-motion:reduce){.abstract-chevron{transition:none!important}}
+
+
+/* Publisher abstract section headings are separated visually without splitting statistical values. */
+.abstract-section-heading{display:block;font:800 .79rem/1.4 Manrope,'DM Sans',sans-serif;letter-spacing:.025em;color:#9cf0e6;margin:17px 0 5px}
+.abstract-section-heading:first-child{margin-top:0}
+.abstract-section-copy{display:block;color:#dcebf2;line-height:1.78}
+.abstract-section-copy+.abstract-section-heading{margin-top:20px}
+@media(max-width:580px){.abstract-section-heading{font-size:.76rem}.abstract-section-copy{font-size:.83rem;line-height:1.66}}
