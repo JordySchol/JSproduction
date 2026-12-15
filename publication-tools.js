@@ -167,15 +167,9 @@
     appendAuthorBand(target,group,name=>text(normalizeAuthor(name)==='jordy schol'?'strong':'span',normalizeAuthor(name)==='jordy schol'?'pub-author-self':'',name));
     target.dataset.source='Published author notes';
     target.hidden=false;
+    /* The outlined author-name band provides the distinction without a second badge. */
     const distinction=row.querySelector('.pub-contribution');
-    if(!distinction){
-      const badge=text('span','pub-contribution pub-contribution-equal','Shared first authorship');
-      badge.title='Equal first contribution, verified in the published article';
-      row.querySelector('.pub-byline')?.after(badge);
-    }else{
-      distinction.textContent='Shared first authorship';
-      distinction.classList.add('pub-contribution-equal');
-    }
+    if(distinction)distinction.remove();
   });
   function fillAuthors(row,work){
     const target=row.querySelector('.pub-authors');
