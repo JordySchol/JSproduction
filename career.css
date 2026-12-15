@@ -241,3 +241,96 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 .cv-conference-abstract-meta{display:block;color:#9faeba;font-size:.66rem;line-height:1.5;margin-top:4px}
 @media(max-width:560px){.cv-conference-group .cv-conference-summary{padding:10px 12px;gap:7px}.cv-conference-name{font-size:.78rem}.cv-conference-count{font-size:.64rem}.cv-conference-summary-end{gap:5px}}
 @media(prefers-reduced-motion:reduce){.cv-conference-chevron{transition:none}}
+
+/* Recruiter-friendly traditional CV: single reading column, standard chronology. */
+#cv-traditional .shell{max-width:1050px}
+#cv-traditional .cv-section-heading{margin-bottom:38px}
+#cv-traditional .cv-section-heading h2{font-size:clamp(2rem,3vw,3rem)}
+.cv-traditional-layout{display:block;max-width:920px;margin:0 auto}
+.cv-resume-name{font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.12;margin:0 0 4px;letter-spacing:-.052em}
+.cv-resume-subtitle{font-weight:700;color:#bdece9;margin:0;font-size:1rem}
+.cv-resume-contact{font-size:.82rem;color:#a5becc;margin:7px 0 34px}
+.cv-resume-contact a,.cv-resume-research-links a{color:#93e5dc}
+.cv-resume-contact a:hover,.cv-resume-research-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.cv-resume-section{padding:26px 0 28px;border-top:1px solid rgba(179,225,226,.19);break-inside:auto}
+.cv-resume-section:first-of-type{border-top:2px solid #64cfca}
+.cv-resume-heading{font-size:1.13rem;letter-spacing:-.02em;margin:0 0 16px;color:#eaf6f8}
+.cv-resume-summary{font-size:.91rem;line-height:1.72;color:#c0d0d9;max-width:850px;margin:0}
+.cv-resume-row{display:grid;grid-template-columns:125px minmax(0,1fr);gap:25px;margin:0 0 17px;break-inside:avoid}
+.cv-resume-row:last-child{margin-bottom:0}
+.cv-resume-dates{color:#8bdcd5;font-size:.78rem;line-height:1.6;font-weight:700;white-space:nowrap;padding-top:2px}
+.cv-resume-entry h3{font-size:.93rem;line-height:1.48;letter-spacing:-.015em;font-weight:750;margin:0 0 3px;color:#e9f2f7}
+.cv-resume-place{color:#a9c0ca;font-size:.82rem;line-height:1.55;margin:0}
+.cv-resume-detail{max-width:680px;color:#a5bac8;font-size:.78rem;line-height:1.62;margin:5px 0 0}
+.cv-resume-status{font-size:.77rem;color:#e2c491;line-height:1.55;margin:5px 0 0}
+.cv-resume-row-compact{margin-bottom:11px}
+.cv-resume-row-compact .cv-resume-entry h3{font-size:.85rem;font-weight:650}
+.cv-resume-row-compact .cv-resume-place{font-size:.75rem}
+.cv-resume-inline-list{display:grid;gap:10px}
+.cv-resume-inline-list p{margin:0;color:#bbcad4;font-size:.81rem;line-height:1.55}
+.cv-resume-inline-list a{color:#c4dee1}
+.cv-resume-inline-list a:hover{color:#83e8df}
+.cv-resume-competencies,.cv-resume-languages{font-size:.82rem;color:#bccdd6;line-height:1.75;margin:0 0 7px}
+.cv-resume-research-links{font-size:.82rem;margin:8px 0 0}
+@media(max-width:650px){
+ .cv-resume-row{grid-template-columns:1fr;gap:1px;margin-bottom:17px}
+ .cv-resume-dates{font-size:.71rem}
+ .cv-resume-section{padding:23px 0}
+ .cv-resume-contact{line-height:1.8}
+}
+.cv-print-page .cv-traditional-layout{display:block;columns:auto;max-width:100%}
+.cv-print-page .cv-resume-section{padding:15px 0 17px;border-top:1px solid #d0dfe2}
+.cv-print-page .cv-resume-section:first-of-type{border-top:2px solid #27888a}
+.cv-print-page .cv-resume-name,.cv-print-page .cv-resume-heading,.cv-print-page .cv-resume-entry h3{color:#1c3340}
+.cv-print-page .cv-resume-subtitle{color:#275f68}
+.cv-print-page .cv-resume-dates{color:#2b7881}
+.cv-print-page .cv-resume-summary,.cv-print-page .cv-resume-competencies,.cv-print-page .cv-resume-languages{color:#3b5360}
+.cv-print-page .cv-resume-contact,.cv-print-page .cv-resume-place,.cv-print-page .cv-resume-detail{color:#4a6270}
+.cv-print-page .cv-resume-status{color:#8c642b}
+.cv-print-page .cv-resume-research-links a,.cv-print-page .cv-resume-contact a{color:#247984}
+.cv-print-page .cv-resume-inline-list p,.cv-print-page .cv-resume-inline-list a{color:#3b5360}
+@media print{
+ .cv-traditional-layout{display:block!important;max-width:100%!important}
+ .cv-print-page .cv-resume-name{font-size:22pt!important}
+ .cv-print-page .cv-resume-subtitle{font-size:10pt!important}
+ .cv-print-page .cv-resume-contact{font-size:8pt!important;margin-bottom:16px!important}
+ .cv-print-page .cv-resume-heading{font-size:11pt!important;margin-bottom:9px!important}
+ .cv-print-page .cv-resume-section{padding:12px 0!important}
+ .cv-print-page .cv-resume-row{display:grid!important;grid-template-columns:95px minmax(0,1fr)!important;gap:12px!important;margin-bottom:9px!important}
+ .cv-print-page .cv-resume-entry h3{font-size:9pt!important}
+ .cv-print-page .cv-resume-dates{font-size:8pt!important}
+ .cv-print-page .cv-resume-summary,.cv-print-page .cv-resume-place,.cv-print-page .cv-resume-detail,.cv-print-page .cv-resume-competencies,.cv-print-page .cv-resume-languages,.cv-print-page .cv-resume-status,.cv-print-page .cv-resume-inline-list p{font-size:8pt!important;line-height:1.4!important}
+}
+/* Stronger but restrained two-way scroll reveal for the dynamic chronology. */
+#cv-dynamic .cv-track .cv-motion-item{
+ transition:opacity .72s cubic-bezier(.22,1,.36,1),transform .79s cubic-bezier(.22,1,.36,1),filter .72s ease;
+ opacity:0;filter:blur(3px);
+}
+#cv-dynamic .cv-track .cv-motion-item.cv-in-view{opacity:1;filter:blur(0)}
+#cv-dynamic .cv-track .cv-month-row .cv-side .cv-motion-item.cv-future{
+ transform:translate3d(0,44px,0) scale(.965);
+}
+#cv-dynamic .cv-track .cv-month-row .cv-side .cv-motion-item.cv-past{
+ transform:translate3d(0,-38px,0) scale(.97);
+}
+#cv-dynamic .cv-track .cv-month-row .cv-side .cv-motion-item.cv-in-view{
+ transform:translate3d(0,0,0) scale(1);
+}
+#cv-dynamic .cv-track .cv-month-marker.cv-motion-item,
+#cv-dynamic .cv-track .cv-year-marker.cv-motion-item{
+ filter:none;transition:opacity .6s ease,transform .74s cubic-bezier(.22,1,.36,1);
+}
+#cv-dynamic .cv-track .cv-month-marker.cv-in-view{
+ box-shadow:0 0 0 5px #080e19,0 0 20px rgba(104,224,211,.22);
+}
+@media(prefers-reduced-motion:reduce){
+ #cv-dynamic .cv-track .cv-motion-item,
+ #cv-dynamic .cv-track .cv-motion-item.cv-in-view,
+ #cv-dynamic .cv-track .cv-motion-item.cv-past,
+ #cv-dynamic .cv-track .cv-motion-item.cv-future{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+ #cv-dynamic .cv-track .cv-month-marker.cv-motion-item,
+ #cv-dynamic .cv-track .cv-year-marker.cv-motion-item{transform:translateX(-50%)!important}
+}
+@media print{
+ #cv-dynamic .cv-track .cv-motion-item{opacity:1!important;filter:none!important;transform:none!important}
+}
