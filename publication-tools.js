@@ -172,7 +172,7 @@
     const pdf=httpsUrl(location.pdf_url);
     const landing=httpsUrl(location.landing_page_url||item.open_access.oa_url);
     if(pdf)return {href:pdf,label:'Open-access PDF',kind:'pdf'};
-    if(landing)return {href:landing,label:'Read open-access copy',kind:'landing'};
+    if(landing)return {href:landing,label:'Open-access PDF',kind:'landing'};
     return null;
   }
   function fillOA(row,item){
