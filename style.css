@@ -435,3 +435,17 @@ a.pub-title:hover{color:var(--accent)}
 @media(max-width:840px){.archive-topic-controls{align-items:stretch;flex-direction:column;gap:12px}.archive-topic-controls select{flex:auto;max-width:100%}}
 @media(max-width:580px){.pub-tags{gap:5px;margin-top:10px}.pub-tag{font-size:.67rem;padding:5px 9px}.archive-topic-controls{padding-top:15px;margin-top:16px}.archive-topic-label>span{font-size:.74rem}.archive-popular-topics{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px;margin-bottom:13px}.topic-preset{flex-shrink:0;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.pub-tag,.topic-preset{transition:none!important}}
+
+
+/* Gold distinction for verified prize-winning research, matching the site's warm accent. */
+.pub-award-indicator{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0 0 0 9px;color:#edc38a;width:26px;height:26px;border-radius:50%;border:1px solid rgba(237,195,138,.5);background:linear-gradient(145deg,rgba(174,106,26,.22),rgba(95,56,18,.14));box-shadow:inset 0 1px 0 rgba(255,224,174,.2),0 0 12px rgba(229,164,75,.07)}
+.award-symbol{display:block;flex:none;width:15px;height:15px;stroke:currentColor}
+.pub-tag.pub-tag-award,.topic-preset.topic-preset-award{color:#f6d39b;background:linear-gradient(115deg,rgba(150,86,24,.28),rgba(93,61,24,.17));border-color:rgba(237,195,138,.62);box-shadow:inset 0 1px 0 rgba(246,215,165,.09)}
+.pub-tag.pub-tag-award:hover,.topic-preset.topic-preset-award:hover{color:#ffe5b5;border-color:#f1cc96;background:rgba(172,105,35,.29)}
+.pub-tag.pub-tag-award[aria-pressed="true"],.topic-preset.topic-preset-award[aria-pressed="true"]{color:#1e1720;background:#edc38a;border-color:#edc38a}
+.pub-tag.pub-tag-award{gap:7px;font-weight:800;letter-spacing:.025em}
+.pub-tag.pub-tag-award .award-symbol,.topic-preset.topic-preset-award .award-symbol{width:14px;height:14px}
+.topic-preset.topic-preset-award>span{color:inherit;opacity:1}
+.pub-award-indicator svg{width:16px;height:16px}
+@media(max-width:580px){.pub-award-indicator{margin-left:6px;width:23px;height:23px}.pub-tag.pub-tag-award{font-size:.67rem}}
+@media(prefers-reduced-motion:reduce){.pub-award-indicator{transition:none!important}}
