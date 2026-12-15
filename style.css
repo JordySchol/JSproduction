@@ -826,3 +826,16 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .archive-record[data-kind="journal"] .pub-expanders>details:not([open])>summary{display:inline-flex;white-space:nowrap;align-items:center}
 .archive-record[data-kind="journal"] .pub-expanders>details[open]{flex:1 0 100%;width:100%;min-width:0}
 @media(max-width:580px){.archive-record[data-kind="journal"] .pub-expanders>.pub-citation{display:none}}
+
+/* Verified co-first authors form one continuous, subtle outlined band. */
+.pub-authors .pub-shared-first-band{
+ display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 2px;
+ padding:3px 10px;margin:0 3px 0 0;border:1px solid rgba(110,220,205,.68);
+ border-radius:999px;background:rgba(58,149,141,.13);color:#c6f5ec;
+ font-size:.78rem;font-weight:650;line-height:1.5;vertical-align:middle;
+ max-width:100%;box-sizing:border-box;
+}
+.pub-authors .pub-shared-first-band .pub-author-self{color:#adfff1}
+@media(max-width:620px){
+ .pub-authors .pub-shared-first-band{border-radius:12px;padding:3px 8px;font-size:.73rem}
+}
