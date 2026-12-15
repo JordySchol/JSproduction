@@ -120,3 +120,39 @@ body>main,body>.footer,body>footer{position:relative;z-index:1}
   .glass-mist,.glass-refraction,.glass-pane{transform:none!important;will-change:auto}
   .tile::after,.highlight::after{transition:none!important}
 }
+
+
+/* Soft moving sheen across the glass atmosphere.
+   A single composited light band keeps the effect quiet and inexpensive. */
+.glass-atmosphere::after{
+  content:"";
+  position:absolute;
+  inset:-30vh -55vw;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(
+    109deg,
+    transparent 36%,
+    rgba(156,228,245,.008) 40%,
+    rgba(157,235,251,.024) 44%,
+    rgba(214,250,255,.085) 48%,
+    rgba(180,242,251,.045) 51%,
+    rgba(131,214,237,.012) 55%,
+    transparent 61%
+  );
+  opacity:.72;
+  transform:translate3d(-42%,0,0);
+  animation:glass-sheen-sweep 25s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes glass-sheen-sweep{
+  0%,7%{transform:translate3d(-42%,0,0);opacity:.32}
+  35%{opacity:.86}
+  68%,100%{transform:translate3d(42%,0,0);opacity:.36}
+}
+@media(max-width:800px){
+  .glass-atmosphere::after{opacity:.5;animation-duration:31s}
+}
+@media(prefers-reduced-motion:reduce){
+  .glass-atmosphere::after{animation:none!important;transform:none!important;opacity:.24;will-change:auto}
+}
