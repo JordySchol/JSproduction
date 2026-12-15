@@ -110,7 +110,7 @@ function renderProfiles() {
   name:key.replace('_',' '),color:palette[key],points:monthly?monthPoints(profile(key)):profile(key)
  })));
 }
-let paperSortColumn='dimensions_citations',paperSortDescending=true;
+let paperSortColumn='dimensions_citations',paperSortDescending=true,paperExpanded=false;
 function renderTable() {
  const body=$('impact-paper-rows');body.replaceChildren();
  const snap=current();
@@ -122,7 +122,10 @@ function renderTable() {
   const comparison=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});
   return (paperSortDescending?-1:1)*comparison||b.year-a.year;
  });
- sorted.forEach(p=>{
+ $('impact-paper-visible-count').textContent=(paperExpanded?sorted.length:Math.min(15,sorted.length))+' of '+sorted.length+' publications';
+ $('impact-expand-papers').textContent=paperExpanded?'Show fewer papers':'Show all '+sorted.length+' papers';
+ $('impact-expand-papers').setAttribute('aria-expanded',String(paperExpanded));
+ (paperExpanded?sorted:sorted.slice(0,15)).forEach(p=>{
   const tr=document.createElement('tr'),data=snap?.papers?.[p.doi.toLowerCase()]||{};
   function td(val){const c=document.createElement('td');c.textContent=String(val);tr.append(c);return c}
   const first=document.createElement('td'),link=document.createElement('a');
@@ -134,6 +137,7 @@ function renderTable() {
  });
 }
 function makePaperTableSortable(){
+ $('impact-expand-papers').addEventListener('click',()=>{paperExpanded=!paperExpanded;renderTable();});
  const heads=document.querySelectorAll('.impact-table:has(#impact-paper-rows) thead th');
  const keys=['title','year','dimensions_citations','openalex_citations'];
  heads.forEach((th,index)=>{
