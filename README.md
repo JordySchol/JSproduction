@@ -16,6 +16,12 @@ A static GitHub Pages website for Jordy Schol, biomedical researcher in regenera
 
 Every journal article in `publications.html` has a native `<details>` panel labeled **Read abstract**. On opening a panel, `publication-abstracts.js` requests the DOI-matched published abstract from Europe PMC, Crossref, or OpenAlex. Abstract content is rendered as text only, with a link to its metadata source. If none of the services provides an abstract, a clear fallback message links to the publisher's paper. The repository does not create or paraphrase abstracts. No requests are made until a reader expands a paper. When adding journal records, add a matching abstract expander and preserve the existing impact badges.
 
+## Research topic taxonomy
+
+Every record in the publications archive has a curated `tags` array. Journal paper tags live in `publications.json`; book chapter, patent and conference tags live in `scholarly-outputs.json`. `publications.html` contains corresponding visible, clickable topic chips and `data-tags` attributes for all **138** records. The tags were curated using individual titles and established research themes rather than generated from impact metrics.
+
+`archive.js` populates the full topic dropdown from existing record tags and combines topic selection with title/tag keyword search, year, and output type filters. The page also features popular-topic shortcuts; clicking a publication's topic chip resets other filters to display all related research. When adding a publication, update its tags in the source JSON and its corresponding HTML entry. Use the existing topic vocabulary where possible to keep filters useful. Do not drop the 50 journal abstract expanders or the 51 Dimensions/Altmetric pairs when regenerating the list.
+
 ## Publication data
 
 **Do not delete the existing research archive when updating the layout.** The current `publications.html` intentionally preserves 50 journal papers, 3 book chapters, 2 patent families, and 83 conference abstracts (138 records), together with 51 pairs of circular Dimensions and Altmetric badge embeds on DOI-linked works.
