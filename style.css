@@ -697,3 +697,49 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
   .featured-carousel .featured-figure.figure-wide-strong img{transform:scale(1.06)}
 }
 @media(prefers-reduced-motion:reduce){.featured-carousel .featured-figure img{transition:none}}
+
+/* Editorial single-paper carousel: an image-led 2:1 split within each card. */
+.featured-publications .featured-grid.featured-carousel{gap:0;padding:4px 4px 13px;scroll-padding:4px}
+.featured-carousel .featured-slide{
+  flex:0 0 100%;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  gap:0;align-items:stretch;min-height:440px;overflow:hidden;
+  border:1px solid rgba(145,213,222,.3);border-radius:18px;
+  background:linear-gradient(145deg,rgba(25,67,83,.55),rgba(9,25,40,.94));
+}
+.featured-carousel .featured-figure{
+  height:auto;min-height:440px;margin:0;padding:10px 10px 52px;
+  border:0;border-radius:0;border-right:1px solid rgba(145,213,222,.2);
+}
+.featured-carousel .featured-figure img{height:100%;max-height:420px;object-fit:contain}
+.featured-carousel .featured-paper{
+  min-height:440px;height:100%;margin:0;flex:initial;border:0;border-radius:0;
+  background:transparent;padding:clamp(20px,2.5vw,42px);
+  justify-content:flex-start;
+}
+.featured-carousel .featured-paper:hover{transform:none;background:rgba(104,224,211,.05)}
+.featured-carousel .featured-paper h3{font-size:clamp(1.05rem,1.7vw,1.55rem);line-height:1.44}
+.featured-carousel .featured-paper p{font-size:.86rem;line-height:1.66}
+.featured-carousel .featured-paper-top{margin-bottom:clamp(18px,3vw,40px)}
+.featured-carousel .featured-paper-link{margin-top:auto}
+@media(max-width:800px){
+ .featured-carousel .featured-slide{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-height:375px}
+ .featured-carousel .featured-figure{min-height:375px}
+ .featured-carousel .featured-paper{min-height:375px;padding:22px}
+ .featured-carousel .featured-paper h3{font-size:1.05rem}
+}
+@media(max-width:620px){
+ .featured-carousel .featured-slide{display:flex;flex-direction:column;min-height:0}
+ .featured-carousel .featured-figure{height:255px;min-height:255px;border-right:0;border-bottom:1px solid rgba(145,213,222,.2)}
+ .featured-carousel .featured-paper{min-height:290px;padding:21px}
+ .featured-carousel .featured-paper-top{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){.featured-publications .featured-grid.featured-carousel{scroll-behavior:auto}}
+/* Title plus award must share one row, regardless of title length. */
+.archive-record .pub-title-row{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.archive-record .pub-title-row>.pub-title{flex:1 1 auto;min-width:0}
+.archive-record .pub-title-row>.pub-award-wrapper{flex:0 0 26px;margin:0;align-self:flex-start}
+.archive-record .pub-title-row button.pub-award-indicator{margin:0}
+.archive-record .conference-source-link{display:inline-flex;align-items:center;width:max-content;
+ margin-top:9px;padding:3px 0;color:var(--accent);font-size:.76rem;
+ font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.archive-record .conference-source-link:hover{color:#c8fff8}
