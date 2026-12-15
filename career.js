@@ -262,7 +262,7 @@ function renderTraditional(data,pubs,outputs){
  const orcid=data.profile.profiles.find(p=>p.name==='ORCID');
  if(orcid){contact.append(document.createTextNode(' · '));contact.append(link('ORCID',orcid.url));}
  if(!host.closest('.cv-print-page')){
-  host.prepend(contact);
+  host.append(contact);
  }else{
   // The printable page provides its own name and contact header.
   host.querySelector('.cv-resume-name')?.remove();
