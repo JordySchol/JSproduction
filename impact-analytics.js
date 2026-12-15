@@ -17,7 +17,7 @@
   const shortId = value => String(value || '').replace(/\/$/, '').split('/').pop();
   const doiKey = value => String(value || '').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim().toLowerCase();
   const dateTime = value => Date.parse(String(value || '').length === 10 ? value + 'T00:00:00Z' : value);
-  const fmt = (value, digits = 2) => number(value) === null ? 'N/A' : value.toLocaleString('en-US', {maximumFractionDigits: digits});
+  const fmt = (value, digits = 2) => number(value) === null ? 'N/A' : value.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(value) ? 0 : digits, maximumFractionDigits: digits});
   const signed = value => number(value) === null ? 'N/A' : (value > 0 ? '+' : '') + fmt(value);
   const plural = (value, noun) => fmt(value) + ' ' + noun + (value === 1 ? '' : 's');
   const dateLabel = value => Number.isFinite(dateTime(value)) ? new Date(dateTime(value)).toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'}) : 'Date unavailable';
@@ -90,11 +90,13 @@
     if (work.annual_counts_available !== true || year > asOfYear ||
       (number(work.annual_counts_end) !== null && year > work.annual_counts_end)) return null;
     const entry = (work.counts_by_year || []).find(row => Number(row.year) === year);
-    if (entry) return valid(entry.cited_by_count);
-    const start = number(work.annual_counts_start);
+    // A documented nonzero prepublication citation (online-first indexing) is retained.
+    if (entry && valid(entry.cited_by_count) !== null && valid(entry.cited_by_count) > 0) return valid(entry.cited_by_count);
     const published = number(work.openalex_year) ?? number(work.year);
-    if (start === null || year < start || published === null || year < published) return null;
-    return 0;
+    if (published === null || year < published) return null;
+    // OpenAlex lists only years with citations. All years after publication through
+    // the latest covered year are structural zeroes when the annual series is available.
+    return entry ? valid(entry.cited_by_count) : 0;
   }
 
   function annualRows(works, asOfYear) {
@@ -296,20 +298,43 @@
       });
       parent.append(grid);
     };
+    const sortValue = value => {
+      const raw = value?.nodeType ? value.textContent : String(value ?? '');
+      const cleaned = raw.trim().replace(/,/g, '').replace(/[%+]/g, '');
+      if (/^-?\\d+(?:\\.\\d+)?$/.test(cleaned)) return {type:'number', value:Number(cleaned)};
+      if (/^\\d{4}-\\d{2}-\\d{2}/.test(cleaned)) return {type:'number', value:Date.parse(cleaned)};
+      return {type:'string', value:raw.toLocaleLowerCase()};
+    };
+    const sortRows = (rows, column, direction) => rows.slice().sort((a,b) => {
+      const left=sortValue(a[column]),right=sortValue(b[column]);
+      if (left.type==='number' && right.type==='number') return direction*(left.value-right.value);
+      if (left.type==='number' || right.type==='number') return left.type==='number'?-1:1;
+      return direction*String(left.value).localeCompare(String(right.value),undefined,{numeric:true});
+    });
     const table = (parent, headings, rows, options = {}) => {
       if (!rows.length) {empty(parent, options.empty || 'No data available for this selection.'); return;}
       const wrapper = el('div', 'impact-table-scroll ia-table-scroll');
       if (options.label) {wrapper.setAttribute('role', 'region'); wrapper.setAttribute('aria-label', options.label); wrapper.tabIndex = 0;}
       const result = el('table', 'impact-table ia-table'), head = el('thead'), tr = el('tr'), body = el('tbody');
-      headings.forEach(heading => {const th = el('th', '', heading); th.scope = 'col'; tr.append(th);});
-      head.append(tr);
-      rows.forEach(row => {
-        const line = el('tr');
-        row.forEach(value => {const cell = el('td'); if (value?.nodeType) cell.append(value); else cell.textContent = String(value ?? 'N/A'); line.append(cell);});
-        body.append(line);
+      let orderColumn=-1, orderDirection=-1;
+      const draw = data => {body.replaceChildren();data.forEach(row => {
+        const line = el('tr');row.forEach(value => {const cell=el('td');if(value?.nodeType)cell.append(value);else cell.textContent=String(value??'N/A');line.append(cell);});body.append(line);
+      });};
+      headings.forEach((heading,index) => {
+        const th=el('th');th.scope='col';const button=el('button','ia-sort-header',heading+' ↕');button.type='button';button.title='Sort by '+heading;
+        button.addEventListener('click',()=>{
+          orderDirection=orderColumn===index?-orderDirection:-1;orderColumn=index;
+          tr.querySelectorAll('th').forEach(cell=>cell.removeAttribute('aria-sort'));
+          th.setAttribute('aria-sort',orderDirection===-1?'descending':'ascending');
+          tr.querySelectorAll('button').forEach((btn,i)=>btn.textContent=headings[i]+' ↕');
+          button.textContent=heading+(orderDirection===-1?' ↓':' ↑');
+          draw(sortRows(rows,index,orderDirection));
+        });
+        th.append(button);tr.append(th);
       });
-      result.append(head, body); wrapper.append(result); parent.append(wrapper);
+      head.append(tr);draw(rows);result.append(head,body);wrapper.append(result);parent.append(wrapper);
     };
+
     const control = (parent, title, id, choices, initial, onChange) => {
       const label = el('label', 'ia-control', title), select = el('select'); select.id = id;
       choices.forEach(([value, labelText]) => {const option = el('option', '', labelText); option.value = value; select.append(option);});
@@ -448,8 +473,7 @@
     const tabs = [
       ['momentum', 'Momentum', 'Growth, indices and output'],
       ['publications', 'Publication impact', 'Rankings, age, topics and heatmap'],
-      ['networks', 'People & places', 'Countries, collaborators and authorship'],
-      ['attention', 'Public attention', 'Altmetric growth and reach']
+      ['networks', 'People & places', 'Citing countries and researchers']
     ];
     const panels = {}, buttons = [];
     tabs.forEach(([id, name, caption], index) => {
@@ -631,25 +655,48 @@
       const max = Math.max(1, ...selected.flatMap(work => years.map(year => annualValue(work, year, asOfYear)).filter(value => value !== null)));
       const scroll = el('div', 'impact-heatmap-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', 'Publication citation heatmap, horizontally scrollable');
       const grid = el('table', 'impact-heatmap'), head = el('thead'), top = el('tr'), body = el('tbody');
-      const title = el('th', '', 'Publication'); title.scope = 'col'; top.append(title);
-      years.forEach(year => {const cell = el('th', '', year + (year === asOfYear ? '*' : '')); cell.scope = 'col'; top.append(cell);}); head.append(top);
-      selected.forEach(work => {
-        const row = el('tr'), label = el('th'); label.scope = 'row'; label.append(link(work.title || work.doi, 'https://doi.org/' + encodeURI(work.doi))); row.append(label);
-        years.forEach(year => {
-          const value = annualValue(work, year, asOfYear), cell = el('td', value === null ? 'ia-heatmap-missing' : '', value === null ? '·' : fmt(value));
-          if (value !== null) {
-            const intensity = Math.sqrt(value / max);
-            cell.style.background = 'rgba(94,222,201,' + (0.07 + .82 * intensity) + ')';
-            if (intensity > .55) cell.style.color = '#062329';
-          }
-          cell.title = (work.title || work.doi) + ' · ' + year + ': ' + (value === null ? 'Unavailable / outside known coverage' : value + ' citations');
-          cell.setAttribute('aria-label', cell.title); row.append(cell);
-        }); body.append(row);
+      let sortYear=null, sortDescending=true;
+      const renderHeatRows = publications => {
+        body.replaceChildren();
+        publications.forEach(work => {
+          const row=el('tr'),label=el('th');label.scope='row';label.append(link(work.title||work.doi,'https://doi.org/'+encodeURI(work.doi)));row.append(label);
+          years.forEach(year=>{
+            const value=annualValue(work,year,asOfYear),unpublished=(number(work.openalex_year)??number(work.year))>year;
+            const cell=el('td',value===null?'ia-heatmap-missing':'',value===null?(unpublished?'':'N/A'):fmt(value));
+            if(value!==null){const intensity=Math.sqrt(value/max);cell.style.background='rgba(94,222,201,'+(0.07+.82*intensity)+')';if(intensity>.55)cell.style.color='#062329';}
+            cell.title=(work.title||work.doi)+' · '+year+': '+(value===null?(unpublished?'Not yet published':'Annual data unavailable'):value+' citations');
+            cell.setAttribute('aria-label',cell.title);row.append(cell);
+          });body.append(row);
+        });
+      };
+      const title=el('th');title.scope='col';
+      const titleButton=el('button','ia-sort-header','Publication ↕');titleButton.type='button';title.append(titleButton);top.append(title);
+      titleButton.addEventListener('click',()=>{
+        sortDescending=sortYear==='title'?!sortDescending:false;sortYear='title';
+        top.querySelectorAll('th').forEach(th=>th.removeAttribute('aria-sort'));
+        title.setAttribute('aria-sort',sortDescending?'descending':'ascending');
+        renderHeatRows(selected.slice().sort((a,b)=>(sortDescending?-1:1)*(a.title||'').localeCompare(b.title||'')));
       });
+      years.forEach(year=>{
+        const th=el('th');th.scope='col';const button=el('button','ia-sort-header',year+(year===asOfYear?'*':'')+' ↕');button.type='button';th.append(button);top.append(th);
+        button.addEventListener('click',()=>{
+          sortDescending=sortYear===year?!sortDescending:true;sortYear=year;
+          top.querySelectorAll('th').forEach(cell=>cell.removeAttribute('aria-sort'));
+          th.setAttribute('aria-sort',sortDescending?'descending':'ascending');
+          top.querySelectorAll('button').forEach((btn,i)=>btn.textContent=(i===0?'Publication':years[i-1]+(years[i-1]===asOfYear?'*':''))+' ↕');
+          button.textContent=year+(year===asOfYear?'*':'')+(sortDescending?' ↓':' ↑');
+          renderHeatRows(selected.slice().sort((a,b)=>{
+            const av=annualValue(a,year,asOfYear),bv=annualValue(b,year,asOfYear);
+            if(av===null||bv===null)return av===null?(bv===null?0:1):-1;
+            return sortDescending?bv-av:av-bv;
+          }));
+        });
+      });
+      head.append(top);renderHeatRows(selected);
       grid.append(head, body); scroll.append(grid); heatmapBody.append(scroll);
       const scale = el('div', 'ia-heatmap-key'); scale.append(el('span', '', '0'), el('i'), el('span', '', fmt(max) + ' citations'), el('span', '', '· = unavailable / outside coverage')); heatmapBody.append(scale);
     }
-    heatmap.append(note('Historical backfill from the present index, with annual coverage beginning no earlier than 2012. A zero is shown only within a paper\'s known coverage interval; a dot means unavailable or outside that interval. An explicit early citation bin can precede the nominal publication year. *Current year is incomplete. No weekly observations are reconstructed.'));
+    heatmap.append(note('Retrospective OpenAlex annual counts: 0 indicates no indexed citations after the paper\'s publication year; blank indicates the paper was not yet published or annual data are unavailable. An explicitly indexed online-first citation can precede the nominal publication year. *Current year is incomplete. These are not archived yearly observations.'));
 
     const networks = panels.networks;
     const networkScope = el('div', 'impact-analytics-provenance');
@@ -717,52 +764,6 @@
       mapBody.append(note('This is affiliation geography, not readership, nationality or audience location. A multinational paper counts once in each represented country, so percentages can sum above 100%. Small territories absent from the basemap remain in the table. Retrieval status: ' + (coverage.citing_status || 'unavailable') + '; unindexed or unresolved works remain outside coverage.'));
     }
 
-    const collaboration = section(networks, 'ia-collaboration', '15 / COLLABORATION NETWORK', 'The people and institutions behind the papers.',
-      'Nodes represent identified collaborators or affiliated institutions. Edge weight counts shared publications.', ['measured', 'calculated']);
-    const networkControls = el('div', 'ia-controls'); collaboration.append(networkControls);
-    control(networkControls, 'Network', 'ia-network-kind', [['authors', 'Co-authors'], ['institutions', 'Institutions']], networkKind, value => {networkKind = value; renderNetwork();});
-    const networkBody = el('div'); collaboration.append(networkBody);
-    function drawNetwork(parent, graph) {
-      const focusNode = graph.nodes.find(node => node.focus);
-      let nodes = graph.nodes.filter(node => !node.focus).slice(0, 18);
-      if (focusNode && networkKind === 'authors') nodes = [focusNode, ...nodes];
-      if (!nodes.length) {empty(parent, 'Identified collaboration metadata has not yet been collected.'); return;}
-      const ids = new Set(nodes.map(node => node.id)), edges = graph.edges.filter(edge => ids.has(edge.source) && ids.has(edge.target)).slice(0, 100);
-      const max = Math.max(...nodes.map(node => node.count), 1), positions = new Map();
-      const outer = nodes.filter(node => !node.focus || networkKind !== 'authors');
-      outer.forEach((node, index) => {
-        const angle = Math.PI * 2 * index / outer.length - Math.PI / 2;
-        positions.set(node.id, {x: 480 + 345 * Math.cos(angle), y: 245 + 175 * Math.sin(angle)});
-      });
-      if (focusNode && networkKind === 'authors') positions.set(focusNode.id, {x: 480, y: 245});
-      const graphSvg = svgNode('svg', {viewBox: '0 0 960 490', role: 'img', class: 'ia-network', 'aria-label': 'Weighted ' + networkKind + ' shared-publication network'});
-      graphSvg.append(svgNode('title', {}, 'Top collaborators by shared publications. Labels are shortened in the graphic; complete names are in the table.'));
-      edges.forEach(edge => {
-        const source = positions.get(edge.source), target = positions.get(edge.target);
-        const line = svgNode('line', {x1: source.x, y1: source.y, x2: target.x, y2: target.y,
-          stroke: '#68d4cb', 'stroke-opacity': .16 + .3 * Math.sqrt(edge.weight / max), 'stroke-width': .6 + 4 * Math.sqrt(edge.weight / max)});
-        line.append(svgNode('title', {}, edge.weight + ' shared publications')); graphSvg.append(line);
-      });
-      nodes.forEach(node => {
-        const position = positions.get(node.id), radius = node.focus ? 26 : 7 + 14 * Math.sqrt(node.count / max);
-        const group = svgNode('g', {tabindex: 0, 'aria-label': node.name + ', ' + node.count + ' shared papers'});
-        group.append(svgNode('title', {}, node.name + ': ' + plural(node.count, 'shared paper')),
-          svgNode('circle', {cx: position.x, cy: position.y, r: radius, fill: node.focus ? '#225a71' : '#65d5cc', stroke: '#a2f3e4', 'stroke-width': node.focus ? 2 : 1}));
-        const text = node.focus ? 'Jordy Schol' : node.name.length > 25 ? node.name.slice(0, 23) + '…' : node.name;
-        group.append(svgNode('text', {x: position.x, y: position.y + (position.y > 245 ? radius + 19 : -radius - 10), 'text-anchor': 'middle', class: 'ia-network-label'}, text)); graphSvg.append(group);
-      });
-      parent.append(graphSvg, note('Graphic: ' + (networkKind === 'authors' ? nodes.filter(node => !node.focus).length + ' most frequent collaborators plus the focal author' : nodes.length + ' most frequent institutions') + ', with ' + edges.length + ' strongest displayed edges. The table retains all identified nodes.'));
-    }
-    function renderNetwork() {
-      networkBody.replaceChildren(); const graph = networkData(works, networkKind, focus), peers = graph.nodes.filter(node => !node.focus);
-      stats(networkBody, [[networkKind === 'authors' ? 'Identified co-authors' : 'Affiliated institutions', graph.eligible ? fmt(peers.length) : 'N/A', 'Distinct OpenAlex identifiers'],
-        ['Papers with network metadata', fmt(graph.eligible), graph.eligible + '/' + works.length + ' curated DOI papers'],
-        ['Unresolved papers', fmt(graph.unresolved), 'Excluded when identity or affiliation is unavailable']]);
-      drawNetwork(networkBody, graph);
-      table(networkBody, [networkKind === 'authors' ? 'Co-author' : 'Institution', 'Shared papers', 'OpenAlex record'], peers.map(node => [node.name, node.count, link('View record ↗', node.id)]), {label: 'Identified collaboration network members'});
-      networkBody.append(note('Names are display labels only; identities are joined by OpenAlex ID or verified ORCID. Each paper contributes once per person or institution and once per pair. Institution edges describe affiliation co-occurrence, not formal partnerships. Missing or truncated authorships limit coverage.'));
-    }
-
     const citingCard = section(networks, 'ia-citing-authors', '16 / CITING RESEARCHERS', 'Researchers most frequently citing this work.',
       'Ranked by distinct citing publications, deduplicated per OpenAlex author identity.', ['measured', 'calculated']);
     const citingBody = el('div'); citingCard.append(citingBody);
@@ -773,44 +774,7 @@
       citingBody.append(note('Top 30 of ' + researchers.length + ' identified researchers in ' + selected.length + ' selected citing works. One paper can reference several tracked papers; the last column counts those links. This is a ranking of observed indexed works, not a global census. ' + (trunc ? trunc + ' works have truncated author lists.' : 'Authors without a usable ID are excluded.')));
     }
 
-    const authorship = section(networks, 'ia-authorship', '17 / AUTHORSHIP TRENDS', 'First-author and collaborative contributions.',
-      'First author, explicitly recorded equal first author, other co-author and unresolved roles remain separate.', ['measured', 'calculated']);
-    const roles = authorshipRows(works);
-    bars(authorship, roles, ['first', 'co_first', 'coauthor', 'unknown'], ['First author', 'Equal first author', 'Other co-author', 'Unresolved'], 'Annual first-author and co-author publication counts');
-    table(authorship, ['Publication year', 'First author', 'Equal first', 'Other co-author', 'Unresolved'], roles.slice().reverse().map(row => [row.year, row.first, row.co_first, row.coauthor, row.unknown]), {label: 'Authorship roles by publication year'});
-    authorship.append(note('Curated contribution statements take priority, including equal-contribution notes. Other roles require an exact ORCID or OpenAlex author-ID match. A missing match is unresolved, never automatically classified as co-author. Author order alone cannot establish equal contribution.'));
-
-    const attention = section(panels.attention, 'ia-attention', '18 / PUBLIC ATTENTION', 'Altmetric growth and public reach.',
-      'Recorded attention scores and public mention indicators, kept separate from scholarly citations.', ['measured', 'calculated']);
-    const attentionControls = el('div', 'ia-controls'); attention.append(attentionControls);
-    const attentionNames = {altmetric_score: 'Altmetric Attention Score', altmetric_posts: 'Public mention posts', altmetric_accounts: 'Accounts / sources across papers', altmetric_news: 'News sources across papers', altmetric_policy: 'Policy sources across papers', altmetric_mendeley: 'Mendeley reader counts across papers'};
-    control(attentionControls, 'Indicator', 'ia-attention-metric', Object.entries(attentionNames), attentionMetric, value => {attentionMetric = value; renderAttention();});
-    const attentionBody = el('div'); attention.append(attentionBody);
-    function renderAttention() {
-      attentionBody.replaceChildren();
-      const series = observedSeries(history.snapshots, attentionMetric), latestReading = series.at(-1);
-      const intervals = velocityRows(history.snapshots, attentionMetric), lastInterval = intervals.at(-1);
-      const readings = works.filter(work => valid(work.altmetric?.score) !== null);
-      if (!series.some(point => point.value !== null)) {
-        attentionBody.append(badge('unavailable'));
-        empty(attentionBody, 'No authorized Altmetric readings have been recorded for this indicator. The collector will populate it when an approved ALTMETRIC_API_KEY is configured in GitHub Actions.');
-      } else {
-        stats(attentionBody, [['Latest recorded total', fmt(latestReading?.value), (latestReading?.count || 0) + '/' + (latestReading?.expected || works.length) + ' papers measured'],
-          ['Net observed change', lastInterval ? signed(lastInterval.change) : 'N/A', lastInterval ? lastInterval.count + ' papers measured at both dates' : 'Second dated observation required'],
-          ['Change from baseline', lastInterval?.percent !== null && lastInterval?.percent !== undefined ? signed(lastInterval.percent) + '%' : 'N/A', lastInterval ? dateLabel(lastInterval.from) + ' to ' + dateLabel(lastInterval.date) : 'No fabricated historical score values']]);
-        lineChart(attentionBody, [{name: attentionNames[attentionMetric], points: series}], 'Observed history of ' + attentionNames[attentionMetric]);
-      }
-      const reachRows = [['posts', 'Public mention posts'], ['accounts', 'Accounts / sources'], ['news', 'News sources'], ['policy', 'Policy sources'], ['mendeley', 'Mendeley readers']].map(([field, label]) => {
-        const values = works.map(work => valid(work.altmetric?.[field])).filter(value => value !== null);
-        return [label, values.length ? fmt(sum(values)) : 'N/A', values.length + '/' + works.length];
-      });
-      table(attentionBody, ['Reach indicator', 'Sum across measured papers', 'Measured / tracked papers'], reachRows, {label: 'Public attention indicator coverage'});
-      if (readings.length) table(attentionBody, ['Publication', 'Attention score', 'Public posts', 'Accounts / sources'], readings.slice().sort((a, b) => b.altmetric.score - a.altmetric.score).map(work => [paperLink(work), fmt(work.altmetric.score), fmt(work.altmetric.posts), fmt(work.altmetric.accounts)]), {label: 'Per-publication Altmetric readings'});
-      attentionBody.append(note('These indicators describe attention, not measured audience reach. Accounts and sources are counted per paper and may overlap across papers or platforms; the totals are not unique people, impressions or readership. Mendeley counts are library readers, not public mentions. Attention scores are weighted measures and may fall after corrections.'));
-      attentionBody.append(note('Growth uses shared papers with readings at both dates. Missing access or provider data stays unavailable. The public badge does not provide historical readings, and provider short-term score changes are not converted into invented absolute history.'));
-    }
-
-    renderVelocity(); renderIndices(); renderRanking(); renderTopics(); renderHeatmap(); renderGeography(); renderNetwork(); renderCitingResearchers(); renderAttention();
+    renderVelocity(); renderIndices(); renderRanking(); renderTopics(); renderHeatmap(); renderGeography(); renderCitingResearchers();
     const end = el('div', 'ia-endnote');
     end.append(note('Weekly collection retains dated snapshots and separately refreshes source metadata and citation-year backfills. Availability is shown per metric; a failed source is never recorded as a zero.'),
       link('Methodology and source definitions ↗', 'https://github.com/JordySchol/JSproduction/blob/main/IMPACT-TRACKING.md'));
