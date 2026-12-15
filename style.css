@@ -519,3 +519,12 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 @media(max-width:980px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-paper{min-height:272px}}
 @media(max-width:650px){.featured-publications{padding:65px 0}.featured-grid{grid-template-columns:1fr;gap:11px}.featured-paper{min-height:210px;padding:23px}.featured-paper-top{margin-bottom:15px}.pub-citation{grid-column:2;margin-top:0}.pub-authors{font-size:.75rem}.citation-body{padding:14px}.citation-text{font-size:.81rem}.citation-actions{gap:6px}.citation-actions button,.citation-actions a{font-size:.72rem;padding:7px 9px}.conference-details{font-size:.71rem;gap:5px 9px}.conference-details>span:not(:last-child)::after{margin-left:8px}}
 @media(prefers-reduced-motion:reduce){.featured-paper,.cite-chevron{transition:none!important}}
+
+
+/* ResearchGate-verified conference author previews. Never imply completeness. */
+.conference-authors{margin:7px 0 2px;color:#b6cbd5;font-size:.78rem;line-height:1.6;overflow-wrap:anywhere}
+.conference-authors-label{font-weight:800;color:#96d1d0;font-size:.74rem}
+.conference-authors .pub-author-self{font-weight:800;color:#b4fff2}
+.conference-author-source{display:inline-block;margin-left:6px;color:var(--accent);font-size:.73rem;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.conference-author-source:hover{color:#b7fff3}
+@media(max-width:620px){.conference-authors{font-size:.73rem;line-height:1.55}.conference-authors-label,.conference-author-source{font-size:.7rem}}
