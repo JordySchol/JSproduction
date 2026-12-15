@@ -1,0 +1,259 @@
+/* Verified bibliographic metadata, citation exports and open-access discovery.
+   Sources: a locally reviewed metadata cache, Crossref DOI registrations and
+   OpenAlex OA locations. No authors or access rights are fabricated. */
+(() => {
+  'use strict';
+  const rows=[...document.querySelectorAll('.archive-record[data-kind="journal"]')];
+  const cited=[...document.querySelectorAll('.pub-citation[data-doi]')];
+  if(!rows.length&&!cited.length)return;
+  const cache=new Map(), oaCache=new Map();
+  let localMetadata={};
+  let active=0;
+  const queue=[];
+  const doiNorm=doi=>String(doi||'').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').trim().toLowerCase();
+  const text=(tag,cls,value)=>{
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(value!=null)el.textContent=String(value);
+    return el;
+  };
+  const httpsUrl=url=>{try{const u=new URL(url);return u.protocol==='https:'?u.href:null}catch(_){return null}};
+  const safeTitle=value=>String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  const similar=(a,b)=>{
+    const words=s=>new Set(safeTitle(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>3));
+    const lhs=words(a),rhs=words(b);
+    if(!lhs.size||!rhs.size)return false;
+    let intersect=0;
+    lhs.forEach(t=>{if(rhs.has(t))intersect++});
+    return intersect/Math.min(lhs.size,rhs.size)>=.52;
+  };
+  function enqueue(fn){
+    return new Promise((resolve,reject)=>{
+      queue.push({fn,resolve,reject});
+      while(active<3&&queue.length){
+        const task=queue.shift();active++;
+        Promise.resolve().then(task.fn).then(task.resolve,task.reject).finally(()=>{
+          active--;
+          if(queue.length)enqueue(()=>Promise.resolve()).then(()=>{},()=>{});
+        });
+      }
+    });
+  }
+  /* Bound requests and rate to avoid hammering public metadata APIs. */
+  async function fetchJson(url){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),9000);
+    try{
+      const r=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'},mode:'cors'});
+      if(!r.ok)throw Error('Metadata service returned '+r.status);
+      return await r.json();
+    }finally{clearTimeout(timer)}
+  }
+  function validCrossref(work,doi,title){
+    return work&&doiNorm(work.DOI)===doi&&Array.isArray(work.title)&&similar(work.title[0],title);
+  }
+  async function crossref(doi,title){
+    const key=doiNorm(doi);
+    if(!cache.has(key)){
+      const local=localMetadata[key];
+      if(local?.crossref&&validCrossref(local.crossref,key,title)){
+        cache.set(key,Promise.resolve(local.crossref));
+      }else{
+        cache.set(key,enqueue(async ()=>{
+          const result=await fetchJson('https://api.crossref.org/works/'+encodeURIComponent(key));
+          const work=result?.message;
+          if(!validCrossref(work,key,title))throw Error('Crossref record does not match paper title and DOI');
+          return work;
+        }).catch(()=>null));
+      }
+    }
+    return cache.get(key);
+  }
+  async function openalex(doi){
+    const key=doiNorm(doi);
+    if(!oaCache.has(key)){
+      const local=localMetadata[key]?.openalex;
+      if(local&&doiNorm(local.doi)===key){
+        oaCache.set(key,Promise.resolve(local));
+      }else{
+        oaCache.set(key,enqueue(async ()=>{
+          const result=await fetchJson('https://api.openalex.org/works/doi:'+encodeURIComponent(key));
+          if(doiNorm(result?.doi)!==key)throw Error('OpenAlex DOI mismatch');
+          return result;
+        }).catch(()=>null));
+      }
+    }
+    return oaCache.get(key);
+  }
+  async function loadLocalMetadata(){
+    try{
+      const response=await fetch('publication-metadata.json',{cache:'no-cache'});
+      if(!response.ok)return;
+      const json=await response.json();
+      if(json?.records&&typeof json.records==='object')localMetadata=json.records;
+    }catch(_){/* Live DOI lookup remains available. */}
+  }
+  const ready=loadLocalMetadata();
+  const isSchol=author=>/^\s*Schol\s*$/i.test(author?.family||'')&&/^\s*J(?:ordy)?\b/i.test(author?.given||'J');
+  const displayName=a=>[a.given,a.family].filter(Boolean).join(' ').trim()||a.name||'';
+  function fillAuthors(row,work){
+    const target=row.querySelector('.pub-authors');
+    if(!target||!work||!Array.isArray(work.author)||!work.author.length)return;
+    const people=work.author.filter(a=>displayName(a));
+    if(!people.length)return;
+    target.replaceChildren();
+    const label=text('span','pub-authors-label','Authors · ');
+    target.append(label);
+    const short=people.length>6?people.slice(0,5):people;
+    if(people.length>6){
+      const author=people.find(isSchol);
+      if(author&&!short.includes(author))short.push(author);
+    }
+    const names=(group,container)=>{
+      group.forEach((a,i)=>{
+        if(i)container.append(document.createTextNode(', '));
+        container.append(text(isSchol(a)?'strong':'span',isSchol(a)?'pub-author-self':'',displayName(a)));
+      });
+    };
+    names(short,target);
+    if(people.length>6){
+      const d=document.createElement('details');d.className='pub-all-authors';
+      const summary=text('summary','','All '+people.length+' authors');
+      const full=text('span','pub-author-full','');names(people,full);
+      d.append(summary,full);target.append(d);
+    }
+    target.dataset.source='Crossref';
+  }
+  function oaLocation(item,doi){
+    if(!item||doiNorm(item.doi)!==doiNorm(doi)||item.open_access?.is_oa!==true)return null;
+    const location=item.best_oa_location;
+    if(!location?.is_oa)return null;
+    const pdf=httpsUrl(location.pdf_url);
+    const landing=httpsUrl(location.landing_page_url||item.open_access.oa_url);
+    if(pdf)return {href:pdf,label:'Open-access PDF',kind:'pdf'};
+    if(landing)return {href:landing,label:'Read open-access copy',kind:'landing'};
+    return null;
+  }
+  function fillOA(row,item){
+    const holder=row.querySelector('.pub-open-access');
+    if(!holder)return;
+    const url=oaLocation(item,row.dataset.doi);
+    if(!url){holder.hidden=true;return}
+    holder.href=url.href;
+    holder.textContent=url.label+' ↗';
+    holder.title='Open-access location indexed by OpenAlex; availability may vary';
+    holder.hidden=false;
+  }
+  async function hydrateRow(row){
+    if(row.dataset.metaRequested)return;
+    row.dataset.metaRequested='1';
+    await ready;
+    const doi=row.dataset.doi;
+    const title=row.querySelector('.pub-title')?.textContent||'';
+    const [work,oa]=await Promise.all([crossref(doi,title),openalex(doi)]);
+    if(work)fillAuthors(row,work);
+    fillOA(row,oa);
+  }
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){observer.unobserve(e.target);hydrateRow(e.target)}})
+    },{rootMargin:'300px 0px',threshold:0});
+    rows.forEach(row=>observer.observe(row));
+  }else{
+    rows.slice(0,12).forEach(hydrateRow);
+  }
+  function year(work){
+    const date=work?.published?.['date-parts']?.[0]?.[0]||
+      work?.issued?.['date-parts']?.[0]?.[0]||work?.created?.['date-parts']?.[0]?.[0];
+    return Number.isInteger(date)?date:null;
+  }
+  function authorCitation(a){
+    const initials=String(a.given||'').trim().split(/\s+/).filter(Boolean).map(x=>x[0]?.toUpperCase()+'.').join(' ');
+    return [a.family,initials].filter(Boolean).join(', ');
+  }
+  function citation(work){
+    const authors=(work.author||[]).map(authorCitation).filter(Boolean).join('; ');
+    const y=year(work)||'n.d.';
+    const title=safeTitle(work.title?.[0]||'');
+    const journal=safeTitle(work['container-title']?.[0]||'');
+    const vol=work.volume?' '+work.volume:'';
+    const issue=work.issue?'('+work.issue+')':'';
+    const page=work.page?', '+work.page:'';
+    const suffix=journal?'. '+journal+vol+issue+page:'';
+    return [authors||'Authors not supplied by Crossref','('+y+').',title+suffix+'.','https://doi.org/'+work.DOI].join(' ').replace(/\.\./g,'.');
+  }
+  function bibEscape(value){
+    return String(value||'').replace(/\\/g,'\\textbackslash{}').replace(/[{}]/g,c=>c==='{'?'\\{':'\\}').replace(/[&%#$]/g,c=>'\\'+c);
+  }
+  function bibtex(work){
+    const y=year(work)||'unknown',authors=(work.author||[]).map(a=>[a.given,a.family].filter(Boolean).join(' ')).filter(Boolean);
+    const family=(work.author?.[0]?.family||'Research').replace(/[^a-z]/gi,'');
+    const key=family+y+(work.DOI||'').replace(/[^a-z0-9]/gi,'').slice(-8);
+    const fields={
+      author:authors.join(' and '),title:work.title?.[0],journal:work['container-title']?.[0],
+      year:y==='unknown'?'':y,volume:work.volume,number:work.issue,pages:work.page,doi:work.DOI,
+      url:'https://doi.org/'+work.DOI
+    };
+    return '@article{'+key+',\n'+Object.entries(fields).filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+bibEscape(v)+'}').join(',\n')+'\n}\n';
+  }
+  function ris(work){
+    const lines=['TY  - JOUR'];
+    (work.author||[]).forEach(a=>{const name=[a.family,a.given].filter(Boolean).join(', ');if(name)lines.push('AU  - '+name)});
+    const fields=[['TI',work.title?.[0]],['JO',work['container-title']?.[0]],['PY',year(work)],
+      ['VL',work.volume],['IS',work.issue],['SP',work.page],['DO',work.DOI],['UR','https://doi.org/'+work.DOI]];
+    fields.forEach(([code,value])=>{if(value)lines.push(code+'  - '+String(value).replace(/[\r\n]+/g,' '))});
+    return lines.concat(['ER  - ','']).join('\r\n');
+  }
+  function save(content,name,type){
+    const url=URL.createObjectURL(new Blob([content],{type}));
+    const a=document.createElement('a');
+    a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  }
+  const citationData=new WeakMap();
+  cited.forEach(panel=>{
+    const doi=panel.dataset.doi;
+    const row=panel.closest('.archive-record');
+    const status=panel.querySelector('.citation-status');
+    const citationText=panel.querySelector('.citation-text');
+    const button=panel.querySelector('.citation-copy');
+    const bib=panel.querySelector('.citation-bibtex');
+    const risButton=panel.querySelector('.citation-ris');
+    async function load(){
+      if(citationData.has(panel))return citationData.get(panel);
+      status.textContent='Looking up publisher-registered citation…';
+      const result=ready.then(()=>crossref(doi,row?.querySelector('.pub-title')?.textContent||''));
+      citationData.set(panel,result);
+      const work=await result;
+      if(work){
+        citationText.textContent=citation(work);
+        status.textContent='Verified bibliographic metadata from Crossref';
+        [button,bib,risButton].forEach(x=>{if(x)x.disabled=false});
+      }else{
+        status.textContent='Verified citation metadata is unavailable. Please use the publisher link.';
+      }
+      return work;
+    }
+    panel.addEventListener('toggle',()=>{if(panel.open)load()});
+    button?.addEventListener('click',async ()=>{
+      const work=await load();if(!work)return;
+      const value=citation(work);
+      try{
+        if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
+        else {
+          const ta=text('textarea','',value);ta.style.position='fixed';ta.style.left='-9999px';
+          document.body.append(ta);ta.select();
+          if(!document.execCommand('copy'))throw Error('Clipboard unavailable');
+          ta.remove();
+        }
+        status.textContent='Citation copied';
+      }catch(_){status.textContent='Clipboard blocked. Select and copy the citation above.'}
+    });
+    bib?.addEventListener('click',async ()=>{
+      const work=await load();if(work)save(bibtex(work),'citation-'+doi.replace(/[^a-z0-9]/gi,'-')+'.bib','text/plain;charset=utf-8');
+    });
+    risButton?.addEventListener('click',async ()=>{
+      const work=await load();if(work)save(ris(work),'citation-'+doi.replace(/[^a-z0-9]/gi,'-')+'.ris','application/x-research-info-systems;charset=utf-8');
+    });
+  });
+})();
