@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#080e19">
+<title>Printable academic CV | Jordy Schol</title>
+<meta name="description" content="Print-friendly academic curriculum vitae of Jordy Schol, including career appointments, education, grants, recognition and selected scholarly output.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=glass-sweep-double-20261215">
+<link rel="stylesheet" href="career.css?v=20261216cv">
+<style>
+.cv-print-page{margin-bottom:80px}
+.cv-print-page .cv-traditional-layout{columns:2;column-gap:24px}
+.cv-print-page .cv-trad-card{display:inline-block;vertical-align:top;width:100%}
+.cv-print-head{border-bottom:2px solid #2c8992;padding:0 0 22px;margin-bottom:22px}
+.cv-print-head h1{font-size:2.2rem;color:#17303b;letter-spacing:-.045em;margin:0 0 7px}
+.cv-print-head p{font-size:.86rem;color:#54707b;line-height:1.5;margin:0}
+.cv-print-head a{color:#217d8b}
+.cv-print-page .cv-full-bibliography{columns:1}
+@media print {
+ .cv-print-page{margin-bottom:0!important}
+ .cv-print-head{display:block!important}
+ .cv-print-page .cv-bibliography-details{display:block!important}
+ .cv-print-page .cv-bibliography-details summary{display:none!important}
+ .cv-print-page .cv-full-bibliography{display:block!important}
+ .cv-print-page .cv-bibliography-details[open] .cv-full-bibliography{display:block!important}
+ .cv-print-page .cv-trad-card:has(.cv-bibliography-details){break-before:page;column-span:all;display:block!important}
+ .cv-print-page .cv-full-bibliography>div{break-before:page}
+ .cv-print-page .cv-full-bibliography>div:first-child{break-before:auto}
+ .cv-print-page .cv-scholarly-entry{break-inside:avoid!important;page-break-inside:avoid!important}
+}
+</style>
+</head>
+<body class="cv-page">
+<main>
+<div class="shell cv-print-intro">
+ <div class="kicker">Academic curriculum vitae</div>
+ <h1 style="font-size:clamp(2.6rem,5vw,4.3rem);margin:15px 0">Printable<br><span class="text-accent">career record.</span></h1>
+ <p class="lede">A light-background version prepared for academic review, recruitment, and A4 printing. Use your browser's print dialog to save it as a PDF.</p>
+ <div class="cv-print-actions"><button class="btn" type="button" onclick="window.print()">Print / Save as PDF ↗</button><a class="btn outline" href="career.html?view=traditional">Back to Career ↗</a></div>
+</div>
+<div class="shell cv-print-page">
+ <header class="cv-print-head">
+  <h1>Jordy Schol</h1>
+  <p>Biomedical researcher | Regenerative medicine &amp; translational spine science</p>
+  <p>Tokyo metropolitan area, Japan | <a href="mailto:Schol.Jordy@gmail.com">Schol.Jordy@gmail.com</a> | <a href="https://orcid.org/0000-0001-5489-2591">ORCID 0000-0001-5489-2591</a></p>
+  <p>Full publications: jordyschol.github.io/JSproduction/publications.html</p>
+ </header>
+ <div class="cv-traditional-layout" id="cv-traditional-sections">
+  <p>Loading CV…</p>
+ </div>
+</div>
+</main>
+<script src="career.js?v=20261216cv" defer></script>
+<script>
+window.addEventListener('load',function(){
+  // The printable edition expands its bibliography once the shared career data is rendered.
+  const observer=new MutationObserver(function(){
+    const details=document.querySelector('.cv-print-page .cv-bibliography-details');
+    if(details){details.open=true;observer.disconnect();}
+  });
+  observer.observe(document.getElementById('cv-traditional-sections'),{childList:true,subtree:true});
+  const details=document.querySelector('.cv-print-page .cv-bibliography-details');if(details){details.open=true;observer.disconnect();}
+});
+</script>
+</body>
+</html>
