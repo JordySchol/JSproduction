@@ -530,7 +530,7 @@
     const intro = el('div', 'ia-intro');
     const introHeading = el('h2', '', 'Explore the shape of your impact.');
     intro.append(el('span', 'impact-overline', '05 / EXTENDED RESEARCH INTELLIGENCE'), introHeading,
-      note('Momentum, publication performance and research reach. Every panel identifies how its figures were obtained.'));
+      note('Explore research momentum, publication performance and global reach.'));
     const provenance = el('div', 'impact-analytics-provenance');
     const definitions = [
       ['measured', 'Provider readings or curated records.'], ['calculated', 'Arithmetic on measured data.'],
@@ -594,7 +594,7 @@
     const c5=concentration(works,5),c10=concentration(works,10);
     stats(concentrationCard,[['Top 5 papers',c5.share===null?'N/A':fmt(c5.share,1)+'%','Of '+fmt(c5.total)+' OpenAlex citations'],
       ['Top 10 papers',c10.share===null?'N/A':fmt(c10.share,1)+'%',c10.measured+'/'+works.length+' papers measured']]);
-    concentrationCard.append(note('Current indexed totals, not a historical observation. Papers without citation readings are excluded, never treated as zero.'));
+    concentrationCard.append(note('Based on current OpenAlex citation counts for indexed publications.'));
 
     const longevity=section(panels.publications,'ia-impact-cohorts','QUALITY / LONGEVITY AND MOMENTUM','Sustained and emerging paper impact.',
       'Distinguishes continued influence from early citation uptake.', ['calculated','estimated','backfill']);
@@ -604,7 +604,7 @@
     newer.append(el('h3','','Emerging influence (last 3 years)'));
     table(newer,['Publication','Citations per age-year','Total citations'],cohorts.emerging.slice(0,10).map(r=>[paperLink(r.work),fmt(r.rate),fmt(r.work.citations)]),{empty:'No comparable recent papers.'});
     pair.append(older,newer);longevity.append(pair);
-    longevity.append(note('Sustained: mean citations in the two most recent completed calendar years relative to a paper\'s peak annual citations. Emerging: lifetime citations divided by approximate publication age (minimum one year). These rankings are descriptive, not field-normalized. Annual data are retrospective backfills.'));
+    longevity.append(note('Sustained impact compares the last two completed years with a paper\'s annual peak. Emerging impact adjusts citations for publication age. Annual values are retrospective reconstructions.'));
 
     const trajectories=section(panels.publications,'ia-topic-trajectory','QUALITY / TOPIC TRAJECTORIES','How your research directions evolved.',
       'Cumulative citation-year histories reconstructed by tagged research portfolio.', ['backfill','calculated']);
@@ -614,7 +614,7 @@
       trajectoryBody.replaceChildren();
       const series=topicTrajectory(works,asOfYear,field).filter(r=>r.points.some(p=>p.value!==null)).slice(0,5).map((r,i)=>({name:r.name+' ('+r.papers+' papers)',color:COLORS[i],points:r.points}));
       lineChart(trajectoryBody,series,'Cumulative OpenAlex citations by topic');
-      trajectoryBody.append(note('Five highest-cited topics. Overlapping tags mean curves cannot be summed. Missing annual coverage leaves gaps. '+asOfYear+' is incomplete. Values are retrospectively reconstructed, not historical snapshots.'));
+      trajectoryBody.append(note('Top five topics by citations. Topics may overlap; curves are not additive. Annual counts are retrospective, and '+asOfYear+' is incomplete.'));
     };
     control(trajectoryControls,'Topics','ia-trajectory-source',[['tags','Curated tags'],['topics','OpenAlex model topics']],'tags',renderTrajectories);
     renderTrajectories('tags');
@@ -636,9 +636,9 @@
           ['Change from baseline', last.percent === null ? 'N/A' : signed(last.percent) + '%', dateLabel(last.from) + ' to ' + dateLabel(last.date)]]);
         lineChart(velocityBody, [{name: METRICS[velocityMetric] + ' net citations per day', points: rows.map(row => ({date: row.date, value: row.perDay, count: row.count}))}], 'Observed average daily change in indexed citations');
         table(velocityBody, ['Interval ending', 'Net change', 'Days', 'Change / day', 'Matched papers'], rows.slice(-12).reverse().map(row => [dateLabel(row.date), signed(row.change), fmt(row.days, 1), signed(row.perDay), row.count]), {label: 'Citation velocity intervals'});
-        velocityBody.append(note('Latest comparison excludes ' + last.added + ' newly measured papers and ' + last.dropped + ' previously measured papers without a matching reading. This avoids treating coverage changes as citation growth.'));
+        velocityBody.append(note('Comparison covers papers measured in both periods; '+last.added+' newly measured and '+last.dropped+' unmatched papers excluded.'));
       }
-      velocityBody.append(note('Negative change can reflect database corrections. Rates describe the change in indexed counts, not a forecast or the date on which each citation occurred. Same-day refreshes are consolidated.'));
+      velocityBody.append(note('Changes reflect source-index updates and may include corrections.'));
     }
 
     const annual = section(momentum, 'ia-annual', '07 / ANNUAL CITATION GROWTH', 'The longer citation trajectory.',
@@ -679,7 +679,7 @@
         progress.append(meter, note(fmt(next - current.total) + ' citations below the next displayed milestone.')); indexBody.append(progress);
       }
       table(indexBody, ['Milestone', 'Observed date', 'Evidence'], milestones.slice().reverse().map(row => [row.label, dateLabel(row.date), row.baseline ? 'Already reached at the first observation; crossing date unknown' : 'First observed at or above threshold; actual crossing date unknown']), {empty: 'Milestone dates will appear only when supported by a saved observation.', label: 'Observed citation milestones'});
-      indexBody.append(note('These are indices for the curated DOI collection, not Google Scholar or whole-author profile indices. Added works and indexing changes can affect later observations. Past milestone crossing dates are not backfilled.'));
+      indexBody.append(note('Indices cover the tracked publications, not all works in an author profile. Milestone dates use saved observations.'));
     }
 
     const output = section(momentum, 'ia-output', '09 / PUBLICATION OUTPUT', 'Publication volume and research types.',
@@ -750,7 +750,7 @@
     table(ageCard, ['Publication age', 'Measured papers', 'Total citations', 'Mean citations', 'Approximate ages'], ageBins.map(bin => [bin.label, bin.papers, fmt(bin.total), fmt(bin.citations), bin.estimates]));
     const ageDetails = el('details', 'ia-details'); ageDetails.append(el('summary', '', 'Inspect age and citation rate for each paper'));
     table(ageDetails, ['Publication', 'Age in years', 'Citations', 'Citations / year of age'], aged.slice().sort((a, b) => b.work.citations - a.work.citations).map(item => [paperLink(item.work), (item.age.approximate ? '~' : '') + fmt(item.age.years, 1), fmt(item.work.citations), item.age.years >= 1 ? fmt(item.work.citations / item.age.years) : 'Under 1 year: not annualized']));
-    ageCard.append(ageDetails, note('This is a cross-sectional comparison, not the trajectory of a single publication cohort. Dates of unreported precision are approximate; year-only records use a labelled January 1 approximation. The provider publication year takes priority over a later curated print year. Citations per year of age is an average, not recent citation velocity. Papers under one year are not annualized.'));
+    ageCard.append(ageDetails, note('Publication ages may be approximate. Citations per age-year are lifetime averages, not recent citation velocity.'));
 
     const topicCard = section(publications, 'ia-topics', '12 / RESEARCH TOPICS', 'Compare research portfolios.',
       'Publication counts, citations per paper and available normalized impact within each topic.', ['measured', 'calculated']);
@@ -762,7 +762,7 @@
       const rows = topicRows(works, topicField).sort((a, b) => (b.total ?? -1) - (a.total ?? -1));
       if (topicField === 'topics') topicBody.append(badge('estimated', 'Model topic assignments'));
       table(topicBody, ['Research topic', 'Papers', 'Citations', 'Citations / paper', 'Mean FWCI', 'Citation / FWCI coverage'], rows.map(row => [row.name, row.papers, fmt(row.total), fmt(row.mean), fmt(row.meanFwci), row.measured + '/' + row.papers + ' · ' + row.fwciCount + '/' + row.papers]), {label: 'Research topic impact comparisons'});
-      topicBody.append(note('Topics overlap: a paper can appear in several portfolios. Do not sum topic totals. Means use measured papers only and show their denominators; publication age, document type and small sample sizes affect comparisons.'));
+      topicBody.append(note('Papers may belong to multiple topics. Topic totals should not be added together.'));
     }
 
     const heatmap = section(publications, 'ia-heatmap', '13 / PUBLICATION IMPACT HEATMAP', 'When each paper is cited.',
@@ -820,7 +820,7 @@
       grid.append(head, body); scroll.append(grid); heatmapBody.append(scroll);
       const scale = el('div', 'ia-heatmap-key'); scale.append(el('span', '', '0'), el('i'), el('span', '', fmt(max) + ' citations'), el('span', '', '· = unavailable / outside coverage')); heatmapBody.append(scale);
     }
-    heatmap.append(note('Retrospective OpenAlex annual counts: 0 indicates no indexed citations after the paper\'s publication year; blank indicates the paper was not yet published or annual data are unavailable. An explicitly indexed online-first citation can precede the nominal publication year. *Current year is incomplete. These are not archived yearly observations.'));
+    heatmap.append(note('Annual OpenAlex citation counts reconstructed retrospectively. Zero means no indexed citations; blank means pre-publication or unavailable. *Current year is incomplete.'));
 
     const networks = panels.networks;
     const networkScope = el('div', 'impact-analytics-provenance');
@@ -914,7 +914,7 @@
 
     renderVelocity(); renderIndices(); renderRanking(); renderTopics(); renderHeatmap(); renderGeography(); renderCitingResearchers();
     const end = el('div', 'ia-endnote');
-    end.append(note('Weekly collection retains dated snapshots and separately refreshes source metadata and citation-year backfills. Availability is shown per metric; a failed source is never recorded as a zero.'),
+    end.append(note('Counts reflect available source coverage. Missing data are shown as unavailable, not zero.'),
       link('Methodology and source definitions ↗', 'https://github.com/JordySchol/JSproduction/blob/main/IMPACT-TRACKING.md'));
     root.append(end);
   }
