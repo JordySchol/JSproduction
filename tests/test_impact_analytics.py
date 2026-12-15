@@ -324,3 +324,31 @@ class PersistenceTests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+
+
+class PublicationArchiveSyncTests(unittest.TestCase):
+    def test_new_publication_automatically_enters_statistics(self):
+        html = ('<article class="pub archive-record" data-kind="journal" '
+                'data-doi="10.1234/new" data-year="2026" data-tags="Tie2|Cells">'
+                '<a class="pub-title">A newly published study</a>'
+                '<span class="pub-journal">Journal of Research</span></article>')
+        works, added = collector.sync_archive_to_bibliography(html, [PAPER])
+        self.assertEqual(added, ["10.1234/new"])
+        self.assertEqual(len(works), 2)
+        self.assertEqual(works[-1]["title"], "A newly published study")
+        self.assertEqual(works[-1]["tags"], ["Tie2", "Cells"])
+
+    def test_existing_doi_retains_curated_metadata(self):
+        html = ('<article data-kind="journal" data-doi="10.1234/example" data-year="2026">'
+                '<a class="pub-title">Altered label</a></article>')
+        works, added = collector.sync_archive_to_bibliography(html, [PAPER])
+        self.assertEqual(added, [])
+        self.assertEqual(len(works), 1)
+        self.assertEqual(works[0]["title"], "Fixture article")
+
+    def test_conference_abstract_not_imported_as_journal_article(self):
+        html = ('<article data-kind="abstract" data-doi="10.1234/abstract" data-year="2026">'
+                '<a class="pub-title">Abstract</a></article>')
+        works, added = collector.sync_archive_to_bibliography(html, [PAPER])
+        self.assertEqual(added, [])
+        self.assertEqual(len(works), 1)
