@@ -9,7 +9,7 @@
 <meta name="description" content="Unlisted, historical bibliography impact monitoring dashboard.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=glass-sweep-double-20261215">
-<link rel="stylesheet" href="impact-dashboard.css?v=20261215d">
+<link rel="stylesheet" href="impact-dashboard.css?v=20261216sort">
 </head>
 <body class="impact-page">
 <div class="glass-atmosphere" aria-hidden="true"><div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div></div>
@@ -22,18 +22,17 @@
  <section class="impact-intro">
   <div class="kicker">Historical publication intelligence</div>
   <h1>Research impact<span class="impact-accent">, over time.</span></h1>
-  <p>Weekly snapshots of citation counts and attention scores across my publication collection, with comparable monthly views and separate author-profile totals. Recorded trends use dated observations. Extended analyses identify calculated metrics, provider estimates and historical backfills separately.</p>
+  <p>Weekly snapshots of citation counts across my publication collection, with comparable monthly views and separate author-profile totals. Recorded trends use dated observations. Extended analyses identify calculated metrics, provider estimates and historical backfills separately.</p>
   <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span id="impact-status" role="status">Loading citation history…</span><span id="impact-last-update"></span></div>
  </section>
  <p class="ia-jump"><a class="impact-action impact-action-secondary" href="#impact-extended">Explore extended metrics ↓</a></p>
  <section aria-label="Impact overview" class="impact-kpis" id="impact-kpis">
   <div class="impact-kpi"><div class="impact-kpi-label">Dimensions citations <span>Collection</span></div><strong id="kpi-dim">N/A</strong><small id="kpi-dim-note">Awaiting verified observations</small></div>
   <div class="impact-kpi"><div class="impact-kpi-label">OpenAlex citations <span>Collection</span></div><strong id="kpi-openalex">N/A</strong><small id="kpi-openalex-note">Awaiting verified observations</small></div>
-  <div class="impact-kpi"><div class="impact-kpi-label">Altmetric Attention Score <span>Sum of scores</span></div><strong id="kpi-alt">N/A</strong><small id="kpi-alt-note">API key needed</small></div>
   <div class="impact-kpi"><div class="impact-kpi-label">Tracked papers <span>DOI-linked</span></div><strong id="kpi-papers">50</strong><small id="kpi-papers-note">Current curated bibliography</small></div>
  </section>
  <section class="impact-card" aria-labelledby="paper-trend-title">
-  <div class="impact-card-header"><div><span class="impact-overline">01 / PAPER-LEVEL METRICS</span><h2 id="paper-trend-title">Citation and attention history.</h2><p>Choose the entire curated collection or focus on any individual publication.</p></div><div class="impact-controls"><label>Metric<select id="impact-metric"><option value="dimensions_citations">Dimensions citations</option><option value="openalex_citations">OpenAlex citations</option><option value="altmetric_score">Altmetric score</option></select></label><label>Frequency<select id="impact-frequency"><option value="weekly">Weekly observations</option><option value="monthly">Monthly (last observation)</option></select></label></div></div>
+  <div class="impact-card-header"><div><span class="impact-overline">01 / PAPER-LEVEL METRICS</span><h2 id="paper-trend-title">Citation history.</h2><p>Choose the entire curated collection or focus on any individual publication.</p></div><div class="impact-controls"><label>Metric<select id="impact-metric"><option value="dimensions_citations">Dimensions citations</option><option value="openalex_citations">OpenAlex citations</option></select></label><label>Frequency<select id="impact-frequency"><option value="weekly">Weekly observations</option><option value="monthly">Monthly (last observation)</option></select></label></div></div>
   <label class="impact-paper-picker">Publication<select id="impact-paper"><option value="all">Entire collection (all tracked DOI papers)</option></select></label>
   <div id="impact-collection-notice" class="impact-hint"></div>
   <div class="impact-graph-area" id="impact-graph-area"><svg id="impact-plot" viewBox="0 0 960 350" role="img" aria-label="Historical impact line graph"></svg><div class="impact-graph-empty" id="impact-plot-empty">Waiting for the first verified snapshot.</div></div>
@@ -47,7 +46,7 @@
  </section>
  <section class="impact-card" aria-labelledby="paper-table-title">
   <div class="impact-card-header"><div><span class="impact-overline">03 / YOUR BIBLIOGRAPHY</span><h2 id="paper-table-title">Latest measurements by paper.</h2><p>Every article stays in the list, including those not yet indexed by a provider.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
-  <div class="impact-table-scroll"><table class="impact-table"><thead><tr><th>Publication</th><th>Year</th><th>Dimensions</th><th>OpenAlex</th><th>Altmetric</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="5">Loading bibliography…</td></tr></tbody></table></div>
+  <div class="impact-table-scroll"><table class="impact-table"><thead><tr><th>Publication</th><th>Year</th><th>Dimensions</th><th>OpenAlex</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="4">Loading bibliography…</td></tr></tbody></table></div>
  </section>
  <section class="impact-card" aria-labelledby="recent-citations-title">
   <div class="impact-card-header"><div><span class="impact-overline">04 / RECENT CITING PUBLICATIONS</span><h2 id="recent-citations-title">20 most recent citations to my work.</h2><p>The latest indexed papers referencing at least one article in my curated bibliography. Ordered by the citing paper's publication date, not first-detection date.</p></div><span class="impact-recent-source" id="impact-recent-date">OpenAlex · loading</span></div>
@@ -56,12 +55,12 @@
  </section>
  <div id="impact-extended" aria-label="Extended research bibliometrics"><p class="impact-hint">Loading additional bibliometric analyses…</p></div>
  <section class="impact-card impact-guide" aria-labelledby="impact-manage-title">
-  <div><span class="impact-overline">19 / DATA SOURCES & MAINTENANCE</span><h2 id="impact-manage-title">How the history stays current.</h2><p>The weekly GitHub Actions collector preserves dated snapshots. Daily and monthly views select the last observation in each interval. Expanded metrics use separate current metadata, with past citation-year counts labelled as historical backfills. A data-provider outage leaves a missing value, not zero.</p><div class="impact-pillrow"><span>Dimensions: automatic</span><span>OpenAlex: automatic</span><span>Altmetric: API key</span><span>Scopus: API key</span><span>Scholar / ResearchGate: CSV</span></div><p class="impact-hint">For past Google Scholar, ResearchGate or Scopus totals, add dated observations to <code>impact-data/manual-profile-totals.csv</code>. Existing Excel history can be exported as CSV with columns date, google_scholar, researchgate, scopus, notes. Do not add credentials to public files.</p><p class="impact-warning">Unlisted does not mean private: this page and its JSON history are publicly accessible to anyone who knows the URL. For truly confidential tracking, use a private repository with authenticated hosting.</p></div>
+  <div><span class="impact-overline">16 / DATA SOURCES & MAINTENANCE</span><h2 id="impact-manage-title">How the history stays current.</h2><p>The weekly GitHub Actions collector preserves dated snapshots. Daily and monthly views select the last observation in each interval. Expanded metrics use separate current metadata, with past citation-year counts labelled as historical backfills. A data-provider outage leaves a missing value, not zero.</p><div class="impact-pillrow"><span>Dimensions: automatic</span><span>OpenAlex: automatic</span><span>Scopus: API key</span><span>Scholar / ResearchGate: CSV</span></div><p class="impact-hint">For past Google Scholar, ResearchGate or Scopus totals, add dated observations to <code>impact-data/manual-profile-totals.csv</code>. Existing Excel history can be exported as CSV with columns date, google_scholar, researchgate, scopus, notes. Do not add credentials to public files.</p><p class="impact-warning">Unlisted does not mean private: this page and its JSON history are publicly accessible to anyone who knows the URL. For truly confidential tracking, use a private repository with authenticated hosting.</p></div>
   <div class="impact-guide-actions"><button class="impact-action" id="impact-download-profile" type="button">Export comparison CSV ↓</button><a class="impact-action impact-action-secondary" href="https://github.com/JordySchol/JSproduction/actions/workflows/impact-history.yml" target="_blank" rel="noopener noreferrer">Collector workflow ↗</a><a class="impact-action impact-action-secondary" href="https://github.com/JordySchol/JSproduction/blob/main/impact-data/manual-profile-totals.csv" target="_blank" rel="noopener noreferrer">Edit historical totals ↗</a></div>
  </section>
 </main>
-<footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, OpenAlex, optional Altmetric and Scopus, manually recorded Scholar and ResearchGate totals.</span></footer>
-<script src="impact-dashboard.js?v=20261215d" defer></script>
-<script src="impact-analytics.js?v=20261215d" defer></script>
+<footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, OpenAlex, optional Scopus, manually recorded Scholar and ResearchGate totals.</span></footer>
+<script src="impact-dashboard.js?v=20261216sort" defer></script>
+<script src="impact-analytics.js?v=20261216sort" defer></script>
 </body>
 </html>
