@@ -813,3 +813,16 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 }
 .featured-carousel .featured-figure:hover img{transform:none}
 .featured-carousel .featured-figure.figure-local-fallback img{left:0;right:0;width:100%;object-fit:cover}
+
+/* Journal archive layout v4: each record has ONE metadata column, separated from metrics. */
+.archive-record[data-kind="journal"]>.pub-year+div{min-width:0;display:block}
+.archive-record[data-kind="journal"] .pub-title-row{display:flex;align-items:flex-start;gap:8px;max-width:100%;min-width:0}
+.archive-record[data-kind="journal"] .pub-title-row>.pub-title{flex:0 1 auto;min-width:0}
+.archive-record[data-kind="journal"] .pub-title-row>.pub-award-wrapper{flex:0 0 auto}
+.archive-record[data-kind="journal"] .pub-byline,
+.archive-record[data-kind="journal"] .pub-resource-row{max-width:100%;min-width:0}
+.archive-record[data-kind="journal"] .pub-expanders{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;flex-wrap:wrap;gap:4px 20px}
+.archive-record[data-kind="journal"] .pub-expanders>details:not([open]){width:auto;flex:0 0 auto;min-width:0}
+.archive-record[data-kind="journal"] .pub-expanders>details:not([open])>summary{display:inline-flex;white-space:nowrap;align-items:center}
+.archive-record[data-kind="journal"] .pub-expanders>details[open]{flex:1 0 100%;width:100%;min-width:0}
+@media(max-width:580px){.archive-record[data-kind="journal"] .pub-expanders>.pub-citation{display:none}}
