@@ -17,7 +17,17 @@ const describeDate=item=>item.start?item.start+(item.end===null?' – present':i
 function infoItem(item,kind){
  const card=E('article','cv-event-card cv-'+kind);
  const top=E('div','cv-card-meta');
- top.append(E('span','cv-type',kind.replace(/-/g,' ')),E('span','cv-date',describeDate(item)));
+ const typeLabel=E('span','cv-type',kind.replace(/-/g,' '));
+ if(kind==='award'){
+  const trophy=E('span','cv-award-symbol','🏆');
+  trophy.setAttribute('aria-hidden','true');
+  typeLabel.prepend(trophy);
+ }else if(kind==='grant'){
+  const grantIcon=E('span','cv-grant-symbol','✦');
+  grantIcon.setAttribute('aria-hidden','true');
+  typeLabel.prepend(grantIcon);
+ }
+ top.append(typeLabel,E('span','cv-date',describeDate(item)));
  card.append(top);
  const heading=E('h3','',item.title);
  if(item.url)card.append(link(item.title,item.url,'cv-title-link'));else card.append(heading);
