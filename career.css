@@ -155,3 +155,52 @@ a.cv-scholarly-title:hover{color:#75e4d8}
 .cv-print-page .cv-conference-entry{box-shadow:none;background:transparent;border-bottom:1px solid #dbe2e6}
 .cv-print-page .cv-conference-entry .cv-scholarly-title{color:#374b57}
 @media print{.cv-conference-entry{background:white!important;border-color:#d6dde2!important;box-shadow:none!important}}
+
+/* Bidirectional viewport reveals: cards enter gently from below, recede above,
+   and become visible again when the visitor scrolls in the opposite direction. */
+.cv-track .cv-motion-item{
+ opacity:0;
+ transform:translate3d(0,18px,0) scale(.988);
+ transition:opacity .52s cubic-bezier(.22,1,.36,1),transform .64s cubic-bezier(.22,1,.36,1);
+}
+.cv-track .cv-motion-item.cv-in-view{
+ opacity:1;
+ transform:translate3d(0,0,0) scale(1);
+}
+.cv-track .cv-motion-item.cv-past{
+ opacity:0;
+ transform:translate3d(0,-18px,0) scale(.988);
+}
+.cv-track .cv-motion-item.cv-future{
+ opacity:0;
+ transform:translate3d(0,18px,0) scale(.988);
+}
+.cv-track .cv-year-marker.cv-motion-item,
+.cv-track .cv-month-marker.cv-motion-item{
+ transition:opacity .43s ease,transform .52s cubic-bezier(.22,1,.36,1);
+}
+/* Central badges must retain their normal horizontal centering. */
+.cv-track .cv-year-marker.cv-motion-item,
+.cv-track .cv-month-marker.cv-motion-item{
+ transform:translate3d(-50%,18px,0) scale(.96);
+}
+.cv-track .cv-year-marker.cv-motion-item.cv-in-view,
+.cv-track .cv-month-marker.cv-motion-item.cv-in-view{
+ transform:translate3d(-50%,0,0) scale(1);
+}
+.cv-track .cv-year-marker.cv-motion-item.cv-past,
+.cv-track .cv-month-marker.cv-motion-item.cv-past{
+ transform:translate3d(-50%,-18px,0) scale(.96);
+}
+@media(prefers-reduced-motion:reduce),print{
+ .cv-track .cv-motion-item,
+ .cv-track .cv-motion-item.cv-in-view,
+ .cv-track .cv-motion-item.cv-past,
+ .cv-track .cv-motion-item.cv-future,
+ .cv-track .cv-year-marker.cv-motion-item,
+ .cv-track .cv-month-marker.cv-motion-item{
+  opacity:1!important;transition:none!important;transform:none!important;
+ }
+ .cv-track .cv-year-marker.cv-motion-item,
+ .cv-track .cv-month-marker.cv-motion-item{transform:translateX(-50%)!important}
+}
