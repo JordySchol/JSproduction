@@ -190,3 +190,18 @@
 .ia-endnote a{font-size:.75rem;font-weight:750;color:#92e1d7}
 @media(max-width:1000px){.ia-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-two{grid-template-columns:1fr}.ia-badges{justify-content:flex-start;max-width:none}.ia-intro .impact-analytics-provenance{gap:12px 16px}.ia-network-label{font-size:12px}}
 @media(max-width:620px){.ia-intro{margin-top:35px}.ia-intro .impact-analytics-provenance{grid-template-columns:1fr;padding:15px}.ia-tab{padding:12px 10px}.ia-tab strong{font-size:.76rem}.ia-tab span{font-size:.61rem}.ia-tabs{gap:5px;padding:5px}.ia-provenance-item{font-size:.71rem}.ia-controls{gap:10px}.ia-control{flex:1 1 180px}.ia-control select{min-width:0;width:100%}.ia-root .impact-mini-grid{grid-template-columns:1fr}.ia-root .impact-mini{padding:14px 17px}.ia-root .impact-mini strong{font-size:1.8rem;margin:7px 0}.ia-table{font-size:.73rem}.ia-root .impact-heatmap tbody th{width:210px;min-width:180px;max-width:240px}.ia-empty{padding:20px;min-height:118px;font-size:.8rem}.ia-two{gap:18px}.ia-jump .impact-action{width:100%}.ia-milestone{padding:15px}.ia-network-label{font-size:14px}}
+
+/* Compact, sortable impact tables and balanced statistics spacing. */
+.impact-page .impact-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ia-root .ia-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ia-sort-header{display:inline-flex;align-items:center;gap:4px;width:100%;padding:5px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;white-space:normal}
+.ia-sort-header:hover{color:#d6fff6;background:rgba(105,222,209,.08)}
+.ia-sort-header:focus-visible{outline:2px solid #69ded1;outline-offset:2px}
+.impact-table th[aria-sort=descending],.impact-table th[aria-sort=ascending],.impact-heatmap th[aria-sort=descending],.impact-heatmap th[aria-sort=ascending]{color:#b7fff2}
+.impact-heatmap .ia-sort-header{justify-content:center}
+.impact-heatmap th:first-child .ia-sort-header{justify-content:flex-start}
+.ia-root .impact-world-map{margin:12px auto 16px;max-height:450px}
+.ia-root .impact-mini-grid{gap:12px;margin:10px 0 15px}
+.ia-root .ia-table-scroll{margin:12px 0}
+.ia-root .impact-bar-row{grid-template-columns:minmax(140px,270px) 74px minmax(120px,1fr)}
+@media(max-width:700px){.impact-page .impact-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-root .ia-tabs{grid-template-columns:1fr 1fr}.ia-root .impact-bar-row{grid-template-columns:minmax(90px,2fr) 62px minmax(60px,2fr)}}
