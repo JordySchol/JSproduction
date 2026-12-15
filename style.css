@@ -682,3 +682,18 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
  color:var(--accent);
 }
 @media(max-width:700px){.featured-carousel .featured-figure{height:270px}}
+
+/* Featured carousel image framing. Keep analytical figure captions in view.
+   Only the two designated landscape panels use enhanced magnification. */
+.featured-carousel .featured-figure{padding:7px 7px 45px}
+.featured-carousel .featured-figure img{
+  object-fit:contain;object-position:center;min-width:0;max-width:100%;
+  transition:transform .25s ease;
+}
+.featured-carousel .featured-figure.figure-wide img{transform:scale(1.09)}
+.featured-carousel .featured-figure.figure-wide-strong img{transform:scale(1.15)}
+@media(max-width:700px){
+  .featured-carousel .featured-figure.figure-wide img{transform:scale(1.035)}
+  .featured-carousel .featured-figure.figure-wide-strong img{transform:scale(1.06)}
+}
+@media(prefers-reduced-motion:reduce){.featured-carousel .featured-figure img{transition:none}}
