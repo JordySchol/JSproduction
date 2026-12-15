@@ -81,7 +81,7 @@
         oaCache.set(key,Promise.resolve(local));
       }else{
         oaCache.set(key,enqueue(async ()=>{
-          const result=await fetchJson('https://api.openalex.org/works/doi:'+encodeURIComponent(key));
+          const result=await fetchJson('https://api.openalex.org/works/'+encodeURIComponent('https://doi.org/'+key));
           if(doiNorm(result?.doi)!==key)throw Error('OpenAlex DOI mismatch');
           return result;
         }).catch(()=>null));
