@@ -12,6 +12,10 @@ A static GitHub Pages website for Jordy Schol, biomedical researcher in regenera
 - Contact: `contact.html`
 - Privacy information: `privacy.html`
 
+## Expandable article abstracts
+
+Every journal article in `publications.html` has a native `<details>` panel labeled **Read abstract**. On opening a panel, `publication-abstracts.js` requests the DOI-matched published abstract from Europe PMC, Crossref, or OpenAlex. Abstract content is rendered as text only, with a link to its metadata source. If none of the services provides an abstract, a clear fallback message links to the publisher's paper. The repository does not create or paraphrase abstracts. No requests are made until a reader expands a paper. When adding journal records, add a matching abstract expander and preserve the existing impact badges.
+
 ## Publication data
 
 **Do not delete the existing research archive when updating the layout.** The current `publications.html` intentionally preserves 50 journal papers, 3 book chapters, 2 patent families, and 83 conference abstracts (138 records), together with 51 pairs of circular Dimensions and Altmetric badge embeds on DOI-linked works.
