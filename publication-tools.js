@@ -6,6 +6,42 @@
   const rows=[...document.querySelectorAll('.archive-record[data-kind="journal"]')];
   const cited=[...document.querySelectorAll('.pub-citation[data-doi]')];
   if(!rows.length&&!cited.length)return;
+  /* Keep authors and journal together, OA links alongside research tags,
+     and abstract/citation toggles next to one another for every journal card. */
+  rows.forEach(row=>{
+    const content=row.querySelector('.pub-title')?.parentElement;
+    if(!content)return;
+    const journal=content.querySelector('.pub-journal');
+    const authors=content.querySelector('.pub-authors');
+    if(journal&&authors){
+      const byline=document.createElement('div');
+      byline.className='pub-byline';
+      content.insertBefore(byline,journal);
+      byline.append(authors,journal);
+    }
+    const oa=content.querySelector('.pub-open-access');
+    const tags=content.querySelector('.pub-tags');
+    if(oa&&tags){
+      const resources=document.createElement('div');
+      resources.className='pub-resource-row';
+      content.insertBefore(resources,oa);
+      resources.append(oa,tags);
+    }
+    const abstract=row.querySelector(':scope > .pub-abstract');
+    const cite=row.querySelector(':scope > .pub-citation');
+    if(abstract&&cite){
+      const expanders=document.createElement('div');
+      expanders.className='pub-expanders';
+      row.insertBefore(expanders,abstract);
+      expanders.append(abstract,cite);
+      [abstract,cite].forEach(panel=>panel.addEventListener('toggle',()=>{
+        if(panel.open){
+          const other=panel===abstract?cite:abstract;
+          if(other.open)other.open=false;
+        }
+      }));
+    }
+  });
   const cache=new Map(), oaCache=new Map();
   let localMetadata={};
   let active=0;
