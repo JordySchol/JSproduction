@@ -155,6 +155,35 @@ async function json(path) {
  if(!response.ok)throw Error(path+' returned '+response.status);
  return response.json();
 }
+
+function renderRecentCitations(data) {
+ const root=$('impact-recent-list');root.replaceChildren();
+ $('impact-recent-date').textContent=data.updated_at?'OpenAlex · collected '+new Date(data.updated_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'OpenAlex';
+ const entries=Array.isArray(data.citations)?data.citations:[];
+ if(!entries.length){root.textContent='No indexed citing publications found yet.';return}
+ entries.slice(0,20).forEach((entry,index)=>{
+  const article=document.createElement('article');article.className='impact-recent-item';
+  const number=document.createElement('span');number.className='impact-recent-number';number.textContent=String(index+1).padStart(2,'0');
+  const content=document.createElement('div');content.className='impact-recent-content';
+  const a=document.createElement('a');a.className='impact-recent-title';a.textContent=entry.title||'Untitled publication';
+  a.href=/^https:\/\/(doi\.org|openalex\.org)\//.test(entry.url||'')?entry.url:'#';
+  a.target='_blank';a.rel='noopener noreferrer';
+  const meta=document.createElement('p');meta.className='impact-recent-meta';
+  const authorText=(entry.authors||[]).slice(0,5).join(', ')+((entry.authors||[]).length>5?' et al.':'');
+  meta.textContent=[authorText,entry.journal,entry.date].filter(Boolean).join(' · ');
+  const refs=document.createElement('div');refs.className='impact-recent-cites';
+  const heading=document.createElement('span');heading.textContent='Cites your work: ';refs.append(heading);
+  (entry.cites||[]).forEach((p,i)=>{
+   if(i)refs.append(document.createTextNode(' · '));
+   const link=document.createElement('a');link.href='https://doi.org/'+encodeURI(p.doi);link.target='_blank';link.rel='noopener noreferrer';link.textContent=p.title||p.doi;refs.append(link);
+  });
+  content.append(a,meta,refs);article.append(number,content);root.append(article);
+ });
+}
+async function loadRecentCitations(){
+ try {renderRecentCitations(await json('impact-data/recent-citations.json'))}
+ catch(error){$('impact-recent-list').textContent='Recent citations have not been collected yet. They will appear after the next successful workflow run.';console.warn(error)}
+}
 async function init() {
  try{
   const [history,list,manualResult]=await Promise.all([
@@ -178,5 +207,6 @@ $('profile-frequency').addEventListener('change',renderProfiles);
 document.querySelectorAll('#impact-provider-switches input').forEach(el=>el.addEventListener('change',renderProfiles));
 $('impact-download-papers').addEventListener('click',()=>{if(ready)downloadPapers()});
 $('impact-download-profile').addEventListener('click',()=>{if(ready)downloadProfiles()});
+loadRecentCitations();
 init();
 })();
