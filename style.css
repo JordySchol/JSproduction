@@ -528,3 +528,9 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .conference-author-source{display:inline-block;margin-left:6px;color:var(--accent);font-size:.73rem;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .conference-author-source:hover{color:#b7fff3}
 @media(max-width:620px){.conference-authors{font-size:.73rem;line-height:1.55}.conference-authors-label,.conference-author-source{font-size:.7rem}}
+
+
+/* Curated authorship distinctions, only after verification against author order or contribution notes. */
+.pub-contribution{display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(113,218,202,.42);background:rgba(38,123,109,.14);padding:3px 9px;margin:7px 0 0;color:#aef3e6;font-size:.7rem;font-weight:800;line-height:1.3}
+.pub-contribution-equal{border-color:rgba(237,195,138,.53);background:rgba(135,96,32,.17);color:#f5d39a}
+@media(max-width:620px){.pub-contribution{font-size:.67rem;padding:3px 8px}}
