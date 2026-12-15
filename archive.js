@@ -38,6 +38,7 @@
 
  const sections=[...document.querySelectorAll('.archive-section')];
  const rows=[...document.querySelectorAll('.archive-record')];
+ const featured=document.querySelector('.featured-publications');
  if(!search||!year||!topicSelect||!count||!rows.length)return;
  const collator=new Intl.Collator('en',{sensitivity:'base'});
  const tagsOf=row=>(row.dataset.tags||'').split('|').filter(Boolean);
@@ -80,6 +81,7 @@
      :(button.dataset.topic===topic?'Clear topic filter':'See all research on '+button.dataset.topic));
   });
   if(topicSelect.value!==topic)topicSelect.value=topic;
+  if(featured)featured.hidden=Boolean(q||selectedYear||topic);
   count.textContent=visible+' of '+rows.length+' research outputs'+(topic?' · '+topic:'');
  }
  function chooseTopic(value,{resetOtherFilters=false,scrollToTop=false}={}){
@@ -102,6 +104,12 @@
   const button=event.target.closest?.('.pub-tag[data-topic]');
   if(!button)return;
   chooseTopic(button.dataset.topic,{resetOtherFilters:true,scrollToTop:true});
+ });
+ document.querySelectorAll('.featured-paper[href^="#pub-"]').forEach(link=>{
+  link.addEventListener('click',()=>{
+   // Featured links always reveal their target, even when an archive filter is active.
+   search.value='';year.value='';topic='';render();
+  });
  });
  document.querySelectorAll('.archive-stat[href^="#"]').forEach(link=>{
   link.addEventListener('click',()=>{
