@@ -31,14 +31,43 @@
     const cite=row.querySelector(':scope > .pub-citation');
     if(abstract&&cite){
       const expanders=document.createElement('div');
-      expanders.className='pub-expanders';
+      expanders.className='pub-expanders pub-expanders-stable';
+      const controls=document.createElement('div');
+      controls.className='pub-disclosure-controls';
+      const panels=document.createElement('div');
+      panels.className='pub-disclosure-panels';
+      const recordId=row.id||row.dataset.doi.replace(/[^a-z0-9]/gi,'-');
+      const makeToggle=(panel,kind,label)=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='pub-disclosure-button pub-disclosure-button-'+kind;
+        button.setAttribute('aria-controls',recordId+'-'+kind+'-panel');
+        button.setAttribute('aria-expanded','false');
+        const chevron=document.createElement('span');
+        chevron.className='pub-disclosure-chevron';
+        chevron.setAttribute('aria-hidden','true');
+        chevron.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg>';
+        const caption=document.createElement('span');
+        caption.textContent=label;
+        button.append(chevron,caption);
+        button.addEventListener('click',()=>{panel.open=!panel.open});
+        return button;
+      };
+      const abstractButton=makeToggle(abstract,'abstract','Read abstract');
+      const citeButton=makeToggle(cite,'citation','Cite this paper');
+      controls.append(abstractButton,citeButton);
+      abstract.id=recordId+'-abstract-panel';
+      cite.id=recordId+'-citation-panel';
       row.insertBefore(expanders,abstract);
-      expanders.append(abstract,cite);
-      [abstract,cite].forEach(panel=>panel.addEventListener('toggle',()=>{
+      expanders.append(controls,panels);
+      panels.append(abstract,cite);
+      [abstract,cite].forEach((panel,i)=>panel.addEventListener('toggle',()=>{
         if(panel.open){
           const other=panel===abstract?cite:abstract;
           if(other.open)other.open=false;
         }
+        const button=i===0?abstractButton:citeButton;
+        button.setAttribute('aria-expanded',String(panel.open));
       }));
     }
   });
