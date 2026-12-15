@@ -107,3 +107,21 @@ The statistics dashboard displays citation metrics only. Altmetric score cards, 
 Publication impact heatmap cells show **0** for published years with no indexed citations when OpenAlex annual data are available, and remain blank before publication. Explicit early online-first citation bins remain visible. Publication tables and heatmap columns have clickable descending/ascending sorting, while non-integer derived metrics are displayed with two decimal places and counts without decimals.
 
 Authorship-trend and collaboration-network cards were removed at the owner's request. Citing-geography and frequent-citing-researcher sections remain available.
+
+
+## Readership and download observations (December 2026)
+
+The dashboard has a separate **Readership & downloads** section that deliberately does not show Altmetric Attention Scores. It distinguishes HTML/article views, PDF downloads, and research-library readers. A download or save does not verify that a unique person read the article.
+
+Verified observations can be added to `impact-data/readership.csv`, using:
+
+```csv
+date,doi,source,views,downloads,readers,source_url
+2026-12-16,10.0000/replace-with-real-doi,Publisher name,120,25,,https://publisher.example/article
+```
+
+The example above is **illustrative only** and must not be copied into the live CSV without verified usage data. Dates refer to the actual provider measurement date; cumulative counts from the same paper and provider must retain a consistent definition. Blank cells mean unavailable, while literal 0 means the provider reported zero. Supply only fields that the source reports. Publisher downloads, page views, and Mendeley library saves are not interchangeable and must not be described as unique readers.
+
+The browser automatically reads the CSV when the page is loaded. The latest row per DOI and reporting source is used for the headline summary; repeat observations retain their dates for longitudinal plots. Paper rankings are limited to ten by default. Since sources can overlap and coverage is incomplete, aggregated values are **source-specific recorded events**, not portfolio-wide unique individuals. No external publisher or Mendeley endpoint is currently polled automatically. The usual weekly collector, public citation statistics and their histories are unchanged.
+
+Future authorized source integrations can write verified dated rows in this format. The CSV currently contains only a header, so the dashboard truthfully displays N/A until the first confirmed readings are entered.
