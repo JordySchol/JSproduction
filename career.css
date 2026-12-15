@@ -218,3 +218,26 @@ a.cv-scholarly-title:hover{color:#75e4d8}
  .cv-life .cv-event-card.cv-phase-start,.cv-life .cv-event-card.cv-phase-finish{border-right-width:1px;border-left:3px solid rgba(109,222,208,.72)}
  .cv-life .cv-event-card.cv-phase-finish{border-left-color:rgba(235,193,133,.72)}
 }
+
+/* Compact expandable meeting-level conference summary in the dynamic timeline. */
+.cv-conference-group{padding:0!important;overflow:hidden}
+.cv-conference-group .cv-conference-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:63px;padding:11px 15px;cursor:pointer;list-style:none;user-select:none}
+.cv-conference-group .cv-conference-summary::-webkit-details-marker{display:none}
+.cv-conference-group .cv-conference-summary::marker{content:''}
+.cv-conference-identity{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.cv-conference-name{color:#dce4ea;font:750 .85rem/1.35 Manrope,'DM Sans',sans-serif;letter-spacing:-.02em}
+.cv-conference-location{font-size:.7rem;color:#aebac4}
+.cv-conference-summary-end{display:inline-flex;align-items:center;gap:11px;flex-shrink:0}
+.cv-conference-count{color:#9cadb9;font-size:.67rem;font-weight:700;white-space:nowrap}
+.cv-conference-chevron{display:inline-block;color:#b2c1ca;font-size:1.36rem;line-height:1;transform:rotate(0deg);transition:transform .24s ease}
+.cv-conference-group[open] .cv-conference-chevron{transform:rotate(180deg)}
+.cv-conference-group[open] .cv-conference-summary{border-bottom:1px solid rgba(164,182,191,.23)}
+.cv-conference-summary:hover .cv-conference-name{color:#fff}
+.cv-conference-group .cv-conference-body{padding:5px 15px 11px}
+.cv-conference-abstract{padding:10px 0;border-bottom:1px solid rgba(166,185,198,.13)}
+.cv-conference-abstract:last-child{border-bottom:0}
+.cv-conference-abstract-title{display:block;font-size:.77rem;font-weight:620;line-height:1.6;color:#d3dee6}
+a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;text-underline-offset:3px}
+.cv-conference-abstract-meta{display:block;color:#9faeba;font-size:.66rem;line-height:1.5;margin-top:4px}
+@media(max-width:560px){.cv-conference-group .cv-conference-summary{padding:10px 12px;gap:7px}.cv-conference-name{font-size:.78rem}.cv-conference-count{font-size:.64rem}.cv-conference-summary-end{gap:5px}}
+@media(prefers-reduced-motion:reduce){.cv-conference-chevron{transition:none}}
