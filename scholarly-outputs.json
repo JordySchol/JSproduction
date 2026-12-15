@@ -754,7 +754,20 @@
         "Extracellular Vesicles",
         "Tie2+ Progenitors",
         "Cell Biology"
-      ]
+      ],
+      "doi": "10.1302/1358-992X.2024.18.023",
+      "authorsKnown": [
+        "Luca Ambrosio",
+        "Jordy Schol",
+        "Claudio Fernández",
+        "Rocco Papalia",
+        "Gianluca Vadalà",
+        "Vincenzo Denaro",
+        "Daisuke Sakai"
+      ],
+      "authorListComplete": true,
+      "authorSource": "https://openalex.org/W4404374856",
+      "authorSourceType": "OpenAlex indexed author list"
     },
     {
       "year": 2024,
@@ -959,11 +972,13 @@
         "Luca Ambrosio",
         "Jordy Schol",
         "Gianluca Vadalà",
+        "Rocco Papalia",
         "Vincenzo Denaro"
       ],
       "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSource": "https://www.researchgate.net/publication/374372761_Extracellular_vesicles_from_Tie2-overexpressing_nucleus_pulposus_progenitors_for_intervertebral_disc_regeneration_an_in_vitro_study",
+      "authorSourceType": "ResearchGate partial author list",
+      "doi": "10.1302/1358-992X.2024.1.033"
     },
     {
       "year": 2023,
