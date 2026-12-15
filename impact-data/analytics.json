@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "collected_at": "2026-12-15T14:59:20+00:00",
+  "collected_at": "2026-12-15T15:03:01+00:00",
   "date": "2026-12-15",
   "source": "OpenAlex",
   "publication_metadata": {
@@ -7457,6 +7457,13 @@
       ]
     }
   },
+  "coverage": {
+    "curated_doi_papers": 50,
+    "matched_works": 49,
+    "fwci_available": 49,
+    "annual_counts_available": 47,
+    "sampled_citing_works": 281
+  },
   "citing_sample": {
     "method": "most recent 100 citing works per batch of up to 20 tracked OpenAlex IDs; deduplicated",
     "complete": false,
@@ -7600,11 +7607,11 @@
         "works": 1
       },
       {
-        "code": "VN",
+        "code": "BO",
         "works": 1
       },
       {
-        "code": "BO",
+        "code": "VN",
         "works": 1
       },
       {
@@ -7612,11 +7619,11 @@
         "works": 1
       },
       {
-        "code": "EG",
+        "code": "YE",
         "works": 1
       },
       {
-        "code": "YE",
+        "code": "EG",
         "works": 1
       },
       {
@@ -7700,13 +7707,13 @@
         "works": 6
       },
       {
-        "id": "https://openalex.org/I205274468",
-        "name": "Trinity College Dublin",
+        "id": "https://openalex.org/I142762351",
+        "name": "Royal College of Surgeons in Ireland",
         "works": 6
       },
       {
-        "id": "https://openalex.org/I142762351",
-        "name": "Royal College of Surgeons in Ireland",
+        "id": "https://openalex.org/I205274468",
+        "name": "Trinity College Dublin",
         "works": 6
       },
       {
