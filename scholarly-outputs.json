@@ -1,0 +1,554 @@
+{
+  "chapters": [
+    {
+      "year": 2024,
+      "title": "Extracellular Vesicles for Intervertebral Disc Regeneration ((Extracellular Vesicles for Therapeutic and Diagnostic Applications)",
+      "chapter": "12",
+      "publisher": "Elsevier",
+      "url": "http://www.doi.org/10.1016/B978-0-443-23891-8.00018-4",
+      "doi": "10.1016/B978-0-443-23891-8.00018-4"
+    },
+    {
+      "year": 2023,
+      "title": "Intervertebral Disk Repair and Regeneration - Bioactive Factors and Cell-Based Therapy ((Orthobiologics: Scientific and Clinical Solutions for Orthopaedic Surgeons)",
+      "chapter": "32",
+      "publisher": "Wolters Kluwer Health",
+      "url": "https://shop.lww.com/Orthobiologics/p/9781975175450",
+      "doi": null
+    },
+    {
+      "year": 2017,
+      "title": "Treatment of Degenerative Disc Disease and Disc Regeneration: Proteins and Genes ((Biological Approaches to Spinal Disc Repair and Regeneration for Clinicians)",
+      "chapter": "11",
+      "publisher": "Thieme Medical Publishers",
+      "url": "https://www.thieme.in/biological-approaches-to-spinal-disc-repair-and-regeneration-for-clinicians",
+      "doi": null
+    }
+  ],
+  "patents": [
+    {
+      "year": 2022,
+      "title": "Differentiation inducer containing nucleus pulposus progenitor cell master regulator transcription factors, method for producing induced nucleus pulposus progenitor cells, and use of induced nucleus pulposus progenitor cells",
+      "family": "WO2022070578A1",
+      "filings": [
+        "WO2022070578A1",
+        "EP3997211A1",
+        "US20220296647A1",
+        "JP2022545311A"
+      ],
+      "url": "https://patents.google.com/patent/WO2022070578A1/en"
+    },
+    {
+      "year": 2020,
+      "title": "Differentiation inducer containing nucleus pulposus cell master regulator transcription factors, method for producing induced nucleus pulposus cells, and use of induced nucleus pulposus cells",
+      "family": "WO2020202781A1",
+      "filings": [
+        "WO2020202781A1",
+        "EP3947643A1",
+        "US20220184138A1",
+        "JP2022502340A"
+      ],
+      "url": "https://patents.google.com/patent/WO2020202781A1/en"
+    }
+  ],
+  "abstracts": [
+    {
+      "year": 2026,
+      "title": "Comparative Evaluation of Tie2-enriched Nucleus Pulposus Cells and Their Extracellular Vesicles in a Canine Model of Disc Degeneration",
+      "country": "Japan",
+      "conference": "BioSpine Japan"
+    },
+    {
+      "year": 2026,
+      "title": "Cross-cultural Evaluation of the Novel 'Forgotten Spine Score' Following Lumbar Spine Fusion in Japanese and Italian Populations",
+      "country": "Japan",
+      "conference": "JSIS"
+    },
+    {
+      "year": 2026,
+      "title": "Sialylation-Inhibiting, Injectable hyaluronic acid hydrogel therapy restores disc structure in a preclinical canine model of intervertebral disc degeneration",
+      "country": "Japan",
+      "conference": "JOA"
+    },
+    {
+      "year": 2026,
+      "title": "Obesity-associated adipose secretome activate a BMP2-linked inflammatory-catabolic program in human nucleus pulposus cells",
+      "country": "Japan",
+      "conference": "JOA"
+    },
+    {
+      "year": 2026,
+      "title": "イヌ椎間板変性モデルにおける見かけの拡散係数（ADC）と組織学的変性度との相関検討",
+      "country": "Japan",
+      "conference": "JOA"
+    },
+    {
+      "year": 2026,
+      "title": "ラミニン511はECMネットワークの協調的制御を介して培養ヒト髄核細胞の形質を調節する",
+      "country": "Japan",
+      "conference": "JOA"
+    },
+    {
+      "year": 2026,
+      "title": "カロリー制限下での運動負荷が骨代謝に与える影響: ラットモデルによる検討",
+      "country": "Japan",
+      "conference": "JOA"
+    },
+    {
+      "year": 2026,
+      "title": "Transplantation of Tie2-enriched NP cells Show Restoration of Extracellular Matrix in an Induced Disc Degeneration in a Canine Model.",
+      "country": "South-Africa",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2026,
+      "title": "The VERTEBRA Project: Toward Improved Reporting and Design Standards for Regenerative Medicine Clinical Trials in Disc Degeneration.",
+      "country": "South-Africa",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2026,
+      "title": "The Forgotten Spine Score: Advancing the Validation of a Patient-Centered Measure After Lumbar Fusion.",
+      "country": "South-Africa",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2026,
+      "title": "Comprehensive proteomic analysis of laminin culture–induced mitochondrial functional alterations in human nucleus pulposus cells.",
+      "country": "South-Africa",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2026,
+      "title": "Obesity associated adipose secretomes reprogram human nucleus pulposus cells toward inflammation and catabolism.",
+      "country": "South-Africa",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2026,
+      "title": "The Forgotten Spine Score – towards the validation of a patient-centered outcome measure following lumbar spine fusion.",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2025,
+      "title": "椎間板性疼痛に対する細胞移植とPRP療法の有効性と安全性 - システマティックレビュー",
+      "country": "Japan",
+      "conference": "BioSpine Japan"
+    },
+    {
+      "year": 2025,
+      "title": "Impact of adipose tissue secretome on nucleus pulposus cells in intervertebral disc degeneration.",
+      "country": "Japan",
+      "conference": "BioSpine Japan"
+    },
+    {
+      "year": 2025,
+      "title": "Enhanced Nucleus Pulposus Cells Limit Disc Degeneration in Optimized Canine Disc Degeneration Model.",
+      "country": "Japan",
+      "conference": "BioSpine Japan"
+    },
+    {
+      "year": 2025,
+      "title": "Sialylation Inhibition with Neu5Ac-Loaded Hydrogel Restores Disc Integrity in a Canine Model of Disc Degeneration.",
+      "country": "Japan",
+      "conference": "BioSpine Japan"
+    },
+    {
+      "year": 2025,
+      "title": "椎間板におけるPITX1 とアクチンフィラメントの関係",
+      "country": "Japan",
+      "conference": "JOA"
+    },
+    {
+      "year": 2025,
+      "title": "Impact of obesity and type 2 diabetes on intervertebral disc degeneration progression on a NPC and AT-CM co-culture system",
+      "country": "Japan",
+      "conference": "JOA"
+    },
+    {
+      "year": 2025,
+      "title": "Translating Tie2-Enhanced NP Cell Transplantation for Treatment of Induced Canine Disc Degeneration: A Two-Part Preclinical Evaluation",
+      "country": "Japan",
+      "conference": "JOA"
+    },
+    {
+      "year": 2025,
+      "title": "L'utilizzo degli osteobiologici per incrementare il tasso di fusione nell'artrodesi lombare: una network meta-analisi",
+      "country": "Italy",
+      "conference": "SIOT"
+    },
+    {
+      "year": 2025,
+      "title": "LE VESCICOLE EXTRACELLULARI ISOLATE DAI PROGENITORI TIE2+ DEL NUCLEO POLPOSO AUMENTANO LA PROLIFERAZIONE, RIDUCONO LA SENESCENZA E PRESENTANO CARATTERISTICHE PROTEOMICHE UNICHE RISPETTO ALLE CELLULE MESENCHIMALI STROMALI DEL MIDOLLO OSSEO",
+      "country": "Italy",
+      "conference": "SIOT"
+    },
+    {
+      "year": 2025,
+      "title": "Glycosylation Inhibition Mediated IVD Regeneration in a Canine Nucleus Pulposus Injury Model",
+      "country": "Ireland",
+      "conference": "IOA"
+    },
+    {
+      "year": 2025,
+      "title": "Risk factors and management strategies for fatigue fractures in adult athletes: a systematic review",
+      "country": "Japan",
+      "conference": "日本運動生理学会"
+    },
+    {
+      "year": 2025,
+      "title": "Le vescicole extracellulari isolate dai progenitori Tie2+ del nucleo polposo aumentano la proliferazione, riducono la senescenza e presentano caratteristiche proteomiche uniche rispetto alle cellule",
+      "country": "Italy",
+      "conference": "SIOT"
+    },
+    {
+      "year": 2025,
+      "title": "Tie2-enhanced nucleus pulposus cell-derived extracellular vesicles increase degenerative disc cell proliferation, ameliorate senescence, and present distinct proteomic signatures compared to mesenchymal stromal cell-derived extracellular vesicles",
+      "country": "USA",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2025,
+      "title": "Evaluating hyaluronic acid and alginate as biomaterial carriers for nucleus pulposus cell transplantation in a canine disc degeneration model",
+      "country": "USA",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2025,
+      "title": "The \"forgotten spine\" as the ultimate goal in fusion surgery: towards the development of a patient-centered outcome measure",
+      "country": "USA",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2025,
+      "title": "Impact of obesity and type 2 diabetes on intervertebral disc degeneration progression in a mouse tail-loop model",
+      "country": "USA",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2025,
+      "title": "Glycosylation Mediated IVD Regeneration in a Canine Nucleus Pulposus Injury Model – Using Sialylation Inhibitor-loaded Injectable Hydrogels for IVD Repair",
+      "country": "USA",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2025,
+      "title": "Laminin 511 promotes desired phenotypes in cultured human nucleus pulposus cells through MYC/p38 signaling",
+      "country": "USA",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2025,
+      "title": "IVD regeneration in a canine nucleus pulposus injury model – using sialylation inhibitor-loaded injectable hydrogels for IVD repair",
+      "country": "USA",
+      "conference": "Jenner Glycobiology & Medicine"
+    },
+    {
+      "year": 2025,
+      "title": "Changes In Static And Dynamic Balance In Adolescent Idiopathic Scoliosis Patients Before And After Deformity Correction Surgery",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2025,
+      "title": "The Impact of Hydrogel Carrier Choice in the Regenerative Potential of Cell-Mediated Disc Regeneration: A Canine Model",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2025,
+      "title": "Obesity and type 2 diabetes enhance intervertebral disc degeneration progression and nociception in a mouse tail- loop model",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2025,
+      "title": "Comparative Analysis of Alginate and Hyaluronic Acid as Carriers for Nucleus Pulposus Cell Transplantation in Disc Degeneration",
+      "country": "Japan",
+      "conference": "JSSR"
+    },
+    {
+      "year": 2024,
+      "title": "Tie2-Enhanced Nucleus Pulposus Cell-Derived Extracellular Vesicle Enhance Degenerative Disc Cell Viability In Vitro",
+      "country": "Denmark",
+      "conference": "EORS"
+    },
+    {
+      "year": 2024,
+      "title": "Di!erential functional characteristics of Tie2-expressing nucleus pulposus progenitor cells in young versus old donors: implications for intervertebral disc regeneration",
+      "country": "China",
+      "conference": "APSS"
+    },
+    {
+      "year": 2024,
+      "title": "Enzymatic Chemonucleolysis for Lumbar Disc Herniation – Assessment of historical and contemporary efficacy and safety: a systematic review and meta-analysis",
+      "country": "China",
+      "conference": "APSS"
+    },
+    {
+      "year": 2024,
+      "title": "Tie2-Optimized NP Cell Product Attenuates Across Mild to Severe Disc Degeneration: Unveiling Their Regenerative Potentials in a Canine Disc Degeneration Model",
+      "country": "Japan",
+      "conference": "JSSR"
+    },
+    {
+      "year": 2024,
+      "title": "SOD2 Modulates Intervertebral Disc Degeneration during Aging",
+      "country": "Italy",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2024,
+      "title": "Off-The-Shelf NP Cell Therapy for Canine Disc Degeneration at Different Severity Levels",
+      "country": "Italy",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2024,
+      "title": "From Mild to Severe Degeneration: Canine Disc Degeneration Treatment via Off-The-Shelf NP Cell Transplantation",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2024,
+      "title": "Superoxide dismutase 2 deficiency accelerates age-related spontaneous intervertebral disc degeneration in mice",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2024,
+      "title": "Extracellular vesicles derived from Tie2-enhanced nucleus pulposus cells attenuate intervertebral disc degeneration and ameliorate pain: an in vivo study",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2023,
+      "title": "椎間板髄核前駆細胞研究における新知見",
+      "country": "Japan",
+      "conference": "日本腰痛学会"
+    },
+    {
+      "year": 2023,
+      "title": "髄核細胞表現型における転写因⼦ PITX1、FOXQ1 の発現と加齢変性との相関解析",
+      "country": "Japan",
+      "conference": "日本整形外科学会"
+    },
+    {
+      "year": 2023,
+      "title": "Extracellular vesicles from Tie2-overexpressing nucleus pulposus progenitors for intervertebral disc regeneration: an in vitro study",
+      "country": "Portugal",
+      "conference": "EORS"
+    },
+    {
+      "year": 2023,
+      "title": "Vescicole extracellulari estratte da progenitori del nucleo polposo sovraesprimenti il recettore tie2 per il trattamento della degenerazione del disco intervertebrale: studio in vitro",
+      "country": "Italy",
+      "conference": "SIOT"
+    },
+    {
+      "year": 2023,
+      "title": "Rejuvenation of isolated nucleus pulposus cells; does patient age still matter?",
+      "country": "Australia",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2023,
+      "title": "Immunohistochemical analysis of SOD2 Expression and Oxidative Stress Markers in Human Intervertebral Discs",
+      "country": "Australia",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2023,
+      "title": "Study of the effect of adipose tissue dysfunction in IVDD",
+      "country": "Australia",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2023,
+      "title": "Induced Pluripotent Stem Cell Technology Used to Identify the Role of Transcription Factor PITX1 and FOXQ1 for Nucleus Pulposus Cell Phenotype",
+      "country": "Japan",
+      "conference": "軟骨代謝学会"
+    },
+    {
+      "year": 2022,
+      "title": "Spatial N-glycan characterisation of a dog model of intervertebral disc degeneration for the evaluation of glyco-functionalised biomaterials",
+      "country": "USA",
+      "conference": "ORS PSRS"
+    },
+    {
+      "year": 2022,
+      "title": "Preclinical study design and validation of a model of intervertebral disc degeneration for the evaluation of glyco-functionalised biomaterials",
+      "country": "France",
+      "conference": "ESB"
+    },
+    {
+      "year": 2022,
+      "title": "Multi-parameter evaluations in a canine induced disc degeneration model using MRI and macroscopic observation",
+      "country": "Japan",
+      "conference": "JRC"
+    },
+    {
+      "year": 2022,
+      "title": "Vertebral Transplantation of Mesenchymal Stromal Cells for Intervertebral Disc Repair Outperforms Intradiscal Injection in a Rat Tail Disc Degeneration Model: A preliminary study",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2021,
+      "title": "Development of a Standardized Histopathology Scoring System for Intervertebral Disc Degeneration and Regeneration in Rabbit Models",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2020,
+      "title": "椎間板髄核細胞のマスターレギュレーター転写因子の探索研究",
+      "country": "Japan",
+      "conference": "整形外科学会"
+    },
+    {
+      "year": 2020,
+      "title": "Growth factor mediated pre-conditioning of MSCs for enhancement of cell therapy against intervertebral disc degeneration",
+      "country": "Australia",
+      "conference": "Biospine-AP"
+    },
+    {
+      "year": 2020,
+      "title": "Master regulator transcription factors mediated direct reprogramming towards a nucleus pulposus cell phenotype",
+      "country": "Australia",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2020,
+      "title": "Identification of nucleus pulposus cell master regulator transcription factors by consecutive screening approaches",
+      "country": "Australia",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2020,
+      "title": "Intervertebral disc regeneration effectuated by cellular homing of vertebral delivered cells; a proof of concept study",
+      "country": "Australia",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2020,
+      "title": "Master Regulator Transcription Factor Identification as a Method for Nucleus Pulposus Cell Differentiation",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2020,
+      "title": "Locally Delivered Mesenchymal Stem Cell Homing Enables Intervertebral Disc Repair: A Proof-of-Concept Study",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2019,
+      "title": "Identification of nucleus pulposus cell master regulator transcription factors by consecutive screening approaches",
+      "country": "Online",
+      "conference": "ISCoS"
+    },
+    {
+      "year": 2019,
+      "title": "Harmonization and Standardization of Intervertebral Disc Cell Culture Methods",
+      "country": "USA",
+      "conference": "ORS PRSR"
+    },
+    {
+      "year": 2019,
+      "title": "Different isolation methods for nucleus pulposus progenitor cells",
+      "country": "Italy",
+      "conference": "TERMIS-EU"
+    },
+    {
+      "year": 2019,
+      "title": "Locally Delivered Mesenchymal Stem Cell Homing Enables Intervertebral Disc Repair: A Proof-of-Concept Study",
+      "country": "USA",
+      "conference": "ORS PSRS"
+    },
+    {
+      "year": 2019,
+      "title": "Search for master transcription factor of nucleus pulposus cell by iPS cell technology",
+      "country": "Japan",
+      "conference": "Biospine Japan"
+    },
+    {
+      "year": 2019,
+      "title": "間葉系幹細胞の椎体内移植とホーミングによる椎間板変性抑制に関する検討",
+      "country": "Japan",
+      "conference": "JAO"
+    },
+    {
+      "year": 2019,
+      "title": "iPS細胞技術による椎間板再生",
+      "country": "Japan",
+      "conference": "JAO"
+    },
+    {
+      "year": 2019,
+      "title": "iPS 細胞技術による椎間板髄核細胞のマスターレギュレーター転写因子 の探索",
+      "country": "Japan",
+      "conference": "運動器移植"
+    },
+    {
+      "year": 2019,
+      "title": "Induced Intervertebral Disc Cells: “hurdles and considerations for successful cell reprogramming”",
+      "country": "Canada",
+      "conference": "ICORS"
+    },
+    {
+      "year": 2019,
+      "title": "Wnt signaling promotes differentiation of mesenchymal stem cells towards disc nucleus pulposus cells",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2018,
+      "title": "Comprehensive analysis of microarray data for identification of reliable healthy nucleus pulposus cell markers",
+      "country": "Switzerland",
+      "conference": "ecM XVIII"
+    },
+    {
+      "year": 2018,
+      "title": "Annular repair of the intervertebral disc with cell sheet technology in a rat model",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2018,
+      "title": "Wntシグナルは間葉系幹細胞の椎間板髄核細胞方向への分化を促進する",
+      "country": "Japan",
+      "conference": "整形外科学会雑誌"
+    },
+    {
+      "year": 2017,
+      "title": "Direct versus pre-cultured injection in transplantation of cryopreserved human intervertebral disc cells in a canine disc degeneration model",
+      "country": "Switzerland",
+      "conference": "TERMIS-EU"
+    },
+    {
+      "year": 2017,
+      "title": "Disc Height and Tissue Morphology Restoration by Cryopreserved Human Discogenic Cell Transplantation in a Canine Model",
+      "country": "Greece",
+      "conference": "ISSLS"
+    },
+    {
+      "year": 2017,
+      "title": "Cryopreserved Human Discogenic Cells Restore Disc Height and Tissue Morphology in Canine Model",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2017,
+      "title": "Hypoxic Conditions Interfere with Nucleus Pulposus Pluripotency Stem Cell Induction",
+      "country": "USA",
+      "conference": "ORS"
+    },
+    {
+      "year": 2017,
+      "title": "椎間板変性と再生医療 凍結ヒト髄核前駆細胞discogenic cellsの大動物椎間板変性モデルにおける前臨床試験",
+      "country": "Japan",
+      "conference": "整形外科学会雑誌"
+    }
+  ]
+}
