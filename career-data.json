@@ -1,0 +1,343 @@
+{
+  "updated": "2026-12-16",
+  "profile": {
+    "name": "Jordy Schol",
+    "role": "Biomedical researcher · Translational spine regeneration",
+    "location": "Tokyo metropolitan area, Japan",
+    "email": "Schol.Jordy@gmail.com",
+    "summary": "Biomedical researcher working at the intersection of nucleus pulposus biology, regenerative therapeutics, biomaterials, and clinical outcomes research. Experience spans academic laboratories, translational biotechnology, preclinical models, and international scientific collaborations.",
+    "profiles": [
+      {
+        "name": "LinkedIn",
+        "domain": "linkedin.com",
+        "url": "https://www.linkedin.com/in/jordyschol/"
+      },
+      {
+        "name": "ResearchGate",
+        "domain": "researchgate.net",
+        "url": "https://www.researchgate.net/profile/Jordy-Schol"
+      },
+      {
+        "name": "Google Scholar",
+        "domain": "scholar.google.com",
+        "url": "https://scholar.google.com/citations?user=pTY0sZIAAAAJ"
+      },
+      {
+        "name": "ORCID",
+        "domain": "orcid.org",
+        "url": "https://orcid.org/0000-0001-5489-2591"
+      },
+      {
+        "name": "Scopus",
+        "domain": "scopus.com",
+        "url": "https://www.scopus.com/authid/detail.uri?authorId=57195154562"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "start": 2017,
+      "end": null,
+      "year": 2017,
+      "title": "Research Fellow",
+      "place": "Tokai University School of Medicine",
+      "location": "Isehara, Japan",
+      "description": "Regenerative medicine and intervertebral disc research, including nucleus pulposus progenitors, cell therapy, extracellular vesicles, preclinical canine models, transcription factors, and translational outcomes."
+    },
+    {
+      "start": 2017,
+      "end": 2018,
+      "year": 2017,
+      "title": "Researcher",
+      "place": "Novumcella Inc.",
+      "location": "Tokyo, Japan",
+      "description": "Biotechnology research and regenerative therapeutic development."
+    },
+    {
+      "start": 2017,
+      "end": 2017,
+      "year": 2017,
+      "title": "Research intern",
+      "place": "Tokai University, Regenerative Medicine Science",
+      "location": "Isehara, Japan",
+      "description": "Review of vasculogenic conditioned mononuclear cell therapies for spine-related conditions."
+    },
+    {
+      "start": 2016,
+      "end": 2017,
+      "year": 2016,
+      "title": "Research intern",
+      "place": "Tokai University, Orthopaedic Surgery",
+      "location": "Isehara, Japan",
+      "description": "Preclinical assessment of discogenic cell transplantation in canine disc degeneration."
+    },
+    {
+      "start": 2016,
+      "end": 2017,
+      "year": 2016,
+      "title": "Researcher",
+      "place": "Regience K.K.",
+      "location": "Tokyo, Japan",
+      "description": "Regenerative medicine research."
+    },
+    {
+      "start": 2015,
+      "end": 2015,
+      "year": 2015,
+      "title": "Research intern",
+      "place": "University Medical Center Utrecht",
+      "location": "Utrecht, Netherlands",
+      "description": "Bioreactor culture of nucleus pulposus tissue under confined and loaded conditions."
+    },
+    {
+      "start": 2014,
+      "end": 2014,
+      "year": 2014,
+      "title": "Research intern",
+      "place": "University Medical Center Utrecht",
+      "location": "Utrecht, Netherlands",
+      "description": "Bioactivity of scaffolds for in situ heart valve tissue engineering."
+    },
+    {
+      "start": 2013,
+      "end": 2015,
+      "year": 2013,
+      "title": "Shift Supervisor",
+      "place": "Starbucks",
+      "location": "Utrecht, Netherlands",
+      "description": "Team supervision and day-to-day operations."
+    },
+    {
+      "start": 2012,
+      "end": 2013,
+      "year": 2012,
+      "title": "Research intern",
+      "place": "Kyoto University",
+      "location": "Kyoto, Japan",
+      "description": "Planarian neuronal determination and bHLH-related developmental biology."
+    },
+    {
+      "start": 2007,
+      "end": 2012,
+      "year": 2007,
+      "title": "Team Leader and Department Manager",
+      "place": "Albert Heijn",
+      "location": "Barneveld, Netherlands",
+      "description": "Retail operations and team leadership."
+    }
+  ],
+  "education": [
+    {
+      "year": 2026,
+      "title": "Doctoral thesis submitted",
+      "place": "Tokai University School of Medicine",
+      "description": "Development and Translation of Nucleus Pulposus Cell-Based Regenerative Therapies for Intervertebral Disc Degeneration. Defense scheduled for December 24, 2026; degree not yet awarded.",
+      "status": "pending"
+    },
+    {
+      "start": 2014,
+      "end": 2017,
+      "year": 2017,
+      "title": "MSc Regenerative Medicine and Technology",
+      "place": "Utrecht University / Eindhoven University of Technology",
+      "description": "Master's thesis on therapeutic potential of unfractionated vasculogenic conditioned mononuclear cell transplantation."
+    },
+    {
+      "start": 2012,
+      "end": 2013,
+      "year": 2013,
+      "title": "KUINEP Exchange Program",
+      "place": "Kyoto University",
+      "description": "International exchange program, Japan."
+    },
+    {
+      "start": 2010,
+      "end": 2014,
+      "year": 2014,
+      "title": "BSc Biomedical Sciences",
+      "place": "Utrecht University",
+      "description": "Thesis on bioactive approaches to in situ tissue-engineered heart valves."
+    },
+    {
+      "year": 2021,
+      "title": "Web Development Coursework",
+      "place": "Johns Hopkins University / Coursera",
+      "description": "HTML, CSS and JavaScript for Web Developers."
+    }
+  ],
+  "service": [
+    {
+      "year": 2024,
+      "start": 2024,
+      "end": null,
+      "title": "Spine Section Membership Committee",
+      "place": "Orthopaedic Research Society"
+    },
+    {
+      "year": 2023,
+      "start": 2023,
+      "end": null,
+      "title": "Social Media Committee",
+      "place": "International Society for the Study of the Lumbar Spine"
+    },
+    {
+      "year": 2021,
+      "start": 2021,
+      "end": null,
+      "title": "Scientific Advisory Board",
+      "place": "JOR Spine"
+    }
+  ],
+  "awards": [
+    {
+      "year": 2026,
+      "title": "BioSpine Japan Outstanding Mini-Oral Presentation Award",
+      "place": "BioSpine Japan",
+      "description": "Comparative evaluation of Tie2-enriched nucleus pulposus cells and extracellular vesicles."
+    },
+    {
+      "year": 2026,
+      "title": "ISSLS Best Poster Award",
+      "place": "International Society for the Study of the Lumbar Spine"
+    },
+    {
+      "year": 2025,
+      "title": "BioSpine Japan Best Oral Presentation Award",
+      "place": "BioSpine Japan"
+    },
+    {
+      "year": 2025,
+      "title": "Top Reviewer recognition",
+      "place": "JOR Spine"
+    },
+    {
+      "year": 2024,
+      "title": "ISSLS Prize for Lumbar Spine Research",
+      "place": "ISSLS",
+      "description": "Basic science prize for a study of nucleus pulposus versus MSC-derived extracellular vesicles.",
+      "url": "https://doi.org/10.1007/s00586-024-08163-3"
+    },
+    {
+      "year": 2024,
+      "title": "Spine Section Best Poster Award",
+      "place": "Orthopaedic Research Society"
+    },
+    {
+      "year": 2024,
+      "title": "Preclinical Models Section Best Poster Award",
+      "place": "Orthopaedic Research Society"
+    },
+    {
+      "year": 2020,
+      "title": "Spine Section Best Poster Award",
+      "place": "Orthopaedic Research Society"
+    },
+    {
+      "year": 2019,
+      "title": "Best Poster Award",
+      "place": "Philadelphia Spine Research Society"
+    },
+    {
+      "year": 2014,
+      "title": "Partner of the Quarter",
+      "place": "Starbucks"
+    }
+  ],
+  "grants": [
+    {
+      "year": 2026,
+      "title": "KAKENHI Grant-in-Aid for Scientific Research (C)",
+      "place": "JSPS",
+      "role": "Principal Investigator",
+      "description": "CRISPR/AAVS1-based nucleus pulposus cell induction technology."
+    },
+    {
+      "year": 2024,
+      "title": "Clinical Science Research Grant",
+      "place": "ISSLS",
+      "role": "Principal Investigator",
+      "description": "Forgotten Spine Score, a patient-centered outcome measure after lumbar fusion."
+    },
+    {
+      "year": 2024,
+      "title": "Basic Science Research Grant",
+      "place": "ISSLS",
+      "role": "Principal Investigator",
+      "description": "Adipose dysfunction and inflammatory mechanisms of disc degeneration."
+    },
+    {
+      "year": 2024,
+      "title": "Literature Grant, Spine Fusion",
+      "place": "ON Foundation",
+      "role": "Co-investigator",
+      "description": "Evidence synthesis for osteobiologics in lumbar fusion."
+    },
+    {
+      "year": 2023,
+      "title": "Asia Pacific Research National Grant",
+      "place": "AO Spine",
+      "role": "Co-investigator",
+      "description": "FOXQ1 and PITX1 in nucleus pulposus cell and tissue homeostasis."
+    },
+    {
+      "year": 2019,
+      "title": "School of Medicine Research Fellowship",
+      "place": "Tokai University",
+      "role": "Fellowship recipient",
+      "description": "Transcription-factor-driven reprogramming of nucleus pulposus-like cells."
+    },
+    {
+      "year": 2018,
+      "title": "School of Medicine Research Fellowship",
+      "place": "Tokai University",
+      "role": "Fellowship recipient",
+      "description": "Transcription-factor-driven reprogramming of nucleus pulposus-like cells."
+    }
+  ],
+  "memberships": [
+    {
+      "start": 2022,
+      "end": null,
+      "title": "International Society for the Study of the Lumbar Spine (ISSLS)"
+    },
+    {
+      "start": 2017,
+      "end": null,
+      "title": "Orthopaedic Research Society (ORS)"
+    },
+    {
+      "start": 2017,
+      "end": null,
+      "title": "ORS Spine Section"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Research methods",
+      "items": [
+        "Cell culture and progenitor-cell characterization",
+        "Flow cytometry",
+        "Preclinical in vivo study design",
+        "Histology and advanced imaging",
+        "Experimental design and statistical interpretation"
+      ]
+    },
+    {
+      "title": "Translation",
+      "items": [
+        "Cell therapies and extracellular vesicles",
+        "Biomaterials and disc repair",
+        "Research communication and scientific reviewing",
+        "International collaborative research"
+      ]
+    },
+    {
+      "title": "Languages",
+      "items": [
+        "Dutch: native",
+        "English: fluent",
+        "Japanese: conversational"
+      ]
+    }
+  ]
+}
