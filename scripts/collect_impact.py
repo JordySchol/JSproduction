@@ -115,10 +115,81 @@ def collect(papers):
         time.sleep(0.18)
     return records
 
+
+RECENT_CITATIONS = ROOT / "impact-data" / "recent-citations.json"
+
+def fetch_recent_citations(papers):
+    """Collect latest OpenAlex citing works, deduplicated across the bibliography."""
+    tracked = {}
+    for paper in papers:
+        doi = (paper.get("doi") or "").strip().lower()
+        if not doi:
+            continue
+        work = fetch_json(openalex_url("works/" + urllib.parse.quote("https://doi.org/" + doi, safe=":/")))
+        if isinstance(work, dict) and work.get("id"):
+            tracked[work["id"].rsplit("/", 1)[-1]] = {"doi": doi, "title": paper.get("title", "")}
+        time.sleep(0.12)
+    ids = list(tracked)
+    if not ids:
+        return False
+    candidates = {}
+    # Query citing works in batches to keep the request size manageable.
+    for start in range(0, len(ids), 20):
+        batch = ids[start:start + 20]
+        params = urllib.parse.urlencode({
+            "filter": "referenced_works:" + "|".join(batch),
+            "sort": "publication_date:desc",
+            "per_page": 100,
+            "select": "id,doi,display_name,publication_date,publication_year,authorships,primary_location,referenced_works,type"
+        })
+        url = "https://api.openalex.org/works?" + params
+        key = os.environ.get("OPENALEX_API_KEY")
+        if key:
+            url += "&" + urllib.parse.urlencode({"api_key": key})
+        response = fetch_json(url)
+        if not isinstance(response, dict) or not isinstance(response.get("results"), list):
+            print("Citing works query failed; preserving previous recent-citations file", file=sys.stderr)
+            return False
+        for item in response["results"]:
+            wid = item.get("id")
+            if wid and wid not in candidates:
+                candidates[wid] = item
+    output = []
+    for item in candidates.values():
+        references = {ref.rsplit("/", 1)[-1] for ref in item.get("referenced_works", [])}
+        cited = [tracked[wid] for wid in ids if wid in references]
+        if not cited or not item.get("display_name"):
+            continue
+        location = item.get("primary_location") or {}
+        journal = (location.get("source") or {}).get("display_name") or ""
+        author_names = [(a.get("author") or {}).get("display_name") for a in item.get("authorships", [])]
+        author_names = [a for a in author_names if a]
+        doi = item.get("doi") or ""
+        output.append({
+            "openalex_id": item.get("id"),
+            "title": item["display_name"],
+            "date": item.get("publication_date"),
+            "year": item.get("publication_year"),
+            "authors": author_names,
+            "journal": journal,
+            "doi": doi,
+            "url": doi if doi.startswith("https://doi.org/") else item.get("id"),
+            "cites": cited
+        })
+    output.sort(key=lambda x: (x.get("date") or "", x.get("openalex_id") or ""), reverse=True)
+    RECENT_CITATIONS.write_text(json.dumps({
+        "source": "OpenAlex", "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "date_basis": "publication_date", "tracked_works": len(ids),
+        "citations": output[:20]
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Recent citations: {min(20, len(output))} citing papers; {len(ids)} tracked works resolved")
+    return True
+
 def main():
     papers = json.loads(WORKS.read_text(encoding="utf-8"))
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
     latest = collect(papers)
+    fetch_recent_citations(papers)
     coverage = {key: sum(number(paper.get(key)) is not None for paper in latest.values()) for key in KEYS}
     if coverage["dimensions_citations"] == 0 and coverage["openalex_citations"] == 0:
         raise SystemExit("Neither citation provider returned data: leaving history untouched.")
