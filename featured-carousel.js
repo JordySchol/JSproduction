@@ -79,11 +79,20 @@
   },{passive:true});
   carousel.querySelectorAll('.featured-figure img').forEach(img=>{
     const showFallback=()=>{
+      const frame=img.closest('.featured-figure');
+      if(!frame.classList.contains('figure-local-fallback')&&img.dataset.localFallback){
+        frame.classList.add('figure-local-fallback');
+        img.alt='Conceptual illustration associated with the featured publication';
+        img.src=img.dataset.localFallback;
+        const caption=frame.querySelector('.featured-figure-caption');
+        if(caption)caption.textContent='Study illustration · Open the original paper ↗';
+        return;
+      }
       img.style.display='none';
       img.setAttribute('aria-hidden','true');
-      const fallback=img.parentElement.querySelector('.featured-figure-fallback');
+      const fallback=frame.querySelector('.featured-figure-fallback');
       if(fallback){fallback.hidden=false;fallback.style.display='grid'}
-      img.parentElement.classList.add('figure-unavailable');
+      frame.classList.add('figure-unavailable');
     };
     img.addEventListener('error',showFallback);
     if(img.complete&&!img.naturalWidth)showFallback();
