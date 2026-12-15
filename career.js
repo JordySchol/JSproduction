@@ -63,14 +63,28 @@ function renderDynamic(data,pubs,outputs){
   section.id='cv-year-'+year;
   const mark=E('div','cv-year-marker',year===years[0]?'NOW · '+year:String(year));section.append(mark);
   const left=E('div','cv-side cv-life'),right=E('div','cv-side cv-science');
-  const leftHead=E('h2','cv-side-title','Career & milestones'),rightHead=E('h2','cv-side-title','Research & conferences');
-  left.append(leftHead);right.append(rightHead);
+  left.append(E('h2','cv-side-title','Career & milestones'));
+  if(g.right.length)right.append(E('h2','cv-side-title','Research & conferences'));
   if(g.left.length)left.append(detailList(g.left,5,x=>infoItem(x.item,x.kind.toLowerCase()),'milestones'));
   else left.append(E('p','cv-year-empty','Research in progress'));
   g.right.sort((a,b)=>({'paper':0,'chapter':1,'abstract':2}[a.type]-{'paper':0,'chapter':1,'abstract':2}[b.type]));
   if(g.right.length)right.append(detailList(g.right,4,x=>scholarlyItem(x.item,x.type),'research outputs'));
-  else right.append(E('p','cv-year-empty',''));
   section.append(left,right);host.append(section);
+ });
+ // Early education and personal origin close the reverse-chronological story.
+ // Do not assign an invented year to secondary school attendance.
+ (data.earlyLife||[]).forEach(item=>{
+   const section=E('section','cv-year cv-early-year');
+   const yearLabel=item.dateLabel||String(item.year||'Early years');
+   section.id=item.year?'cv-year-'+item.year:'cv-year-early';
+   section.append(E('div','cv-year-marker',item.year?String(item.year):'EARLY YEARS'));
+   const left=E('div','cv-side cv-life');
+   left.append(E('h2','cv-side-title',item.year?'Origins':'Education'));
+   const entry=infoItem({...item,year:item.year||null},item.kind||'milestone');
+   const dateEl=entry.querySelector('.cv-date');if(dateEl)dateEl.textContent=yearLabel;
+   left.append(entry);
+   section.append(left,E('div','cv-side cv-science'));
+   host.append(section);
  });
  const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){entry.target.classList.add('cv-visible');observer.unobserve(entry.target);}
