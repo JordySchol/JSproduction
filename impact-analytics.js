@@ -530,7 +530,7 @@
     const intro = el('div', 'ia-intro');
     const introHeading = el('h2', '', 'Explore the shape of your impact.');
     intro.append(el('span', 'impact-overline', '05 / EXTENDED RESEARCH INTELLIGENCE'), introHeading,
-      note('Momentum, publication performance, research networks and public attention. Every panel identifies how its figures were obtained.'));
+      note('Momentum, publication performance and research reach. Every panel identifies how its figures were obtained.'));
     const provenance = el('div', 'impact-analytics-provenance');
     const definitions = [
       ['measured', 'Provider readings or curated records.'], ['calculated', 'Arithmetic on measured data.'],
