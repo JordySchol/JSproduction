@@ -46,7 +46,10 @@
   topicPresets.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.topic===topic)));
   document.querySelectorAll('.pub-tag').forEach(button=>{
    button.setAttribute('aria-pressed',String(button.dataset.topic===topic));
-   button.setAttribute('title',button.dataset.topic===topic?'Clear topic filter':'See all research on '+button.dataset.topic);
+   const awardName=button.dataset.award;
+   button.setAttribute('title',awardName
+     ?(button.dataset.topic===topic?'Clear award filter · ':'')+awardName
+     :(button.dataset.topic===topic?'Clear topic filter':'See all research on '+button.dataset.topic));
   });
   if(topicSelect.value!==topic)topicSelect.value=topic;
   count.textContent=visible+' of '+rows.length+' research outputs'+(topic?' · '+topic:'');
