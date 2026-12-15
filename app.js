@@ -1,41 +1,56 @@
-const nav=document.querySelector('.nav-toggle');if(nav)nav.addEventListener('click',()=>{const n=document.querySelector('.navlinks');const open=n.classList.toggle('open');nav.setAttribute('aria-expanded',String(open))});const io='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.09}):null;document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('visible'));const pubEl=document.getElementById('pub-list');if(pubEl){fetch('publications.json').then(r=>{if(!r.ok)throw Error('Unable to load publications');return r.json()}).then(items=>{const search=document.getElementById('pub-search'),year=document.getElementById('pub-year'),count=document.getElementById('pub-count');[...new Set(items.map(x=>x.year))].sort((a,b)=>b-a).forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;year.append(o)});function render(){const q=search.value.trim().toLowerCase(),y=year.value;const filtered=items.filter(x=>(!y||String(x.year)===y)&&(!q||`${x.title} ${x.journal} ${x.year}`.toLowerCase().includes(q)));pubEl.replaceChildren();filtered.forEach(x=>{const row=document.createElement('article');row.className='pub';const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.className='pub-title';a.textContent=x.title;const mid=document.createElement('div');mid.append(a);const journal=document.createElement('span');journal.className='pub-journal';journal.textContent=x.journal;mid.append(journal);const link=document.createElement('a');link.className='pub-link';link.href=x.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='DOI ↗';const yr=document.createElement('span');yr.className='pub-year';yr.textContent=x.year;row.append(yr,mid,link);pubEl.append(row)});count.textContent=`${filtered.length} publications shown`;}search.addEventListener('input',render);year.addEventListener('change',render);render()}).catch(()=>{pubEl.textContent='Publication data could not be loaded. Please view through a local server or GitHub Pages.'})}
-
-/* Liquid-glass background: scroll follows gently, easing to rest. */
+/* Site interaction and atmospheric motion. All content remains readable without JS. */
 (()=>{
- const root=document.body;
- if(!root||document.querySelector('.glass-atmosphere'))return;
+ 'use strict';
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const header=document.querySelector('.site-header');
+ const toggle=document.querySelector('.nav-toggle');
+ const links=document.querySelector('.navlinks');
+ function closeMenu(){if(links&&toggle){links.classList.remove('open');toggle.setAttribute('aria-expanded','false')}}
+ if(toggle&&links){
+   toggle.addEventListener('click',()=>{
+     const open=links.classList.toggle('open');
+     toggle.setAttribute('aria-expanded',String(open));
+   });
+   links.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+   window.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.nav'))closeMenu()});
+ }
+ const setHeader=()=>{if(header)header.classList.toggle('scrolled',window.scrollY>35)};
+ window.addEventListener('scroll',setHeader,{passive:true});setHeader();
+ if(!reduce.matches&&'IntersectionObserver' in window){
+   const targets=[...document.querySelectorAll('.reveal')];
+   if(targets.length){
+     document.documentElement.classList.add('js-motion');
+     const io=new IntersectionObserver(entries=>{
+       entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}})
+     },{rootMargin:'0px 0px -24px 0px',threshold:.05});
+     targets.forEach(el=>io.observe(el));
+     window.setTimeout(()=>{targets.forEach(el=>el.classList.add('visible'));io.disconnect()},2200);
+   }
+ }
  const layer=document.createElement('div');
- layer.className='glass-atmosphere';
- layer.setAttribute('aria-hidden','true');
+ layer.className='glass-atmosphere';layer.setAttribute('aria-hidden','true');
  layer.innerHTML='<div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div><div class="glass-refraction"></div><div class="glass-pane"></div>';
- root.insertBefore(layer,root.firstChild);
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- let frame=0,currentX=0,currentY=0,goalX=0,goalY=0,velocity=0,lastScroll=window.scrollY;
- const update=()=>{
-   currentX+=(goalX-currentX)*.075;
-   currentY+=(goalY-currentY)*.075;
-   velocity*=.85;
-   layer.style.setProperty('--glass-x',currentX.toFixed(2)+'px');
-   layer.style.setProperty('--glass-y',currentY.toFixed(2)+'px');
-   layer.style.setProperty('--glass-counter-x',(-currentX*.60).toFixed(2)+'px');
-   layer.style.setProperty('--glass-counter-y',(-currentY*.75).toFixed(2)+'px');
-   layer.style.setProperty('--glass-shine-x',(currentX*.42+velocity*.65).toFixed(2)+'px');
-   layer.style.setProperty('--glass-shine-y',(currentY*.55-velocity*.40).toFixed(2)+'px');
-   layer.style.setProperty('--glass-pane-x',(currentX*.28-velocity*.25).toFixed(2)+'px');
-   layer.style.setProperty('--glass-pane-y',(currentY*.38+velocity*.25).toFixed(2)+'px');
-   if(Math.abs(goalX-currentX)>.12||Math.abs(goalY-currentY)>.12||Math.abs(velocity)>.15){
-     frame=requestAnimationFrame(update);
-   }else{frame=0}
- };
- const onScroll=()=>{
-   const y=window.scrollY;
-   const delta=Math.max(-70,Math.min(70,y-lastScroll));
-   lastScroll=y;
-   velocity=Math.max(-16,Math.min(16,velocity+delta*.15));
-   goalX=Math.sin(y/740)*35;
-   goalY=Math.cos(y/980)*42;
-   if(!frame)frame=requestAnimationFrame(update);
- };
- window.addEventListener('scroll',onScroll,{passive:true});
- onScroll();
+ document.body.prepend(layer);
+ if(reduce.matches||window.matchMedia('(prefers-reduced-data: reduce)').matches)return;
+ let raf=0,x=0,y=0,tx=0,ty=0,velocity=0,last=window.scrollY;
+ function frame(){
+   x+=(tx-x)*.076;y+=(ty-y)*.076;velocity*=.84;
+   layer.style.setProperty('--glass-x',x.toFixed(1)+'px');
+   layer.style.setProperty('--glass-y',y.toFixed(1)+'px');
+   layer.style.setProperty('--glass-counter-x',(-x*.55).toFixed(1)+'px');
+   layer.style.setProperty('--glass-counter-y',(-y*.68).toFixed(1)+'px');
+   layer.style.setProperty('--glass-shine-x',(x*.45+velocity*.7).toFixed(1)+'px');
+   layer.style.setProperty('--glass-shine-y',(y*.53-velocity*.4).toFixed(1)+'px');
+   layer.style.setProperty('--glass-pane-x',(x*.25-velocity*.22).toFixed(1)+'px');
+   layer.style.setProperty('--glass-pane-y',(y*.34+velocity*.25).toFixed(1)+'px');
+   if(Math.abs(tx-x)>.15||Math.abs(ty-y)>.15||Math.abs(velocity)>.2)raf=requestAnimationFrame(frame);else raf=0;
+ }
+ function moveGlass(){
+   const s=window.scrollY,d=Math.max(-65,Math.min(65,s-last));last=s;
+   velocity=Math.max(-16,Math.min(16,velocity+d*.14));
+   tx=Math.sin(s/780)*32;ty=Math.cos(s/960)*39;
+   if(!raf)raf=requestAnimationFrame(frame);
+ }
+ window.addEventListener('scroll',moveGlass,{passive:true});moveGlass();
 })();
