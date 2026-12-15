@@ -334,3 +334,12 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 @media print{
  #cv-dynamic .cv-track .cv-motion-item{opacity:1!important;filter:none!important;transform:none!important}
 }
+
+/* Accepted original articles are distinct from fully published work in every CV view. */
+.cv-inpress-entry{border-color:rgba(124,211,192,.43);background:linear-gradient(130deg,rgba(37,85,77,.34),rgba(19,40,56,.65));box-shadow:inset 3px 0 0 rgba(119,221,189,.55)}
+.cv-inpress-entry .cv-paper-type{color:#9be1cc}
+.cv-inpress-entry .cv-scholarly-title{color:#e6f7ee}
+.cv-resume-inpress{font-size:.82rem;line-height:1.65;margin:12px 0 0;color:#c0d8cf}
+.cv-resume-inpress strong{color:#9de2cb}
+.cv-print-page .cv-resume-inpress,.cv-print-page .cv-resume-inpress strong{color:#28564e}
+@media print{.cv-inpress-entry{background:white!important;box-shadow:none!important}}
