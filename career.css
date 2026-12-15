@@ -204,3 +204,17 @@ a.cv-scholarly-title:hover{color:#75e4d8}
  .cv-track .cv-year-marker.cv-motion-item,
  .cv-track .cv-month-marker.cv-motion-item{transform:translateX(-50%)!important}
 }
+
+/* Separate entrance and completion milestones for multi-year appointments/training. */
+.cv-event-card.cv-phase-start{border-left:3px solid rgba(109,222,208,.72)}
+.cv-event-card.cv-phase-finish{border-left:3px solid rgba(235,193,133,.72)}
+.cv-event-card.cv-phase-start .cv-type::after{content:' · START';color:#80d5cb}
+.cv-event-card.cv-phase-finish .cv-type::after{content:' · FINISH';color:#e5c28d}
+.cv-event-card.cv-phase-finish .cv-description:empty{display:none}
+.cv-life .cv-event-card.cv-phase-start,.cv-life .cv-event-card.cv-phase-finish{border-left-width:1px;border-right:3px solid rgba(109,222,208,.72)}
+.cv-life .cv-event-card.cv-phase-finish{border-right-color:rgba(235,193,133,.72)}
+.cv-print-page .cv-event-card.cv-phase-start,.cv-print-page .cv-event-card.cv-phase-finish{border-right:0;border-left:0}
+@media(max-width:900px){
+ .cv-life .cv-event-card.cv-phase-start,.cv-life .cv-event-card.cv-phase-finish{border-right-width:1px;border-left:3px solid rgba(109,222,208,.72)}
+ .cv-life .cv-event-card.cv-phase-finish{border-left-color:rgba(235,193,133,.72)}
+}
