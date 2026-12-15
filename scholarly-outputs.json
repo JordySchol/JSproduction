@@ -96,7 +96,10 @@
       ],
       "awards": [
         "BioSpine Japan Outstanding Mini-Oral Presentation Award (2026)"
-      ]
+      ],
+      "presentationType": "Mini-oral",
+      "abstractNumber": "3-MO64-3",
+      "location": "Yokohama, Japan"
     },
     {
       "year": 2026,
@@ -179,7 +182,9 @@
       ],
       "awards": [
         "ISSLS Best Poster Award (2026)"
-      ]
+      ],
+      "presentationType": "Poster",
+      "location": "Cape Town, South Africa"
     },
     {
       "year": 2026,
@@ -243,7 +248,9 @@
       "awardSources": [
         "https://www.ors.org/spine-awards/",
         "https://www.ors.org/2026guestnation/"
-      ]
+      ],
+      "presentationType": "Poster",
+      "abstractNumber": "957"
     },
     {
       "year": 2025,
@@ -274,7 +281,9 @@
       "awardSources": [
         "https://site2.convention.co.jp/swj2025/assets/dl/program/schedule.pdf#page=185",
         "https://www.researchgate.net/publication/397194964_Impact_of_adipose_tissue_secretome_on_nucleus_pulposus_cells_in_intervertebral_disc_degeneration"
-      ]
+      ],
+      "presentationType": "Mini-oral",
+      "programmeUrl": "https://site2.convention.co.jp/swj2025/assets/dl/program/schedule.pdf#page=185"
     },
     {
       "year": 2025,
@@ -600,7 +609,8 @@
       "awards": [
         "ORS Spine Section Best Poster Award (2024)",
         "ORS Preclinical Models Section Best Poster Award (2024)"
-      ]
+      ],
+      "presentationType": "Poster"
     },
     {
       "year": 2024,
@@ -837,7 +847,8 @@
       ],
       "awards": [
         "ORS Best Poster Award (2020)"
-      ]
+      ],
+      "presentationType": "Poster"
     },
     {
       "year": 2020,
@@ -897,7 +908,8 @@
       ],
       "awards": [
         "PSRS Best Poster Award (2019)"
-      ]
+      ],
+      "presentationType": "Poster"
     },
     {
       "year": 2019,
