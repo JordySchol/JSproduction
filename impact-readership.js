@@ -54,7 +54,7 @@ async function init(doc){
       value.textContent=fmt(data.totals[key]);
       coverage.textContent=data.coverage[key]+' source-specific records';
     });
-    state.textContent=data.current.length?'Latest verified source readings · '+Math.max(...data.current.map(r=>Date.parse(r.date+'T00:00:00Z'))?data.current.map(r=>r.date).sort().at(-1):''):'No verified usage records available yet.';
+    state.textContent=data.current.length?'Latest verified source readings · '+data.current.map(r=>r.date).sort().at(-1):'No verified usage records available yet.';
     const selector=$('readership-metric'),body=$('readership-table-body'),more=$('readership-show-more'),chart=$('readership-trend');
     let expanded=false;
     function render(){
