@@ -852,3 +852,8 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
  display:inline-flex;align-items:baseline;margin:0;padding:0;white-space:nowrap;
  font-size:.76rem;line-height:1.5;
 }
+
+/* Compact, expandable verified author lists for conference papers. */
+.conference-all-authors{display:inline-block;position:relative;margin-left:5px;vertical-align:baseline}
+.conference-all-authors summary{display:inline;cursor:pointer;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.conference-all-authors>span{display:block;padding:8px 12px;margin-top:7px;max-width:780px;border:1px solid rgba(104,224,211,.25);border-radius:9px;background:rgba(17,50,65,.85);line-height:1.6}
