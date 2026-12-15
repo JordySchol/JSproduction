@@ -92,10 +92,10 @@
     const entry = (work.counts_by_year || []).find(row => Number(row.year) === year);
     // A documented nonzero prepublication citation (online-first indexing) is retained.
     if (entry && valid(entry.cited_by_count) !== null && valid(entry.cited_by_count) > 0) return valid(entry.cited_by_count);
+    const start = number(work.annual_counts_start);
     const published = number(work.openalex_year) ?? number(work.year);
-    if (published === null || year < published) return null;
-    // OpenAlex lists only years with citations. All years after publication through
-    // the latest covered year are structural zeroes when the annual series is available.
+    if (start === null || year < start || published === null || year < published) return null;
+    // Omitted years are zero only after publication and inside known source coverage.
     return entry ? valid(entry.cited_by_count) : 0;
   }
 
@@ -256,6 +256,32 @@
     });
   }
 
+  // Sort displayed numbers as numbers and keep missing values last in both directions.
+  function sortValue(value) {
+    const raw = String(value?.nodeType ? value.textContent ?? '' : value ?? '').trim();
+    if (!raw || /^(?:n\/a|unavailable|unknown|unranked|not available|[·–])$/i.test(raw)) return {type: 'missing', value: null};
+    const cleaned = raw.replace(/,/g, '').replace(/[%+]/g, '');
+    if (/^-?\d+(?:\.\d+)?$/.test(cleaned)) return {type: 'number', value: Number(cleaned)};
+    if (/^\d{4}-\d{2}-\d{2}(?:$|T)/.test(raw) ||
+      /^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},?\s+\d{4}$/i.test(raw)) {
+      const timestamp = Date.parse(raw);
+      if (Number.isFinite(timestamp)) return {type: 'number', value: timestamp};
+    }
+    return {type: 'string', value: raw.toLocaleLowerCase()};
+  }
+
+  function sortRows(rows, column, direction) {
+    return rows.slice().sort((a, b) => {
+      const left = sortValue(a[column]), right = sortValue(b[column]);
+      if (left.type === 'missing' || right.type === 'missing') {
+        return left.type === 'missing' ? (right.type === 'missing' ? 0 : 1) : -1;
+      }
+      if (left.type === 'number' && right.type === 'number') return direction * (left.value - right.value);
+      if (left.type === 'number' || right.type === 'number') return left.type === 'number' ? -1 : 1;
+      return direction * String(left.value).localeCompare(String(right.value), undefined, {numeric: true});
+    });
+  }
+
   async function init(document) {
     const root = document.getElementById('impact-extended');
     if (!root) return;
@@ -298,19 +324,6 @@
       });
       parent.append(grid);
     };
-    const sortValue = value => {
-      const raw = value?.nodeType ? value.textContent : String(value ?? '');
-      const cleaned = raw.trim().replace(/,/g, '').replace(/[%+]/g, '');
-      if (/^-?\\d+(?:\\.\\d+)?$/.test(cleaned)) return {type:'number', value:Number(cleaned)};
-      if (/^\\d{4}-\\d{2}-\\d{2}/.test(cleaned)) return {type:'number', value:Date.parse(cleaned)};
-      return {type:'string', value:raw.toLocaleLowerCase()};
-    };
-    const sortRows = (rows, column, direction) => rows.slice().sort((a,b) => {
-      const left=sortValue(a[column]),right=sortValue(b[column]);
-      if (left.type==='number' && right.type==='number') return direction*(left.value-right.value);
-      if (left.type==='number' || right.type==='number') return left.type==='number'?-1:1;
-      return direction*String(left.value).localeCompare(String(right.value),undefined,{numeric:true});
-    });
     const table = (parent, headings, rows, options = {}) => {
       if (!rows.length) {empty(parent, options.empty || 'No data available for this selection.'); return;}
       const wrapper = el('div', 'impact-table-scroll ia-table-scroll');
@@ -783,5 +796,5 @@
 
   return {valid, dailySnapshots, compareSnapshots, velocityRows, indices, snapshotIndices, milestoneRows,
     annualValue, annualRows, publicationAge, topicRows, uniqueCitingWorks, countryRows, frequentResearchers,
-    networkData, authorshipRows, observedSeries, init};
+    networkData, authorshipRows, observedSeries, sortRows, init};
 });

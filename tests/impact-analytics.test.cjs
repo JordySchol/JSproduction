@@ -73,6 +73,8 @@ test('annual zero filling respects availability, source window, publication year
   assert.equal(metrics.annualValue(work, 2027, 2026), null);
   assert.equal(metrics.annualValue({...work, annual_counts_available: false}, 2021, 2026), null);
   assert.equal(metrics.annualValue({...work, annual_counts_end: 2025}, 2026, 2026), null);
+  assert.equal(metrics.annualValue({...work, year: 2008, openalex_year: 2008}, 2011, 2026), null);
+  assert.equal(metrics.annualValue({...work, annual_counts_start: null}, 2020, 2026), null);
 });
 
 test('online publication year has priority and explicit earlier citation bins are retained', () => {
@@ -195,4 +197,15 @@ test('attention series retains missing days rather than flattening them to zero'
   assert.equal(rows[0].count, 1);
   assert.equal(rows[1].value, null);
   assert.equal(rows[1].count, 0);
+});
+
+test('sortable metric tables order signed numbers and dates, with unavailable values always last', () => {
+  const rows = [['-2.00'], ['-10.00'], ['3.60'], ['3.59'], ['N/A'], ['1,000'], ['+5.50%'], ['']];
+  assert.deepEqual(metrics.sortRows(rows, 0, 1).map(row => row[0]),
+    ['-10.00', '-2.00', '3.59', '3.60', '+5.50%', '1,000', 'N/A', '']);
+  assert.deepEqual(metrics.sortRows(rows, 0, -1).map(row => row[0]),
+    ['1,000', '+5.50%', '3.60', '3.59', '-2.00', '-10.00', 'N/A', '']);
+  assert.deepEqual(metrics.sortRows([['Jan 2, 2026'], ['Dec 31, 2025'], ['N/A']], 0, 1),
+    [['Dec 31, 2025'], ['Jan 2, 2026'], ['N/A']]);
+  assert.equal(rows[0][0], '-2.00', 'sorting must not mutate the supplied rows');
 });

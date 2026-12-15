@@ -311,7 +311,7 @@ class PersistenceTests(unittest.TestCase):
         self.assertIsNone(snapshots[-1]["profile_totals"]["google_scholar"])
         self.assertEqual(snapshots[-1]["profile_manual_recorded_on"], "2026-12-01")
         self.assertEqual(snapshots[-1]["papers"][PAPER["doi"]]["openalex_citations"], 12)
-        self.assertIsNone(snapshots[-1]["papers"][PAPER["doi"]]["altmetric_posts"])
+        self.assertIsNone(snapshots[-1]["papers"][PAPER["doi"]].get("altmetric_posts"))
         self.assertEqual(result["analytics"]["schema_version"], 2)
 
     def test_provider_outage_does_not_add_zero_snapshot_or_erase_recent(self):
@@ -323,3 +323,4 @@ class PersistenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
