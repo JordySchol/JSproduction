@@ -2,9 +2,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0?x:null;
-const fmt=x=>x===null||x===undefined?'N/A':Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const fmt=x=>x===null||x===undefined?'N/A':Number(x).toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2});
 const palette={dimensions:'#65ded4',openalex:'#79a9f5',google_scholar:'#efc179',researchgate:'#cf9bea',scopus:'#e99aa2'};
-const metrics={dimensions_citations:'Dimensions citations',openalex_citations:'OpenAlex citations',altmetric_score:'Altmetric Attention Score'};
+const metrics={dimensions_citations:'Dimensions citations',openalex_citations:'OpenAlex citations'};
 let snaps=[],archived=[],papers=[],manual=[],ready=false;
 const dateNum=s=>Date.parse(s+'T00:00:00Z');
 const dateLabel=s=>new Date(dateNum(s)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -87,7 +87,6 @@ function kpi(id,key,note) {
 function renderKpis() {
  kpi('kpi-dim','dimensions_citations','kpi-dim-note');
  kpi('kpi-openalex','openalex_citations','kpi-openalex-note');
- kpi('kpi-alt','altmetric_score','kpi-alt-note');
  $('kpi-papers').textContent=fmt(papers.length);
  $('kpi-papers-note').textContent=archived.length+' saved observations · '+snaps.length+' distinct dates';
  $('impact-status').textContent=current()?'Historical observations are available':'Awaiting first automated snapshot';
@@ -96,7 +95,7 @@ function renderKpis() {
 function renderPapersChart() {
  const key=$('impact-metric').value,doi=$('impact-paper').value,period=$('impact-frequency').value;
  const list=aggregate(key,doi),points=period==='monthly'?monthPoints(list):list;
- const color=key==='openalex_citations'?palette.openalex:key==='altmetric_score'?palette.google_scholar:palette.dimensions;
+ const color=key==='openalex_citations'?palette.openalex:palette.dimensions;
  chart($('impact-plot'),$('impact-plot-empty'),[{name:metrics[key],color,points}]);
  const last=points.filter(p=>valid(p.value)!==null).at(-1),denom=doi==='all'?papers.length:1;
  $('impact-collection-notice').textContent=last?
@@ -111,13 +110,17 @@ function renderProfiles() {
   name:key.replace('_',' '),color:palette[key],points:monthly?monthPoints(profile(key)):profile(key)
  })));
 }
+let paperSortColumn='dimensions_citations',paperSortDescending=true;
 function renderTable() {
  const body=$('impact-paper-rows');body.replaceChildren();
  const snap=current();
+ const value=(p,k)=>k==='title'?(p.title||''):k==='year'?p.year:valid(snap?.papers?.[p.doi.toLowerCase()]?.[k]);
  const sorted=papers.slice().sort((a,b)=>{
-  const x=valid(snap?.papers?.[a.doi.toLowerCase()]?.dimensions_citations)??-1;
-  const y=valid(snap?.papers?.[b.doi.toLowerCase()]?.dimensions_citations)??-1;
-  return y-x||b.year-a.year;
+  const x=value(a,paperSortColumn),y=value(b,paperSortColumn);
+  if(x===null||x===undefined)return y===null||y===undefined?0:1;
+  if(y===null||y===undefined)return -1;
+  const comparison=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true});
+  return (paperSortDescending?-1:1)*comparison||b.year-a.year;
  });
  sorted.forEach(p=>{
   const tr=document.createElement('tr'),data=snap?.papers?.[p.doi.toLowerCase()]||{};
@@ -126,8 +129,22 @@ function renderTable() {
   link.href=p.url||'https://doi.org/'+p.doi;link.target='_blank';link.rel='noopener noreferrer';link.textContent=p.title;
   const meta=document.createElement('span');meta.className='impact-doi';meta.textContent=p.journal+' · '+p.doi;
   first.append(link,meta);tr.append(first);
-  td(p.year);['dimensions_citations','openalex_citations','altmetric_score'].forEach(k=>td(fmt(valid(data[k]))));
+  td(p.year);['dimensions_citations','openalex_citations'].forEach(k=>td(fmt(valid(data[k]))));
   body.append(tr);
+ });
+}
+function makePaperTableSortable(){
+ const heads=document.querySelectorAll('.impact-table:has(#impact-paper-rows) thead th');
+ const keys=['title','year','dimensions_citations','openalex_citations'];
+ heads.forEach((th,index)=>{
+  const label=th.textContent.trim(),btn=document.createElement('button');btn.type='button';btn.className='ia-sort-header';btn.textContent=label+' ↕';th.replaceChildren(btn);
+  btn.addEventListener('click',()=>{
+   paperSortDescending=paperSortColumn===keys[index]?!paperSortDescending:true;
+   paperSortColumn=keys[index];
+   heads.forEach(head=>{head.removeAttribute('aria-sort');const b=head.querySelector('button');if(b)b.textContent=b.textContent.replace(/[ ↕↑↓]+$/,'')+' ↕';});
+   th.setAttribute('aria-sort',paperSortDescending?'descending':'ascending');
+   btn.textContent=label+(paperSortDescending?' ↓':' ↑');renderTable();
+  });
  });
 }
 function exportCSV(name,columns,lines) {
@@ -138,10 +155,10 @@ function exportCSV(name,columns,lines) {
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function downloadPapers() {
- exportCSV('research-impact-per-paper.csv',['date','collected_at','doi','title','year','dimensions_citations','openalex_citations','altmetric_score'],
+ exportCSV('research-impact-per-paper.csv',['date','collected_at','doi','title','year','dimensions_citations','openalex_citations'],
   archived.flatMap(s=>papers.map(p=>{
    const rec=s.papers?.[p.doi.toLowerCase()]||{};
-   return [s.date,s.collected_at,p.doi,p.title,p.year,...['dimensions_citations','openalex_citations','altmetric_score'].map(key=>valid(rec[key]))];
+   return [s.date,s.collected_at,p.doi,p.title,p.year,...['dimensions_citations','openalex_citations'].map(key=>valid(rec[key]))];
   })));
 }
 function downloadProfiles() {
@@ -212,7 +229,7 @@ async function init() {
   papers=Array.isArray(list)?list.filter(p=>p.doi):[];
   manual=manualResult?.ok?parseCSV(await manualResult.text()):[];
   papers.forEach(p=>{const opt=document.createElement('option');opt.value=p.doi.toLowerCase();opt.textContent=p.year+' · '+p.title;$('impact-paper').append(opt)});
-  ready=true;renderKpis();renderPapersChart();renderProfiles();renderTable();
+  ready=true;renderKpis();renderPapersChart();renderProfiles();renderTable();makePaperTableSortable();
  }catch(error){
   $('impact-status').textContent='Unable to read history files. Check GitHub Pages deployment.';
   $('impact-plot-empty').textContent='History unavailable.';
