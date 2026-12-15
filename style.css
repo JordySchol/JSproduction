@@ -234,3 +234,22 @@ a.pub-title:hover{color:var(--accent)}
 @media(max-width:580px){.shell{width:calc(100% - 36px)}.site-header{height:68px}.site-header.scrolled{height:64px}.hero{padding-top:62px}.hero h1{font-size:clamp(4.15rem,17vw,6rem)}.hero-index{display:none}.grid,.grid.two-col,.statrow{grid-template-columns:1fr}.section{padding:70px 0}.section-heading{margin-bottom:27px}.section-heading h2{font-size:2.3rem}.intro-strip{display:block}.intro-strip .smallcaps{display:block;margin-bottom:13px}.project-card{min-height:270px}.project-card .label-index{margin-bottom:36px}.page-intro{padding:67px 0 38px}.page-intro h1{font-size:clamp(3.3rem,13vw,5rem)}.feature-visual{min-height:270px}.archive-controls{padding:18px}.archive-summary{margin:34px 0 27px}.archive-stat{padding:18px}.archive-section{padding-top:70px}.archive-heading h2{font-size:2.25rem}.pub{grid-template-columns:45px minmax(0,1fr);align-items:start;gap:10px;padding:19px 0}.pub-metrics{grid-column:2;justify-content:flex-start}.impact-badges{justify-content:flex-start;min-width:0}.pub-title{font-size:.93rem}.highlight{display:block;padding:24px}.highlight .btn{margin-top:20px}.footer-bottom{display:block}.footer-bottom span{display:block;margin-bottom:8px}.glass-atmosphere::after{opacity:.42;animation-duration:32s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js-motion .reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.glass-mist,.glass-refraction,.glass-pane{transform:none!important}}
 @media print{body{background:white;color:#111;font-size:11pt}.site-header,.glass-atmosphere,.footer,.actions,.research-nav,.nav-toggle{display:none!important}.shell{width:100%}.page-intro,.section{padding:16px 0}.section{border:0}.tile,.glass-card,.highlight{box-shadow:none;background:white;color:black;border:1px solid #aaa;break-inside:avoid}.muted,.event p{color:#444}.reveal,.js-motion .reveal{opacity:1!important;transform:none!important}}
+
+
+/* Homepage: dedicated academic and professional profile directory */
+.profile-section{padding-top:105px;padding-bottom:115px}
+.profile-panel{padding:clamp(28px,4vw,54px);background:linear-gradient(128deg,rgba(24,57,75,.68),rgba(7,21,37,.76))}
+.profile-heading{display:flex;align-items:end;justify-content:space-between;gap:36px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.profile-heading h2{font-size:clamp(2.2rem,4.2vw,4.1rem);margin:12px 0 0}
+.profile-heading>p{max-width:360px;color:var(--muted);margin:0;font-size:.96rem}
+.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.profile-link{display:flex;align-items:center;gap:14px;min-width:0;padding:19px 17px;border:1px solid rgba(194,239,245,.18);border-radius:12px;background:rgba(9,24,39,.45);transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.profile-link:hover{color:var(--ink);background:rgba(25,65,82,.67);border-color:rgba(104,224,211,.55);transform:translateY(-3px);box-shadow:0 13px 27px rgba(0,6,19,.18)}
+.profile-symbol{flex:0 0 43px;width:43px;height:43px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(118,232,224,.38);background:linear-gradient(140deg,rgba(72,191,185,.19),rgba(35,82,109,.13));border-radius:12px;font:800 .91rem/1 Manrope,sans-serif;color:var(--accent);letter-spacing:-.04em}
+.profile-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.profile-info strong{font-family:Manrope,sans-serif;font-size:.88rem;line-height:1.25;color:var(--ink)}
+.profile-info>span{font-size:.73rem;line-height:1.35;color:var(--muted)}
+.profile-arrow{margin-left:auto;align-self:flex-start;color:var(--accent);font-size:1.2rem;line-height:1}
+@media(max-width:970px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.profile-heading{display:block}.profile-heading>p{margin-top:18px}.profile-grid{grid-template-columns:1fr}.profile-section{padding:65px 0}.profile-panel{padding:24px}.profile-link{padding:16px}}
+@media(prefers-reduced-motion:reduce){.profile-link{transition:none!important}}
