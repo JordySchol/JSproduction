@@ -1,0 +1,12 @@
+/* Accepted manuscripts stay visible in the research archive without implying publication or citation metrics. */
+.pub.pub-in-press{border-color:rgba(133,215,202,.3);background:linear-gradient(115deg,rgba(23,67,69,.38),rgba(10,24,40,.25))}
+.pub-in-press .pub-title{color:#d9f5ee;line-height:1.5;display:block;font-weight:750}
+.pub-inpress-main{min-width:0}
+.pub-inpress-main .pub-journal{display:block;color:#a9c7ca;margin-top:6px}
+.pub-inpress-main .pub-journal strong{color:#a6ebd4;font-weight:800}
+.pub-inpress-authors{display:block!important;color:#bdced8;font-size:.8rem;line-height:1.65;margin:9px 0 8px}
+.pub-inpress-authors strong{color:#f0f8f8}
+.pub-inpress-note{font-size:.73rem;line-height:1.55;color:#99b5bd;margin:12px 0 0}
+.pub-inpress-side{display:flex;justify-content:center;align-items:flex-start;padding:5px}
+.pub-inpress-status{display:inline-flex;padding:7px 11px;border-radius:999px;border:1px solid rgba(133,225,210,.48);background:rgba(72,167,144,.15);color:#b2e9dd;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:700px){.pub-inpress-side{justify-content:flex-start;padding:2px 0}.pub-inpress-authors{font-size:.76rem}}
