@@ -1,0 +1,46 @@
+name: Research impact history (weekly snapshots)
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/impact-history.yml"
+      - "scripts/collect_impact.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: impact-history
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect citation and attention snapshots
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          ALTMETRIC_API_KEY: ${{ secrets.ALTMETRIC_API_KEY }}
+          ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
+        run: python scripts/collect_impact.py
+      - name: Commit timestamped snapshot to the website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add impact-data/history.json
+          if git diff --cached --quiet; then
+            echo "No new or changed snapshot"
+            exit 0
+          fi
+          git commit -m "Update weekly research impact history"
+          git push
