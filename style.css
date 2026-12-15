@@ -960,3 +960,33 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 @media(prefers-reduced-motion:reduce){
  .archive-record[data-kind="journal"] .pub-disclosure-chevron{transition:none}
 }
+
+/* Stable authors disclosure: trigger stays within the original byline,
+   with an independent panel beneath the entire byline when opened. */
+.archive-record[data-kind="journal"] .pub-all-authors-toggle{
+ appearance:none;display:inline-flex;vertical-align:baseline;align-items:center;
+ color:var(--accent);background:none;border:0;padding:0;margin-left:5px;
+ font:800 .75rem/1.4 'DM Sans',sans-serif;
+ text-decoration:underline;text-underline-offset:3px;white-space:nowrap;
+ cursor:pointer;
+}
+.archive-record[data-kind="journal"] .pub-all-authors-toggle::before{
+ content:'▶';display:inline-block;font-size:.67rem;margin-right:5px;
+ transition:transform .2s ease;
+}
+.archive-record[data-kind="journal"] .pub-all-authors-toggle[aria-expanded="true"]::before{
+ transform:rotate(90deg);
+}
+.archive-record[data-kind="journal"] .pub-all-authors-toggle:focus-visible{
+ outline:2px solid currentColor;outline-offset:3px;border-radius:3px;
+}
+.archive-record[data-kind="journal"] .pub-all-authors-panel{
+ width:100%;max-width:760px;box-sizing:border-box;
+ margin:8px 0 0;padding:12px 15px;line-height:1.65;font-size:.8rem;
+ background:rgba(17,50,65,.85);border:1px solid rgba(104,224,211,.24);
+ border-radius:9px;color:var(--muted);
+}
+.archive-record[data-kind="journal"] .pub-all-authors-panel[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ .archive-record[data-kind="journal"] .pub-all-authors-toggle::before{transition:none}
+}
