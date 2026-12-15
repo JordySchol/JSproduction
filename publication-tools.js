@@ -9,7 +9,7 @@
   /* Keep authors and journal together, OA links alongside research tags,
      and abstract/citation toggles next to one another for every journal card. */
   rows.forEach(row=>{
-    const content=row.querySelector('.pub-title')?.parentElement;
+    const content=row.querySelector('.pub-title-row')?.parentElement || row.querySelector('.pub-title')?.parentElement;
     if(!content)return;
     const journal=content.querySelector('.pub-journal');
     const authors=content.querySelector('.pub-authors');
