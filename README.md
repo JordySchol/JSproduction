@@ -28,11 +28,23 @@ Every record in the publications archive has a curated `tags` array. Journal pap
 
 `archive.js` populates the full topic dropdown from existing record tags and combines topic selection with title/tag keyword search, and year filters. The page also features popular-topic shortcuts; clicking a publication's topic chip resets other filters to display all related research. When adding a publication, update its tags in the source JSON and its corresponding HTML entry. Use the existing topic vocabulary where possible to keep filters useful. Do not drop the 50 journal abstract expanders or the 51 Dimensions/Altmetric pairs when regenerating the list.
 
+## Verified bibliographic enrichment and citations
+
+- The six manually selected featured papers are kept in `featured-publications.json`. Each points to an existing DOI-identified journal record, not a duplicated bibliography entry.
+- `publication-tools.js` loads journal authors and citation metadata from DOI-matched Crossref records, highlights Jordy Schol where the verified author name matches, and offers copy citation, BibTeX and RIS export. The optional `publication-metadata.json` cache is currently empty; author names load from Crossref at view time. Do not populate it with unverified names or assume that every paper will have metadata.
+- Open-access links are shown **only** when OpenAlex explicitly identifies an OA location, and point to the indexed landing page or PDF. No full text is hosted here.
+- For conference abstracts, `scholarly-outputs.json` may contain `authorsKnown`, `authorListComplete`, `authorSource`, and DOI/proceedings data. ResearchGate sometimes exposes only part of an author list. Such partial lists are clearly labeled "Selected verified authors", with a source link; incomplete lists must not be represented as complete. At present 37 conference records have sourced author information, including two EORS abstracts with DOI records; remaining records are left unchanged pending source confirmation.
+- Where documented, conference presentations include their format, abstract identifier, location, and official programme link.
+
+## Automated ORCID publication discovery (approval required)
+
+The workflow `.github/workflows/publication-watch.yml` checks Crossref and OpenAlex for DOI records associated with ORCID `0000-0001-5489-2591` every Monday (05:34 UTC), or when manually dispatched. It runs `scripts/check_publications.py`, compares the results to existing DOI entries, uploads an auditable review artifact and opens or updates a GitHub issue **only if new candidates are found**. It does not alter the live public bibliography, commit new papers, or assert coauthorship without checking the publisher. Results can include proceedings, datasets, corrigenda and books, so manual curation is mandatory. External APIs may be rate-limited or unavailable. See GitHub Actions for run status and the publication-candidates issue for pending review. An optional GitHub repository secret named `OPENALEX_API_KEY` can be added if OpenAlex requires authentication.
+
 ## Publication data
 
 **Do not delete the existing research archive when updating the layout.** The current `publications.html` intentionally preserves 50 journal papers, 3 book chapters, 2 patent families, and 83 conference abstracts (138 records), together with 51 pairs of circular Dimensions and Altmetric badge embeds on DOI-linked works.
 
-The source records are also retained in `publications.json` (journal papers) and `scholarly-outputs.json` (chapters, patents, abstracts). The HTML archive is presently a static snapshot and must be regenerated or deliberately updated when the data files change. `archive.js` provides client-side search and filters. No automated ORCID synchronization is currently enabled.
+The source records are also retained in `publications.json` (journal papers) and `scholarly-outputs.json` (chapters, patents, abstracts). The HTML archive is presently a static snapshot and must be regenerated or deliberately updated when the data files change. `archive.js` provides client-side search and filters. Automated discovery is enabled, but no unreviewed additions are automatically published.
 
 ## Style and behavior
 
