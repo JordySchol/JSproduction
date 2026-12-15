@@ -8,6 +8,7 @@ on:
     paths:
       - ".github/workflows/impact-history.yml"
       - "scripts/collect_impact.py"
+      - "scripts/collect_analytics.py"
 
 permissions:
   contents: write
@@ -32,12 +33,14 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           ALTMETRIC_API_KEY: ${{ secrets.ALTMETRIC_API_KEY }}
           ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
-        run: python scripts/collect_impact.py
+        run: |
+          python scripts/collect_impact.py
+          python scripts/collect_analytics.py
       - name: Commit timestamped snapshot to the website
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add impact-data/history.json impact-data/recent-citations.json
+          git add impact-data/history.json impact-data/recent-citations.json impact-data/analytics.json
           if git diff --cached --quiet; then
             echo "No new or changed snapshot"
             exit 0
