@@ -51,8 +51,8 @@ try{
  if(milestoneRows.length)table(s,['Milestone','First observed','Evidence'],milestoneRows);else s.append(note('Milestone dates will populate when observed thresholds can be supported by dated snapshots. Historical achievement dates are not invented.'));
  root.append(s);
  s=section('09 / NORMALIZED IMPACT','Field-weighted impact and top-cited rankings');
- const fw=items.filter(p=>nums(p.fwci));cards(s,[['Mean available FWCI',fw.length?fmt(sum(fw.map(p=>p.fwci))/fw.length):'Unavailable',fw.length+' papers with field-normalized data'],['Top 10 most-cited papers',fmt(Math.min(10,values.length)),'Absolute citation ranking, not top 10th percentile']]);
- s.append(note('OpenAlex FWCI is a normalized impact estimate. The top-cited list below uses absolute citations and must not be interpreted as global field-normalized top-decile membership.'));
+ const fw=items.filter(p=>nums(p.fwci));cards(s,[['Mean available FWCI',fw.length?fmt(sum(fw.map(p=>p.fwci))/fw.length):'Unavailable',fw.length+' papers with field-normalized data'],['Top 10% by field/year',fmt(items.filter(p=>p.citation_normalized_percentile?.is_in_top_10_percent===true).length),'OpenAlex percentile flag; coverage depends on provider']]);
+ s.append(note('FWCI and percentile flags are OpenAlex field/year-normalized estimates. The separate ranking below uses absolute citations, not a normalized percentile.'));
  table(s,['Publication','Year','Citations','FWCI'],items.slice().sort((x,y)=>(y.openalex_citations||0)-(x.openalex_citations||0)).slice(0,10).map(p=>[p.title,p.year,fmt(p.openalex_citations),fmt(p.fwci)]));root.append(s);
  s=section('10 / PAPER AGING','Citation impact by publication age');
  barList(s,[...age].sort((a,b)=>a[0]-b[0]).map(([years,counts])=>[years+' years old',Math.round(sum(counts)/counts.length*100)/100,counts.length+' papers · mean citations per paper']),Math.max(1,...[...age.values()].map(c=>sum(c)/c.length)));
