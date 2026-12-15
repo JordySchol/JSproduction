@@ -415,3 +415,23 @@ a.pub-title:hover{color:var(--accent)}
 .abstract-section-copy{display:block;color:#dcebf2;line-height:1.78}
 .abstract-section-copy+.abstract-section-heading{margin-top:20px}
 @media(max-width:580px){.abstract-section-heading{font-size:.76rem}.abstract-section-copy{font-size:.83rem;line-height:1.66}}
+
+
+/* Publication taxonomy: compact, clickable research topics on every archive record. */
+.pub-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 1px}
+.pub-tag,.topic-preset{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(121,206,210,.24);border-radius:999px;padding:5px 10px;background:rgba(34,91,107,.17);color:#bdd4df;font:700 .7rem/1.35 'DM Sans',sans-serif;letter-spacing:.005em;cursor:pointer;text-align:left;transition:background .18s,border-color .18s,color .18s}
+.pub-tag:hover,.topic-preset:hover{border-color:rgba(104,224,211,.7);background:rgba(104,224,211,.14);color:var(--accent)}
+.pub-tag[aria-pressed="true"],.topic-preset[aria-pressed="true"]{background:rgba(104,224,211,.2);color:#abfff1;border-color:var(--accent)}
+.pub-tag:focus-visible,.topic-preset:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.archive-topic-controls{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:20px;margin-top:19px;border-top:1px solid var(--line)}
+.archive-topic-label{display:flex;flex-direction:column;gap:4px}
+.archive-topic-label label{margin:0;color:var(--accent);font-size:.73rem;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+.archive-topic-label>span{font-size:.79rem;color:var(--muted);line-height:1.45}
+.archive-topic-controls select{flex:0 1 310px;min-width:0;width:100%;background:rgba(11,27,44,.85);border:1px solid rgba(206,241,248,.25);border-radius:9px;color:var(--ink);padding:12px 15px;font-size:.85rem}
+.archive-popular-topics{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 19px}
+.topic-preset{padding:7px 12px;background:rgba(24,64,75,.3);font-size:.73rem}
+.topic-preset>span{color:var(--accent);font-size:.68rem;font-weight:800;opacity:.8}
+.archive-result-count{border-top:1px solid rgba(194,236,241,.09);padding-top:13px;margin:0}
+@media(max-width:840px){.archive-topic-controls{align-items:stretch;flex-direction:column;gap:12px}.archive-topic-controls select{flex:auto;max-width:100%}}
+@media(max-width:580px){.pub-tags{gap:5px;margin-top:10px}.pub-tag{font-size:.67rem;padding:5px 9px}.archive-topic-controls{padding-top:15px;margin-top:16px}.archive-topic-label>span{font-size:.74rem}.archive-popular-topics{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px;margin-bottom:13px}.topic-preset{flex-shrink:0;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.pub-tag,.topic-preset{transition:none!important}}
