@@ -9,7 +9,7 @@
 <meta name="description" content="Unlisted, historical bibliography impact monitoring dashboard.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=glass-sweep-double-20261215">
-<link rel="stylesheet" href="impact-dashboard.css?v=20261216sort">
+<link rel="stylesheet" href="impact-dashboard.css?v=20261216quality">
 </head>
 <body class="impact-page">
 <div class="glass-atmosphere" aria-hidden="true"><div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div></div>
@@ -25,7 +25,7 @@
   <p>Weekly snapshots of citation counts across my publication collection, with comparable monthly views and separate author-profile totals. Recorded trends use dated observations. Extended analyses identify calculated metrics, provider estimates and historical backfills separately.</p>
   <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span id="impact-status" role="status">Loading citation history…</span><span id="impact-last-update"></span></div>
  </section>
- <p class="ia-jump"><a class="impact-action impact-action-secondary" href="#impact-extended">Explore extended metrics ↓</a></p>
+ <nav class="ia-quicknav" aria-label="Dashboard sections"><a href="#impact-kpis">Overview</a><a href="#ia-concentration" data-impact-tab="publications">Impact</a><a href="#paper-table-title">Publications</a><a href="#ia-geography" data-impact-tab="networks">Geography</a><a href="#paper-trend-title">Citation history</a></nav>
  <section aria-label="Impact overview" class="impact-kpis" id="impact-kpis">
   <div class="impact-kpi"><div class="impact-kpi-label">Dimensions citations <span>Collection</span></div><strong id="kpi-dim">N/A</strong><small id="kpi-dim-note">Awaiting verified observations</small></div>
   <div class="impact-kpi"><div class="impact-kpi-label">OpenAlex citations <span>Collection</span></div><strong id="kpi-openalex">N/A</strong><small id="kpi-openalex-note">Awaiting verified observations</small></div>
@@ -46,7 +46,8 @@
  </section>
  <section class="impact-card" aria-labelledby="paper-table-title">
   <div class="impact-card-header"><div><span class="impact-overline">03 / YOUR BIBLIOGRAPHY</span><h2 id="paper-table-title">Latest measurements by paper.</h2><p>Every article stays in the list, including those not yet indexed by a provider.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
-  <div class="impact-table-scroll"><table class="impact-table"><thead><tr><th>Publication</th><th>Year</th><th>Dimensions</th><th>OpenAlex</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="4">Loading bibliography…</td></tr></tbody></table></div>
+  <div class="ia-table-toggle"><button class="impact-action impact-action-secondary" type="button" id="impact-expand-papers" aria-expanded="false">Show all papers</button><span id="impact-paper-visible-count"></span></div>
+  <div class="impact-table-scroll impact-bibliography-scroll"><table class="impact-table"><thead><tr><th>Publication</th><th>Year</th><th>Dimensions</th><th>OpenAlex</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="4">Loading bibliography…</td></tr></tbody></table></div>
  </section>
  <section class="impact-card" aria-labelledby="recent-citations-title">
   <div class="impact-card-header"><div><span class="impact-overline">04 / RECENT CITING PUBLICATIONS</span><h2 id="recent-citations-title">20 most recent citations to my work.</h2><p>The latest indexed papers referencing at least one article in my curated bibliography. Ordered by the citing paper's publication date, not first-detection date.</p></div><span class="impact-recent-source" id="impact-recent-date">OpenAlex · loading</span></div>
@@ -60,7 +61,7 @@
  </section>
 </main>
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, OpenAlex, optional Scopus, manually recorded Scholar and ResearchGate totals.</span></footer>
-<script src="impact-dashboard.js?v=20261216sort" defer></script>
-<script src="impact-analytics.js?v=20261216verified" defer></script>
+<script src="impact-dashboard.js?v=20261216quality" defer></script>
+<script src="impact-analytics.js?v=20261216quality" defer></script>
 </body>
 </html>
