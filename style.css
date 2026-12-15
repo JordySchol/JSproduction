@@ -839,3 +839,16 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 @media(max-width:620px){
  .pub-authors .pub-shared-first-band{border-radius:12px;padding:3px 8px;font-size:.73rem}
 }
+
+/* Venue and official abstract source share one compact line. */
+.archive-record[data-kind="abstract"] .conference-venue-row{
+ display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;row-gap:3px;
+ margin-top:8px;min-width:0;
+}
+.archive-record[data-kind="abstract"] .conference-venue-row .pub-journal{
+ display:inline;margin:0;font-size:.8rem;
+}
+.archive-record[data-kind="abstract"] .conference-venue-row .conference-source-link{
+ display:inline-flex;align-items:baseline;margin:0;padding:0;white-space:nowrap;
+ font-size:.76rem;line-height:1.5;
+}
