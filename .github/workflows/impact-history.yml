@@ -14,6 +14,7 @@ on:
       - "tests/test_impact_analytics.py"
       - "tests/impact-analytics.test.cjs"
       - "publications.json"
+      - "publications.html"
       - "scholarly-outputs.json"
 
 permissions:
@@ -50,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add impact-data/history.json impact-data/recent-citations.json impact-data/analytics.json
+          git add publications.json impact-data/history.json impact-data/recent-citations.json impact-data/analytics.json
           if git diff --cached --quiet; then
             echo "No new or changed snapshot"
             exit 0
