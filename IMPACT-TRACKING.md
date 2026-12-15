@@ -1,74 +1,101 @@
 # Research impact tracking
 
-Unlisted dashboard: https://jordyschol.github.io/JSproduction/impact-history.html
+Dashboard: <https://jordyschol.github.io/JSproduction/impact-history.html>
 
-Important: unlisted is **not private**. This page and its data files remain publicly accessible through GitHub Pages. The page has a noindex directive and is absent from the main navigation.
+The dashboard retains the site's navy and turquoise glass design, existing noindex directive, and link from the publication archive. The page and its data are public on GitHub Pages.
 
-## Automatic monitoring
+## Weekly collection
 
-The workflow at .github/workflows/impact-history.yml is scheduled every Monday at 03:17 UTC (12:17 Japan time). Manual runs are also supported through the GitHub Actions tab.
+The impact-history workflow runs every Monday at **03:17 UTC (12:17 Japan time)**. [Manual runs](https://github.com/JordySchol/JSproduction/actions/workflows/impact-history.yml) remain available. Relevant collector and bibliography changes also trigger collection. Tests run before collection. Safe rebase/retry preserves concurrent site edits.
 
-It reads all 50 DOI-linked publications from publications.json and appends dated, per-paper counts to impact-data/history.json.
+The DOI bibliography in publications.json remains the scope of citation totals, indices and networks. Separate chapter, patent-family and conference-abstract counts come from scholarly-outputs.json. Adding those categories to publication-volume charts does not silently change the citation population.
 
-Sources:
-- Dimensions citations: official noncommercial Dimensions Metrics API, automatically by DOI.
-- OpenAlex citations: official OpenAlex works API, automatically by DOI. Separate metric and matching rules from Dimensions.
-- Altmetric Attention Score: optional. Requires an approved ALTMETRIC_API_KEY GitHub Actions secret.
-- Scopus author total: optional. Requires ELSEVIER_API_KEY and access to the author retrieval endpoint.
-- Google Scholar and ResearchGate author citation totals: manually recorded, not scraped.
-- OpenAlex author total: automated, separate from the collection-only citation total.
+One OpenAlex lookup per tracked DOI supplies counts and enrichment. The citing-work crawl follows numbered pages, deduplicates works across batches, and records its completeness. A complete crawl means all results for the configured query were retrieved, not that the index contains every citation worldwide.
 
-The charts use actual historical observations. Weekly plots every snapshot; monthly selects the last snapshot from each month. Missing provider readings are null, not zero, and the dashboard identifies partial coverage.
+| File | Contents |
+| --- | --- |
+| impact-data/history.json | Dated provider observations, coverage and profile-source metadata. Earlier observations remain intact. |
+| impact-data/analytics.json | Current publication enrichment, citing works, provenance, availability and collection status. |
+| impact-data/recent-citations.json | The 20 latest citing publications by publication date from the same crawl. |
+| impact-data/manual-profile-totals.csv | Verified historical Scholar, ResearchGate and Scopus profile observations. |
+| impact-data/world-map.json | Self-contained public-domain Natural Earth geography. |
 
-## Import past Excel history
+## Evidence labels
 
-Add dated historical profile totals to impact-data/manual-profile-totals.csv in GitHub.
+| Label | Meaning |
+| --- | --- |
+| Measured | A value retrieved on a recorded date, or a count of records in the curated bibliography. Coverage can still be incomplete. |
+| Calculated | Arithmetic from stated measured records, such as h-index, citations per paper, or change between comparable observations. |
+| Estimated / model classification | A result depending on approximate dates, extrapolation or provider classification and normalization models. |
+| Historical backfill | A reconstruction from the current index, not an archived measurement of what the database reported then. |
+| Unavailable | Required fields, authorization, observations or coverage are missing. Missing values remain null, not zero. |
 
-The CSV header is:
+Provenance and history are separate. Annual counts can be calculated exactly from the current index while still being historical backfills. A collection h-index is exact for available papers but a lower bound when some paper counts are unavailable.
 
-date,google_scholar,researchgate,scopus,notes
+## Metric definitions
 
-Example row FORMAT ONLY, not genuine data:
-2026-11-01,1234,1100,950,Replace every value with verified historical readings
+| Metric | Definition and limits |
+| --- | --- |
+| Citation velocity | Net change for DOIs measured at both observations, divided by actual elapsed days and expressed per day. New publications and failed readings are excluded. Negative index corrections remain negative. Two distinct observation dates are required. |
+| Annual growth | Percentage change between the two latest complete calendar years in current OpenAlex annual bins. A zero prior denominator has no defined percentage. Current-year values are separately marked year to date. All these annual bins are backfills. |
+| Publication volume and research types | Curated year/output counts, provider document types, and available study-design classifications. Document format is not study design. Missing study-design labels remain unknown; categories may overlap and do not cover all laboratory or animal work. |
+| H-index and i10-index | Calculated from the stated provider's tracked-paper citation vector. H is the largest number with that many papers cited at least that many times; i10 counts papers with at least ten citations. These are not Google Scholar or whole-author indices. |
+| Citation milestones | First archived observation meeting a threshold. Thresholds already satisfied at baseline are labelled accordingly. Later observations bound a crossing interval rather than inventing an exact achievement date. |
+| FWCI and top-cited rankings | Available provider FWCI and percentile fields. Mean publication FWCI is an unweighted mean with its denominator. Local citation rank is distinct from field-normalized percentile. Missing values are not zero. |
+| Performance by publication age | Current citation performance by age and available age-adjusted comparisons. Calendar-year or imprecise-date ages are estimates. Cross-sectional differences are not longitudinal trajectories. |
+| Global citation map | Unique citing works by countries of publication affiliations. Multinational works count once per represented country. Unknown affiliations remain visible. Country markers do not indicate reader locations, nationality or researcher addresses. |
+| Co-author/institutional networks | Stable OpenAlex identities, with shared-publication weights deduplicated within each paper. The displayed frequent-node graph can be a subset of the full network. |
+| Frequent citing researchers | Unique citing works per resolved author ID. A paper citing several tracked publications still counts once per researcher. Self-citation policy and unresolved identities are displayed; names are not guessed into identities. |
+| First-author/co-author trends | Exact ORCID or resolved ID matching, overridden by curated contribution evidence, including shared first authorship. Unknown roles remain separate. Last position alone does not establish senior authorship. |
+| Research topic comparisons | Curated thematic tags or available provider model topics, with the basis shown. Overlapping tag portfolios cannot be summed. Publication counts and citation/FWCI coverage accompany performance. |
+| Publication impact heatmap | Per-publication annual citation bins from the current index. Before-publication, out-of-range and missing-series cells are unavailable. Omitted bins become zero only inside a known valid interval. |
+| Altmetric growth/public reach | Authorized score, post, account/source, news-source, policy-organization and Mendeley-reader counts where supplied. Growth uses comparable observations. Summed per-paper accounts/readers are not unique people across the portfolio, impressions or verified audience size. |
 
-The committed CSV intentionally has only the header and no invented values. Dates must use YYYY-MM-DD, counts nonnegative integers, and unknowns blank. You can add as many verified historical rows as you have from the older spreadsheet. The graph reads the historical profile CSV directly, so previous observations appear even before more weekly snapshots are collected.
+## Provider details
 
-## GitHub Actions configuration
+OpenAlex annual citation bins currently cover 2012 onward, omit zero years, and use citing-publication years rather than first-detection dates. A missing counts_by_year field differs from an empty successfully returned series. Bins can change after index corrections. Work totals, annual bins, author summaries and citing-work query results can differ because their coverage and date rules differ.
 
-Repository Settings > Secrets and variables > Actions:
-- OPENALEX_API_KEY: optional, increases API quota.
-- ALTMETRIC_API_KEY: optional, requires Altmetric authorization.
-- ELSEVIER_API_KEY: optional, requires Elsevier Scopus API authorization.
+OpenAlex FWCI compares citations in the publication year and following three years with works of the same year, document type and subfield. It is available only for eligible types and metadata. One represents the expected level, and two represents twice that level. OpenAlex and Scopus/SciVal inputs differ, so their normalized values are not interchangeable. The percentile value is on a 0 to 1 scale, displayed as a percentage. Top-1% and top-10% flags are provider classifications. These fields are refreshed each week.
 
-Never commit these keys into the public repository.
+Altmetric needs an authorized API key. Its history fields are score changes over windows, not archived absolute scores. The dashboard does not invent historical attention scores or audience size. Without access, the panel explains the dependency and stays unavailable.
 
-To run the snapshot collector manually, open:
-https://github.com/JordySchol/JSproduction/actions/workflows/impact-history.yml
+Dimensions citations remain independent of OpenAlex. Scopus author totals need authorized Elsevier access. Google Scholar and ResearchGate observations are manually imported without scraping. Source totals can cover different output populations.
 
-Choose Run workflow, inspect logs, and confirm impact-data/history.json was updated. The workflow retries safe Git pushes when other website edits are committed concurrently. Never force-push over other edits.
+## Credentials and outages
 
-## Interpreting the comparisons
+Configure optional credentials as GitHub Actions secrets:
 
-Dimensions and OpenAlex chart totals represent only the curated DOI bibliography. Scholar, ResearchGate and Scopus author-profile totals can contain additional works and differ in deduplication, citation indexing, and coverage. Altmetric Attention Score is not a citation count, and sum of per-paper scores is presented separately.
+- OPENALEX_API_KEY: improves quota; numbered pages support this small bibliography without cursor access.
+- ALTMETRIC_API_KEY: authorized Altmetric Counts API access.
+- ELSEVIER_API_KEY: authorized Scopus author retrieval access.
 
-There are no reconstructed weekly points for earlier periods. An older monthly spreadsheet can be imported as dated manual observations.
+Keys are supplied only to the workflow environment and are never written to public data. Requests have bounded timeouts and collection budgets. Missing readings remain null. On complete provider outage, successful prior data keep their original timestamps and the analytics status records the failed attempt. A partial citing crawl is labelled explicitly. Old weekly observations are never rewritten from a current annual backfill.
 
-## Data-access note
+The old collect_analytics.py command is a compatibility entry point to the unified collector. The workflow invokes collect_impact.py once.
 
-A noindex meta tag and an unlinked URL are not an access-control mechanism. For genuinely confidential monitoring, move the history into a private authenticated system.
+## Import verified profile history
 
-## Extended research analytics (December 2026)
+Add real dated observations to impact-data/manual-profile-totals.csv using this header:
 
-The weekly collector now also runs `scripts/collect_analytics.py`, creating `impact-data/analytics.json` from OpenAlex DOI matches. The `impact-analytics.js` component displays citation velocity, publication output and types, collection h/i10 indices, observed milestones, FWCI and field/year top-decile flags, publication-age comparisons, sampled citing-country and citing-institution plots, collaboration and citing-author samples, authorship trends, topic-tag comparisons, retrospective annual citation heatmaps, and observed Altmetric trends.
+    date,google_scholar,researchgate,scopus,notes
 
-**Evidence labels:**
-- **Observed:** Weekly dated readings in `history.json`. Milestone dates mean *first observed on or after threshold*, not the actual date the threshold was crossed.
-- **Current provider metadata:** OpenAlex paper metadata, including open-access status, normalized impact fields and co-author affiliations, may change or be corrected by the provider.
-- **Retrospective reconstruction:** OpenAlex `counts_by_year` describes citations attributed to each citing publication's year based on today's index. It is not evidence of how many citations were recorded in that year.
-- **Derived or extrapolated:** H/i10 indices in the dashboard describe the curated DOI subset rather than the whole author profile. Annualized citation velocity derives from the interval between two recorded snapshots and is not a forecast.
-- **Incomplete sample:** Citing author, institution, and geography counts are deduplicated from at most the most recent 100 citing works per query batch of 20 tracked works. They are not exhaustive counts. A citing paper can cite multiple tracked articles, and affiliation countries can overlap.
-- **Missing data:** Null or unavailable is not zero. Altmetric public-mention breakdown requires mention-level authorized data; summed scores are not the number of mentions.
+Dates use YYYY-MM-DD, counts are nonnegative integers, and unknowns stay blank. The template contains no invented values. Historical profile totals are plotted at their recorded dates; repeating a cached total does not create a new observation. Monthly charts choose the latest observation in each month.
 
-The geographic plotting uses approximate country centers for a limited list of country codes, not precise institution coordinates. The co-author graph connects the author to frequent co-authors from the curated collection rather than asserting co-author-to-co-author ties.
+## Verification
 
-The original Monday schedule, historical records, design and optional provider-secret settings remain unchanged. No invented prior weekly observations are generated.
+Run the focused checks locally or inspect the collector workflow results:
+
+    python -m unittest discover -s tests -p 'test_impact_analytics.py' -v
+    node --test tests/impact-analytics.test.cjs
+
+Checks target missing data, DOI matching, duplicate citing works/affiliations, incomplete pagination, observation preservation, comparable-paper growth and annual-data boundaries. UI checks include baseline-only and unavailable-provider states.
+
+## Primary methodology references
+
+- [OpenAlex work attributes](https://help.openalex.org/data/works/attributes/)
+- [OpenAlex citations and FWCI](https://help.openalex.org/data/works/citations/)
+- [OpenAlex pagination](https://help.openalex.org/api/paging/)
+- [OpenAlex authorships](https://help.openalex.org/data/authorships/)
+- [OpenAlex study designs](https://help.openalex.org/data/study-designs/)
+- [Altmetric Counts API](https://docs.altmetric.com/details-page-api/endpoints/counts/)
+- [Natural Earth public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/)

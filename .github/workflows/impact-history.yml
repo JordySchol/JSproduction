@@ -5,10 +5,16 @@ on:
     - cron: "17 3 * * 1"
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - ".github/workflows/impact-history.yml"
       - "scripts/collect_impact.py"
+      - "scripts/impact_analytics.py"
       - "scripts/collect_analytics.py"
+      - "tests/test_impact_analytics.py"
+      - "tests/impact-analytics.test.cjs"
+      - "publications.json"
+      - "scholarly-outputs.json"
 
 permissions:
   contents: write
@@ -28,14 +34,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate metric calculations and collector failure handling
+        run: |
+          python -m unittest discover -s tests -p 'test_impact_analytics.py' -v
+          node --test tests/impact-analytics.test.cjs
       - name: Collect citation and attention snapshots
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           ALTMETRIC_API_KEY: ${{ secrets.ALTMETRIC_API_KEY }}
           ELSEVIER_API_KEY: ${{ secrets.ELSEVIER_API_KEY }}
-        run: |
-          python scripts/collect_impact.py
-          python scripts/collect_analytics.py
+        run: python scripts/collect_impact.py
       - name: Commit timestamped snapshot to the website
         run: |
           git config user.name "github-actions[bot]"

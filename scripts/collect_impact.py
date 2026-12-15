@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Weekly DOI-based impact snapshots. Only verified provider values are stored."""
+"""Weekly provider observations and transparent research-impact enrichment."""
+
 import csv
 import datetime as dt
 import json
@@ -11,50 +12,98 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from impact_analytics import (
+    ORCID, append_snapshot, build_analytics, collect_citing_works, count,
+    normalize_altmetric, normalize_author_profile, normalize_doi, normalize_work,
+    number, preserve_on_outage,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / "impact-data" / "history.json"
 MANUAL = ROOT / "impact-data" / "manual-profile-totals.csv"
 WORKS = ROOT / "publications.json"
-ORCID = "0000-0001-5489-2591"
-USER_AGENT = "JordySchol-ResearchImpact/1.0 (noncommercial; https://github.com/JordySchol/JSproduction)"
+OUTPUTS = ROOT / "scholarly-outputs.json"
+ANALYTICS = ROOT / "impact-data" / "analytics.json"
+RECENT_CITATIONS = ROOT / "impact-data" / "recent-citations.json"
+USER_AGENT = "JordySchol-ResearchImpact/2.0 (noncommercial; https://github.com/JordySchol/JSproduction)"
 KEYS = ("dimensions_citations", "openalex_citations", "altmetric_score")
 TODAY = dt.datetime.now(dt.timezone.utc).date().isoformat()
 
-def number(value):
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, (float, int)) and value >= 0:
-        return value
-    return None
+# A finite budget and host-specific circuit breakers keep scheduled jobs bounded.
+# Authentication, outage and quota errors are logged without URLs or API secrets.
+FETCH_DEADLINE = None
+HOST_FAILURES = {}
+BLOCKED_HOSTS = set()
+FETCH_WARNINGS = set()
+
+
+def utc_now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
 
 def fetch_json(url, headers=None):
-    request = urllib.request.Request(
-        url, headers={"User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})}
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=16) as response:
-            return json.load(response)
-    except (urllib.error.URLError, ValueError, TimeoutError) as error:
-        print(f"Unavailable: {urllib.parse.urlsplit(url).netloc}: {type(error).__name__}", file=sys.stderr)
+    host = urllib.parse.urlsplit(url).hostname or "provider"
+    if host in BLOCKED_HOSTS:
         return None
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
+                                                   "Accept": "application/json", **(headers or {})})
+    for attempt in range(2):
+        remaining = FETCH_DEADLINE - time.monotonic() if FETCH_DEADLINE is not None else 12
+        if remaining <= 1:
+            FETCH_WARNINGS.add("Collection time budget reached; uncollected fields remain unavailable")
+            return None
+        transient = False
+        try:
+            with urllib.request.urlopen(request, timeout=min(12, remaining)) as response:
+                result = json.load(response)
+            HOST_FAILURES[host] = 0
+            return result
+        except urllib.error.HTTPError as error:
+            code = error.code
+            # A DOI absent from an index is a missing value, not a host outage.
+            if code == 404:
+                return None
+            if code in (401, 403):
+                BLOCKED_HOSTS.add(host)
+                FETCH_WARNINGS.add(f"{host}: authorized access was unavailable")
+            transient = code == 429 or 500 <= code < 600
+            reason = "HTTP " + str(code)
+        except (urllib.error.URLError, ValueError, TimeoutError, OSError) as error:
+            reason = type(error).__name__
+            transient = not isinstance(error, ValueError)
+        if transient and attempt == 0:
+            time.sleep(1)
+            continue
+        HOST_FAILURES[host] = HOST_FAILURES.get(host, 0) + 1
+        if HOST_FAILURES[host] >= 3:
+            BLOCKED_HOSTS.add(host)
+            FETCH_WARNINGS.add(f"{host}: repeated failures stopped further requests in this run")
+        print(f"Unavailable: {host}: {reason}", file=sys.stderr)
+        return None
+    return None
 
-def openalex_url(identifier):
+
+def openalex_url(identifier, params=None):
+    params = dict(params or {})
     key = os.environ.get("OPENALEX_API_KEY", "")
-    query = urllib.parse.urlencode({"api_key": key}) if key else ""
+    if key:
+        params["api_key"] = key
+    query = urllib.parse.urlencode(params)
     return "https://api.openalex.org/" + identifier + ("?" + query if query else "")
+
 
 def scopus_author_total():
     key = os.environ.get("ELSEVIER_API_KEY")
     if not key:
         return None
-    url = f"https://api.elsevier.com/content/author/orcid/{ORCID}?view=STANDARD"
-    obj = fetch_json(url, {"X-ELS-APIKey": key})
+    response = fetch_json(f"https://api.elsevier.com/content/author/orcid/{ORCID}?view=STANDARD",
+                          {"X-ELS-APIKey": key})
     try:
-        item = obj["author-retrieval-response"][0]
-        value = item.get("coredata", {}).get("citation-count")
-        return int(value) if value is not None else None
+        value = response["author-retrieval-response"][0].get("coredata", {}).get("citation-count")
+        return count(int(value)) if value is not None else None
     except (TypeError, KeyError, IndexError, ValueError):
         return None
+
 
 def manual_totals(day):
     if not MANUAL.exists():
@@ -84,138 +133,154 @@ def manual_totals(day):
                 pass
     return {"totals": output, "recorded_on": row["date"]}
 
-def collect(papers):
-    records = {}
+
+def curated_papers(data):
+    """A DOI occurs once in collection-level measures, regardless of letter case."""
+    output, seen = [], set()
+    for paper in data if isinstance(data, list) else []:
+        if not isinstance(paper, dict):
+            continue
+        doi = normalize_doi(paper.get("doi"))
+        if not doi or doi in seen:
+            continue
+        seen.add(doi)
+        output.append({**paper, "doi": doi})
+    return output
+
+
+def collect(papers, profile, date=TODAY):
+    records, works = {}, []
     alt_key = os.environ.get("ALTMETRIC_API_KEY")
-    for index, work in enumerate(papers, 1):
-        doi = work.get("doi", "").strip().lower()
-        if not doi:
-            continue
-        record = {"title": work.get("title", ""), "year": work.get("year"),
-                  "dimensions_citations": None, "openalex_citations": None,
-                  "altmetric_score": None}
+    for index, paper in enumerate(papers, 1):
+        doi = paper["doi"]
         dimensions = fetch_json("https://metrics-api.dimensions.ai/doi/" + urllib.parse.quote(doi, safe="/"))
-        if isinstance(dimensions, dict) and number(dimensions.get("times_cited")) is not None:
-            record["dimensions_citations"] = dimensions["times_cited"]
+        # Resolve metadata and counts together. The citing crawl reuses this ID.
         alex = fetch_json(openalex_url("works/" + urllib.parse.quote("https://doi.org/" + doi, safe=":/")))
-        if isinstance(alex, dict) and number(alex.get("cited_by_count")) is not None:
-            if (alex.get("doi") or "").lower().rstrip("/") == "https://doi.org/" + doi:
-                record["openalex_citations"] = alex["cited_by_count"]
+        alt = None
         if alt_key:
-            url = ("https://api.altmetric.com/v1/doi/" +
-                   urllib.parse.quote(doi, safe="/") + "?" +
-                   urllib.parse.urlencode({"key": alt_key}))
-            alt = fetch_json(url)
-            if isinstance(alt, dict) and number(alt.get("score")) is not None:
-                record["altmetric_score"] = alt["score"]
+            alt = fetch_json("https://api.altmetric.com/v1/doi/" + urllib.parse.quote(doi, safe="/")
+                             + "?" + urllib.parse.urlencode({"key": alt_key}))
+        attention = normalize_altmetric(alt, doi, configured=bool(alt_key))
+        work = normalize_work(paper, alex, attention, profile, date)
+        record = {
+            "title": paper.get("title", ""), "year": paper.get("year"),
+            "dimensions_citations": count(dimensions.get("times_cited")) if isinstance(dimensions, dict) else None,
+            "openalex_citations": work["citations"], "altmetric_score": attention["score"],
+            **{"altmetric_" + key: attention[key] for key in ("posts", "accounts", "news", "policy", "mendeley")},
+            "altmetric_source_counts": attention["source_counts"],
+        }
         records[doi] = record
-        print(f"[{index}/{len(papers)}] {doi}: "
-              f"D={record['dimensions_citations']} OA={record['openalex_citations']}"
-              f" AAS={record['altmetric_score']}")
-        time.sleep(0.18)
-    return records
-
-
-RECENT_CITATIONS = ROOT / "impact-data" / "recent-citations.json"
-
-def fetch_recent_citations(papers):
-    """Collect latest OpenAlex citing works, deduplicated across the bibliography."""
-    tracked = {}
-    for paper in papers:
-        doi = (paper.get("doi") or "").strip().lower()
-        if not doi:
-            continue
-        work = fetch_json(openalex_url("works/" + urllib.parse.quote("https://doi.org/" + doi, safe=":/")))
-        if isinstance(work, dict) and work.get("id"):
-            tracked[work["id"].rsplit("/", 1)[-1]] = {"doi": doi, "title": paper.get("title", "")}
+        works.append(work)
+        print(f"[{index}/{len(papers)}] {doi}: D={record['dimensions_citations']} "
+              f"OA={record['openalex_citations']} AAS={record['altmetric_score']}")
         time.sleep(0.12)
-    ids = list(tracked)
-    if not ids:
+    return records, works
+
+
+def write_json(path, value):
+    """Replace a complete JSON document atomically; never expose half a snapshot."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def save_recent_citations(citing, works, collected_at):
+    """Keep the existing 20-citation feature on the same fully paginated data."""
+    coverage = {**citing["coverage"], "tracked_works": len(works),
+                "openalex_works": citing["coverage"]["citing_tracked_works"],
+                "bibliography_status": "complete" if citing["coverage"]["citing_tracked_works"] == len(works) else "partial"}
+    if coverage["citing_status"] != "complete":
+        print("Citing-work crawl incomplete: preserving the previous recent-citations file", file=sys.stderr)
         return False
-    candidates = {}
-    # Query citing works in batches to keep the request size manageable.
-    for start in range(0, len(ids), 20):
-        batch = ids[start:start + 20]
-        params = urllib.parse.urlencode({
-            "filter": "referenced_works:" + "|".join(batch),
-            "sort": "publication_date:desc",
-            "per_page": 100,
-            "select": "id,doi,display_name,publication_date,publication_year,authorships,primary_location,referenced_works,type"
+    resolved_dois = {w["doi"] for w in works if w.get("openalex_id")}
+    previous = read_optional(RECENT_CITATIONS, {})
+    prior_dois = set(previous.get("tracked_dois", []))
+    current_dois = {w["doi"] for w in works}
+    lost_dois = (prior_dois & current_dois) - resolved_dois
+    prior_count = count(previous.get("tracked_works"))
+    if lost_dois or (not prior_dois and prior_count is not None and len(resolved_dois) < min(prior_count, len(works))):
+        print("Resolved DOI coverage regressed: preserving the previous recent-citations file", file=sys.stderr)
+        return False
+    by_doi = {work["doi"]: work for work in works}
+    entries = []
+    for item in citing["works"][:20]:
+        entries.append({
+            "openalex_id": item["id"], "title": item["title"], "date": item["date"], "year": item["year"],
+            "authors": [a["name"] for a in item["authors"] if a.get("name")],
+            "journal": item["journal"] or "", "doi": "https://doi.org/" + item["doi"] if item["doi"] else "",
+            "url": item["url"], "cites": [{"doi": doi, "title": by_doi[doi]["title"]} for doi in item["cites"]],
         })
-        url = "https://api.openalex.org/works?" + params
-        key = os.environ.get("OPENALEX_API_KEY")
-        if key:
-            url += "&" + urllib.parse.urlencode({"api_key": key})
-        response = fetch_json(url)
-        if not isinstance(response, dict) or not isinstance(response.get("results"), list):
-            print("Citing works query failed; preserving previous recent-citations file", file=sys.stderr)
-            return False
-        for item in response["results"]:
-            wid = item.get("id")
-            if wid and wid not in candidates:
-                candidates[wid] = item
-    output = []
-    for item in candidates.values():
-        references = {ref.rsplit("/", 1)[-1] for ref in item.get("referenced_works", [])}
-        cited = [tracked[wid] for wid in ids if wid in references]
-        if not cited or not item.get("display_name"):
-            continue
-        location = item.get("primary_location") or {}
-        journal = (location.get("source") or {}).get("display_name") or ""
-        author_names = [(a.get("author") or {}).get("display_name") for a in item.get("authorships", [])]
-        author_names = [a for a in author_names if a]
-        doi = item.get("doi") or ""
-        output.append({
-            "openalex_id": item.get("id"),
-            "title": item["display_name"],
-            "date": item.get("publication_date"),
-            "year": item.get("publication_year"),
-            "authors": author_names,
-            "journal": journal,
-            "doi": doi,
-            "url": doi if doi.startswith("https://doi.org/") else item.get("id"),
-            "cites": cited
-        })
-    output.sort(key=lambda x: (x.get("date") or "", x.get("openalex_id") or ""), reverse=True)
-    RECENT_CITATIONS.write_text(json.dumps({
-        "source": "OpenAlex", "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "date_basis": "publication_date", "tracked_works": len(ids),
-        "citations": output[:20]
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Recent citations: {min(20, len(output))} citing papers; {len(ids)} tracked works resolved")
+    write_json(RECENT_CITATIONS, {"source": "OpenAlex", "updated_at": collected_at,
+                                "date_basis": "publication_date", "tracked_works": coverage["citing_tracked_works"],
+                                "tracked_dois": sorted(resolved_dois), "collection_works": len(works),
+                                "coverage": coverage, "citations": entries})
+    print(f"Recent citations: {len(entries)} citing papers; {coverage['citing_tracked_works']} tracked works resolved")
     return True
 
+
+def read_optional(path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def main():
-    papers = json.loads(WORKS.read_text(encoding="utf-8"))
-    history = json.loads(HISTORY.read_text(encoding="utf-8"))
-    latest = collect(papers)
-    fetch_recent_citations(papers)
+    global FETCH_DEADLINE
+    FETCH_DEADLINE = time.monotonic() + 13 * 60
+    HOST_FAILURES.clear()
+    BLOCKED_HOSTS.clear()
+    FETCH_WARNINGS.clear()
+    started_at = utc_now()
+    papers = curated_papers(json.loads(WORKS.read_text(encoding="utf-8")))
+    if not papers:
+        raise SystemExit("No valid curated DOI records: preserving all existing impact data.")
+    history = read_optional(HISTORY, {"schema_version": 1, "snapshots": []})
+    previous_analytics = read_optional(ANALYTICS, None)
+    outputs = read_optional(OUTPUTS, {})
+    profile = normalize_author_profile(fetch_json(openalex_url("authors/https://orcid.org/" + ORCID)))
+    latest, works = collect(papers, profile, date=started_at[:10])
     coverage = {key: sum(number(paper.get(key)) is not None for paper in latest.values()) for key in KEYS}
+    citing = collect_citing_works(works, profile, fetch_json, openalex_url)
+    collected_at = utc_now()
+    analytics = build_analytics(works, papers, outputs, profile, citing, collected_at)
+    analytics["coverage"]["warnings"].extend(sorted(FETCH_WARNINGS))
+    analytics["collection_started_at"] = started_at
+    write_json(ANALYTICS, preserve_on_outage(analytics, previous_analytics))
     if coverage["dimensions_citations"] == 0 and coverage["openalex_citations"] == 0:
-        raise SystemExit("Neither citation provider returned data: leaving history untouched.")
+        # Publish the outage status without manufacturing a new zero-valued sample.
+        print("::warning::Neither citation provider returned data; history and recent citations were preserved.")
+        return
+    save_recent_citations(citing, works, collected_at)
     profiles = {"google_scholar": None, "researchgate": None, "scopus": None,
-                "openalex_author": None}
-    manual = manual_totals(TODAY)
-    for key, value in manual.get("totals", {}).items():
-        profiles[key] = value
+                "openalex_author": profile["citations"]}
+    day = collected_at[:10]
+    manual = manual_totals(day)
+    profile_provenance = {}
+    # Older imports already appear in the CSV graph at their real observation date.
+    # Do not copy the last imported total into every weekly observation.
+    if manual.get("recorded_on") == day:
+        for key, value in manual.get("totals", {}).items():
+            profiles[key] = value
+            profile_provenance[key] = {"source": "manual CSV", "recorded_on": day}
     scopus = scopus_author_total()
     if scopus is not None:
         profiles["scopus"] = scopus
-    alex_author = fetch_json(openalex_url("authors/https://orcid.org/" + ORCID))
-    if isinstance(alex_author, dict):
-        profiles["openalex_author"] = number(alex_author.get("cited_by_count"))
+        profile_provenance["scopus"] = {"source": "Elsevier author API", "recorded_on": day}
+    if profile["citations"] is not None:
+        profile_provenance["openalex_author"] = {"source": "OpenAlex author API", "recorded_on": day}
     snapshot = {
-        "date": TODAY, "collected_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "date": day, "collected_at": collected_at, "collection_started_at": started_at,
         "papers": latest, "profile_totals": profiles,
-        "profile_manual_recorded_on": manual.get("recorded_on"),
-        "coverage": coverage
+        "profile_manual_recorded_on": manual.get("recorded_on"), "profile_provenance": profile_provenance,
+        "coverage": coverage,
     }
-    snapshots = [entry for entry in history.get("snapshots", []) if entry.get("date") != TODAY]
-    snapshots.append(snapshot)
-    snapshots.sort(key=lambda item: item["date"])
-    history.update({"schema_version": 1, "updated_at": snapshot["collected_at"], "snapshots": snapshots})
-    HISTORY.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Snapshot saved {TODAY}; coverage: {coverage}; total historical samples: {len(snapshots)}")
+    history = append_snapshot(history, snapshot)
+    write_json(HISTORY, history)
+    print(f"Snapshot saved {day}; coverage: {coverage}; historical observations: {len(history['snapshots'])}")
+    print(f"Analytics: {analytics['coverage']['openalex_works']}/{len(papers)} works; "
+          f"{citing['coverage']['citing_works']} unique citing works; {citing['coverage']['citing_status']} crawl")
+
 
 if __name__ == "__main__":
     main()

@@ -2,10 +2,10 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0?x:null;
-const fmt=x=>x===null||x===undefined?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const fmt=x=>x===null||x===undefined?'N/A':Number(x).toLocaleString('en-US',{maximumFractionDigits:2});
 const palette={dimensions:'#65ded4',openalex:'#79a9f5',google_scholar:'#efc179',researchgate:'#cf9bea',scopus:'#e99aa2'};
 const metrics={dimensions_citations:'Dimensions citations',openalex_citations:'OpenAlex citations',altmetric_score:'Altmetric Attention Score'};
-let snaps=[],papers=[],manual=[],ready=false;
+let snaps=[],archived=[],papers=[],manual=[],ready=false;
 const dateNum=s=>Date.parse(s+'T00:00:00Z');
 const dateLabel=s=>new Date(dateNum(s)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 const dateSort=(a,b)=>a.date.localeCompare(b.date);
@@ -19,14 +19,22 @@ function aggregate(metric,doi) {
   const vals=doi==='all'?Object.values(s.papers||{}).map(p=>valid(p[metric])).filter(x=>x!==null):
    [valid(s.papers?.[doi]?.[metric])].filter(x=>x!==null);
   return {date:s.date,value:vals.length?vals.reduce((a,b)=>a+b,0):null,coverage:vals.length};
- }).filter(p=>p.value!==null).sort(dateSort);
+ }).sort(dateSort);
 }
 function profile(key) {
  if(key==='dimensions')return aggregate('dimensions_citations','all');
  if(key==='openalex')return aggregate('openalex_citations','all');
  const map=new Map();
  manual.forEach(row=>{if(valid(row[key])!==null)map.set(row.date,{date:row.date,value:row[key]})});
- snaps.forEach(s=>{if(valid(s.profile_totals?.[key])!==null)map.set(s.date,{date:s.date,value:s.profile_totals[key]})});
+ snaps.forEach(s=>{
+  const value=valid(s.profile_totals?.[key]);if(value===null)return;
+  const provenance=s.profile_provenance?.[key];
+  // Imported readings retain their recorded date instead of becoming weekly observations.
+  const importedDate=s.profile_manual_recorded_on;
+  const legacyManual=importedDate&&(key!=='scopus'||manual.some(row=>row.date===importedDate&&row[key]===value));
+  const observed=provenance?.recorded_on||(!provenance&&legacyManual?importedDate:s.date);
+  if(Number.isFinite(dateNum(observed)))map.set(observed,{date:observed,value});
+ });
  return [...map.values()].sort(dateSort);
 }
 function svgNode(tag,attrs={},text) {
@@ -37,10 +45,10 @@ function svgNode(tag,attrs={},text) {
 }
 function chart(svg,empty,series) {
  svg.replaceChildren();
- const active=series.map(s=>({...s,points:s.points.filter(p=>valid(p.value)!==null&&Number.isFinite(dateNum(p.date)))})).filter(s=>s.points.length);
+ const active=series.map(s=>({...s,points:s.points.filter(p=>Number.isFinite(dateNum(p.date)))})).filter(s=>s.points.some(p=>valid(p.value)!==null));
  empty.hidden=active.length>0;
  if(!active.length)return;
- const all=active.flatMap(s=>s.points),width=960,height=350,left=65,right=24,top=26,bottom=46;
+ const all=active.flatMap(s=>s.points).filter(p=>valid(p.value)!==null),width=960,height=350,left=65,right=24,top=26,bottom=46;
  let min=Math.min(...all.map(p=>dateNum(p.date))),max=Math.max(...all.map(p=>dateNum(p.date)));
  if(min===max){min-=86400000*5;max+=86400000*5}
  const ymax=Math.max(1,...all.map(p=>p.value))*1.1, pw=width-left-right,ph=height-top-bottom;
@@ -55,9 +63,14 @@ function chart(svg,empty,series) {
   svg.append(svgNode('text',{x:left+pw*i/2,y:height-12,class:'impact-axis','text-anchor':i===0?'start':i===2?'end':'middle'},new Date(timestamp).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})));
  }
  active.forEach(s=>{
-  const points=s.points.slice().sort(dateSort),path=points.map((p,i)=>(i?'L':'M')+x(p).toFixed(2)+' '+y(p.value).toFixed(2)).join(' ');
-  if(points.length>1)svg.append(svgNode('path',{d:path,class:'impact-line',stroke:s.color}));
+  const points=s.points.slice().sort(dateSort);let previous=null,path='';
   points.forEach(p=>{
+   if(valid(p.value)===null){previous=null;return;}
+   const join=previous&&(previous.coverage===undefined||previous.coverage===p.coverage);
+   path+=(join?' L':' M')+x(p).toFixed(2)+' '+y(p.value).toFixed(2);previous=p;
+  });
+  if(path&&points.length>1)svg.append(svgNode('path',{d:path,class:'impact-line',stroke:s.color}));
+  points.filter(p=>valid(p.value)!==null).forEach(p=>{
    const circle=svgNode('circle',{cx:x(p),cy:y(p.value),r:points.length>20?3.7:5,fill:s.color,class:'impact-mark',tabindex:'0'});
    circle.append(svgNode('title',{},s.name+' · '+dateLabel(p.date)+': '+fmt(p.value)+(p.coverage?' · '+p.coverage+' papers':'')));
    svg.append(circle);
@@ -67,7 +80,7 @@ function chart(svg,empty,series) {
 function current(){return snaps.at(-1)||null}
 function kpi(id,key,note) {
  const values=Object.values(current()?.papers||{}).map(p=>valid(p[key])).filter(v=>v!==null);
- $(id).textContent=values.length?fmt(values.reduce((a,b)=>a+b,0)):'—';
+ $(id).textContent=values.length?fmt(values.reduce((a,b)=>a+b,0)):'N/A';
  $(note).textContent=!current()?'Awaiting first observation':values.length?
    values.length+'/'+papers.length+' papers measured'+(values.length<papers.length?' (partial)':''):'Provider data unavailable';
 }
@@ -76,7 +89,7 @@ function renderKpis() {
  kpi('kpi-openalex','openalex_citations','kpi-openalex-note');
  kpi('kpi-alt','altmetric_score','kpi-alt-note');
  $('kpi-papers').textContent=fmt(papers.length);
- $('kpi-papers-note').textContent=snaps.length+' saved weekly snapshots';
+ $('kpi-papers-note').textContent=archived.length+' saved observations · '+snaps.length+' distinct dates';
  $('impact-status').textContent=current()?'Historical observations are available':'Awaiting first automated snapshot';
  $('impact-last-update').textContent=current()?'Updated '+dateLabel(current().date):'';
 }
@@ -85,11 +98,11 @@ function renderPapersChart() {
  const list=aggregate(key,doi),points=period==='monthly'?monthPoints(list):list;
  const color=key==='openalex_citations'?palette.openalex:key==='altmetric_score'?palette.google_scholar:palette.dimensions;
  chart($('impact-plot'),$('impact-plot-empty'),[{name:metrics[key],color,points}]);
- const last=points.at(-1),denom=doi==='all'?papers.length:1;
+ const last=points.filter(p=>valid(p.value)!==null).at(-1),denom=doi==='all'?papers.length:1;
  $('impact-collection-notice').textContent=last?
   last.coverage+'/'+denom+' papers measured at the last plotted observation'+(last.coverage<denom?' (partial total)':''):'No verified readings for this selection.';
  $('impact-trend-legend').textContent=metrics[key]+' · '+(doi==='all'?'collection total':'selected publication');
- $('impact-trend-period').textContent=points.length+' recorded '+(period==='monthly'?'months':'observations');
+ $('impact-trend-period').textContent=points.filter(p=>valid(p.value)!==null).length+' recorded '+(period==='monthly'?'months':'dates');
 }
 function renderProfiles() {
  const monthly=$('profile-frequency').value==='monthly';
@@ -125,16 +138,16 @@ function exportCSV(name,columns,lines) {
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function downloadPapers() {
- exportCSV('research-impact-per-paper.csv',['date','doi','title','year','dimensions_citations','openalex_citations','altmetric_score'],
-  snaps.flatMap(s=>papers.map(p=>{
+ exportCSV('research-impact-per-paper.csv',['date','collected_at','doi','title','year','dimensions_citations','openalex_citations','altmetric_score'],
+  archived.flatMap(s=>papers.map(p=>{
    const rec=s.papers?.[p.doi.toLowerCase()]||{};
-   return [s.date,p.doi,p.title,p.year,...['dimensions_citations','openalex_citations','altmetric_score'].map(key=>valid(rec[key]))];
+   return [s.date,s.collected_at,p.doi,p.title,p.year,...['dimensions_citations','openalex_citations','altmetric_score'].map(key=>valid(rec[key]))];
   })));
 }
 function downloadProfiles() {
  const keys=['dimensions','openalex','google_scholar','researchgate','scopus'];
- const dates=[...new Set([...snaps.map(s=>s.date),...manual.map(m=>m.date)])].sort();
  const maps=Object.fromEntries(keys.map(key=>[key,new Map(profile(key).map(p=>[p.date,p.value]))]));
+ const dates=[...new Set([...snaps.map(s=>s.date),...manual.map(m=>m.date),...keys.flatMap(key=>[...maps[key].keys()])])].sort();
  exportCSV('research-impact-platform-comparison.csv',['date',...keys],dates.map(date=>[date,...keys.map(key=>maps[key].get(date)??null)]));
 }
 function parseCSV(data) {
@@ -158,7 +171,10 @@ async function json(path) {
 
 function renderRecentCitations(data) {
  const root=$('impact-recent-list');root.replaceChildren();
- $('impact-recent-date').textContent=data.updated_at?'OpenAlex · collected '+new Date(data.updated_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'OpenAlex';
+ const resolved=data.coverage?.openalex_works??data.tracked_works;
+ const total=data.collection_works??data.coverage?.tracked_works;
+ $('impact-recent-date').textContent=(data.updated_at?'OpenAlex · collected '+new Date(data.updated_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})+' UTC':'OpenAlex')+
+  (resolved!==undefined?' · '+resolved+(total!==undefined?'/'+total:'')+' DOIs resolved':'');
  const entries=Array.isArray(data.citations)?data.citations:[];
  if(!entries.length){root.textContent='No indexed citing publications found yet.';return}
  entries.slice(0,20).forEach((entry,index)=>{
@@ -190,7 +206,9 @@ async function init() {
     json('impact-data/history.json'),json('publications.json'),
     fetch('impact-data/manual-profile-totals.csv?v='+Date.now(),{cache:'no-store'}).catch(()=>null)
   ]);
-  snaps=(history.snapshots||[]).filter(x=>x.date&&x.papers).sort((a,b)=>a.date.localeCompare(b.date));
+  archived=(history.snapshots||[]).filter(x=>x.date&&x.papers).sort((a,b)=>(a.collected_at||a.date).localeCompare(b.collected_at||b.date));
+  const byDate=new Map();archived.forEach(snapshot=>byDate.set(snapshot.date,snapshot));
+  snaps=[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
   papers=Array.isArray(list)?list.filter(p=>p.doi):[];
   manual=manualResult?.ok?parseCSV(await manualResult.text()):[];
   papers.forEach(p=>{const opt=document.createElement('option');opt.value=p.doi.toLowerCase();opt.textContent=p.year+' · '+p.title;$('impact-paper').append(opt)});
