@@ -1,6 +1,58 @@
 /* Site interaction and atmospheric motion. All content remains readable without JS. */
 (()=>{
  'use strict';
+ /* All outbound HTTP(S) links, including dynamically embedded publication badges,
+    open in a separate tab. On-site links retain normal same-tab navigation. */
+ const siteScript=document.querySelector('script[src*="app.js"]');
+ const siteRoot=new URL('.',siteScript?siteScript.src:window.location.href);
+ const sitePath=siteRoot.pathname.endsWith('/')?siteRoot.pathname:siteRoot.pathname+'/';
+ function isExternalLink(link){
+   const href=link.getAttribute('href');
+   if(!href||href.startsWith('#')||/^(?:mailto|tel|sms|javascript|data|blob):/i.test(href))return false;
+   let url;
+   try{url=new URL(href,document.baseURI)}catch(_){return false}
+   if(url.protocol!=='http:'&&url.protocol!=='https:')return false;
+   return url.origin!==siteRoot.origin||
+     (url.pathname!==sitePath.slice(0,-1)&&!url.pathname.startsWith(sitePath));
+ }
+ function configureOutboundLink(link){
+   if(!link||!link.matches('a[href]')||!isExternalLink(link))return;
+   if(link.getAttribute('target')!=='_blank')link.setAttribute('target','_blank');
+   const rel=new Set((link.getAttribute('rel')||'').split(/\s+/).filter(Boolean));
+   if(!rel.has('noopener')||!rel.has('noreferrer')){
+     rel.add('noopener');rel.add('noreferrer');
+     link.setAttribute('rel',[...rel].join(' '));
+   }
+ }
+ document.querySelectorAll('a[href]').forEach(configureOutboundLink);
+ /* External providers may insert badges after load, so normalize anchors as soon
+    as they arrive, without blocking browser-native link activation. */
+ if('MutationObserver' in window){
+   const badgeLinksObserver=new MutationObserver(records=>{
+     records.forEach(record=>{
+       if(record.type==='attributes'){
+         configureOutboundLink(record.target);
+         return;
+       }
+       record.addedNodes.forEach(node=>{
+         if(node.nodeType!==1)return;
+         if(node.matches('a[href]'))configureOutboundLink(node);
+         node.querySelectorAll('a[href]').forEach(configureOutboundLink);
+       });
+     });
+   });
+   badgeLinksObserver.observe(document.body,{
+     childList:true,subtree:true,attributes:true,attributeFilter:['href']
+   });
+ }
+ function normalizeLinkOnActivation(event){
+   const target=event.target;
+   const element=target?.nodeType===1?target:target?.parentElement;
+   const anchor=element?.closest?.('a[href]');
+   if(anchor)configureOutboundLink(anchor);
+ }
+ document.addEventListener('click',normalizeLinkOnActivation,true);
+ document.addEventListener('auxclick',normalizeLinkOnActivation,true);
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  const header=document.querySelector('.site-header');
  const toggle=document.querySelector('.nav-toggle');
