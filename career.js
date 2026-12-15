@@ -233,40 +233,85 @@ function renderDynamic(data,pubs,outputs,analytics){
  const meta=$('cv-timeline-meta');
  if(meta)meta.textContent=years.length+' years with recorded milestones · '+pubs.length+' journal papers · '+(outputs.abstracts||[]).length+' conference abstracts';
 }
+function cvSection(host,title){
+ const section=E('section','cv-resume-section');
+ section.append(E('h2','cv-resume-heading',title));
+ host.append(section);
+ return section;
+}
+function cvResumeRow(item,options={}){
+ const row=E('div','cv-resume-row'+(options.compact?' cv-resume-row-compact':''));
+ const dates=E('div','cv-resume-dates',
+  item.start?item.start+(item.end===null?' – Present':item.end===item.start?'':' – '+item.end):String(item.year||''));
+ const main=E('div','cv-resume-entry');
+ main.append(E('h3','',item.title));
+ const place=[item.place,item.location].filter(Boolean).join(' · ');
+ if(place)main.append(E('p','cv-resume-place',place));
+ if(options.description&&item.description)main.append(E('p','cv-resume-detail',item.description));
+ if(item.status==='pending')main.append(E('p','cv-resume-status','Thesis submitted; doctoral defense scheduled for December 24, 2026. Degree not yet awarded.'));
+ row.append(dates,main);return row;
+}
 function renderTraditional(data,pubs,outputs){
  const host=$('cv-traditional-sections');if(!host)return;
  host.replaceChildren();
- const sections=[
-  ['Professional appointments','experience','position'],['Education & training','education','education'],
-  ['Scientific appointments & service','service','service'],['Awards & recognition','awards','award'],
-  ['Research grants & fellowships','grants','grant'],['Scientific society memberships','memberships','membership']
- ];
- sections.forEach(([title,key,kind])=>{
-  const block=E('section','cv-trad-card');block.append(E('h2','',title));
-  block.append(E('div','cv-trad-list'));
-  const list=block.lastElementChild;
-  (data[key]||[]).forEach(item=>list.append(infoItem(item,kind)));
-  host.append(block);
+ host.append(E('h2','cv-resume-name',data.profile.name));
+ host.append(E('p','cv-resume-subtitle','Biomedical researcher | Translational regenerative medicine'));
+ const contact=E('p','cv-resume-contact');
+ contact.append(document.createTextNode(data.profile.location+' · '));
+ const mail=E('a','',''+data.profile.email);mail.href='mailto:'+data.profile.email;contact.append(mail);
+ const orcid=data.profile.profiles.find(p=>p.name==='ORCID');
+ if(orcid){contact.append(document.createTextNode(' · '));contact.append(link('ORCID',orcid.url));}
+ host.append(contact);
+ const profile=cvSection(host,'Professional profile');
+ profile.append(E('p','cv-resume-summary',data.profile.summary));
+ const work=cvSection(host,'Professional experience');
+ // Lead with the substantive research appointment, then contemporary teaching
+ // and earlier biotechnology, internship and leadership positions.
+ const experience=[...(data.experience||[])].sort((x,y)=>{
+  const priority=item=>item.title==='Research Fellow'&&item.place.includes('Tokai')?1:0;
+  return priority(y)-priority(x)||(y.start||y.year)-(x.start||x.year);
  });
- const skill=E('section','cv-trad-card');skill.append(E('h2','','Research skills & languages'));
- const sgrid=E('div','cv-skill-grid');(data.skills||[]).forEach(item=>{
-  const div=E('div','');div.append(E('h3','',item.title));
-  const ul=E('ul','');item.items.forEach(text=>ul.append(E('li','',text)));div.append(ul);sgrid.append(div);
- });skill.append(sgrid);host.append(skill);
- const peer=E('section','cv-trad-card');peer.append(E('h2','','Peer review & editorial contribution'));
- peer.append(E('p','cv-trad-note','Journal peer review for JOR Spine, Journal of Orthopaedic Surgery, Scientific Reports and other biomedical journals, alongside advisory-board and society service. Detailed journal reviewing history is available in the full résumé.'));host.append(peer);
- const patent=E('section','cv-trad-card');patent.append(E('h2','','Patents'));
- (outputs.patents||[]).forEach(item=>patent.append(scholarlyItem(item,'patent')));host.append(patent);
- const bibliography=E('section','cv-trad-card');bibliography.append(E('h2','','Scholarly output'));
- const desc=E('p','cv-trad-note',pubs.length+' journal articles · '+(outputs.chapters||[]).length+' book chapters · '+(outputs.abstracts||[]).length+' conference abstracts. The full, continuously curated record is also available on the Publications page.');bibliography.append(desc);
- const full=E('details','cv-bibliography-details');full.append(E('summary','','Browse complete publication and presentation lists'));
- const grouped=E('div','cv-full-bibliography');
- [['Journal publications',pubs,'paper'],['Book chapters',outputs.chapters||[],'chapter'],['Conference presentations',outputs.abstracts||[],'abstract']].forEach(([name,items,type])=>{
-  const section=E('div','');section.append(E('h3','',name));
-  items.forEach(item=>section.append(scholarlyItem(item,type)));grouped.append(section);
- });full.append(grouped);bibliography.append(full);
- bibliography.append(link('Explore Publications ↗','https://jordyschol.github.io/JSproduction/publications.html','cv-inline-link'));
- host.append(bibliography);
+ experience.forEach((item,i)=>work.append(cvResumeRow(item,{description:i<2||/Novumcella|Regience/.test(item.place),compact:i>=5})));
+ const education=cvSection(host,'Education & training');
+ (data.education||[]).forEach(item=>{
+  if(item.title==='KUINEP Exchange Program'){
+   education.append(cvResumeRow({...item,title:'KUINEP Exchange & Research Internship',
+    place:'Kyoto University',location:'Kyoto, Japan',
+    description:'International exchange and developmental-biology research on planarian regeneration.'},{description:false}));
+  }else education.append(cvResumeRow(item,{description:false}));
+ });
+ const grants=cvSection(host,'Selected research grants & fellowships');
+ (data.grants||[]).filter(item=>item.year>=2023).forEach(item=>{
+  const title={...item,title:item.title+(item.role?' · '+item.role:'')};
+  grants.append(cvResumeRow(title,{compact:true}));
+ });
+ const awards=cvSection(host,'Selected awards & recognition');
+ (data.awards||[]).filter(item=>item.year>=2019).forEach(item=>awards.append(cvResumeRow(item,{compact:true})));
+ const service=cvSection(host,'Academic service & editorial roles');
+ (data.service||[]).forEach(item=>service.append(cvResumeRow(item,{compact:true})));
+ const patents=cvSection(host,'Intellectual property');
+ const patentList=E('div','cv-resume-inline-list');
+ (outputs.patents||[]).forEach(item=>{
+  const line=E('p','');line.append(E('strong','',item.family+' · '));
+  line.append(link(item.title,item.url));patentList.append(line);
+ });patents.append(patentList);
+ const skills=cvSection(host,'Research expertise & languages');
+ const first=E('p','cv-resume-competencies',[
+ 'Cell and extracellular vesicle therapies','Nucleus pulposus progenitor biology',
+ 'Preclinical in vivo models','Flow cytometry and cell culture',
+ 'Histology and MRI outcomes','Scientific writing and international collaboration'
+ ].join(' · '));
+ skills.append(first);
+ const languages=(data.skills||[]).find(x=>x.title==='Languages');
+ if(languages)skills.append(E('p','cv-resume-languages',languages.items.join(' · ')));
+ const output=cvSection(host,'Research output');
+ output.append(E('p','cv-resume-summary',
+  pubs.length+' peer-reviewed journal publications · '+(outputs.chapters||[]).length+' book chapters · '+(outputs.abstracts||[]).length+' conference abstracts · '+(outputs.patents||[]).length+' patent families.'));
+ const connections=E('p','cv-resume-research-links');
+ connections.append(link('Complete publication list ↗','https://jordyschol.github.io/JSproduction/publications.html'));
+ const scholar=data.profile.profiles.find(p=>p.name==='Google Scholar');
+ if(scholar){connections.append(document.createTextNode('   ·   '));connections.append(link('Google Scholar ↗',scholar.url));}
+ output.append(connections);
 }
 function switchView(view){
  const mode=view==='traditional'?'traditional':'dynamic';
