@@ -56,3 +56,19 @@ There are no reconstructed weekly points for earlier periods. An older monthly s
 ## Data-access note
 
 A noindex meta tag and an unlinked URL are not an access-control mechanism. For genuinely confidential monitoring, move the history into a private authenticated system.
+
+## Extended research analytics (December 2026)
+
+The weekly collector now also runs `scripts/collect_analytics.py`, creating `impact-data/analytics.json` from OpenAlex DOI matches. The `impact-analytics.js` component displays citation velocity, publication output and types, collection h/i10 indices, observed milestones, FWCI and field/year top-decile flags, publication-age comparisons, sampled citing-country and citing-institution plots, collaboration and citing-author samples, authorship trends, topic-tag comparisons, retrospective annual citation heatmaps, and observed Altmetric trends.
+
+**Evidence labels:**
+- **Observed:** Weekly dated readings in `history.json`. Milestone dates mean *first observed on or after threshold*, not the actual date the threshold was crossed.
+- **Current provider metadata:** OpenAlex paper metadata, including open-access status, normalized impact fields and co-author affiliations, may change or be corrected by the provider.
+- **Retrospective reconstruction:** OpenAlex `counts_by_year` describes citations attributed to each citing publication's year based on today's index. It is not evidence of how many citations were recorded in that year.
+- **Derived or extrapolated:** H/i10 indices in the dashboard describe the curated DOI subset rather than the whole author profile. Annualized citation velocity derives from the interval between two recorded snapshots and is not a forecast.
+- **Incomplete sample:** Citing author, institution, and geography counts are deduplicated from at most the most recent 100 citing works per query batch of 20 tracked works. They are not exhaustive counts. A citing paper can cite multiple tracked articles, and affiliation countries can overlap.
+- **Missing data:** Null or unavailable is not zero. Altmetric public-mention breakdown requires mention-level authorized data; summed scores are not the number of mentions.
+
+The geographic plotting uses approximate country centers for a limited list of country codes, not precise institution coordinates. The co-author graph connects the author to frequent co-authors from the curated collection rather than asserting co-author-to-co-author ties.
+
+The original Monday schedule, historical records, design and optional provider-secret settings remain unchanged. No invented prior weekly observations are generated.
