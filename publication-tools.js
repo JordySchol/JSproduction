@@ -42,6 +42,40 @@
       }));
     }
   });
+  /* The published 2021 reply and original scoliosis study share these seven authors.
+     Keep the verified reply byline visible even if Crossref omits the author list. */
+  const replyDoi='10.3171/2021.3.spine21368';
+  const replyAuthors=['Daisuke Sakai','Jordy Schol','Akihiko Hiyama','Hiroyuki Katoh','Masahiro Tanaka','Masato Sato','Masahiko Watanabe'];
+  const replyRow=rows.find(row=>String(row.dataset.doi||'').toLowerCase()===replyDoi);
+  if(replyRow){
+    const target=replyRow.querySelector('.pub-authors');
+    if(target){
+      target.replaceChildren();
+      const label=document.createElement('span');
+      label.className='pub-authors-label';label.textContent='Authors · ';
+      target.append(label);
+      const appendNames=(into,names)=>{
+        names.forEach((name,i)=>{
+          if(i)into.append(document.createTextNode(', '));
+          const el=document.createElement(name==='Jordy Schol'?'strong':'span');
+          if(name==='Jordy Schol')el.className='pub-author-self';
+          el.textContent=name;into.append(el);
+        });
+      };
+      appendNames(target,replyAuthors.slice(0,5));
+      const more=document.createElement('details');
+      more.className='pub-all-authors';
+      const summary=document.createElement('summary');
+      summary.textContent='All 7 authors';
+      const expanded=document.createElement('span');
+      expanded.className='pub-author-full';
+      appendNames(expanded,replyAuthors);
+      more.append(summary,expanded);
+      target.append(more);
+      target.dataset.source='Published 2021 response letter';
+      target.hidden=false;
+    }
+  }
   const cache=new Map(), oaCache=new Map();
   let localMetadata={};
   let active=0;
@@ -172,6 +206,7 @@
     if(distinction)distinction.remove();
   });
   function fillAuthors(row,work){
+    if(String(row.dataset.doi||'').toLowerCase()===replyDoi)return;
     const target=row.querySelector('.pub-authors');
     if(!target||!work||!Array.isArray(work.author)||!work.author.length)return;
     const people=work.author.filter(a=>displayName(a));
