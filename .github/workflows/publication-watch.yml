@@ -1,0 +1,73 @@
+name: Publication discovery (review required)
+
+on:
+  schedule:
+    - cron: "34 5 * * 1"
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/publication-watch.yml
+      - scripts/check_publications.py
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: publication-discovery
+  cancel-in-progress: true
+
+jobs:
+  check-publications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out the existing curated bibliography
+        uses: actions/checkout@v4
+
+      - name: Prepare Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test DOI normalization and local bibliography
+        run: python scripts/check_publications.py --self-test
+
+      - name: Find ORCID-linked publication candidates
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          python scripts/check_publications.py \
+            --markdown publication-candidates.md \
+            --json publication-candidates.json
+
+      - name: Keep an auditable discovery report
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-publication-review
+          path: |
+            publication-candidates.md
+            publication-candidates.json
+          retention-days: 30
+
+      - name: Create or refresh an approval issue for new candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: |
+          COUNT="$(python -c 'import json; print(len(json.load(open("publication-candidates.json"))["candidates"]))')"
+          if [ "$COUNT" = "0" ]; then
+            echo "No new DOI candidates. No issue needed."
+            exit 0
+          fi
+          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" \
+            --state open --search "Publication candidates" --json number \
+            --jq '.[0].number // empty')"
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" \
+              --body-file publication-candidates.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "Publication candidates: human review required" \
+              --body-file publication-candidates.md
+          fi
