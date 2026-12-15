@@ -47,7 +47,7 @@ function applyFilters(){
  active.querySelectorAll('.news-card').forEach(card=>{
   const show=(currentCategory==='all'||card.dataset.newsCategory===currentCategory)&&(!currentYear||card.dataset.newsYear===currentYear);
   card.hidden=!show;if(show)count++;
-  card.classList.toggle('news-card-featured',show&&count===1&&currentCategory==='all'&&!currentYear);
+  card.classList.remove('news-card-featured');
  });
  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.newsFilter===currentCategory)));
  if(result)result.textContent=count+' news stories';
@@ -71,7 +71,7 @@ fetch('updates.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Cannot l
   const limit=Number(feed.dataset.limit)||allItems.length;
   const archive=feed.classList.contains('news-archive');
   const frag=document.createDocumentFragment();
-  allItems.slice(0,limit).forEach((item,index)=>frag.append(makeCard(item,archive&&index===0)));
+  allItems.slice(0,limit).forEach(item=>frag.append(makeCard(item,false)));
   feed.replaceChildren(frag);
  });
  setYears(allItems);applyFilters();
