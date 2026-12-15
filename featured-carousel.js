@@ -47,12 +47,15 @@
     });
   },{passive:true});
   carousel.querySelectorAll('.featured-figure img').forEach(img=>{
-    img.addEventListener('error',()=>{
-      img.hidden=true;
+    const showFallback=()=>{
+      img.style.display='none';
+      img.setAttribute('aria-hidden','true');
       const fallback=img.parentElement.querySelector('.featured-figure-fallback');
-      if(fallback)fallback.hidden=false;
-    });
-    if(img.complete&&!img.naturalWidth)img.dispatchEvent(new Event('error'));
+      if(fallback){fallback.hidden=false;fallback.style.display='grid';}
+      img.parentElement.classList.add('figure-unavailable');
+    };
+    img.addEventListener('error',showFallback);
+    if(img.complete&&!img.naturalWidth)showFallback();
   });
   update(0);
 })();
