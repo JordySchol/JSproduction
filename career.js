@@ -46,6 +46,43 @@ function scholarlyItem(item,type){
  row.append(E('span','cv-scholarly-meta',[item.journal||item.conference||item.publisher||item.family,item.country,item.meetingStatus].filter(Boolean).join(' · ')));
  return row;
 }
+function conferenceGroupItem(entries){
+ const first=entries[0].item;
+ const details=E('details','cv-scholarly-entry cv-conference-entry cv-conference-group');
+ const summary=E('summary','cv-conference-summary');
+ const identity=E('span','cv-conference-identity');
+ identity.append(E('span','cv-paper-type','CONFERENCE'));
+ identity.append(E('span','cv-conference-name',first.conference||'Conference'));
+ identity.append(E('span','cv-conference-location',first.country||first.location||'Location not specified'));
+ const right=E('span','cv-conference-summary-end');
+ right.append(E('span','cv-conference-count',entries.length+' '+(entries.length===1?'abstract':'abstracts')));
+ const chevron=E('span','cv-conference-chevron','⌄');chevron.setAttribute('aria-hidden','true');right.append(chevron);
+ summary.append(identity,right);
+ details.append(summary);
+ const body=E('div','cv-conference-body');
+ entries.forEach(({item})=>{
+  const article=E('div','cv-conference-abstract');
+  const title=safeUrl(item.url)||safeUrl(item.sourceUrl);
+  article.append(title?link(item.title,title,'cv-conference-abstract-title'):E('span','cv-conference-abstract-title',item.title));
+  const annotations=[item.presentationType,item.abstractNumber,...(item.awards||[])].filter(Boolean);
+  if(annotations.length)article.append(E('span','cv-conference-abstract-meta',annotations.join(' · ')));
+  body.append(article);
+ });
+ details.append(body);
+ return details;
+}
+function groupConferenceEntries(entries){
+ const result=[],meetings=new Map();
+ entries.forEach(entry=>{
+  if(entry.type!=='abstract'){result.push(entry);return;}
+  const p=entry.item;
+  const key=[p.year,p.conference||'',p.country||p.location||'',p.conferenceStart||''].join('|').toLowerCase();
+  let group=meetings.get(key);
+  if(!group){group={type:'conference-group',members:[]};meetings.set(key,group);result.push(group);}
+  group.members.push(entry);
+ });
+ return result;
+}
 function renderProfiles(profile){
  const host=$('cv-profiles');if(!host)return;
  host.replaceChildren();
@@ -146,7 +183,8 @@ function renderDynamic(data,pubs,outputs,analytics){
     right.append(E('h3','cv-side-title','Research & conferences'));
     const rank={paper:0,chapter:1,abstract:2};
     bucket.right.sort((x,y)=>rank[x.type]-rank[y.type]);
-    right.append(detailList(bucket.right,5,x=>scholarlyItem(x.item,x.type),'research outputs'));
+    const grouped=groupConferenceEntries(bucket.right);
+    right.append(detailList(grouped,5,x=>x.type==='conference-group'?conferenceGroupItem(x.members):scholarlyItem(x.item,x.type),'research outputs'));
    }
    row.append(left,right);section.append(row);
   });
