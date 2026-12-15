@@ -41,12 +41,15 @@ async function init(doc){
   const $=id=>doc.getElementById(id);
   const state=$('readership-status');
   try{
-    const [pub,usage]=await Promise.all([
+    const [pub,usage,snapshotResponse]=await Promise.all([
       fetch('publications.json',{cache:'no-store'}),
-      fetch('impact-data/readership.csv',{cache:'no-store'})
+      fetch('impact-data/readership.csv',{cache:'no-store'}),
+      fetch('impact-data/readership-history.json',{cache:'no-store'}).catch(()=>null)
     ]);
     if(!pub.ok||!usage.ok)throw Error('Source file unavailable');
     const papers=await pub.json(),rows=parseCSV(await usage.text()),data=metrics(rows,papers);
+    const snapshots=snapshotResponse?.ok?(await snapshotResponse.json()).snapshots||[]:[];
+    const latestSnapshot=snapshots.at(-1);
     const names=new Map(papers.map(p=>[normalizeDoi(p.doi),p]));
     const selectors=['views','downloads','readers'];
     selectors.forEach(key=>{
@@ -54,7 +57,7 @@ async function init(doc){
       value.textContent=fmt(data.totals[key]);
       coverage.textContent=data.coverage[key]+' source-specific records';
     });
-    state.textContent=data.current.length?'Latest verified source readings · '+data.current.map(r=>r.date).sort().at(-1):'No verified usage records available yet.';
+    state.textContent=data.current.length?'Latest verified source readings · '+data.current.map(r=>r.date).sort().at(-1):(latestSnapshot?'Source check recorded '+latestSnapshot.date+' · No verified usage counts available yet.':'No verified usage records available yet.');
     const selector=$('readership-metric'),body=$('readership-table-body'),more=$('readership-show-more'),chart=$('readership-trend');
     let expanded=false;
     function render(){
