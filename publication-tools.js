@@ -27,16 +27,20 @@
     lhs.forEach(t=>{if(rhs.has(t))intersect++});
     return intersect/Math.min(lhs.size,rhs.size)>=.52;
   };
+  function drain(){
+    while(active<3&&queue.length){
+      const task=queue.shift();
+      active++;
+      Promise.resolve().then(task.fn).then(task.resolve,task.reject).finally(()=>{
+        active--;
+        drain();
+      });
+    }
+  }
   function enqueue(fn){
     return new Promise((resolve,reject)=>{
       queue.push({fn,resolve,reject});
-      while(active<3&&queue.length){
-        const task=queue.shift();active++;
-        Promise.resolve().then(task.fn).then(task.resolve,task.reject).finally(()=>{
-          active--;
-          if(queue.length)enqueue(()=>Promise.resolve()).then(()=>{},()=>{});
-        });
-      }
+      drain();
     });
   }
   /* Bound requests and rate to avoid hammering public metadata APIs. */
@@ -123,6 +127,7 @@
       d.append(summary,full);target.append(d);
     }
     target.dataset.source='Crossref';
+    target.hidden=false;
   }
   function oaLocation(item,doi){
     if(!item||doiNorm(item.doi)!==doiNorm(doi)||item.open_access?.is_oa!==true)return null;
@@ -150,6 +155,7 @@
     await ready;
     const doi=row.dataset.doi;
     const title=row.querySelector('.pub-title')?.textContent||'';
+    if(!doi)return;
     const [work,oa]=await Promise.all([crossref(doi,title),openalex(doi)]);
     if(work)fillAuthors(row,work);
     fillOA(row,oa);
