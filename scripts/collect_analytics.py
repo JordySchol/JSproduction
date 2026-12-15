@@ -100,6 +100,11 @@ def build():
                                   "id":work.get("id"),"cites":matched,"authors":names[:8]})
     payload = {"schema_version": 1, "collected_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
       "date": TODAY, "source": "OpenAlex", "publication_metadata": items,
+      "coverage": {"curated_doi_papers": len([p for p in papers if p.get("doi")]),
+                   "matched_works": len(items),
+                   "fwci_available": sum(isinstance(p.get("fwci"), (int, float)) for p in items.values()),
+                   "annual_counts_available": sum(bool(p.get("counts_by_year")) for p in items.values()),
+                   "sampled_citing_works": len(individual_citers)},
       "citing_sample": {"method": "most recent 100 citing works per batch of up to 20 tracked OpenAlex IDs; deduplicated",
          "complete": False, "unique_works": len(individual_citers), "citation_links": edges,
          "countries": [{"code": c, "works": n} for c,n in citing_countries.most_common()],
