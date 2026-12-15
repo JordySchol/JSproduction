@@ -1,0 +1,47 @@
+[
+  {
+    "id": "biospine-2026",
+    "date": "2026-11-21",
+    "type": "Recognition",
+    "title": "Outstanding mini-oral presentation at BioSpine Japan",
+    "summary": "Research comparing Tie2-enriched nucleus pulposus cells and their extracellular vesicles in a canine model of disc degeneration received an Outstanding Mini-Oral Presentation Award at BioSpine Japan.",
+    "url": "publications.html#abstracts",
+    "label": "Explore conference contributions"
+  },
+  {
+    "id": "vertebra-2026",
+    "date": "2026-10-20",
+    "type": "Publication",
+    "title": "The ISSLS VERTEBRA reporting initiative is published",
+    "summary": "A new international reporting framework addresses transparency and reproducibility in regenerative medicine trials for intervertebral disc degeneration and low back pain.",
+    "url": "https://doi.org/10.1007/s00586-026-10373-w",
+    "label": "Read the article"
+  },
+  {
+    "id": "transplant-2026",
+    "date": "2026-07-10",
+    "type": "Publication",
+    "title": "Tie2-enriched cell transplantation study published in npj Regenerative Medicine",
+    "summary": "The preclinical study investigates disc repair following transplantation of Tie2-enriched nucleus pulposus cells across different experimentally controlled degeneration severities.",
+    "url": "https://doi.org/10.1038/s41536-026-00491-w",
+    "label": "Read the article"
+  },
+  {
+    "id": "tie2-review-2026",
+    "date": "2026-03-02",
+    "type": "Publication",
+    "title": "New review examines the biology of TIE2-positive nucleus pulposus cells",
+    "summary": "Published in Journal of Biomedical Science, the review draws together evidence on TIE2-positive progenitor populations, regulatory mechanisms, and implications for disc regeneration.",
+    "url": "https://doi.org/10.1186/s12929-026-01220-7",
+    "label": "Read the review"
+  },
+  {
+    "id": "fss-protocol-2025",
+    "date": "2025-05-22",
+    "type": "Publication",
+    "title": "Forgotten Spine Score study protocol published",
+    "summary": "The study protocol introduces a patient-centered measure of spine awareness following lumbar spine fusion and describes its planned assessment.",
+    "url": "https://doi.org/10.3389/fsurg.2025.1547829",
+    "label": "Read the protocol"
+  }
+]
