@@ -82,3 +82,23 @@
 .impact-recent-cites span{font-weight:800;color:#a1dcd5}
 .impact-recent-cites a{color:#8fd9d2;text-decoration:none}
 .impact-recent-cites a:hover{text-decoration:underline}
+
+/* Extended bibliometrics, preserving the original glass dashboard theme */
+.impact-analytics-provenance{font-size:.76rem;line-height:1.8;color:#a8d4d7;margin:8px 0 25px;padding:14px 18px;border:1px solid rgba(130,216,219,.22);border-radius:12px;background:rgba(21,59,73,.44)}
+.impact-analytics-card h2{margin-bottom:22px}
+.impact-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 25px}
+.impact-mini{padding:19px;border-radius:12px;border:1px solid rgba(140,214,224,.18);background:rgba(9,31,48,.65)}
+.impact-mini span,.impact-mini small{display:block;font-size:.72rem;line-height:1.6;color:#9ebfc9}
+.impact-mini strong{display:block;font-weight:800;font-size:clamp(1.2rem,2.3vw,2rem);color:#e9faf9;margin:10px 0}
+.impact-bars{display:grid;gap:11px;margin:18px 0 25px}
+.impact-bar-row{display:grid;grid-template-columns:minmax(120px,2fr) 65px minmax(90px,3fr);align-items:center;column-gap:13px;font-size:.77rem;color:#cbe4e8}
+.impact-bar-row strong{text-align:right;color:#e7fafa;font-variant-numeric:tabular-nums}
+.impact-bar-row>.impact-hint{grid-column:1/-1;margin:2px 0 0}
+.impact-bar-track{height:10px;border-radius:100px;background:rgba(118,201,216,.13);overflow:hidden}
+.impact-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#38a9ae,#79e7d5)}
+.impact-heatmap-scroll{overflow:auto;max-height:650px;margin:18px 0}
+.impact-heatmap{border-collapse:separate;border-spacing:3px;font-size:.68rem;min-width:750px;width:100%}
+.impact-heatmap td,.impact-heatmap th{padding:9px 7px;text-align:center;border-radius:3px;min-width:30px;color:#d5eff1}
+.impact-heatmap td:first-child,.impact-heatmap th:first-child{width:265px;min-width:225px;max-width:320px;text-align:left;position:sticky;left:0;background:#102b3e;line-height:1.4}
+.impact-heatmap th{position:sticky;top:0;background:#102b3e;color:#9ee4dc}
+@media(max-width:620px){.impact-mini-grid{grid-template-columns:1fr 1fr}.impact-bar-row{grid-template-columns:minmax(80px,2fr) 56px minmax(50px,2fr);gap:8px}}
