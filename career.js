@@ -261,7 +261,13 @@ function renderTraditional(data,pubs,outputs){
  const mail=E('a','',''+data.profile.email);mail.href='mailto:'+data.profile.email;contact.append(mail);
  const orcid=data.profile.profiles.find(p=>p.name==='ORCID');
  if(orcid){contact.append(document.createTextNode(' · '));contact.append(link('ORCID',orcid.url));}
- host.append(contact);
+ if(!host.closest('.cv-print-page')){
+  host.prepend(contact);
+ }else{
+  // The printable page provides its own name and contact header.
+  host.querySelector('.cv-resume-name')?.remove();
+  host.querySelector('.cv-resume-subtitle')?.remove();
+ }
  const profile=cvSection(host,'Professional profile');
  profile.append(E('p','cv-resume-summary',data.profile.summary));
  const work=cvSection(host,'Professional experience');
