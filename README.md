@@ -16,6 +16,12 @@ A static GitHub Pages website for Jordy Schol, biomedical researcher in regenera
 
 Every journal article in `publications.html` has a native `<details>` panel labeled **Read abstract**. On opening a panel, `publication-abstracts.js` requests the DOI-matched published abstract from Europe PMC, Crossref, or OpenAlex. Abstract content is rendered as text only, with a link to its metadata source. If none of the services provides an abstract, a clear fallback message links to the publisher's paper. The repository does not create or paraphrase abstracts. No requests are made until a reader expands a paper. When adding journal records, add a matching abstract expander and preserve the existing impact badges.
 
+## Award-winning publications and presentations
+
+Awards are attached **only to the publication or conference abstract that received the award**, not to related outputs. The source JSON entry carries an `awards` array and the `Award-winning` topic tag. The public archive shows a small gold trophy beside the title and a clickable gold award tag. The tag also supports searching and filtering. Double-awarded abstracts may list more than one award in the same array.
+
+Currently marked: the ISSLS Basic Science Prize (2024) journal paper; BioSpine Japan outstanding mini-oral (2026); ISSLS Best Poster (2026); ORS Spine and Preclinical Models Section poster awards (2024, same abstract); ORS Best Poster (2020); and PSRS Best Poster (2019). The BioSpine Japan oral award listed in November 2025 has not been matched to a specific abstract and is not marked to avoid misattribution.
+
 ## Research topic taxonomy
 
 Every record in the publications archive has a curated `tags` array. Journal paper tags live in `publications.json`; book chapter, patent and conference tags live in `scholarly-outputs.json`. `publications.html` contains corresponding visible, clickable topic chips and `data-tags` attributes for all **138** records. The tags were curated using individual titles and established research themes rather than generated from impact metrics.
