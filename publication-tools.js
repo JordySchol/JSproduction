@@ -27,6 +27,13 @@
       content.insertBefore(resources,oa);
       resources.append(oa,tags);
     }
+    /* Display first-authorship as an ordinary tag in the research-tag row. */
+    const contribution=content.querySelector('.pub-contribution');
+    const topicTags=content.querySelector('.pub-tags');
+    if(contribution&&topicTags&&contribution.textContent.trim()==='First author'){
+      contribution.classList.add('pub-tag','pub-tag-authorship');
+      topicTags.append(contribution);
+    }
     const abstract=row.querySelector(':scope > .pub-abstract');
     const cite=row.querySelector(':scope > .pub-citation');
     if(abstract&&cite){
