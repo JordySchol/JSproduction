@@ -101,7 +101,12 @@
       "abstractNumber": "3-MO64-3",
       "location": "Yokohama, Japan",
       "sourceUrl": "https://site2.convention.co.jp/swj2026/assets/download/program/day3.pdf#page=83",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2026-11-19",
+      "conferenceEnd": "2026-11-21",
+      "month": 11,
+      "conferenceDateSource": "https://site2.convention.co.jp/swj2026/english/overview.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -112,7 +117,12 @@
         "Forgotten Spine Score",
         "Patient-Reported Outcomes",
         "Spinal Fusion"
-      ]
+      ],
+      "conferenceStart": "2026-11-19",
+      "conferenceEnd": "2026-11-21",
+      "month": 11,
+      "conferenceDateSource": "https://site2.convention.co.jp/swj2026/english/overview.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -124,7 +134,12 @@
         "Hydrogels",
         "Hyaluronic Acid",
         "Preclinical Models"
-      ]
+      ],
+      "conferenceStart": "2026-10-15",
+      "conferenceEnd": "2026-10-16",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -135,7 +150,12 @@
         "Obesity & Metabolism",
         "Inflammation",
         "Nucleus Pulposus"
-      ]
+      ],
+      "conferenceStart": "2026-10-15",
+      "conferenceEnd": "2026-10-16",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -146,7 +166,12 @@
         "Imaging Biomarkers",
         "Preclinical Models",
         "Histopathology"
-      ]
+      ],
+      "conferenceStart": "2026-10-15",
+      "conferenceEnd": "2026-10-16",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -157,7 +182,12 @@
         "Extracellular Matrix",
         "Cell Culture",
         "Nucleus Pulposus"
-      ]
+      ],
+      "conferenceStart": "2026-10-15",
+      "conferenceEnd": "2026-10-16",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -168,7 +198,12 @@
         "Bone Biology",
         "Obesity & Metabolism",
         "Preclinical Models"
-      ]
+      ],
+      "conferenceStart": "2026-10-15",
+      "conferenceEnd": "2026-10-16",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -202,7 +237,12 @@
       "authorSource": "https://www.issls.org/best-paper-and-poster-awards/",
       "authorSourceType": "Official conference publication",
       "sourceUrl": "https://www.issls.org/best-paper-and-poster-awards/",
-      "sourceLabel": "ISSLS award record"
+      "sourceLabel": "ISSLS award record",
+      "conferenceStart": "2026-05-11",
+      "conferenceEnd": "2026-05-15",
+      "month": 5,
+      "conferenceDateSource": "https://issls2026.org/wp-content/uploads/2026/03/ISSLS2026_Mar.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -222,7 +262,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2026-05-11",
+      "conferenceEnd": "2026-05-15",
+      "month": 5,
+      "conferenceDateSource": "https://issls2026.org/wp-content/uploads/2026/03/ISSLS2026_Mar.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -242,7 +287,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2026-05-11",
+      "conferenceEnd": "2026-05-15",
+      "month": 5,
+      "conferenceDateSource": "https://issls2026.org/wp-content/uploads/2026/03/ISSLS2026_Mar.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -263,7 +313,12 @@
       ],
       "authorListComplete": true,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2026-05-11",
+      "conferenceEnd": "2026-05-15",
+      "month": 5,
+      "conferenceDateSource": "https://issls2026.org/wp-content/uploads/2026/03/ISSLS2026_Mar.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -274,7 +329,12 @@
         "Obesity & Metabolism",
         "Inflammation",
         "Nucleus Pulposus"
-      ]
+      ],
+      "conferenceStart": "2026-05-11",
+      "conferenceEnd": "2026-05-15",
+      "month": 5,
+      "conferenceDateSource": "https://issls2026.org/wp-content/uploads/2026/03/ISSLS2026_Mar.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2026,
@@ -313,7 +373,12 @@
       "authorSource": "https://www.ors.org/wp-content/uploads/AM26/957.pdf",
       "authorSourceType": "Official conference publication",
       "sourceUrl": "https://www.ors.org/wp-content/uploads/AM26/957.pdf",
-      "sourceLabel": "Published abstract"
+      "sourceLabel": "Published abstract",
+      "conferenceStart": "2026-03-27",
+      "conferenceEnd": "2026-03-31",
+      "month": 3,
+      "conferenceDateSource": "https://www.ors.org/2026annualmeeting/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -336,7 +401,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://site2.convention.co.jp/swj2025/assets/dl/program/schedule.pdf#page=185",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-11-01",
+      "conferenceEnd": "2025-11-01",
+      "month": 11,
+      "conferenceDateSource": "https://site2.convention.co.jp/swj2025/assets/dl/program/time_table.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -368,7 +438,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://site2.convention.co.jp/swj2025/assets/dl/program/schedule.pdf#page=185",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-11-01",
+      "conferenceEnd": "2025-11-01",
+      "month": 11,
+      "conferenceDateSource": "https://site2.convention.co.jp/swj2025/assets/dl/program/time_table.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -397,7 +472,12 @@
       ],
       "abstractNumber": "3-MO41-2",
       "presentationType": "Mini-oral",
-      "awardSource": "Official BioSpine Japan 2025 award document, matched to 3-MO41-2"
+      "awardSource": "Official BioSpine Japan 2025 award document, matched to 3-MO41-2",
+      "conferenceStart": "2025-11-01",
+      "conferenceEnd": "2025-11-01",
+      "month": 11,
+      "conferenceDateSource": "https://site2.convention.co.jp/swj2025/assets/dl/program/time_table.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -420,7 +500,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://site2.convention.co.jp/swj2025/assets/dl/program/schedule.pdf#page=185",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-11-01",
+      "conferenceEnd": "2025-11-01",
+      "month": 11,
+      "conferenceDateSource": "https://site2.convention.co.jp/swj2025/assets/dl/program/time_table.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -440,7 +525,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-10-16",
+      "conferenceEnd": "2025-10-17",
+      "month": 10,
+      "conferenceDateSource": "https://www.ors.org/icors-upcoming-events/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -461,7 +551,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-10-16",
+      "conferenceEnd": "2025-10-17",
+      "month": 10,
+      "conferenceDateSource": "https://www.ors.org/icors-upcoming-events/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -482,7 +577,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-10-16",
+      "conferenceEnd": "2025-10-17",
+      "month": 10,
+      "conferenceDateSource": "https://www.ors.org/icors-upcoming-events/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -502,7 +602,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-11-06",
+      "conferenceEnd": "2025-11-08",
+      "month": 11,
+      "conferenceDateSource": "https://congressosiot.it/2025/en/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -523,7 +628,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-11-06",
+      "conferenceEnd": "2025-11-08",
+      "month": 11,
+      "conferenceDateSource": "https://congressosiot.it/2025/en/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -534,7 +644,12 @@
         "Glycobiology",
         "Preclinical Models",
         "Disc Degeneration"
-      ]
+      ],
+      "conferenceStart": "2025-06-20",
+      "conferenceEnd": "2025-06-21",
+      "month": 6,
+      "conferenceDateSource": "https://ioa.ie/uploads/7/7/8/5/77857540/ioa_programme_june_2025.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -554,7 +669,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-07-12",
+      "conferenceEnd": "2025-07-13",
+      "month": 7,
+      "conferenceDateSource": "https://jsesp.jp/meeting.php",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -566,7 +686,12 @@
         "Tie2+ Progenitors",
         "Proteomics",
         "Cell Biology"
-      ]
+      ],
+      "conferenceStart": "2025-11-06",
+      "conferenceEnd": "2025-11-08",
+      "month": 11,
+      "conferenceDateSource": "https://congressosiot.it/2025/en/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -589,7 +714,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/s/ISSLS-2025-Full-Program-Pages-1-275.pdf",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-05-12",
+      "conferenceEnd": "2025-05-16",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/abstracts-and-program-books-2010-2026",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -612,7 +742,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/s/ISSLS-2025-Full-Program-Pages-1-275.pdf",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-05-12",
+      "conferenceEnd": "2025-05-16",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/abstracts-and-program-books-2010-2026",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -634,7 +769,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/s/ISSLS-2025-Full-Program-Pages-1-275.pdf",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-05-12",
+      "conferenceEnd": "2025-05-16",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/abstracts-and-program-books-2010-2026",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -656,7 +796,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/s/ISSLS-2025-Full-Program-Pages-1-275.pdf",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-05-12",
+      "conferenceEnd": "2025-05-16",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/abstracts-and-program-books-2010-2026",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -679,7 +824,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/s/ISSLS-2025-Full-Program-Pages-1-275.pdf",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-05-12",
+      "conferenceEnd": "2025-05-16",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/abstracts-and-program-books-2010-2026",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -702,19 +852,30 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/s/ISSLS-2025-Full-Program-Pages-1-275.pdf",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2025-05-12",
+      "conferenceEnd": "2025-05-16",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/abstracts-and-program-books-2010-2026",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
       "title": "IVD regeneration in a canine nucleus pulposus injury model – using sialylation inhibitor-loaded injectable hydrogels for IVD repair",
-      "country": "USA",
+      "country": "Ireland",
       "conference": "Jenner Glycobiology & Medicine",
       "tags": [
         "Glycobiology",
         "Hydrogels",
         "Preclinical Models",
         "Disc Degeneration"
-      ]
+      ],
+      "conferenceStart": "2025-06-11",
+      "conferenceEnd": "2025-06-13",
+      "month": 6,
+      "conferenceDateSource": "https://www.maynoothuniversity.ie/research/maynoothworks/news-events/upcoming-events/16th-jenner-glycobiology-medicine-symposium",
+      "datePrecision": "meeting",
+      "location": "Maynooth, Ireland"
     },
     {
       "year": 2025,
@@ -734,7 +895,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-02-07",
+      "conferenceEnd": "2025-02-11",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/2025annualmeeting/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -755,7 +921,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-02-07",
+      "conferenceEnd": "2025-02-11",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/2025annualmeeting/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -776,7 +947,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-02-07",
+      "conferenceEnd": "2025-02-11",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/2025annualmeeting/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2025,
@@ -788,7 +964,12 @@
         "Hyaluronic Acid",
         "Cell Therapy",
         "Preclinical Models"
-      ]
+      ],
+      "conferenceStart": "2025-04-17",
+      "conferenceEnd": "2025-04-19",
+      "month": 4,
+      "conferenceDateSource": "https://ssl.jssr.gr.jp/english/meeting/past.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -812,7 +993,12 @@
       ],
       "authorListComplete": true,
       "authorSource": "https://openalex.org/W4404374856",
-      "authorSourceType": "OpenAlex indexed author list"
+      "authorSourceType": "OpenAlex indexed author list",
+      "conferenceStart": "2024-09-18",
+      "conferenceEnd": "2024-09-20",
+      "month": 9,
+      "conferenceDateSource": "https://eors.wildapricot.org/EORS-Past-Annual-Meetings",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -832,7 +1018,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2024-06-15",
+      "conferenceEnd": "2024-06-16",
+      "month": 6,
+      "conferenceDateSource": "https://www.apss2024hk.org/meeting-information.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -843,7 +1034,12 @@
         "Chemonucleolysis",
         "Disc Herniation",
         "Systematic Reviews"
-      ]
+      ],
+      "conferenceStart": "2024-06-15",
+      "conferenceEnd": "2024-06-16",
+      "month": 6,
+      "conferenceDateSource": "https://www.apss2024hk.org/meeting-information.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -863,7 +1059,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2024-04-18",
+      "conferenceEnd": "2024-04-20",
+      "month": 4,
+      "conferenceDateSource": "https://ssl.jssr.gr.jp/english/meeting/past.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -876,7 +1077,12 @@
         "Disc Degeneration"
       ],
       "sourceUrl": "https://www.issls.org/s/ISSLS2024Program.pdf",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2024-05-27",
+      "conferenceEnd": "2024-05-31",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/news-2024",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -898,7 +1104,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/s/ISSLS2024Program.pdf",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2024-05-27",
+      "conferenceEnd": "2024-05-31",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/news-2024",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -924,7 +1135,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2024-02-02",
+      "conferenceEnd": "2024-02-06",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/2024annualmeeting/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -944,7 +1160,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2024-02-02",
+      "conferenceEnd": "2024-02-06",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/2024annualmeeting/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2024,
@@ -965,7 +1186,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2024-02-02",
+      "conferenceEnd": "2024-02-06",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/2024annualmeeting/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2023,
@@ -985,7 +1211,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2023-12-01",
+      "conferenceEnd": "2023-12-02",
+      "month": 12,
+      "conferenceDateSource": "https://www.congre.co.jp/31jslsd/program.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2023,
@@ -1005,7 +1236,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview"
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2023-10-19",
+      "conferenceEnd": "2023-10-20",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/basic_academic_meeting.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2023,
@@ -1027,7 +1263,12 @@
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/publication/374372761_Extracellular_vesicles_from_Tie2-overexpressing_nucleus_pulposus_progenitors_for_intervertebral_disc_regeneration_an_in_vitro_study",
       "authorSourceType": "ResearchGate partial author list",
-      "doi": "10.1302/1358-992X.2024.1.033"
+      "doi": "10.1302/1358-992X.2024.1.033",
+      "conferenceStart": "2023-09-27",
+      "conferenceEnd": "2023-09-29",
+      "month": 9,
+      "conferenceDateSource": "https://eors.wildapricot.org/EORS-Past-Annual-Meetings",
+      "datePrecision": "meeting"
     },
     {
       "year": 2023,
@@ -1038,7 +1279,12 @@
         "Extracellular Vesicles",
         "Tie2+ Progenitors",
         "Cell Biology"
-      ]
+      ],
+      "conferenceStart": "2023-11-09",
+      "conferenceEnd": "2023-11-11",
+      "month": 11,
+      "conferenceDateSource": "https://www.congressosiot.it/2023/index.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2023,
@@ -1060,7 +1306,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/abstracts-and-program-books-2010-2026",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2023-05-01",
+      "conferenceEnd": "2023-05-05",
+      "month": 5,
+      "conferenceDateSource": "https://www.spineweek2027.org/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2023,
@@ -1082,7 +1333,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/abstracts-and-program-books-2010-2026",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2023-05-01",
+      "conferenceEnd": "2023-05-05",
+      "month": 5,
+      "conferenceDateSource": "https://www.spineweek2027.org/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2023,
@@ -1104,7 +1360,12 @@
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.issls.org/abstracts-and-program-books-2010-2026",
-      "sourceLabel": "Conference program"
+      "sourceLabel": "Conference program",
+      "conferenceStart": "2023-05-01",
+      "conferenceEnd": "2023-05-05",
+      "month": 5,
+      "conferenceDateSource": "https://www.spineweek2027.org/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2023,
@@ -1124,7 +1385,12 @@
       ],
       "authorListComplete": true,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2023-03-03",
+      "conferenceEnd": "2023-03-04",
+      "month": 3,
+      "conferenceDateSource": "https://jsmbm.org/oversea/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2022,
@@ -1135,7 +1401,12 @@
         "Glycobiology",
         "Biomaterials",
         "Preclinical Models"
-      ]
+      ],
+      "conferenceStart": "2022-11-06",
+      "conferenceEnd": "2022-11-10",
+      "month": 11,
+      "conferenceDateSource": "https://www.ors.org/psrs-2022-registration/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2022,
@@ -1155,7 +1426,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2022-09-04",
+      "conferenceEnd": "2022-09-08",
+      "month": 9,
+      "conferenceDateSource": "https://esbiomaterials.eu/events/conferences",
+      "datePrecision": "meeting"
     },
     {
       "year": 2022,
@@ -1175,7 +1451,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2022-04-14",
+      "conferenceEnd": "2022-04-17",
+      "month": 4,
+      "conferenceDateSource": "https://www.j-rc.org/jrc/2022/index.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2022,
@@ -1196,7 +1477,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2022-02-04",
+      "conferenceEnd": "2022-02-08",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/2022annualmeeting/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2021,
@@ -1216,7 +1502,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2021-02-12",
+      "conferenceEnd": "2021-02-16",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/about-ors-sections/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2020,
@@ -1236,7 +1527,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2020-10-15",
+      "conferenceEnd": "2020-11-16",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/basic_academic_meeting.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2020,
@@ -1256,7 +1552,8 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "meetingStatus": "Programmed conference, postponed due to COVID-19; not verified as presented"
     },
     {
       "year": 2020,
@@ -1276,7 +1573,8 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "meetingStatus": "Programmed conference, postponed due to COVID-19; not verified as presented"
     },
     {
       "year": 2020,
@@ -1296,7 +1594,8 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "meetingStatus": "Programmed conference, postponed due to COVID-19; not verified as presented"
     },
     {
       "year": 2020,
@@ -1316,7 +1615,8 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "meetingStatus": "Programmed conference, postponed due to COVID-19; not verified as presented"
     },
     {
       "year": 2020,
@@ -1341,7 +1641,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2020-02-08",
+      "conferenceEnd": "2020-02-11",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/wp-content/uploads/2019/01/265_ORS2019-PROGRAM-BOOK_WEB.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2020,
@@ -1362,7 +1667,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2020-02-08",
+      "conferenceEnd": "2020-02-11",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/wp-content/uploads/2019/01/265_ORS2019-PROGRAM-BOOK_WEB.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2019,
@@ -1393,7 +1703,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-11-03",
+      "conferenceEnd": "2019-11-07",
+      "month": 11,
+      "conferenceDateSource": "https://www.ors.org/psrs-2019/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2019,
@@ -1438,7 +1753,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-11-03",
+      "conferenceEnd": "2019-11-07",
+      "month": 11,
+      "conferenceDateSource": "https://www.ors.org/psrs-2019/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2019,
@@ -1518,7 +1838,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-09-28",
+      "conferenceEnd": "2019-09-28",
+      "month": 9,
+      "conferenceDateSource": "https://www.congre.co.jp/jst2019/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2019,
@@ -1538,7 +1863,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-06-19",
+      "conferenceEnd": "2019-06-22",
+      "month": 6,
+      "conferenceDateSource": "https://www.ors.org/icors-2019-fior/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2019,
@@ -1558,7 +1888,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-02-02",
+      "conferenceEnd": "2019-02-05",
+      "month": 2,
+      "conferenceDateSource": "https://www.ors.org/ors-2019-faq/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2018,
@@ -1577,7 +1912,12 @@
       ],
       "authorListComplete": true,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2018-06-25",
+      "conferenceEnd": "2018-06-28",
+      "month": 6,
+      "conferenceDateSource": "https://www.ariabstracts.org/all_abstracts.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2018,
@@ -1597,7 +1937,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2018-03-10",
+      "conferenceEnd": "2018-03-13",
+      "month": 3,
+      "conferenceDateSource": "https://www.efort.org/events/annual-meeting-of-the-orthopaedic-research-society-ors-2018/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2018,
@@ -1617,7 +1962,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2018-10-11",
+      "conferenceEnd": "2018-10-12",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/basic_academic_meeting.html",
+      "datePrecision": "meeting"
     },
     {
       "year": 2017,
@@ -1637,7 +1987,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2017-06-26",
+      "conferenceEnd": "2017-06-30",
+      "month": 6,
+      "conferenceDateSource": "https://termis.org/eu-chapter/eu-chapter-meetings/",
+      "datePrecision": "meeting"
     },
     {
       "year": 2017,
@@ -1660,7 +2015,12 @@
       "authorSource": "https://www.issls.org/s/Abstracts-all-May-19.pdf#page=30",
       "authorSourceType": "Official conference publication",
       "sourceUrl": "https://www.issls.org/s/Abstracts-all-May-19.pdf#page=30",
-      "sourceLabel": "Published abstract"
+      "sourceLabel": "Published abstract",
+      "conferenceStart": "2017-05-29",
+      "conferenceEnd": "2017-06-02",
+      "month": 5,
+      "conferenceDateSource": "https://www.issls.org/abstracts-and-program-books-2010-2026",
+      "datePrecision": "meeting"
     },
     {
       "year": 2017,
@@ -1680,7 +2040,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2017-03-19",
+      "conferenceEnd": "2017-03-22",
+      "month": 3,
+      "conferenceDateSource": "https://www.ors.org/wp-content/uploads/2016/11/2016-17-Corporate-Partners-Program.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2017,
@@ -1700,7 +2065,12 @@
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2017-03-19",
+      "conferenceEnd": "2017-03-22",
+      "month": 3,
+      "conferenceDateSource": "https://www.ors.org/wp-content/uploads/2016/11/2016-17-Corporate-Partners-Program.pdf",
+      "datePrecision": "meeting"
     },
     {
       "year": 2017,
