@@ -26,7 +26,7 @@ OUTPUTS = ROOT / "scholarly-outputs.json"
 ANALYTICS = ROOT / "impact-data" / "analytics.json"
 RECENT_CITATIONS = ROOT / "impact-data" / "recent-citations.json"
 USER_AGENT = "JordySchol-ResearchImpact/2.0 (noncommercial; https://github.com/JordySchol/JSproduction)"
-KEYS = ("dimensions_citations", "openalex_citations", "altmetric_score")
+KEYS = ("dimensions_citations", "openalex_citations")
 TODAY = dt.datetime.now(dt.timezone.utc).date().isoformat()
 
 # A finite budget and host-specific circuit breakers keep scheduled jobs bounded.
@@ -150,29 +150,23 @@ def curated_papers(data):
 
 def collect(papers, profile, date=TODAY):
     records, works = {}, []
-    alt_key = os.environ.get("ALTMETRIC_API_KEY")
     for index, paper in enumerate(papers, 1):
         doi = paper["doi"]
         dimensions = fetch_json("https://metrics-api.dimensions.ai/doi/" + urllib.parse.quote(doi, safe="/"))
         # Resolve metadata and counts together. The citing crawl reuses this ID.
         alex = fetch_json(openalex_url("works/" + urllib.parse.quote("https://doi.org/" + doi, safe=":/")))
-        alt = None
-        if alt_key:
-            alt = fetch_json("https://api.altmetric.com/v1/doi/" + urllib.parse.quote(doi, safe="/")
-                             + "?" + urllib.parse.urlencode({"key": alt_key}))
-        attention = normalize_altmetric(alt, doi, configured=bool(alt_key))
+        # Altmetric collection disabled; preserve any existing archived observations.
+        attention = normalize_altmetric(None, doi, configured=False)
         work = normalize_work(paper, alex, attention, profile, date)
         record = {
             "title": paper.get("title", ""), "year": paper.get("year"),
             "dimensions_citations": count(dimensions.get("times_cited")) if isinstance(dimensions, dict) else None,
-            "openalex_citations": work["citations"], "altmetric_score": attention["score"],
-            **{"altmetric_" + key: attention[key] for key in ("posts", "accounts", "news", "policy", "mendeley")},
-            "altmetric_source_counts": attention["source_counts"],
+            "openalex_citations": work["citations"],
         }
         records[doi] = record
         works.append(work)
         print(f"[{index}/{len(papers)}] {doi}: D={record['dimensions_citations']} "
-              f"OA={record['openalex_citations']} AAS={record['altmetric_score']}")
+              f"OA={record['openalex_citations']}")
         time.sleep(0.12)
     return records, works
 
