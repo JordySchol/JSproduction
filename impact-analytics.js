@@ -443,7 +443,7 @@
     const works = data.works || [], coverage = data.coverage || {}, asOf = data.date || latest?.date || new Date().toISOString().slice(0, 10);
     const asOfYear = new Date(dateTime(asOf)).getUTCFullYear();
     let velocityMetric = 'openalex_citations', indexMetric = 'openalex_citations', rankMetric = 'citations', rankLimit = 10;
-    let networkKind = 'authors', excludeSelf = true, topicField = 'tags', heatmapLimit = 20, attentionMetric = 'altmetric_score';
+    let excludeSelf = true, topicField = 'tags', heatmapLimit = 20;
     const focus = data.author || {orcid: '0000-0001-5489-2591'};
     root.replaceChildren();
     root.classList.add('ia-root');
@@ -764,7 +764,7 @@
       mapBody.append(note('This is affiliation geography, not readership, nationality or audience location. A multinational paper counts once in each represented country, so percentages can sum above 100%. Small territories absent from the basemap remain in the table. Retrieval status: ' + (coverage.citing_status || 'unavailable') + '; unindexed or unresolved works remain outside coverage.'));
     }
 
-    const citingCard = section(networks, 'ia-citing-authors', '16 / CITING RESEARCHERS', 'Researchers most frequently citing this work.',
+    const citingCard = section(networks, 'ia-citing-authors', '15 / CITING RESEARCHERS', 'Researchers most frequently citing this work.',
       'Ranked by distinct citing publications, deduplicated per OpenAlex author identity.', ['measured', 'calculated']);
     const citingBody = el('div'); citingCard.append(citingBody);
     function renderCitingResearchers() {
