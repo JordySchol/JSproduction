@@ -43,7 +43,8 @@ function scholarlyItem(item,type){
  row.append(badge);
  const url=safeUrl(item.url)||safeUrl(item.sourceUrl);
  row.append(url?link(item.title,url,'cv-scholarly-title'):E('span','cv-scholarly-title',item.title));
- row.append(E('span','cv-scholarly-meta',[item.journal||item.conference||item.publisher||item.family,item.country,item.meetingStatus].filter(Boolean).join(' · ')));
+ const meetingDate=type==='abstract'&&Number(item.month)>=1&&Number(item.month)<=12?MONTH_NAMES[Number(item.month)-1]+' '+item.year:null;
+ row.append(E('span','cv-scholarly-meta',[item.journal||item.conference||item.publisher||item.family,item.country,meetingDate].filter(Boolean).join(' · ')));
  return row;
 }
 function conferenceGroupItem(entries){
@@ -53,7 +54,9 @@ function conferenceGroupItem(entries){
  const identity=E('span','cv-conference-identity');
  identity.append(E('span','cv-paper-type','CONFERENCE'));
  identity.append(E('span','cv-conference-name',first.conference||'Conference'));
- identity.append(E('span','cv-conference-location',String(first.country||first.location||'Location not specified').replace('South-Africa','South Africa')));
+ const where=String(first.country||first.location||'Location not specified').replace('South-Africa','South Africa');
+ const when=Number(first.month)>=1&&Number(first.month)<=12?MONTH_NAMES[Number(first.month)-1]+' '+first.year:String(first.year||'');
+ identity.append(E('span','cv-conference-location',[where,when].filter(Boolean).join(' · ')));
  const right=E('span','cv-conference-summary-end');
  right.append(E('span','cv-conference-count',entries.length+' '+(entries.length===1?'abstract':'abstracts')));
  const chevron=E('span','cv-conference-chevron','⌄');chevron.setAttribute('aria-hidden','true');right.append(chevron);
