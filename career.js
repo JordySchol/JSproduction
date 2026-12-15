@@ -38,12 +38,12 @@ function infoItem(item,kind){
  return card;
 }
 function scholarlyItem(item,type){
- const row=E('article','cv-scholarly-entry');
+ const row=E('article','cv-scholarly-entry'+(type==='abstract'?' cv-conference-entry':''));
  const badge=E('span','cv-paper-type',type==='paper'?'PUBLICATION':type==='abstract'?'CONFERENCE':type==='chapter'?'CHAPTER':'PATENT');
  row.append(badge);
  const url=safeUrl(item.url)||safeUrl(item.sourceUrl);
  row.append(url?link(item.title,url,'cv-scholarly-title'):E('span','cv-scholarly-title',item.title));
- row.append(E('span','cv-scholarly-meta',[item.journal||item.conference||item.publisher||item.family,item.country].filter(Boolean).join(' · ')));
+ row.append(E('span','cv-scholarly-meta',[item.journal||item.conference||item.publisher||item.family,item.country,item.meetingStatus].filter(Boolean).join(' · ')));
  return row;
 }
 function renderProfiles(profile){
@@ -103,9 +103,9 @@ function renderDynamic(data,pubs,outputs,analytics){
   [...months.keys()].sort((a,b)=>b-a).forEach(month=>{
    const bucket=months.get(month),row=E('div','cv-month-row');
    if(!month)row.classList.add('cv-undated-month');
-   const label=month?MONTH_NAMES[month-1]:'Month not recorded';
+   const label=month?MONTH_NAMES[month-1]:'Other milestones';
    const pill=E('div','cv-month-marker',label);
-   pill.setAttribute('aria-label',month?label+' '+year:label+' for '+year);
+   pill.setAttribute('aria-label',month?label+' '+year:'Year-only or unverified date for '+year);
    row.append(pill);
    const left=E('div','cv-side cv-life'),right=E('div','cv-side cv-science');
    if(bucket.left.length){
