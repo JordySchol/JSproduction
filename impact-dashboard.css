@@ -222,3 +222,10 @@
 /* Three overview metrics should occupy all available space, without an empty fourth grid track. */
 .impact-page .impact-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:620px){.impact-page .impact-kpis{grid-template-columns:1fr}}
+
+/* Readership uses the same compact glass cards as the citation dashboard. */
+.impact-readership .impact-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
+.ia-readership-trend{font-size:.8rem;color:#9ab9c5;line-height:1.65;margin:16px 0 8px}
+.impact-readership .ia-table-scroll{max-height:460px}
+.impact-readership .impact-table th:nth-child(2),.impact-readership .impact-table td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.impact-readership .impact-mini-grid{grid-template-columns:1fr}}
