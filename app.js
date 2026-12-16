@@ -108,3 +108,12 @@
  }
  window.addEventListener('scroll',moveGlass,{passive:true});moveGlass();
 })();
+
+/* Shared language selector. Translation dictionaries must be complete before enabling a locale. */
+(()=>{
+ const footer=document.querySelector('footer .shell')||document.querySelector('footer');if(!footer)return;
+ const bar=document.createElement('div');bar.setAttribute('aria-label','Website language');bar.style.cssText='display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:16px 0;font-size:.85rem';
+ const locales=[['en','🌐','English'],['ja','🇯🇵','日本語'],['nl','🇳🇱','Nederlands']];
+ for(const [lang,flag,label] of locales){const b=document.createElement('button');b.type='button';b.textContent=flag+' '+label;b.lang=lang;b.style.cssText='background:transparent;border:0;color:inherit;font:inherit;padding:5px;cursor:pointer';if(lang==='en'){b.setAttribute('aria-current','true');b.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.delete('lang');location.href=u.href})}else{b.disabled=true;b.title='Translation in preparation';b.style.opacity='.5';b.style.cursor='default'}bar.append(b)}
+ footer.append(bar);
+})();
