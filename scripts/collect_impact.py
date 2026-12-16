@@ -237,7 +237,7 @@ def write_json(path, value):
 
 
 def save_recent_citations(citing, works, collected_at):
-    """Keep the existing 20-citation feature on the same fully paginated data."""
+    """Keep the 50-citation feature on the same fully paginated data."""
     coverage = {**citing["coverage"], "tracked_works": len(works),
                 "openalex_works": citing["coverage"]["citing_tracked_works"],
                 "bibliography_status": "complete" if citing["coverage"]["citing_tracked_works"] == len(works) else "partial"}
@@ -255,7 +255,7 @@ def save_recent_citations(citing, works, collected_at):
         return False
     by_doi = {work["doi"]: work for work in works}
     entries = []
-    for item in citing["works"][:20]:
+    for item in citing["works"][:50]:
         entries.append({
             "openalex_id": item["id"], "title": item["title"], "date": item["date"], "year": item["year"],
             "authors": [a["name"] for a in item["authors"] if a.get("name")],
