@@ -391,3 +391,10 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 .cv-portrait-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#83b9bd;z-index:4}
 .cv-page:has(#cv-traditional:not([hidden])) .cv-neural-field,.cv-page:has(#cv-traditional:not([hidden])) .cv-portrait-caption{display:none}
 @media(prefers-reduced-motion:reduce){.cv-neural-field{display:none}.cv-portrait-stage img{transform:none}}
+
+.cv-portrait-mosaic{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.cv-portrait-stage img{cursor:pointer;transition:opacity .28s ease}
+.cv-portrait-stage img:focus-visible{outline:3px solid #9cebe0;outline-offset:5px}
+.cv-portrait-stage.is-dissolved img{opacity:0}
+.cv-portrait-stage.is-dissolved:after{opacity:0}
+@media(prefers-reduced-motion:reduce){.cv-portrait-mosaic{display:none}.cv-portrait-stage.is-dissolved img{opacity:1}}
