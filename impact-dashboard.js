@@ -34,10 +34,11 @@ function chart(svg,empty,series) {
  const active=series.map(s=>({...s,points:s.points.filter(p=>Number.isFinite(dateNum(p.date)))})).filter(s=>s.points.some(p=>valid(p.value)!==null));
  empty.hidden=active.length>0;
  if(!active.length)return;
- const all=active.flatMap(s=>s.points).filter(p=>valid(p.value)!==null),width=960,height=350,left=65,right=24,top=26,bottom=46;
+ const all=active.flatMap(s=>s.points).filter(p=>valid(p.value)!==null),width=960,height=350,left=90,right=24,top=26,bottom=46;
  let min=Math.min(...all.map(p=>dateNum(p.date))),max=Math.max(...all.map(p=>dateNum(p.date)));
  if(min===max){min-=86400000*5;max+=86400000*5}
  const ymax=Math.max(1,...all.map(p=>p.value))*1.1, pw=width-left-right,ph=height-top-bottom;
+ svg.append(svgNode('text',{x:15,y:height/2,transform:'rotate(-90 15 '+height/2+')',class:'impact-axis','text-anchor':'middle'},'Citations (n)'));
  const x=p=>left+(dateNum(p.date)-min)/(max-min)*pw,y=v=>top+ph-v/ymax*ph;
  for(let i=0;i<=4;i++){
   const value=ymax*i/4,yy=y(value);
