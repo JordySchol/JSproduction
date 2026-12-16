@@ -380,3 +380,14 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 .cv-page:has(#cv-traditional:not([hidden])) .cv-portrait-stage:before,.cv-page:has(#cv-traditional:not([hidden])) .cv-portrait-stage:after{display:none}
 @media(max-width:800px){.cv-bio{grid-template-columns:1fr}.cv-bio-copy{grid-column:1;grid-row:2}.cv-portrait{grid-column:1;grid-row:1;max-width:310px}.cv-bio-copy p:not(.cv-bio-role){text-align:left}.cv-bio-tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.cv-portrait-stage,.cv-portrait img{transform:none;transition:none}.cv-portrait-orbit{animation:none}}
+
+/* Living scientific portrait */
+.cv-portrait{max-width:440px;isolation:isolate}
+.cv-portrait-stage{inset:0}
+.cv-portrait-stage .cv-portrait-orbit{display:none}
+.cv-portrait-stage img{width:66%;height:66%;border:1px solid #9cebe0;box-shadow:0 0 0 8px #64d9cc0b,0 0 45px #64d9cc25;transform:translateZ(16px)}
+.cv-portrait-stage:after{inset:17%;background:radial-gradient(circle at var(--px) var(--py),#d7fff218,transparent 50%)}
+.cv-neural-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.cv-portrait-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#83b9bd;z-index:4}
+.cv-page:has(#cv-traditional:not([hidden])) .cv-neural-field,.cv-page:has(#cv-traditional:not([hidden])) .cv-portrait-caption{display:none}
+@media(prefers-reduced-motion:reduce){.cv-neural-field{display:none}.cv-portrait-stage img{transform:none}}
