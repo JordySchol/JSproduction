@@ -1,14 +1,14 @@
 from pathlib import Path
 from PIL import Image,ImageFilter,ImageEnhance
 import sys, os
-BASE=Path(os.environ.get('DISC_RENDER_DIR','disc-render-frames'));OUT=Path('assets/home/disc-model');OUT.mkdir(parents=True,exist_ok=True)
+BASE=Path(os.environ.get('DISC_RENDER_DIR','disc-render-frames'));OUT=Path(os.environ.get('DISC_ASSET_DIR','assets/home/disc-model-biological'));OUT.mkdir(parents=True,exist_ok=True)
 MODES={'cutaway':36,'intact':24,'exploded':24}
 W,H=600,450
 def prep(path):
  im=Image.open(path).convert('RGBA');rgb=im.convert('RGB')
  # Moderately denoise the low-sample render while keeping the porous and lamellar relief.
  smooth=rgb.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(.38))
- rgb=Image.blend(smooth,rgb,.12).filter(ImageFilter.UnsharpMask(1,95,3))
+ rgb=Image.blend(smooth,rgb,.18).filter(ImageFilter.UnsharpMask(.8,105,3))
  rgb=ImageEnhance.Color(rgb).enhance(1.10);rgb.putalpha(im.getchannel('A'));return rgb
 for view,n in MODES.items():
  for group in range(n//6):

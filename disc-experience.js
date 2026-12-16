@@ -8,9 +8,9 @@ const TAU=Math.PI*2,W=600,H=450,PER=6;
 const wrap=(n,max)=>((n%max)+max)%max,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 function atlasFrame(view,angle){const n=MODES[view].count,index=wrap(Math.round(angle/TAU*n),n),group=Math.floor(index/PER),slot=index%PER;return{index,group,x:(slot%3)*W,y:Math.floor(slot/3)*H}}
 const PARTS={
-np:{title:"Nucleus pulposus",desc:"The hydrated central tissue helps distribute compressive loads. Loss of its cellular and matrix homeostasis is central to disc degeneration.",link:"Explore disc cell biology",href:"research.html#progenitors",point:[.05,-.52,.025]},
-af:{title:"Annulus fibrosus",desc:"Concentric collagen-rich lamellae surround the nucleus pulposus and resist tensile forces. Their integrity is crucial to the mechanical function of the disc.",link:"Explore regenerative therapeutics",href:"research.html#therapeutics",point:[.96,-.47,.025]},
-ep:{title:"Cartilaginous endplates",desc:"Thin layers at the superior and inferior interfaces help transmit loads and provide a route for nutrient transport between the vertebral bodies and disc.",link:"Explore clinical translation",href:"research.html#measurement",point:[.56,-.64,-.304]}
+np:{title:"Nucleus pulposus",desc:"Rounded nucleus pulposus cells maintain a hydrated, proteoglycan-rich matrix that helps distribute compressive loads. Loss of cellular and matrix homeostasis is central to disc degeneration.",link:"Explore disc cell biology",href:"research.html#progenitors",point:[.05,-.52,.025]},
+af:{title:"Annulus fibrosus",desc:"Elongated fibroblast-like cells in the outer annulus align with collagen-rich lamellae. The concentric layers surround the nucleus pulposus and resist tensile forces.",link:"Explore regenerative therapeutics",href:"research.html#therapeutics",point:[.96,-.47,.025]},
+ep:{title:"Cartilaginous endplates",desc:"Chondrocytes occupy lacunae within the thin cartilaginous endplates. These interfaces help transmit loads and provide a route for nutrient transport into the disc.",link:"Explore clinical translation",href:"research.html#measurement",point:[.56,-.64,-.304]}
 };
 function projection(view,angle,part){
  const m=MODES[view],theta=angle+Math.PI*.10,p=PARTS[part].point.slice();if(view==="exploded"&&part==="ep")p[2]-=.26;
@@ -27,7 +27,7 @@ function init(){
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const state={view:"cutaway",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
  const atlases=new Map();let active=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null;
- function path(v,g){return "assets/home/disc-model/"+v+"-"+g+".webp"}
+ function path(v,g){return "assets/home/disc-model-biological/"+v+"-"+g+".webp"}
  function load(v,g){
   const key=v+":"+g;if(atlases.has(key))return atlases.get(key);
   const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=path(v,g)});
@@ -49,7 +49,7 @@ function init(){
   parts.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discPart===p)));
   panel.querySelector("#disc-part-title").textContent=d.title;panel.querySelector("#disc-part-description").textContent=d.desc;
   const link=panel.querySelector("#disc-part-link");link.href=d.href;link.textContent=d.link+" ↗";
-  if(focus){state.selected=true;stop();state.angle=0;if(p==="np"&&state.view==="intact")changeView("cutaway",true);request()}
+  if(focus){state.selected=true;stop();state.angle=0;if(state.view==="intact")changeView("cutaway",true);request()}
  }
  function changeView(v,focus=false){
   if(!MODES[v]||!ready)return;const id=++requestedView;stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
