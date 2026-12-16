@@ -76,3 +76,20 @@ test('every portfolio HTML page uses the local consent gate and has no eager ext
  assert.match(pubs,/data-external-src="https:\/\//);
  for(const file of ['publication-tools.js','publication-abstracts.js','career.js','featured-carousel.js'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/SitePrivacy\?\.allows\('external'\)/,file);
 });
+
+test('production GA4 ID is loaded only after consent and never via Tag Manager', () => {
+ const id='G-0GKFVQ17JW', keyVersion='2026-12-16-v1:'+id;
+ assert.ok(original.includes("const MEASUREMENT_ID = '"+id+"';"));
+ const fresh=browser({code:original});
+ assert.deepEqual(fresh.scripts(),[]);
+ assert.equal(fresh.window['ga-disable-'+id],true);
+ fresh.button('Accept all').click();
+ assert.equal(fresh.reloads(),1);
+ const granted=browser({code:original,saved:fresh.local.get(key)});
+ assert.ok(granted.scripts().includes('https://www.googletagmanager.com/gtag/js?id='+id));
+ assert.ok(granted.scripts().every(url=>!url.includes('gtm.js')));
+ assert.equal(JSON.parse(fresh.local.get(key)).version,keyVersion);
+ granted.button('Cookie settings').click();granted.button('Reject all').click();
+ assert.equal(granted.window['ga-disable-'+id],true);
+ assert.deepEqual(browser({code:original,saved:granted.local.get(key)}).scripts(),[]);
+});

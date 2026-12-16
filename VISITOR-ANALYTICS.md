@@ -2,7 +2,11 @@
 
 The static GitHub Pages portfolio has no shared private analytics database. The unlisted `visitor-statistics.html` page is a transparent entry point to the Google account-protected GA4 website property. It does not publish visitor metrics, credentials, or raw events in this repository. The existing publication statistics / weekly impact workflow is separate and unchanged.
 
-## Connect a GA4 property
+## Connected GA4 property
+
+The portfolio is configured with the public measurement ID `G-0GKFVQ17JW`. Collection remains opt-in only. Verify the property connection in Realtime after deploying.
+
+### Setup or future configuration changes
 
 1. Create a Google Analytics 4 property and Web data stream for https://jordyschol.github.io/JSproduction/ at https://analytics.google.com/.
 2. In Admin → Data collection and modification → Data streams → Web → select the portfolio stream, copy its `G-...` measurement ID. No API key, OAuth token, or password is needed in the repository.

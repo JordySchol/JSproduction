@@ -2,7 +2,7 @@
    The GA4 measurement ID is public configuration, never an API secret. */
 (() => {
   'use strict';
-  const MEASUREMENT_ID = '';
+  const MEASUREMENT_ID = 'G-0GKFVQ17JW';
   const configured = /^G-[A-Z0-9]{4,}$/i.test(MEASUREMENT_ID);
   const KEY = 'jsproduction-privacy-choice';
   const VERSION = '2026-12-16-v1:' + (configured ? MEASUREMENT_ID : 'no-analytics');
