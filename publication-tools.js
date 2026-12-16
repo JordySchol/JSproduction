@@ -260,6 +260,8 @@
     const target=row.querySelector('.pub-authors');
     if(!target||!work||!Array.isArray(work.author)||!work.author.length)return;
     const people=work.author.filter(a=>displayName(a));
+    row.dataset.authorSearch=people.map(a=>[displayName(a),a.given,a.family].filter(Boolean).join(' ')).join(' ');
+    document.dispatchEvent(new Event('archive:authors-updated'));
     if(!people.length)return;
     target.replaceChildren();
     const label=text('span','pub-authors-label','Authors · ');
