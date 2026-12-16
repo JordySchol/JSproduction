@@ -403,3 +403,7 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 .cv-portrait-stage:after{transition:opacity 1s ease;opacity:.65}
 .cv-neural-field{opacity:.72}
 @media(prefers-reduced-motion:reduce){.cv-portrait-stage,.cv-portrait-stage img{transition:none}}
+
+/* Prevent the photograph flashing before the first particle frame. */
+.cv-portrait-stage.is-awaiting-intro img,.cv-portrait-stage.is-awaiting-intro:after{opacity:0;transition:none}
+@media(prefers-reduced-motion:reduce){.cv-portrait-stage.is-awaiting-intro img{opacity:1}}
