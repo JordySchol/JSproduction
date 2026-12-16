@@ -995,3 +995,10 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .featured-carousel .featured-slide .featured-figure img,.featured-carousel .featured-slide .featured-figure.figure-wide img,.featured-carousel .featured-slide .featured-figure.figure-wide-strong img{position:absolute;inset:0 0 auto;width:100%;height:auto;max-width:none;max-height:none;object-fit:initial;object-position:top center;transform:none}
 .featured-carousel .featured-slide .featured-figure{background:#fff;overflow:hidden}
 .featured-carousel .featured-figure-caption{z-index:2;background:#102b38}
+
+/* Responsive A4 portrait showcase, consistent across all slides. */
+.featured-carousel .featured-slide{grid-template-columns:minmax(0,42%) minmax(0,1fr);min-height:0}
+.featured-carousel .featured-slide .featured-figure{aspect-ratio:210/297;min-height:0;height:auto;align-self:start;box-sizing:border-box;padding:0 0 50px}
+.featured-carousel .featured-slide .featured-paper{height:auto;min-height:0;box-sizing:border-box}
+.featured-carousel .featured-slide .featured-figure img,.featured-carousel .featured-slide .featured-figure.figure-wide img,.featured-carousel .featured-slide .featured-figure.figure-wide-strong img{inset:0 0 50px;width:100%;height:calc(100% - 50px);object-fit:contain;object-position:top center;transform:none}
+@media(max-width:620px){.featured-carousel .featured-slide .featured-figure{width:100%;height:auto;min-height:0;aspect-ratio:210/297}.featured-carousel .featured-slide .featured-paper{min-height:290px}}
