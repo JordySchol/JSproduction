@@ -229,3 +229,5 @@
 .impact-readership .ia-table-scroll{max-height:460px}
 .impact-readership .impact-table th:nth-child(2),.impact-readership .impact-table td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:620px){.impact-readership .impact-mini-grid{grid-template-columns:1fr}}
+
+.impact-recent-more>summary{cursor:pointer;padding:1rem 0;color:#72d6ce;font-weight:600;list-style-position:inside}.impact-recent-more>summary:hover{text-decoration:underline}.impact-recent-more>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
