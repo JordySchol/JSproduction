@@ -220,7 +220,7 @@ function renderRecentCitations(data) {
   const authorText=(entry.authors||[]).slice(0,5).join(', ')+((entry.authors||[]).length>5?' et al.':'');
   meta.textContent=[authorText,entry.journal,entry.date].filter(Boolean).join(' · ');
   const refs=document.createElement('div');refs.className='impact-recent-cites';
-  const heading=document.createElement('span');heading.textContent='Cites your work: ';refs.append(heading);
+  const heading=document.createElement('span');heading.textContent='Cites: ';refs.append(heading);
   (entry.cites||[]).forEach((p,i)=>{
    if(i)refs.append(document.createTextNode(' · '));
    const link=document.createElement('a');link.href='https://doi.org/'+encodeURI(p.doi);link.target='_blank';link.rel='noopener noreferrer';link.textContent=p.title||p.doi;refs.append(link);
