@@ -81,13 +81,16 @@
   if(topic===OA_TOPIC||/open[\s-]*access|\bpdf\b/i.test(search.value))document.dispatchEvent(new Event('archive:scan-oa'));
  }
  document.addEventListener('archive:oa-updated',()=>{refreshTagCounts();render()});
+ const normalize=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  function render(){
-  const q=search.value.toLocaleLowerCase().trim();
+  const q=normalize(search.value);
+  const tokens=q.split(/\s+/).filter(Boolean);
   const selectedYear=year.value;
   let visible=0;
   rows.forEach(row=>{
    const yearMatch=!selectedYear||row.dataset.year===selectedYear;
-   const textMatch=!q||(row.dataset.search||'').toLocaleLowerCase().includes(q);
+   const haystack=normalize([row.dataset.search,row.dataset.doi,row.dataset.tags,row.dataset.authorSearch,...[...row.querySelectorAll('.pub-title,.pub-journal,.pub-authors,.pub-author-full,.pub-all-authors-panel')].map(el=>el.textContent)].join(' '));
+   const textMatch=tokens.every(token=>haystack.includes(token));
    const topicMatch=!topic||tagsOf(row).includes(topic);
    const show=yearMatch&&textMatch&&topicMatch;
    row.hidden=!show;
@@ -145,6 +148,7 @@
    topic='';search.value='';year.value='';render();
   });
  });
+ document.addEventListener('archive:authors-updated',render);
  refreshTagCounts();
  render();
 })();
