@@ -77,6 +77,7 @@ async function init(doc){
         cell(fmt(r[key]));cell(r.source);cell(r.date);body.append(tr);
       });
       more.hidden=eligible.length<=10;more.textContent=expanded?'Show fewer':'Show all '+eligible.length+' records';
+      globalThis.ImpactReveal?.cancel('readership-trend');
       chart.replaceChildren();
       // Cohort growth needs at least two dated observations for the same paper, source and metric.
       const longitudinal=new Map();
@@ -103,6 +104,7 @@ async function init(doc){
       path.setAttribute('fill','none');path.setAttribute('stroke','#69ded1');path.setAttribute('stroke-width','3');svg.append(path);
       points.forEach(p=>{const c=doc.createElementNS('http://www.w3.org/2000/svg','circle');const [x,y]=xy(p);c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','4');c.setAttribute('fill','#69ded1');const title=doc.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=p[0]+': '+fmt(p[1].total)+' across '+p[1].count+' readings';c.append(title);svg.append(c);});
       chart.append(svg);
+      globalThis.ImpactReveal?.register(svg,'readership-trend','line');
       const note=doc.createElement('p');note.className='impact-hint';note.textContent='Dates may include different subsets of publications. Compare the same provider and paper before interpreting changes.';chart.append(note);
     }
     selector.addEventListener('change',()=>{expanded=false;render();});

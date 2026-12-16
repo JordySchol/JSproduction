@@ -522,6 +522,7 @@
         chart.append(svgNode('text', {x: x + barWidth / 2, y: 262, 'text-anchor': 'middle', class: 'impact-axis'}, row.year ?? row.label));
       });
       const scroll = el('div', 'ia-chart-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', title); scroll.append(chart); parent.append(scroll);
+      globalThis.ImpactReveal?.register(chart, title, 'bars');
       legend(parent, labels.map((label, index) => [label, COLORS[index % COLORS.length]]));
     };
     const lineChart = (parent, series, title) => {
@@ -563,6 +564,7 @@
         if (path) chart.prepend(svgNode('path', {d: path, stroke: color, class: 'impact-line', ...(item.historical ? {'stroke-dasharray': '6 4'} : {})}));
       });
       const scroll = el('div', 'ia-chart-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', title); scroll.append(chart); parent.append(scroll);
+      globalThis.ImpactReveal?.register(chart, title, 'line');
       legend(parent, series.map((item, index) => [item.name, item.color || COLORS[index % COLORS.length]]));
     };
 
@@ -916,6 +918,7 @@
             cell.setAttribute('aria-label',cell.title);row.append(cell);
           });body.append(row);
         });
+        if (grid.isConnected) globalThis.ImpactReveal?.register(scroll, 'citation-heatmap', 'heatmap');
       };
       const title=el('th');title.scope='col';
       const titleButton=el('button','ia-sort-header','Publication year ↓');titleButton.type='button';title.append(titleButton);top.append(title);
@@ -942,6 +945,7 @@
       });
       head.append(top);renderHeatRows(selected);
       grid.append(head, body); scroll.append(grid); heatmapBody.append(scroll);
+      globalThis.ImpactReveal?.register(scroll, 'citation-heatmap', 'heatmap');
       const scale = el('div', 'ia-heatmap-key'); scale.append(el('span', '', '0'), el('i'), el('span', '', fmt(max) + ' citations'), el('span', '', '· = unavailable / outside coverage')); heatmapBody.append(scale);
     }
     heatmap.append(note('Annual OpenAlex citation counts reconstructed retrospectively. Zero means no indexed citations; blank means pre-publication or unavailable. *Current year is incomplete.'));
@@ -1006,6 +1010,7 @@
         circle.append(svgNode('title', {}, item.name + ': ' + plural(item.count, 'citing paper'))); map.append(circle);
       });
       parent.append(map);
+      globalThis.ImpactReveal?.register(map, 'citation-geography-map', 'map');
     }
     function renderGeography() {
       mapBody.replaceChildren(); const selected = citingSelection(), countries = countryRows(selected);

@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=20261216privacy">
 <link rel="stylesheet" href="impact-dashboard.css?v=20261216recent50">
-<link rel="stylesheet" href="impact-benchmarks.css?v=20261216donut2">
+<link rel="stylesheet" href="impact-benchmarks.css?v=20261216guide">
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="site-privacy.css?v=20261216dashboard"><script src="site-privacy.js?v=20261216dashboard"></script></head>
 <body class="impact-page">
 <div class="glass-atmosphere" aria-hidden="true"><div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div></div>
@@ -44,9 +44,9 @@
   <details class="ia-details" id="impact-observation-details" hidden><summary>View citation history table</summary><div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Recorded date</th><th>Source</th><th>Citations</th><th>Papers measured</th><th>Value status</th></tr></thead><tbody id="impact-observation-rows"></tbody></table></div></details>
  </section>
  <section class="impact-card bench-section" id="impact-benchmarks" aria-labelledby="bench-title">
-  <div class="impact-card-header"><div><span class="impact-overline">RESEARCHER BENCHMARKS</span><h2 id="bench-title">Researcher benchmarks</h2><p>OpenAlex author comparisons.</p></div></div>
+  <div class="impact-card-header"><div><span class="impact-overline">RESEARCHER BENCHMARKS</span><h2 id="bench-title">Researcher benchmarks</h2><p>Compare Jordy Schol's research indicators with other authors indexed by OpenAlex. Select a comparison group and metric to explore his relative standing.</p></div></div>
   <div class="ia-controls">
-   <label class="ia-control" for="bench-cohort">Comparison group<select id="bench-cohort" disabled><option value="global">All indexed authors</option><option value="debut2017">2017 debut cohort</option><option value="field">My main research topics</option><option value="field2017" selected>2017 debut + my research topics</option><option value="coauthors">My co-authors</option><option value="citers">Authors citing my work</option></select></label>
+   <label class="ia-control" for="bench-cohort">Comparison group<select id="bench-cohort" disabled><option value="global">All indexed authors</option><option value="debut2017">2017 debut cohort</option><option value="field">Schol's research topics</option><option value="field2017" selected>2017 debut + Schol's research topics</option><option value="coauthors">Schol's co-authors</option><option value="citers">Authors citing Schol's work</option></select></label>
    <label class="ia-control" for="bench-metric">Metric<select id="bench-metric" disabled><option value="citations">Total citations</option><option value="annual_citations">Citations in last complete year</option><option value="h_index">H-index</option><option value="i10_index">i10-index</option><option value="works">Indexed works</option><option value="citations_per_work">Citations per indexed work</option></select></label>
   </div>
   <p class="impact-hint" id="bench-status" role="status">Checking monthly benchmark records…</p>
@@ -60,7 +60,41 @@
    <div class="bench-panel bench-trend"><h3>Percentile history</h3><svg id="bench-line" viewBox="0 0 620 260" role="img" aria-label="Monthly percentile history, 0 to 100 percent"></svg><p class="impact-hint" id="bench-chart-note">Rank history begins with the first successful comparison.</p></div>
   </div>
   <div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Comparison group</th><th>Percentile</th><th>Peer median</th><th>Peer mean</th><th>Peers ranked</th><th>Method</th></tr></thead><tbody id="bench-rows"><tr><td colspan="6">Awaiting measured comparisons.</td></tr></tbody></table></div>
-  <details class="ia-details"><summary>How benchmarks are calculated</summary><p class="impact-hint">Percentile equals the fraction of peers with lower values plus half of ties. Global and topic-based ranks use OpenAlex index counts where supported; other ranks and distribution summaries use reproducible samples. The 2017 cohort uses the first indexed publication year, not account creation. The matched topic cohort is the most relevant career-stage comparison. Network comparisons include unique identified co-authors and authors of citing articles from the curated collection, excluding this profile. They may overlap; results depend on addressable index coverage. Annual citations refer to the last complete calendar year, and the year changes at January. All comparisons use the same OpenAlex author-profile scope, not Dimensions or the curated DOI totals. Index changes, sampling variability and authorship errors can affect trends. No historical peer ranks are inferred from citation-only history.</p></details>
+  <details class="ia-details bench-explainer">
+   <summary>How to interpret the benchmarks</summary>
+   <div class="bench-guide">
+    <h3>What does the percentile mean?</h3>
+    <p>A higher percentile indicates stronger relative performance on the selected metric. For example, a percentile of 90.0% could mean that 88.0% of peers have a lower value and 4.0% have the same value. The percentile is calculated as the percentage below plus half the percentage tied. The ring shows the proportions of peers below, tied with and above him. The table also reports the peer median (middle value), mean (average) and number of peers included in the rank.</p>
+    <h3>Who is included in each comparison?</h3>
+    <dl>
+     <dt>All indexed authors</dt><dd>Author profiles indexed by OpenAlex, across all disciplines and career stages. Sample-based rankings use eligible profiles with indexed works.</dd>
+     <dt>2017 debut cohort</dt><dd>Authors whose first indexed publication year is 2017, the same as Schol's. Only profiles with verifiable, complete publication-year counts qualify.</dd>
+     <dt>Schol's research topics</dt><dd>Authors associated with at least one of the three OpenAlex research topics shown above. The topics were selected from Schol's most frequent topic classifications and kept fixed for comparison over time.</dd>
+     <dt>2017 debut + Schol's research topics</dt><dd>The intersection of the previous career-stage and research-area groups. This offers the closest available comparison of similar research fields and publishing experience, although first publication year is only a proxy for career stage.</dd>
+     <dt>Schol's co-authors</dt><dd>Unique, identified authors who have published with Schol in the tracked publication collection.</dd>
+     <dt>Authors citing Schol's work</dt><dd>Unique, identified authors of articles that cite publications in the tracked collection. This group may overlap with the co-author group. Schol himself is excluded from every peer group.</dd>
+    </dl>
+    <h3>What do the metrics measure?</h3>
+    <ul>
+     <li><strong>Total citations:</strong> citations across the entire OpenAlex author profile.</li>
+     <li><strong>Annual citations:</strong> citations recorded for the last completed calendar year, not the last 12 months.</li>
+     <li><strong>H-index:</strong> an index of h means at least h indexed works have each received at least h citations.</li>
+     <li><strong>i10-index:</strong> number of indexed works with at least 10 citations.</li>
+     <li><strong>Indexed works:</strong> all works assigned to the author profile, not just the DOI-linked publications listed on this website.</li>
+     <li><strong>Citations per indexed work:</strong> total citations divided by the number of indexed works.</li>
+    </ul>
+    <h3>Where do the data come from?</h3>
+    <p>All benchmarks use <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a> author-profile data, with Schol's profile identified through his verified ORCID. These data have a different scope from the Dimensions citation counts and curated publication collection elsewhere on this page.</p>
+    <ul>
+     <li><strong>Index population:</strong> direct OpenAlex index counts for global and topic-based comparisons, where the selected metric supports them.</li>
+     <li><strong>Sample estimate:</strong> reproducible seeded samples of up to 10,000 authors for global and topical comparisons. The 2017 groups are eligible subsets of those samples; at least 200 valid peers are required to display a debut-cohort rank.</li>
+     <li><strong>Retrieved network:</strong> matched OpenAlex profiles from co-author and citing-author records; larger networks are sampled (up to 5,000 author IDs). Incomplete source coverage can affect these comparisons.</li>
+    </ul>
+    <p>The peer mean and median describe the measured sample or retrieved profiles, even when the percentile is calculated from index-wide counts. The number of peers ranked is therefore not always the total size of the comparison group.</p>
+    <h3>How should changes over time be interpreted?</h3>
+    <p>Benchmarks are refreshed weekly, with the latest observation saved for each month. The history chart uses recorded peer comparisons only; no past rankings are reconstructed from citation totals. Changes can reflect research activity, new indexing, author-profile corrections or sampling differences, not necessarily a change in research quality. Gaps indicate missing or non-comparable data, and the annual citation metric changes its reference year each January.</p>
+   </div>
+  </details>
  </section>
 
  <section class="impact-card" aria-labelledby="paper-table-title">
@@ -92,10 +126,11 @@
 
 </main>
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, historical Dimensions records, and OpenAlex. · <a href="visitor-statistics.html">Visitor statistics</a></span></footer>
+<script src="impact-reveal.js?v=20261216reveal" defer></script>
 <script src="impact-historical.js?v=20261216dimensions" defer></script>
-<script src="impact-dashboard.js?v=20261216publicvoice" defer></script>
-<script src="impact-analytics.js?v=20261216pct1" defer></script>
-<script src="impact-benchmarks.js?v=20261216pct1" defer></script>
-<script src="impact-readership.js?v=20261216readership" defer></script>
+<script src="impact-dashboard.js?v=20261216reveal" defer></script>
+<script src="impact-analytics.js?v=20261216reveal" defer></script>
+<script src="impact-benchmarks.js?v=20261216reveal" defer></script>
+<script src="impact-readership.js?v=20261216reveal" defer></script>
 </body>
 </html>

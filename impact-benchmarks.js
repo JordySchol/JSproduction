@@ -2,8 +2,8 @@
 'use strict';
 const COHORTS=[
  ['global','All indexed authors'],['debut2017','2017 debut cohort'],
- ['field','My main research topics'],['field2017','2017 debut + my research topics'],
- ['coauthors','My co-authors'],['citers','Authors citing my work']
+ ['field',"Schol's research topics"],['field2017',"2017 debut + Schol's research topics"],
+ ['coauthors',"Schol's co-authors"],['citers',"Authors citing Schol's work"]
 ];
 const METRICS=[['citations','Total citations'],['annual_citations','Citations in last complete year'],
  ['h_index','H-index'],['i10_index','i10-index'],['works','Indexed works'],['citations_per_work','Citations per indexed work']];
@@ -29,6 +29,7 @@ function monthLabel(s){const [y,m]=s.split('-').map(Number);return new Date(y,m-
 const svgNS='http://www.w3.org/2000/svg';
 function svgEl(doc,tag,attrs,text){const el=doc.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));if(text!==undefined)el.textContent=text;return el}
 function chart(doc,svg,rows,metric){
+ globalThis.ImpactReveal?.cancel('bench-line');
  svg.replaceChildren();const W=620,H=260,L=76,R=18,T=16,B=38;
  svg.append(svgEl(doc,'text',{x:14,y:119,transform:'rotate(-90 14 119)','text-anchor':'middle',fill:'#9bb6c2','font-size':12},'Percentile (%)'));
  const x=i=>L+(W-L-R)*(rows.length===1?.5:i/Math.max(1,rows.length-1));
@@ -41,7 +42,7 @@ function chart(doc,svg,rows,metric){
  rows.forEach((r,i)=>{
   if(r.value!==null){
    if(previous&&previous.method===r.method&&(metric!=='annual_citations'||previous.annualYear===r.annualYear)){
-    svg.append(svgEl(doc,'line',{x1:x(previous.i),y1:y(previous.value),x2:x(i),y2:y(r.value),stroke:'#70ded5','stroke-width':3,'stroke-linecap':'round'}))
+    svg.append(svgEl(doc,'line',{x1:x(previous.i),y1:y(previous.value),x2:x(i),y2:y(r.value),stroke:'#70ded5','stroke-width':3,'stroke-linecap':'round','data-impact-segment':''}))
    }
    const circle=svgEl(doc,'circle',{cx:x(i),cy:y(r.value),r:5,fill:'#bba6f6',stroke:'#102b3b','stroke-width':1.5});
    circle.append(svgEl(doc,'title',{},monthLabel(r.month)+': '+pct(r.value)+' · '+fmt(r.n)+' peers · '+r.method));svg.append(circle);
@@ -51,6 +52,7 @@ function chart(doc,svg,rows,metric){
    svg.append(svgEl(doc,'text',{x:x(i),y:H-8,'text-anchor':i===0&&rows.length>1?'start':i===rows.length-1&&rows.length>1?'end':'middle',fill:'#9bb6c2','font-size':12},monthLabel(r.month)))
   }
  })
+ globalThis.ImpactReveal?.register(svg,'bench-line','line');
 }
 function mount(doc,data){
  const by=id=>doc.getElementById(id);const snapshots=(data.snapshots||[]).filter(s=>s&&/^\d{4}-\d{2}$/.test(s.month)).sort((a,b)=>a.month.localeCompare(b.month));
@@ -68,10 +70,11 @@ function mount(doc,data){
   by('bench-rank').textContent=r?pct(r.percentile):'N/A';
   by('bench-method').textContent=r?method(r)+' · '+fmt(r.n)+' peers':'Insufficient comparable records';
   by('bench-peer-note').textContent=group?.source_status==='verified year bins; conditional sample'?'Verified publication-year records':group?.source_status&&group.source_status!=='complete'?group.source_status:'';
-  const ring=by('bench-ring');if(r){
+  const ring=by('bench-ring');globalThis.ImpactReveal?.cancel('bench-ring');if(r){
    const a=100*r.below/r.n,b=a+100*r.equal/r.n;
    ring.style.background='conic-gradient(#65d9cf 0 '+a+'%, #bba6f6 '+a+'% '+b+'%, #345367 '+b+'% 100%)';
    ring.setAttribute('aria-label',pct(a)+' below, '+pct(100*r.equal/r.n)+' tied, '+pct(100*r.above/r.n)+' above');
+   globalThis.ImpactReveal?.register(ring,'bench-ring','donut');
   }else{ring.style.background='#345367';ring.setAttribute('aria-label','Rank unavailable')}
   by('bench-below').textContent=r?pct(100*r.below/r.n):'N/A';
   by('bench-equal').textContent=r?pct(100*r.equal/r.n):'N/A';

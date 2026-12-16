@@ -30,6 +30,7 @@ function svgNode(tag,attrs={},text) {
  return node;
 }
 function chart(svg,empty,series) {
+ globalThis.ImpactReveal?.cancel('impact-plot');
  svg.replaceChildren();
  const active=series.map(s=>({...s,points:s.points.filter(p=>Number.isFinite(dateNum(p.date)))})).filter(s=>s.points.some(p=>valid(p.value)!==null));
  empty.hidden=active.length>0;
@@ -63,6 +64,7 @@ function chart(svg,empty,series) {
    svg.append(circle);
   });
  });
+ globalThis.ImpactReveal?.register(svg,'impact-plot','line');
 }
 function current(){return snaps.at(-1)||null}
 function kpi(id,key,note) {
