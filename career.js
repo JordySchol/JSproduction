@@ -50,7 +50,10 @@ function infoItem(item,kind){
   const full=E('a','cv-award-photo-link','Full-size photo ↗');
   full.href=photo.src;full.target='_blank';full.rel='noopener noreferrer';
   caption.append(document.createTextNode(' '),full);
-  figure.append(caption);card.append(figure);
+  figure.append(caption);
+  const pair=E('div','cv-award-pair');
+  pair.append(figure,card);
+  return pair;
  }
  return card;
 }
@@ -254,7 +257,9 @@ function renderDynamic(data,pubs,outputs,analytics){
  host.querySelectorAll('.cv-year').forEach(el=>el.classList.add('cv-visible'));
  const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  if(!reducedMotion&&typeof IntersectionObserver!=='undefined'){
-  const entries=[...host.querySelectorAll('.cv-month-row .cv-event-card, .cv-month-row .cv-scholarly-entry, .cv-month-marker, .cv-year-marker, .cv-early-year .cv-event-card')];
+  // An illustrated award reveals as one unit so the photo and details stay aligned.
+  const entries=[...host.querySelectorAll('.cv-month-row .cv-award-pair, .cv-month-row .cv-event-card, .cv-month-row .cv-scholarly-entry, .cv-month-marker, .cv-year-marker, .cv-early-year .cv-event-card')]
+   .filter(el=>!el.matches('.cv-award-pair .cv-event-card'));
   const revealObserver=new IntersectionObserver(changes=>{
    const height=window.innerHeight||document.documentElement.clientHeight;
    changes.forEach(({target,isIntersecting,boundingClientRect})=>{
@@ -454,4 +459,5 @@ function initMosaic(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMosaic);else initMosaic();
 })();
+
 

@@ -413,11 +413,16 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 @media(prefers-reduced-motion:reduce){.cv-portrait-stage img{border-color:#9cebe077}}
 
 
-/* Award ceremony photography, reserved for the interactive career timeline. */
-.cv-award-photo{margin:15px 0 2px;min-width:0;text-align:left}
-.cv-award-photo-preview{display:block;overflow:hidden;border:1px solid rgba(237,195,138,.35);border-radius:9px;background:#0c1724}
-.cv-award-photo-preview img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}
-.cv-award-photo figcaption{margin-top:8px;color:#bdcbd6;font-size:.74rem;line-height:1.55}
+/* Paired award photographs and details: their separate cards share a row height.
+   Wrap naturally when the timeline column cannot accommodate both. */
+.cv-award-pair{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:0 0 12px;min-width:0}
+.cv-award-pair>.cv-event-card{flex:1.2 1 235px;min-width:min(100%,235px);margin:0;display:flex;flex-direction:column;justify-content:center}
+.cv-award-pair>.cv-event-card:hover{transform:none}
+.cv-award-photo{flex:.8 1 165px;min-width:min(100%,165px);margin:0;box-sizing:border-box;display:flex;flex-direction:column;padding:9px;text-align:left;border:1px solid rgba(237,195,138,.45);border-radius:13px;background:linear-gradient(135deg,rgba(90,65,31,.28),rgba(24,34,49,.88))}
+.cv-award-photo-preview{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0;border-radius:7px;background:#0c1724}
+.cv-award-photo-preview img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain}
+.cv-award-photo figcaption{margin:7px 1px 1px;color:#bdcbd6;font-size:.68rem;line-height:1.42}
 .cv-award-photo-link{color:#f1ce91;display:inline-block;white-space:nowrap;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 .cv-award-photo-preview:focus-visible,.cv-award-photo-link:focus-visible{outline:2px solid #f1ce91;outline-offset:3px}
+@media(max-width:560px){.cv-award-photo-preview img{max-height:260px}}
 @media print{.cv-award-photo{display:none!important}}
