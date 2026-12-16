@@ -603,7 +603,7 @@
     root.replaceChildren();
     root.classList.add('ia-root');
     const intro = el('div', 'ia-intro');
-    const introHeading = el('h2', '', 'Explore the shape of your impact.');
+    const introHeading = el('h2', '', 'Explore research impact.');
     intro.append(el('span', 'impact-overline', '05 / EXTENDED RESEARCH INTELLIGENCE'), introHeading,
       note('Explore research momentum, publication performance and global reach.'));
     const provenance = el('div', 'impact-analytics-provenance');
@@ -968,7 +968,7 @@
       ['No cited-paper co-author overlap',known?fmt(100*independenceResult.independent/known,1)+'%':'N/A',independenceResult.coauthor+' author-overlap works'],
       ['Outside known institutions',knownInst?fmt(100*independenceResult.outside/knownInst,1)+'%':'N/A',independenceResult.outside+'/'+knownInst+' with resolved affiliations']
     ]);
-    independenceBody.append(note(independenceResult.total+' unique indexed citing publications; '+independenceResult.unknown+' unresolved author cases, '+independenceResult.unknownInstitution+' missing affiliation cases. Institutional reach compares citing affiliations against institutions on your indexed bibliography; this is an institutional overlap proxy, not verified prior collaboration history. Author overlap is assessed for each cited paper. Indexed citing-work coverage: '+(coverage.citing_status||'unknown')+'.'));
+    independenceBody.append(note(independenceResult.total+' unique indexed citing publications; '+independenceResult.unknown+' unresolved author cases, '+independenceResult.unknownInstitution+' missing affiliation cases. Institutional reach compares citing affiliations against institutions in the indexed bibliography; this is an institutional overlap proxy, not verified prior collaboration history. Author overlap is assessed for each cited paper. Indexed citing-work coverage: '+(coverage.citing_status||'unknown')+'.'));
 
     const mapCard = section(networks, 'ia-geography', '14 / GLOBAL CITATION MAP', 'Citation geography',
       'Countries attached to the institutional affiliations of authors of citing publications.', ['measured', 'calculated']);
