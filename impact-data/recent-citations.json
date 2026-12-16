@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2026-12-16T04:23:04+00:00",
+  "updated_at": "2026-12-16T08:23:45+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -56,10 +56,10 @@
   ],
   "collection_works": 50,
   "coverage": {
-    "citing_works": 844,
+    "citing_works": 845,
     "citing_status": "complete",
-    "citing_expected_matches": 902,
-    "citing_fetched_matches": 902,
+    "citing_expected_matches": 903,
+    "citing_fetched_matches": 903,
     "citing_tracked_works": 49,
     "missing_country_works": 24,
     "truncated_citing_authorship_works": 0,
@@ -73,8 +73,8 @@
       },
       {
         "tracked_works": 20,
-        "expected_matches": 341,
-        "retrieved_matches": 341,
+        "expected_matches": 342,
+        "retrieved_matches": 342,
         "complete": true
       },
       {
@@ -94,6 +94,36 @@
     "bibliography_status": "partial"
   },
   "citations": [
+    {
+      "openalex_id": "https://openalex.org/W7252487842",
+      "title": "Serum Vitamin D, BMI, and DunedinPACE in Relation to Pain-Related Outcomes: An Exploratory Cross-Sectional Analysis",
+      "date": "2026-12-15",
+      "year": 2026,
+      "authors": [
+        "Khalid Walid Freij",
+        "Fiona B A T Agbor",
+        "Kiari R Kinnie",
+        "Philemon Domoyeri",
+        "Pamela G. Bowen",
+        "Bryan A. Wilbanks",
+        "Asia M. Wiggins",
+        "Demario S. Overstreet",
+        "Tammie L. Quinn",
+        "Shivraj S. Grewal",
+        "Robert E. Sorge",
+        "Burel R. Goodin",
+        "Edwin N. Aroke"
+      ],
+      "journal": "Nutrients",
+      "doi": "https://doi.org/10.3390/nu18244212",
+      "url": "https://doi.org/10.3390/nu18244212",
+      "cites": [
+        {
+          "doi": "10.3390/app15126660",
+          "title": "The Vicious Cycle of Obesity and Low Back Pain: A Comprehensive Review"
+        }
+      ]
+    },
     {
       "openalex_id": "https://openalex.org/W7250412247",
       "title": "Micro-Fragmented Adipose Tissue (MFAT) as a Regenerative Medicine Strategy for Musculoskeletal Disorders: Current Concepts and Future Perspectives",
@@ -1365,47 +1395,25 @@
       ]
     },
     {
-      "openalex_id": "https://openalex.org/W7213870392",
-      "title": "Ethical concerns related to using ChatGPT in biomedical research: a scoping review",
+      "openalex_id": "https://openalex.org/W7213922709",
+      "title": "Oxidative stress in intervertebral disc degeneration: from molecular mechanisms to emerging therapeutic strategies",
       "date": "2026-09-21",
       "year": 2026,
       "authors": [
-        "Andreea Pușcașu",
-        "Octavian Andronic",
-        "Ștefan Busnatu",
-        "Mihai Alin Publik"
+        "Zichi Li",
+        "Hongwei Li",
+        "Song Wang",
+        "Yu Wang",
+        "Yifan Chen",
+        "Zhengya Zhu"
       ],
-      "journal": "European Science Editing",
-      "doi": "https://doi.org/10.3897/ese.2026.e186819",
-      "url": "https://doi.org/10.3897/ese.2026.e186819",
+      "journal": "Advanced Orthopaedics",
+      "doi": "https://doi.org/10.1016/j.advop.2026.09.003",
+      "url": "https://doi.org/10.1016/j.advop.2026.09.003",
       "cites": [
         {
-          "doi": "10.1002/jsp2.1296",
-          "title": "Threats and opportunities of using ChatGPT in scientific writing—The risk of getting spineless"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7214777315",
-      "title": "Mechanism of the NAMPT-SIRT2-Lactate Axis in Senescence of Human Nucleus Pulposus Cells",
-      "date": "2026-09-17",
-      "year": 2026,
-      "authors": [
-        "Wensheng Zhang",
-        "Ling Mo",
-        "Haiwei Guo",
-        "张西兵",
-        "Hanwu Tang",
-        "Wenchao Li",
-        "Caijun Liu"
-      ],
-      "journal": "Frontiers in Bioscience-Landmark",
-      "doi": "https://doi.org/10.31083/fbl51724",
-      "url": "https://doi.org/10.31083/fbl51724",
-      "cites": [
-        {
-          "doi": "10.1002/jsp2.1238",
-          "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods"
+          "doi": "10.1016/j.redox.2024.103091",
+          "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential"
         }
       ]
     }

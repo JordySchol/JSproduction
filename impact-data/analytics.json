@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T04:23:04+00:00",
-  "last_attempt_at": "2026-12-16T04:23:04+00:00",
+  "updated_at": "2026-12-16T08:23:45+00:00",
+  "last_attempt_at": "2026-12-16T08:23:45+00:00",
   "date": "2026-12-16",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -14,10 +14,10 @@
     "annual_counts_works": 49,
     "open_access_works": 49,
     "altmetric_works": 0,
-    "citing_works": 844,
+    "citing_works": 845,
     "citing_status": "complete",
-    "citing_expected_matches": 902,
-    "citing_fetched_matches": 902,
+    "citing_expected_matches": 903,
+    "citing_fetched_matches": 903,
     "citing_tracked_works": 49,
     "missing_country_works": 24,
     "truncated_citing_authorship_works": 0,
@@ -31,8 +31,8 @@
       },
       {
         "tracked_works": 20,
-        "expected_matches": 341,
-        "retrieved_matches": 341,
+        "expected_matches": 342,
+        "retrieved_matches": 342,
         "complete": true
       },
       {
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-16T04:23:04+00:00",
-    "citing_last_attempt_at": "2026-12-16T04:23:04+00:00"
+    "citing_updated_at": "2026-12-16T08:23:45+00:00",
+    "citing_last_attempt_at": "2026-12-16T08:23:45+00:00"
   },
   "works": [
     {
@@ -1766,8 +1766,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 9,
-      "fwci": 6.6518,
-      "percentile": 0.97057075,
+      "fwci": 6.563,
+      "percentile": 0.96946565,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -3355,8 +3355,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 17,
-      "fwci": 1.1408,
-      "percentile": 0.72149837,
+      "fwci": 1.1288,
+      "percentile": 0.7167818,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3777,8 +3777,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 26,
-      "fwci": 1.7447,
-      "percentile": 0.83102606,
+      "fwci": 1.7264,
+      "percentile": 0.82893133,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -13355,6 +13355,246 @@
   ],
   "citing_works": [
     {
+      "id": "https://openalex.org/W7252487842",
+      "doi": "10.3390/nu18244212",
+      "title": "Serum Vitamin D, BMI, and DunedinPACE in Relation to Pain-Related Outcomes: An Exploratory Cross-Sectional Analysis",
+      "date": "2026-12-15",
+      "year": 2026,
+      "journal": "Nutrients",
+      "url": "https://doi.org/10.3390/nu18244212",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5037725632",
+          "name": "Khalid Walid Freij",
+          "orcid": "https://orcid.org/0009-0001-1795-2927",
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5095378234",
+          "name": "Fiona B A T Agbor",
+          "orcid": "https://orcid.org/0009-0006-9169-5064",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5092573115",
+          "name": "Kiari R Kinnie",
+          "orcid": "https://orcid.org/0009-0001-5696-1674",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I17301866",
+              "name": "University of Alabama",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5105082112",
+          "name": "Philemon Domoyeri",
+          "orcid": "https://orcid.org/0009-0000-1822-0712",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5069313464",
+          "name": "Pamela G. Bowen",
+          "orcid": "https://orcid.org/0000-0002-2381-8118",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5001502549",
+          "name": "Bryan A. Wilbanks",
+          "orcid": "https://orcid.org/0000-0002-7736-2363",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5014983332",
+          "name": "Asia M. Wiggins",
+          "orcid": "https://orcid.org/0000-0001-7434-6483",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5091493652",
+          "name": "Demario S. Overstreet",
+          "orcid": "https://orcid.org/0000-0002-8485-4454",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5020870211",
+          "name": "Tammie L. Quinn",
+          "orcid": "https://orcid.org/0000-0001-6002-597X",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5005802551",
+          "name": "Shivraj S. Grewal",
+          "orcid": "https://orcid.org/0000-0002-5314-963X",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5037876116",
+          "name": "Robert E. Sorge",
+          "orcid": "https://orcid.org/0000-0003-4989-9697",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5082788779",
+          "name": "Burel R. Goodin",
+          "orcid": "https://orcid.org/0000-0002-8159-1310",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I204465549",
+              "name": "Washington University in St. Louis",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5077475864",
+          "name": "Edwin N. Aroke",
+          "orcid": "https://orcid.org/0000-0002-8355-0870",
+          "position": "last",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32389192",
+              "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "cites": [
+        "10.3390/app15126660"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
       "id": "https://openalex.org/W7250412247",
       "doi": "10.3390/cells15242267",
       "title": "Micro-Fragmented Adipose Tissue (MFAT) as a Regenerative Medicine Strategy for Musculoskeletal Disorders: Current Concepts and Future Perspectives",
@@ -21945,6 +22185,142 @@
       "authors_truncated": false
     },
     {
+      "id": "https://openalex.org/W7213922709",
+      "doi": "10.1016/j.advop.2026.09.003",
+      "title": "Oxidative stress in intervertebral disc degeneration: from molecular mechanisms to emerging therapeutic strategies",
+      "date": "2026-09-21",
+      "year": 2026,
+      "journal": "Advanced Orthopaedics",
+      "url": "https://doi.org/10.1016/j.advop.2026.09.003",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5152406540",
+          "name": "Zichi Li",
+          "orcid": null,
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177388780",
+              "name": "Xuzhou Medical College",
+              "country_code": "CN"
+            },
+            {
+              "id": "https://openalex.org/I4210106614",
+              "name": "Affiliated Hospital of Xuzhou Medical College",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5152395680",
+          "name": "Hongwei Li",
+          "orcid": "https://orcid.org/0000-0003-0275-7317",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210106614",
+              "name": "Affiliated Hospital of Xuzhou Medical College",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5152359503",
+          "name": "Song Wang",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210106614",
+              "name": "Affiliated Hospital of Xuzhou Medical College",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5152392262",
+          "name": "Yu Wang",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177388780",
+              "name": "Xuzhou Medical College",
+              "country_code": "CN"
+            },
+            {
+              "id": "https://openalex.org/I4210106614",
+              "name": "Affiliated Hospital of Xuzhou Medical College",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5152330323",
+          "name": "Yifan Chen",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177388780",
+              "name": "Xuzhou Medical College",
+              "country_code": "CN"
+            },
+            {
+              "id": "https://openalex.org/I4210106614",
+              "name": "Affiliated Hospital of Xuzhou Medical College",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5050370359",
+          "name": "Zhengya Zhu",
+          "orcid": "https://orcid.org/0000-0002-9250-4251",
+          "position": "last",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210106614",
+              "name": "Affiliated Hospital of Xuzhou Medical College",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        }
+      ],
+      "countries": [
+        "CN"
+      ],
+      "cites": [
+        "10.1016/j.redox.2024.103091"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
       "id": "https://openalex.org/W7213870392",
       "doi": "10.3897/ese.2026.e186819",
       "title": "Ethical concerns related to using ChatGPT in biomedical research: a scoping review",
@@ -24518,142 +24894,6 @@
       ],
       "cites": [
         "10.1002/jsp2.1150"
-      ],
-      "is_self_citation": false,
-      "authors_truncated": false
-    },
-    {
-      "id": "https://openalex.org/W7213922709",
-      "doi": "10.1016/j.advop.2026.09.003",
-      "title": "Oxidative Stress in Intervertebral Disc Degeneration: From Molecular Mechanisms to Emerging Therapeutic Strategies",
-      "date": "2026-09-01",
-      "year": 2026,
-      "journal": "Advanced Orthopaedics",
-      "url": "https://doi.org/10.1016/j.advop.2026.09.003",
-      "authors": [
-        {
-          "id": "https://openalex.org/A5152406540",
-          "name": "Zichi Li",
-          "orcid": null,
-          "position": "first",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I177388780",
-              "name": "Xuzhou Medical College",
-              "country_code": "CN"
-            },
-            {
-              "id": "https://openalex.org/I4210106614",
-              "name": "Affiliated Hospital of Xuzhou Medical College",
-              "country_code": "CN"
-            }
-          ],
-          "countries": [
-            "CN"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5152395680",
-          "name": "Hongwei Li",
-          "orcid": "https://orcid.org/0000-0003-0275-7317",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I4210106614",
-              "name": "Affiliated Hospital of Xuzhou Medical College",
-              "country_code": "CN"
-            }
-          ],
-          "countries": [
-            "CN"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5152359503",
-          "name": "Song Wang",
-          "orcid": null,
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I4210106614",
-              "name": "Affiliated Hospital of Xuzhou Medical College",
-              "country_code": "CN"
-            }
-          ],
-          "countries": [
-            "CN"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5152392262",
-          "name": "Yu Wang",
-          "orcid": null,
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I177388780",
-              "name": "Xuzhou Medical College",
-              "country_code": "CN"
-            },
-            {
-              "id": "https://openalex.org/I4210106614",
-              "name": "Affiliated Hospital of Xuzhou Medical College",
-              "country_code": "CN"
-            }
-          ],
-          "countries": [
-            "CN"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5152330323",
-          "name": "Yifan Chen",
-          "orcid": null,
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I177388780",
-              "name": "Xuzhou Medical College",
-              "country_code": "CN"
-            },
-            {
-              "id": "https://openalex.org/I4210106614",
-              "name": "Affiliated Hospital of Xuzhou Medical College",
-              "country_code": "CN"
-            }
-          ],
-          "countries": [
-            "CN"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5050370359",
-          "name": "Zhengya Zhu",
-          "orcid": "https://orcid.org/0000-0002-9250-4251",
-          "position": "last",
-          "is_corresponding": true,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I4210106614",
-              "name": "Affiliated Hospital of Xuzhou Medical College",
-              "country_code": "CN"
-            }
-          ],
-          "countries": [
-            "CN"
-          ]
-        }
-      ],
-      "countries": [
-        "CN"
-      ],
-      "cites": [
-        "10.1016/j.redox.2024.103091"
       ],
       "is_self_citation": false,
       "authors_truncated": false
@@ -64156,7 +64396,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I204881574",
-              "name": "University of Pavol Jozef Šafárik",
+              "name": "Pavol Jozef Šafárik University in Košice",
               "country_code": "SK"
             },
             {
@@ -77793,7 +78033,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I4210126780",
-              "name": "University of Saint Francis Xavier",
+              "name": "Universidad Mayor, Real y Pontificia de San Francisco Xavier de Chuquisaca",
               "country_code": "BO"
             }
           ],
@@ -77827,7 +78067,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I4210126780",
-              "name": "University of Saint Francis Xavier",
+              "name": "Universidad Mayor, Real y Pontificia de San Francisco Xavier de Chuquisaca",
               "country_code": "BO"
             }
           ],
@@ -86855,7 +87095,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -86882,7 +87122,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -86909,7 +87149,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -86931,7 +87171,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -96891,7 +97131,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -96918,7 +97158,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -96945,7 +97185,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -97001,7 +97241,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -107156,7 +107396,7 @@
             },
             {
               "id": "https://openalex.org/I4210139558",
-              "name": "Leon Wiltse Memorial Hospital",
+              "name": "Leon Wiltse Memorial Hospital (Suwon)",
               "country_code": "KR"
             },
             {
@@ -115148,7 +115388,7 @@
             },
             {
               "id": "https://openalex.org/I88761825",
-              "name": "Korea University of Science and Technology",
+              "name": "University of Science and Technology, Korea",
               "country_code": "KR"
             }
           ],
@@ -115215,7 +115455,7 @@
             },
             {
               "id": "https://openalex.org/I88761825",
-              "name": "Korea University of Science and Technology",
+              "name": "University of Science and Technology, Korea",
               "country_code": "KR"
             }
           ],
@@ -122060,7 +122300,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -122082,7 +122322,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -122104,7 +122344,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -122126,7 +122366,7 @@
           "institutions": [
             {
               "id": "https://openalex.org/I132053463",
-              "name": "Université Libre de Bruxelles",
+              "name": "Université libre de Bruxelles",
               "country_code": "BE"
             },
             {
@@ -147293,5 +147533,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-16T04:22:45+00:00"
+  "collection_started_at": "2026-12-16T08:23:25+00:00"
 }
