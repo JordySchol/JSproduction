@@ -377,3 +377,17 @@ async function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+;(() => {
+ const initPortrait=()=>{
+  const el=document.querySelector('.cv-portrait');if(!el)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const active=()=>!reduced.matches&&document.getElementById('cv-traditional')?.hidden!==false;
+  const reset=()=>{for(const [k,v] of Object.entries({'--rx':'0deg','--ry':'0deg','--px':'50%','--py':'50%'}))el.style.setProperty(k,v)};
+  el.addEventListener('pointermove',e=>{if(!active()||e.pointerType==='touch')return;const r=el.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));el.style.setProperty('--rx',((.5-y)*18)+'deg');el.style.setProperty('--ry',((x-.5)*22)+'deg');el.style.setProperty('--px',x*100+'%');el.style.setProperty('--py',y*100+'%')});
+  el.addEventListener('pointerleave',reset);
+  let pending=false;const update=()=>{pending=false;const r=el.getBoundingClientRect();const offset=active()?Math.max(-14,Math.min(14,(innerHeight/2-r.top-r.height/2)*.045)):0;el.style.setProperty('--lift',offset+'px')};
+  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});update();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initPortrait);else initPortrait();
+})();
