@@ -31,11 +31,13 @@ METRICS = {
     "citations_per_work": None,
     "annual_citations": None,
 }
-GLOBAL_SAMPLE = 5000
-FIELD_SAMPLE = 3000
-NETWORK_LIMIT = 1500
+GLOBAL_SAMPLE = 10000
+FIELD_SAMPLE = 10000
+NETWORK_LIMIT = 5000
 SEED = 2017
 MIN_SAMPLE = 30
+MIN_DEBUT_SAMPLE = 200
+METHODOLOGY_VERSION = 2
 
 
 def number(v):
@@ -56,6 +58,22 @@ def initial_year(a):
          and number(r.get("works_count")) and isinstance(r.get("year"), int)
          and 1000 <= r["year"] <= dt.date.today().year]
     return min(y) if y else None
+
+
+def verified_initial_year(a):
+    # Year bins may omit older works. Only classify complete histories.
+    rows = a.get("counts_by_year")
+    total = number(a.get("works_count"))
+    if not isinstance(rows, list) or not total:
+        return None
+    if any(not isinstance(r, dict) or number(r.get("works_count")) is None
+           or not isinstance(r.get("year"), int) for r in rows):
+        return None
+    if len({r["year"] for r in rows}) != len(rows):
+        return None
+    if sum(r["works_count"] for r in rows) != total:
+        return None
+    return initial_year(a)
 
 
 def metric(a, key, annual_year):
@@ -247,14 +265,20 @@ def collect(client, analytics, prior, now):
     global_sample = client.sample(GLOBAL_SAMPLE)
     field_sample = client.sample(FIELD_SAMPLE, topic_filter)
     debut_year = 2017
-    global_debut = [p for p in global_sample if initial_year(p) == debut_year]
-    field_debut = [p for p in field_sample if initial_year(p) == debut_year]
+    global_debut = [p for p in global_sample if verified_initial_year(p) == debut_year]
+    field_debut = [p for p in field_sample if verified_initial_year(p) == debut_year]
     groups = {
         "global": build_group(profile, global_sample, year, "sample", requested=GLOBAL_SAMPLE),
         "debut2017": build_group(profile, global_debut, year, "sample", requested=GLOBAL_SAMPLE),
         "field": build_group(profile, field_sample, year, "sample", requested=FIELD_SAMPLE),
         "field2017": build_group(profile, field_debut, year, "sample", requested=FIELD_SAMPLE),
     }
+    for name in ("debut2017", "field2017"):
+        group = groups[name]
+        group["source_status"] = "verified year bins; conditional sample"
+        for key, result in group["metrics"].items():
+            if result and result["n"] < MIN_DEBUT_SAMPLE:
+                group["metrics"][key] = None
     for name, f in (("global", ""), ("field", topic_filter)):
         if name == "field" and not any(t["id"] in [x.get("id", "").rsplit("/",1)[-1] for x in profile.get("topics") or []] for t in topics):
             continue
@@ -284,8 +308,8 @@ def collect(client, analytics, prior, now):
         if status in ("stale", "unavailable", "unknown") or (ids and len(measured) / len(ids) < .8):
             group["metrics"] = {k: None for k in METRICS}
         groups[name] = group
-    return {"month": now.strftime("%Y-%m"), "collected_at": now.isoformat(),
-            "annual_year": year, "topics": topics, "target_first_year": initial_year(profile),
+    return {"methodology_version": METHODOLOGY_VERSION, "month": now.strftime("%Y-%m"), "collected_at": now.isoformat(),
+            "annual_year": year, "topics": topics, "target_first_year": verified_initial_year(profile),
             "target": {k: metric(profile, k, year) for k in METRICS}, "cohorts": groups,
             "source": "OpenAlex author profiles", "analytics_source_at": analytics.get("updated_at")}
 
