@@ -12,7 +12,7 @@ const fmt=v=>finite(v)?v.toLocaleString('en-US',{maximumFractionDigits:2}):'N/A'
 const pct=v=>finite(v)?fmt(v)+'%':'N/A';
 const method=r=>r?.method==='population'?'Index population':r?.method==='network'?'Retrieved network':'Sample estimate';
 function valid(r){return r&&finite(r.percentile)&&r.percentile<=100&&finite(r.n)&&r.n>0&&[r.below,r.equal,r.above].every(finite)&&r.below+r.equal+r.above===r.n}
-function getMeasurement(snapshot,cohort,metric){const r=snapshot?.cohorts?.[cohort]?.metrics?.[metric];return valid(r)?r:null}
+function getMeasurement(snapshot,cohort,metric){if(['debut2017','field2017'].includes(cohort)&&(snapshot?.methodology_version||0)<2)return null;const r=snapshot?.cohorts?.[cohort]?.metrics?.[metric];return valid(r)?r:null}
 function history(data,cohort,metric){
  const ordered=(data?.snapshots||[]).filter(s=>/^\d{4}-(0[1-9]|1[0-2])$/.test(s.month)).sort((a,b)=>a.month.localeCompare(b.month));
  if(!ordered.length)return [];
@@ -21,7 +21,7 @@ function history(data,cohort,metric){
  const monthIndex=(y,m)=>y*12+m-1;
  for(let i=monthIndex(...first);i<=monthIndex(...last)&&result.length<600;i++){
   const month=Math.floor(i/12)+'-'+String(i%12+1).padStart(2,'0'),s=indexed.get(month),r=getMeasurement(s,cohort,metric);
-  result.push({month,value:r?.percentile??null,method:r?.method||null,annualYear:s?.annual_year,n:r?.n??null});
+  result.push({month,value:r?.percentile??null,method:r?(r.method+':v'+(s?.methodology_version||1)):null,annualYear:s?.annual_year,n:r?.n??null});
  }
  return result;
 }
@@ -57,14 +57,14 @@ function mount(doc,data){
  const latest=snapshots.at(-1),metricPicker=by('bench-metric'),cohortPicker=by('bench-cohort');
  const topics=(latest.topics||[]).map(t=>t.name).join(' · ');
  by('bench-topics').textContent=topics?'Research topics: '+topics:'Research topic classification unavailable.';
- by('bench-status').textContent='Latest snapshot: '+monthLabel(latest.month)+' · OpenAlex author profiles · Monthly observations';
+ by('bench-status').textContent='Latest snapshot: '+monthLabel(latest.month)+' · OpenAlex author profiles · Weekly collection, monthly observations';
  for(const picker of [metricPicker,cohortPicker])picker.disabled=false;
  const update=()=>{
   const m=metricPicker.value,c=cohortPicker.value,group=latest.cohorts?.[c],r=getMeasurement(latest,c,m);
   const rows=history(data,c,m);
   by('bench-target').textContent=fmt(latest.target?.[m]);
   by('bench-metric-label').textContent=METRICS.find(v=>v[0]===m)?.[1]+(m==='annual_citations'?' ('+latest.annual_year+')':'');
-  by('bench-rank').textContent=r?pct(r.percentile):'N/A';
+  by('bench-rank').textContent=r?pct(r.percentile)+' percentile (top '+pct(Math.max(100/(r.n+1),100-r.percentile))+')':'N/A';
   by('bench-method').textContent=r?method(r)+' · '+fmt(r.n)+' peers':'Insufficient comparable records';
   by('bench-peer-note').textContent=group?.requested!=null?fmt(group.peer_count)+' matched peer profiles'+(group.source_status?' · '+group.source_status+' source coverage':''):'';
   const ring=by('bench-ring');if(r){
