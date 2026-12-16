@@ -163,6 +163,7 @@
   }
   /* Bound requests and rate to avoid hammering public metadata APIs. */
   async function fetchJson(url){
+    if(!window.SitePrivacy?.allows('external')) throw Error('External research services disabled');
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),9000);
     try{
@@ -327,7 +328,7 @@
   }
   let oaScanStarted=false;
   async function scanOpenAccess(){
-    if(oaScanStarted)return;
+    if(oaScanStarted||!window.SitePrivacy?.allows('external'))return;
     oaScanStarted=true;
     await ready;
     await Promise.all(rows.filter(row=>row.dataset.oaChecked!=='1').map(async row=>{
@@ -338,7 +339,7 @@
   }
   document.addEventListener('archive:scan-oa',scanOpenAccess);
   async function hydrateRow(row){
-    if(row.dataset.metaRequested)return;
+    if(row.dataset.metaRequested||!window.SitePrivacy?.allows('external'))return;
     row.dataset.metaRequested='1';
     await ready;
     const doi=row.dataset.doi;
@@ -415,6 +416,10 @@
     const risButton=panel.querySelector('.citation-ris');
     async function load(){
       if(citationData.has(panel))return citationData.get(panel);
+      if(!window.SitePrivacy?.allows('external')){
+        status.textContent='Live citation lookup is disabled in your cookie preferences. Open the DOI link or allow external research services.';
+        return null;
+      }
       status.textContent='Looking up publisher-registered citation…';
       const result=ready.then(()=>crossref(doi,row?.querySelector('.pub-title')?.textContent||''));
       citationData.set(panel,result);

@@ -78,6 +78,13 @@
     });
   },{passive:true});
   carousel.querySelectorAll('.featured-figure img').forEach(img=>{
+    const frame=img.closest('.featured-figure');
+    const remoteAllowed=window.SitePrivacy?.allows('external');
+    if(!remoteAllowed && img.dataset.externalSrc){
+      frame.classList.add('figure-local-fallback');
+      const caption=frame.querySelector('.featured-figure-caption');
+      if(caption)caption.textContent='Study illustration · Open the original paper ↗';
+    }
     const showFallback=()=>{
       const frame=img.closest('.featured-figure');
       if(!frame.classList.contains('figure-local-fallback')&&img.dataset.localFallback){
@@ -95,6 +102,13 @@
       frame.classList.add('figure-unavailable');
     };
     img.addEventListener('error',showFallback);
+    if(remoteAllowed && img.dataset.externalSrc){
+      img.referrerPolicy='no-referrer';
+      img.alt=img.dataset.externalAlt||img.alt;
+      const caption=frame.querySelector('.featured-figure-caption');
+      if(caption?.dataset.externalCaption) caption.textContent=caption.dataset.externalCaption+' ↗';
+      img.src=img.dataset.externalSrc;
+    }
     if(img.complete&&!img.naturalWidth)showFallback();
   });
   update(0);sync();

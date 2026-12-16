@@ -1,0 +1,28 @@
+/* Local styling; consent UI does not require any third-party assets. */
+.site-privacy-banner{position:fixed;z-index:2147483000;bottom:clamp(12px,2vw,28px);left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 28px));padding:22px 25px;border:1px solid rgba(104,224,211,.4);border-radius:19px;background:#102635;color:#edf5fb;box-shadow:0 16px 55px rgba(0,0,0,.48);max-height:calc(100dvh - 28px);overflow-y:auto;font:400 .88rem/1.55 system-ui,sans-serif;text-align:left}
+.site-privacy-banner[hidden],.site-privacy-options[hidden],.site-privacy-settings[hidden]{display:none!important}
+.site-privacy-banner h2{font:750 1.28rem/1.25 system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 9px;color:#f1f8fa}
+.site-privacy-banner p{margin:0 0 13px;color:#c0d5de;font-size:.87rem}
+.site-privacy-link{color:#8ee6dc;text-decoration:underline;text-underline-offset:3px}
+.site-privacy-actions{display:flex;gap:9px;flex-wrap:wrap}
+.site-privacy-action,.site-privacy-settings{border:1px solid #609292;border-radius:9px;background:#163342;color:#eaf6f6;font:700 .8rem/1.2 system-ui,sans-serif;padding:12px 17px;cursor:pointer;text-align:center}
+.site-privacy-primary{background:#68e0d3;color:#062c31;border-color:#68e0d3}
+.site-privacy-action:hover,.site-privacy-settings:hover{border-color:#9de9e3;filter:brightness(1.08)}
+.site-privacy-action:focus-visible,.site-privacy-settings:focus-visible,.site-privacy-option input:focus-visible{outline:3px solid #9de9e3;outline-offset:3px}
+.site-privacy-options{display:grid;gap:11px;margin-top:15px;padding-top:14px;border-top:1px solid #385762}
+.site-privacy-option{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border:1px solid #385762;border-radius:9px}
+.site-privacy-option input{margin-top:3px;accent-color:#68e0d3;width:17px;height:17px;flex:none}
+.site-privacy-option strong,.site-privacy-option small{display:block}
+.site-privacy-option small{color:#b6cdd7;margin-top:3px;font-size:.76rem;line-height:1.4}
+.site-privacy-options>.site-privacy-action{justify-self:start}
+.site-privacy-banner .site-privacy-status{margin:8px 0 0;color:#edc38a}
+.site-privacy-banner .site-privacy-status:empty{display:none}
+.site-privacy-settings{position:fixed;bottom:15px;right:15px;z-index:1000;padding:9px 13px;border-radius:999px;font-size:.72rem}
+.site-privacy-settings.site-privacy-inline{position:static;margin-left:12px;vertical-align:middle;background:transparent;color:inherit;padding:6px 9px}
+html:not([data-external-services="allowed"]) .impact-badges{display:none!important}
+html:not([data-external-services="allowed"]) .external-service-note{display:block}
+html[data-external-services="allowed"] .external-service-note{display:none}
+.external-service-note{padding:12px 16px;border-left:2px solid #68e0d3;color:#a9c5ce;font-size:.83rem;line-height:1.5;margin:14px 0}
+.external-service-note button{background:none;border:0;color:#79e4d9;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+@media(max-width:520px){.site-privacy-banner{padding:16px}.site-privacy-actions .site-privacy-action{flex:1 1 130px}.site-privacy-actions .site-privacy-action:last-child{flex:1 1 100%}.site-privacy-settings.site-privacy-inline{margin:7px 0 0}}
+@media print{.site-privacy-banner,.site-privacy-settings,.external-service-note{display:none!important}}

@@ -11,6 +11,7 @@
   const message = (text, sourceName, sourceUrl) => ({text, sourceName, sourceUrl});
 
   async function retrieve(url) {
+    if (!window.SitePrivacy?.allows('external')) throw new Error('External research services disabled');
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 8500);
     try {
@@ -149,6 +150,11 @@
   panels.forEach(panel => {
     panel.addEventListener('toggle', async () => {
       if (!panel.open || panel.dataset.abstractState) return;
+      if (!window.SitePrivacy?.allows('external')) {
+        const status = panel.querySelector('.abstract-status');
+        if (status) status.textContent = 'Live abstract lookup is disabled in your cookie preferences. Read the original article below or allow external research services.';
+        return;
+      }
       panel.dataset.abstractState = 'loading';
       const status = panel.querySelector('.abstract-status');
       if (status) status.textContent = 'Retrieving published abstract…';

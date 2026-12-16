@@ -99,9 +99,11 @@ function renderProfiles(profile){
  host.replaceChildren();
  profile.profiles.forEach(item=>{
   const a=link(item.name,item.url,'cv-profile-link');
-  const img=E('img','cv-profile-logo');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(item.domain)+'&sz=64';
-  img.alt='';img.loading='lazy';img.width=21;img.height=21;
-  a.prepend(img);host.append(a);
+  if(window.SitePrivacy?.allows('external')){
+   const img=E('img','cv-profile-logo');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(item.domain)+'&sz=64';
+   img.alt='';img.loading='lazy';img.width=21;img.height=21;img.referrerPolicy='no-referrer';a.prepend(img);
+  }
+  host.append(a);
  });
 }
 

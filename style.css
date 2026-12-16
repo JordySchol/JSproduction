@@ -1,11 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--bg:#080e19;--bg2:#0d1a2a;--panel:#101b2b;--panel-soft:rgba(24,43,60,.6);--ink:#edf5fb;--muted:#aabcc9;--accent:#68e0d3;--gold:#edc38a;--line:rgba(199,235,243,.16);--max:1240px;--radius:20px;--shadow:0 24px 65px rgba(0,4,14,.27)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.72 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.72 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 84% 5%,rgba(43,122,146,.15),transparent 47%),radial-gradient(ellipse at 5% 95%,rgba(25,89,119,.13),transparent 50%)}
 body>main,body>footer{position:relative;z-index:1}
-h1,h2,h3,h4{font-family:Manrope,'DM Sans',sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1.17;margin:0 0 .6em}
+h1,h2,h3,h4{font-family:Manrope,'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1.17;margin:0 0 .6em}
 h1{font-size:clamp(3.8rem,8vw,7.6rem)}
 h2{font-size:clamp(2.3rem,4.8vw,4.35rem)}
 h3{font-size:clamp(1.25rem,2vw,1.7rem)}
@@ -410,7 +409,7 @@ a.pub-title:hover{color:var(--accent)}
 
 
 /* Publisher abstract section headings are separated visually without splitting statistical values. */
-.abstract-section-heading{display:block;font:800 .79rem/1.4 Manrope,'DM Sans',sans-serif;letter-spacing:.025em;color:#9cf0e6;margin:17px 0 5px}
+.abstract-section-heading{display:block;font:800 .79rem/1.4 Manrope,'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.025em;color:#9cf0e6;margin:17px 0 5px}
 .abstract-section-heading:first-child{margin-top:0}
 .abstract-section-copy{display:block;color:#dcebf2;line-height:1.78}
 .abstract-section-copy+.abstract-section-heading{margin-top:20px}
@@ -419,7 +418,7 @@ a.pub-title:hover{color:var(--accent)}
 
 /* Publication taxonomy: compact, clickable research topics on every archive record. */
 .pub-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 1px}
-.pub-tag,.topic-preset{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(121,206,210,.24);border-radius:999px;padding:5px 10px;background:rgba(34,91,107,.17);color:#bdd4df;font:700 .7rem/1.35 'DM Sans',sans-serif;letter-spacing:.005em;cursor:pointer;text-align:left;transition:background .18s,border-color .18s,color .18s}
+.pub-tag,.topic-preset{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(121,206,210,.24);border-radius:999px;padding:5px 10px;background:rgba(34,91,107,.17);color:#bdd4df;font:700 .7rem/1.35 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.005em;cursor:pointer;text-align:left;transition:background .18s,border-color .18s,color .18s}
 .pub-tag:hover,.topic-preset:hover{border-color:rgba(104,224,211,.7);background:rgba(104,224,211,.14);color:var(--accent)}
 .pub-tag[aria-pressed="true"],.topic-preset[aria-pressed="true"]{background:rgba(104,224,211,.2);color:#abfff1;border-color:var(--accent)}
 .pub-tag:focus-visible,.topic-preset:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -454,7 +453,7 @@ a.pub-title:hover{color:var(--accent)}
 /* Gold trophy: visible prize-name tooltip on hover, keyboard focus, or tap. */
 .pub-award-wrapper{position:relative;display:inline-flex;vertical-align:middle;isolation:isolate}
 button.pub-award-indicator{font:inherit;cursor:help;padding:0;appearance:none;-webkit-appearance:none;flex:0 0 26px}
-.pub-award-tooltip{position:absolute;left:50%;top:calc(100% + 9px);width:max-content;max-width:min(300px, calc(100vw - 36px));z-index:40;padding:10px 13px;border:1px solid rgba(237,195,138,.64);border-radius:9px;background:#172330;box-shadow:0 12px 30px rgba(0,5,14,.5);color:#f8d9a7;font:700 .76rem/1.45 'DM Sans',sans-serif;text-align:center;white-space:normal;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-5px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.pub-award-tooltip{position:absolute;left:50%;top:calc(100% + 9px);width:max-content;max-width:min(300px, calc(100vw - 36px));z-index:40;padding:10px 13px;border:1px solid rgba(237,195,138,.64);border-radius:9px;background:#172330;box-shadow:0 12px 30px rgba(0,5,14,.5);color:#f8d9a7;font:700 .76rem/1.45 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;white-space:normal;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-5px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
 .pub-award-tooltip::before{content:"";position:absolute;top:-5px;left:calc(50% - 5px);width:9px;height:9px;background:#172330;border-top:1px solid rgba(237,195,138,.64);border-left:1px solid rgba(237,195,138,.64);transform:rotate(45deg)}
 .pub-award-wrapper:hover .pub-award-tooltip,.pub-award-wrapper:focus-within .pub-award-tooltip,.pub-award-wrapper[data-award-open="true"] .pub-award-tooltip{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .pub-award-wrapper:hover,.pub-award-wrapper:focus-within,.pub-award-wrapper[data-award-open="true"]{z-index:42}
@@ -632,7 +631,7 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .footer .footer-contact{display:inline-flex;align-items:center;gap:12px;padding-bottom:6px;border-bottom:1px solid rgba(104,224,211,.45);color:var(--accent);font-size:.83rem;font-weight:800;transition:gap .2s,border-color .2s}
 .footer .footer-contact:hover{gap:17px;border-color:var(--accent)}
 .footer .footer-link-group{display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-width:0}
-.footer .footer-link-group h2{font:800 .72rem/1.4 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin:7px 0 11px}
+.footer .footer-link-group h2{font:800 .72rem/1.4 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin:7px 0 11px}
 .footer .footer-link-group a{display:inline-flex;align-items:baseline;gap:8px;color:#aabdc9;font-size:.87rem;line-height:1.5;text-decoration:none;transition:color .2s,transform .2s}
 .footer .footer-link-group a:hover{color:#e6fffa;transform:translateX(3px)}
 .footer .footer-external a span{color:var(--accent);font-size:.9em}
@@ -872,7 +871,7 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .archive-record .pub-resource-row .pub-open-access.pub-tag-oa{
  display:inline-flex;align-items:center;justify-content:center;gap:6px;
  padding:5px 10px;margin:0;border-radius:999px;
- font:700 .7rem/1.35 'DM Sans',sans-serif;letter-spacing:.005em;
+ font:700 .7rem/1.35 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.005em;
  min-height:0;box-sizing:border-box;text-decoration:none;
 }
 .archive-record .pub-tags .pub-tag-authorship{
@@ -908,7 +907,7 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .archive-record[data-kind="journal"] .pub-disclosure-button{
  display:inline-flex;align-items:center;gap:9px;padding:2px 0;
  min-height:35px;white-space:nowrap;border:0;background:none;
- font:800 .82rem/1.3 'DM Sans',sans-serif;letter-spacing:.01em;
+ font:800 .82rem/1.3 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.01em;
  cursor:pointer;
 }
 .archive-record[data-kind="journal"] .pub-disclosure-button-abstract{color:var(--accent)}
@@ -941,7 +940,7 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
  width:100%;max-width:100%;box-sizing:border-box;margin-top:10px;
 }
 .archive-record[data-kind="journal"] .pub-tags .pub-tag-authorship{
- font:700 .7rem/1.35 'DM Sans',sans-serif!important;
+ font:700 .7rem/1.35 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
  letter-spacing:.005em!important;font-size:.7rem!important;font-weight:700!important;
  padding:5px 10px!important;min-height:0!important;border-radius:999px!important;
 }
@@ -966,7 +965,7 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .archive-record[data-kind="journal"] .pub-all-authors-toggle{
  appearance:none;display:inline-flex;vertical-align:baseline;align-items:center;
  color:var(--accent);background:none;border:0;padding:0;margin-left:5px;
- font:800 .75rem/1.4 'DM Sans',sans-serif;
+ font:800 .75rem/1.4 'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
  text-decoration:underline;text-underline-offset:3px;white-space:nowrap;
  cursor:pointer;
 }
