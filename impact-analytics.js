@@ -3,7 +3,7 @@
   'use strict';
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
-  if (scope && scope.document) api.init(scope.document);
+  if (scope && scope.document) { scope.ImpactAnalytics = api; api.init(scope.document); }
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
@@ -86,6 +86,32 @@
       source: previous.source === current.source ? current.source : 'Mixed workbook / automated',
       estimatedCount: matched.filter(doi => previous.papers[doi].estimated || current.papers[doi].estimated).length,
       approximateDays: true};
+  }
+
+  // Headline changes are net counts, never rates extrapolated to a week or month.
+  // Select a nearby measured baseline around the desired date at weekly cadence.
+  // A month-precision workbook baseline is allowed only for the monthly card
+  // and remains explicitly labelled as a month-to-month record comparison.
+  function overviewCitationChange(snapshots, metric, period, workbook = []) {
+    if (period !== 7 && period !== 30) return null;
+    const daily = dailySnapshots(snapshots), current = daily.at(-1);
+    if (!current) return null;
+    const tolerance = period === 7 ? 1 : 5;
+    const candidates = daily.slice(0, -1).map(previous => ({
+      previous, intervalDays: (dateTime(current.date) - dateTime(previous.date)) / DAY
+    })).filter(row => Math.abs(row.intervalDays - period) <= tolerance)
+      .sort((a, b) => Math.abs(a.intervalDays - period) - Math.abs(b.intervalDays - period) || b.intervalDays - a.intervalDays);
+    for (const candidate of candidates) {
+      const compared = compareSnapshots(candidate.previous, current, metric);
+      if (compared) return {...compared, kind: 'automated', intervalDays: candidate.intervalDays, estimatedCount: 0};
+    }
+    if (period !== 30 || metric !== 'dimensions_citations') return null;
+    const month = current.date.slice(0, 7);
+    if (!MONTH.test(month)) return null;
+    const previous = workbook.find(row => MONTH.test(row.month || '') && monthNumber(month) - monthNumber(row.month) === 1);
+    if (!previous) return null;
+    const compared = compareMonthly(previous, {...current, month, source: 'Automated'});
+    return compared ? {...compared, kind: 'monthly-record', fromMonth: previous.month, toMonth: month} : null;
   }
 
   // Historical daily averages use calendar-month anchor distances, not known observation days.
@@ -1175,7 +1201,8 @@
     root.append(end);
   }
 
-  return {valid, dailySnapshots, compareSnapshots, velocityRows, workbookSnapshots, compareMonthly, workbookVelocityRows, monthlyGrowthRows, workbookIndexRows, indices, snapshotIndices, hIndexGoals, milestoneRows,
+  return {valid, dailySnapshots, compareSnapshots, velocityRows, overviewCitationChange, workbookSnapshots, compareMonthly, workbookVelocityRows, monthlyGrowthRows, workbookIndexRows, indices, snapshotIndices, hIndexGoals, milestoneRows,
     annualValue, annualRows, publicationAge, topicRows, uniqueCitingWorks, countryRows, frequentResearchers,
     networkData, authorshipRows, observedSeries, sortRows, concentration, citationIndependence, topicTrajectory, impactCohorts, init};
 });
+

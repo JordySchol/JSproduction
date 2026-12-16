@@ -73,11 +73,38 @@ function kpi(id,key,note) {
  $(note).textContent=!current()?'Awaiting first observation':values.length?
    values.length+'/'+papers.length+' papers measured'+(values.length<papers.length?' (partial)':''):'Provider data unavailable';
 }
+function renderCitationChanges() {
+ const api=globalThis.ImpactAnalytics;
+ const workbook=api&&historical?api.workbookSnapshots(historical.rows()):[];
+ const metric='dimensions_citations';
+ const shortDate=date=>new Date(dateNum(date)).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+ const shortMonth=month=>new Date(dateNum(month+'-01')).toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});
+ for(const [name,period] of [['week',7],['month',30]]){
+  const value=$('kpi-'+name),note=$('kpi-'+name+'-note'),source=$('kpi-'+name+'-source');
+  const result=api?.overviewCitationChange(snaps,metric,period,workbook);
+  value.textContent=result?(result.change>0?'+':'')+fmt(result.change):'N/A';
+  value.classList.toggle('impact-change-positive',!!result&&result.change>0);
+  value.classList.toggle('impact-change-negative',!!result&&result.change<0);
+  if(!result){
+   source.textContent='Dimensions';
+   note.textContent='Awaiting '+period+'-day baseline';
+   note.removeAttribute('title');
+  }else if(result.kind==='monthly-record'){
+   source.textContent='Dimensions · Monthly records';
+   const months=shortMonth(result.fromMonth)+' to '+shortMonth(result.toMonth);
+   note.textContent=months+' · '+result.count+' matched'+(result.estimatedCount?' · '+result.estimatedCount+' estimated':'');
+   note.title='Compares the prior month’s historical Dimensions record (exact day unknown) with the '+dateLabel(result.date)+' observation. '+result.count+' papers measured at both endpoints.'+(result.estimatedCount?' Includes formula-estimated historical counts.':'');
+  }else{
+   source.textContent='Dimensions · '+result.intervalDays+' days';
+   note.textContent=shortDate(result.from)+' to '+shortDate(result.date)+' · '+result.count+' matched';
+   note.title='Net change in Dimensions indexed citations between '+dateLabel(result.from)+' and '+dateLabel(result.date)+', using '+result.count+' papers measured at both dates. Index corrections can decrease totals.';
+  }
+ }
+}
 function renderKpis() {
  kpi('kpi-dim','dimensions_citations','kpi-dim-note');
  kpi('kpi-openalex','openalex_citations','kpi-openalex-note');
- $('kpi-papers').textContent=fmt(papers.length);
- $('kpi-papers-note').textContent=archived.length+' saved observations · '+snaps.length+' distinct dates';
+ renderCitationChanges();
  $('impact-status').textContent=current()?'Historical observations are available':'Awaiting first automated snapshot';
  $('impact-last-update').textContent=current()?'Updated '+dateLabel(current().date):'';
 }
@@ -250,7 +277,7 @@ async function init() {
   monthlyPromise.then(monthlyResult=>{
    try{if(monthlyResult&&globalThis.ImpactHistorical){historical=globalThis.ImpactHistorical.prepare(monthlyResult,papers.map(p=>p.doi));
     const month=$('impact-history-month');if(month){month.replaceChildren();for(const value of historical.months.slice().reverse()){const option=document.createElement('option');option.value=value;option.textContent=observationLabel({date:value+'-01',datePrecision:'month'});month.append(option);}month.value=historical.months.at(-1)||'';month.disabled=!historical.months.length;}
-    renderPapersChart();renderTable();}else{const month=$('impact-history-month');if(month?.options?.length)month.options[0].textContent='Historical data unavailable';}}
+    renderCitationChanges();renderPapersChart();renderTable();}else{const month=$('impact-history-month');if(month?.options?.length)month.options[0].textContent='Historical data unavailable';}}
    catch(error){const month=$('impact-history-month');if(month?.options?.length)month.options[0].textContent='Historical data unavailable';console.warn('Optional workbook history could not be read',error)}
   });
  }catch(error){
@@ -267,3 +294,4 @@ $('impact-download-profile').addEventListener('click',()=>{if(ready)downloadProf
 loadRecentCitations();
 init();
 })();
+

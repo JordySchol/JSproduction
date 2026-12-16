@@ -192,7 +192,6 @@
 @media(max-width:620px){.ia-intro{margin-top:35px}.ia-intro .impact-analytics-provenance{grid-template-columns:1fr;padding:15px}.ia-tab{padding:12px 10px}.ia-tab strong{font-size:.76rem}.ia-tab span{font-size:.61rem}.ia-tabs{gap:5px;padding:5px}.ia-provenance-item{font-size:.71rem}.ia-controls{gap:10px}.ia-control{flex:1 1 180px}.ia-control select{min-width:0;width:100%}.ia-root .impact-mini-grid{grid-template-columns:1fr}.ia-root .impact-mini{padding:14px 17px}.ia-root .impact-mini strong{font-size:1.8rem;margin:7px 0}.ia-table{font-size:.73rem}.ia-root .impact-heatmap tbody th{width:210px;min-width:180px;max-width:240px}.ia-empty{padding:20px;min-height:118px;font-size:.8rem}.ia-two{gap:18px}.ia-jump .impact-action{width:100%}.ia-milestone{padding:15px}.ia-network-label{font-size:14px}}
 
 /* Compact, sortable impact tables and balanced statistics spacing. */
-.impact-page .impact-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ia-root .ia-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ia-sort-header{display:inline-flex;align-items:center;gap:4px;width:100%;padding:5px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;white-space:normal}
 .ia-sort-header:hover{color:#d6fff6;background:rgba(105,222,209,.08)}
@@ -204,7 +203,7 @@
 .ia-root .impact-mini-grid{gap:12px;margin:10px 0 15px}
 .ia-root .ia-table-scroll{margin:12px 0}
 .ia-root .impact-bar-row{grid-template-columns:minmax(140px,270px) 74px minmax(120px,1fr)}
-@media(max-width:700px){.impact-page .impact-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ia-root .ia-tabs{grid-template-columns:1fr 1fr}.ia-root .impact-bar-row{grid-template-columns:minmax(90px,2fr) 62px minmax(60px,2fr)}}
+@media(max-width:700px){.ia-root .ia-tabs{grid-template-columns:1fr 1fr}.ia-root .impact-bar-row{grid-template-columns:minmax(90px,2fr) 62px minmax(60px,2fr)}}
 
 /* Concise dashboard navigation and bounded tables */
 .ia-quicknav{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 25px}
@@ -219,9 +218,6 @@
 .impact-card,.impact-analytics-card{scroll-margin-top:24px}
 @media(max-width:620px){.ia-quicknav{gap:6px}.ia-quicknav a{padding:7px 11px;font-size:.7rem}.ia-two{grid-template-columns:1fr}.impact-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Three overview metrics should occupy all available space, without an empty fourth grid track. */
-.impact-page .impact-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:620px){.impact-page .impact-kpis{grid-template-columns:1fr}}
 
 /* Readership uses the same compact glass cards as the citation dashboard. */
 .impact-readership .impact-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
@@ -244,3 +240,13 @@
 .ia-h-goal-unit{font-size:.75rem;color:#d4e9ea}.ia-h-goal-button small{font-size:.7rem;color:#9cbcc8;margin-top:.3rem}
 .ia-h-goal-details h3{color:#deeff1;margin:.5rem 0 .2rem;font-size:1rem}.ia-h-gap{color:#9af1e2;font-weight:800;font-size:.88rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:620px){.ia-h-current small{margin-left:0;flex-basis:100%}.ia-h-goal-grid{grid-template-columns:1fr}.ia-h-goal-button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .7rem}.ia-h-goal-button strong{grid-column:2;grid-row:1/3}.ia-h-goal-unit{grid-column:1;grid-row:2}.ia-h-goal-button small{grid-column:1/3;margin-top:.15rem}}
+
+
+/* Four compact overview metrics: two totals and two measured citation changes. */
+.impact-page #impact-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+#impact-kpis .impact-kpi{min-height:142px;padding:clamp(14px,1.6vw,22px)}
+#impact-kpis .impact-change-positive{color:#8ce8d6}
+#impact-kpis .impact-change-negative{color:#edbd99}
+@media(max-width:950px){.impact-page #impact-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#impact-kpis .impact-kpi{min-height:116px;padding:12px}#impact-kpis .impact-kpi-label{font-size:.75rem}#impact-kpis .impact-kpi-label span{font-size:.63rem}#impact-kpis .impact-kpi strong{margin:11px 0 4px;font-size:1.65rem}#impact-kpis .impact-kpi small{font-size:.65rem}}
+@media(max-width:340px){.impact-page #impact-kpis{grid-template-columns:1fr}}

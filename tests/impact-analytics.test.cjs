@@ -332,3 +332,57 @@ test('H-index target gaps agree with exhaustive selection of papers', () => {
     for(const goal of plan.goals) assert.equal(goal.minimum,minimum(values,goal.target));
   }
 });
+
+
+test('headline weekly and monthly changes use comparable measured Dimensions counts without extrapolation', () => {
+  const dim = (date, values, time = '00:00:00Z') => ({date,collected_at:date+'T'+time,
+    papers:Object.fromEntries(Object.entries(values).map(([doi,value])=>[doi,{dimensions_citations:value,openalex_citations:999}]))});
+  const source='dimensions_citations';
+  const current=dim('2026-12-16',{a:20,b:10,added:400,missing:null});
+  const oldWeek=dim('2026-12-09',{a:12,b:11,missing:13});
+  const oldMonth=dim('2026-11-18',{a:13,b:3,old:50});
+  const lateWeek=dim('2026-12-09',{a:14,b:11,missing:13},'16:00:00Z');
+  const history=[current,oldWeek,oldMonth,lateWeek,dim('2026-12-15',{a:19,b:10})];
+  const week=metrics.overviewCitationChange(history,source,7);
+  assert.equal(week.kind,'automated');assert.equal(week.intervalDays,7);
+  assert.equal(week.change,5);assert.equal(week.count,2);assert.equal(week.from,'2026-12-09');
+  const month=metrics.overviewCitationChange(history,source,30);
+  assert.equal(month.kind,'automated');assert.equal(month.intervalDays,28);assert.equal(month.change,14);
+  assert.equal(month.count,2);
+  assert.equal(metrics.overviewCitationChange([current,dim('2026-12-15',{a:19})],source,7),null);
+  assert.equal(metrics.overviewCitationChange([current,dim('2026-11-01',{a:1})],source,30),null);
+  assert.equal(metrics.overviewCitationChange([current,dim('2026-12-09',{a:30,b:9})],source,7).change,-9);
+  assert.equal(metrics.overviewCitationChange([current,dim('2026-12-09',{unrelated:20})],source,7),null);
+});
+
+test('monthly headline can use a labelled prior-month workbook record, never a fabricated weekly change', () => {
+  const source='dimensions_citations';
+  const latest={date:'2027-01-06',collected_at:'2027-01-06T00:00:00Z',papers:{a:{dimensions_citations:14},b:{dimensions_citations:7},new:{dimensions_citations:200}}};
+  const workbook=metrics.workbookSnapshots([
+    {month:'2026-12',doi:'a',dimensions_citations:10,estimated_dimensions:true},
+    {month:'2026-12',doi:'b',dimensions_citations:9},
+    {month:'2026-12',doi:'not-matched',dimensions_citations:100}
+  ]);
+  const monthly=metrics.overviewCitationChange([latest],source,30,workbook);
+  assert.equal(monthly.kind,'monthly-record');assert.equal(monthly.fromMonth,'2026-12');assert.equal(monthly.toMonth,'2027-01');
+  assert.equal(monthly.count,2);assert.equal(monthly.change,2);assert.equal(monthly.estimatedCount,1);
+  assert.equal(metrics.overviewCitationChange([latest],source,7,workbook),null);
+  assert.equal(metrics.overviewCitationChange([latest],'openalex_citations',30,workbook),null);
+  const measured={date:'2026-12-07',papers:{a:{dimensions_citations:8},b:{dimensions_citations:6}}};
+  const preferred=metrics.overviewCitationChange([measured,latest],source,30,workbook);
+  assert.equal(preferred.kind,'automated');assert.equal(preferred.change,7);assert.equal(preferred.intervalDays,30);
+});
+
+test('overview stays compact with four cards and initializes the shared analytics before dashboard rendering',()=>{
+  const fs=require('node:fs');
+  const html=fs.readFileSync(require.resolve('../impact-history.html'),'utf8');
+  const css=fs.readFileSync(require.resolve('../impact-dashboard.css'),'utf8');
+  const js=fs.readFileSync(require.resolve('../impact-dashboard.js'),'utf8');
+  assert.equal((html.match(/class="impact-kpi(?: impact-kpi-change)?"/g)||[]).length,4);
+  for(const id of ['kpi-dim','kpi-openalex','kpi-week','kpi-month']) assert(html.includes('id="'+id+'"'));
+  assert(html.indexOf('impact-analytics.js?v=')<html.indexOf('impact-dashboard.js?v='));
+  assert(css.includes('#impact-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}'));
+  assert(css.includes('@media(max-width:950px){.impact-page #impact-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}'));
+  assert(!js.includes(" $('kpi-papers')"));
+  assert(js.includes("renderCitationChanges();renderPapersChart();renderTable();"));
+});
