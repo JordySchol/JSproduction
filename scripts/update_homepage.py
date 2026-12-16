@@ -1,0 +1,131 @@
+"""Refresh public homepage data, retaining the last verified upload on failure."""
+import argparse
+import datetime as dt
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CACHE = ROOT / "home-data.json"
+THUMB = ROOT / "assets/home/latest-youtube.jpg"
+HANDLE = "https://www.youtube.com/@TheBasicDISCResearch"
+CHANNEL_ID = re.compile(r"UC[A-Za-z0-9_-]{22}\Z")
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def retrieve(url, max_bytes=4_000_000):
+    req = urllib.request.Request(url, headers={"User-Agent": "HomepageUpdate/1.0 (public research channel feed)", "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=20) as res:
+        body = res.read(max_bytes + 1)
+        if len(body) > max_bytes:
+            raise ValueError("Response too large")
+        return body
+
+
+def channel_from_page(page):
+    # Only read public channel metadata, not post contents.
+    for pattern in (
+        r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']https://www\.youtube\.com/channel/(UC[A-Za-z0-9_-]{22})',
+        r'["\']externalId["\']\s*:\s*["\'](UC[A-Za-z0-9_-]{22})',
+        r'<meta[^>]+itemprop=["\']channelId["\'][^>]+content=["\'](UC[A-Za-z0-9_-]{22})',
+        r'<link[^>]+href=["\'][^"\']*feeds/videos\.xml\?channel_id=(UC[A-Za-z0-9_-]{22})',
+    ):
+        match = re.search(pattern, page, re.I)
+        if match and CHANNEL_ID.fullmatch(match.group(1)):
+            return match.group(1)
+    raise ValueError("No verified channel ID in the public channel metadata; set YOUTUBE_CHANNEL_ID.")
+
+
+def latest_video(xml, channel):
+    root = ET.fromstring(xml)
+    if root.findtext("yt:channelId", namespaces=NS) != channel:
+        raise ValueError("Unexpected channel in YouTube feed")
+    videos = []
+    for item in root.findall("a:entry", NS):
+        video = item.findtext("yt:videoId", namespaces=NS) or ""
+        title = (item.findtext("a:title", namespaces=NS) or "").strip()
+        published = item.findtext("a:published", namespaces=NS) or ""
+        if not VIDEO_ID.fullmatch(video) or not title or item.findtext("yt:channelId", namespaces=NS) != channel:
+            continue
+        try:
+            stamp = dt.datetime.fromisoformat(published.replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                continue
+        except ValueError:
+            continue
+        videos.append((stamp, {"channel_id": channel, "video_id": video, "title": title, "published": published}))
+    return max(videos, key=lambda x: x[0])[1] if videos else None
+
+
+def get_stats(publications, outputs, career, history, prior):
+    result = dict(prior)
+    result.update(papers=len(publications), abstracts=len(outputs["abstracts"]), grants=len(career["grants"]))
+    dois = {x["doi"].strip().lower() for x in publications if x.get("doi")}
+    snapshots = sorted(history.get("snapshots", []), key=lambda x: x.get("collected_at", ""), reverse=True)
+    if snapshots:
+        snapshot = snapshots[0]
+        papers = snapshot.get("papers", {})
+        counts = [paper.get("dimensions_citations") for doi, paper in papers.items() if doi.lower() in dois]
+        valid = [n for n in counts if type(n) is int and n >= 0]
+        if valid:
+            result.update(dimensions_citations=sum(valid), dimensions_measured=len(valid), dimensions_tracked=len(dois), citations_date=snapshot["date"])
+    return result
+
+
+def refresh_youtube(cache, fetch=retrieve):
+    channel = os.environ.get("YOUTUBE_CHANNEL_ID") or cache.get("youtube_channel_id") or (cache.get("youtube") or {}).get("channel_id")
+    if not channel:
+        channel = channel_from_page(fetch(HANDLE).decode("utf-8", "replace"))
+    if not CHANNEL_ID.fullmatch(channel):
+        raise ValueError("Invalid YouTube channel ID")
+    video = latest_video(fetch("https://www.youtube.com/feeds/videos.xml?channel_id="+channel), channel)
+    if not video:
+        raise ValueError("No valid videos returned")
+    prior = cache.get("youtube") or {}
+    if prior.get("video_id") == video["video_id"] and THUMB.exists() and prior.get("thumbnail"):
+        video["thumbnail"] = prior["thumbnail"]
+    else:
+        try:
+            body = fetch("https://i.ytimg.com/vi/"+video["video_id"]+"/hqdefault.jpg", 1_000_000)
+            if not body.startswith(b"\xff\xd8") or not body.endswith(b"\xff\xd9"):
+                raise ValueError("Invalid thumbnail JPEG")
+            THUMB.parent.mkdir(parents=True, exist_ok=True)
+            THUMB.write_bytes(body)
+            video["thumbnail"] = "assets/home/latest-youtube.jpg"
+        except Exception as exc:
+            print("Thumbnail unavailable:", exc, file=sys.stderr)
+    cache["youtube_channel_id"] = channel
+    cache["youtube"] = video
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stats-only", action="store_true")
+    args = parser.parse_args()
+    cache = read(CACHE) if CACHE.exists() else {"schema_version": 1, "linkedin": None, "youtube": None}
+    prior = cache.get("stats", {})
+    try:
+        cache["stats"] = get_stats(read(ROOT/"publications.json"), read(ROOT/"scholarly-outputs.json"), read(ROOT/"career-data.json"), read(ROOT/"impact-data/history.json"), prior)
+    except (OSError, ValueError, KeyError) as exc:
+        print("Keeping existing metrics:", exc, file=sys.stderr)
+    if not args.stats_only:
+        try:
+            refresh_youtube(cache)
+        except Exception as exc:
+            print("Keeping existing YouTube information:", exc, file=sys.stderr)
+    output = json.dumps(cache, ensure_ascii=False, indent=2)+"\n"
+    if not CACHE.exists() or CACHE.read_text(encoding="utf-8") != output:
+        CACHE.write_text(output, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

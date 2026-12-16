@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "stats": {
+    "papers": 50,
+    "abstracts": 83,
+    "grants": 7,
+    "dimensions_citations": 1174,
+    "dimensions_measured": 49,
+    "dimensions_tracked": 50,
+    "citations_date": "2026-12-16"
+  },
+  "youtube": null,
+  "linkedin": null
+}
