@@ -407,3 +407,7 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 /* Prevent the photograph flashing before the first particle frame. */
 .cv-portrait-stage.is-awaiting-intro img,.cv-portrait-stage.is-awaiting-intro:after{opacity:0;transition:none}
 @media(prefers-reduced-motion:reduce){.cv-portrait-stage.is-awaiting-intro img{opacity:1}}
+
+/* Living particle membrane replaces the rigid portrait outline. */
+.cv-portrait-stage img{border-color:transparent;box-shadow:0 0 26px #64d9cc12}
+@media(prefers-reduced-motion:reduce){.cv-portrait-stage img{border-color:#9cebe077}}
