@@ -208,7 +208,8 @@ function renderRecentCitations(data) {
   (resolved!==undefined?' · '+resolved+(total!==undefined?'/'+total:'')+' DOIs resolved':'');
  const entries=Array.isArray(data.citations)?data.citations:[];
  if(!entries.length){root.textContent='No indexed citing publications found yet.';return}
- entries.slice(0,20).forEach((entry,index)=>{
+ const extra=document.createElement('details');extra.className='impact-recent-more';const summary=document.createElement('summary');summary.textContent='Show '+Math.max(0,Math.min(50,entries.length)-10)+' more citing publications';extra.append(summary);extra.addEventListener('toggle',()=>{summary.textContent=extra.open?'Hide additional citing publications':'Show '+Math.max(0,Math.min(50,entries.length)-10)+' more citing publications'});
+ entries.slice(0,50).forEach((entry,index)=>{
   const article=document.createElement('article');article.className='impact-recent-item';
   const number=document.createElement('span');number.className='impact-recent-number';number.textContent=String(index+1).padStart(2,'0');
   const content=document.createElement('div');content.className='impact-recent-content';
@@ -224,8 +225,9 @@ function renderRecentCitations(data) {
    if(i)refs.append(document.createTextNode(' · '));
    const link=document.createElement('a');link.href='https://doi.org/'+encodeURI(p.doi);link.target='_blank';link.rel='noopener noreferrer';link.textContent=p.title||p.doi;refs.append(link);
   });
-  content.append(a,meta,refs);article.append(number,content);root.append(article);
+  content.append(a,meta,refs);article.append(number,content);(index<10?root:extra).append(article);
  });
+ if(entries.length>10)root.append(extra);
 }
 async function loadRecentCitations(){
  try {renderRecentCitations(await json('impact-data/recent-citations.json'))}
