@@ -79,6 +79,7 @@
   },{passive:true});
   carousel.querySelectorAll('.featured-figure img').forEach(img=>{
     const frame=img.closest('.featured-figure');
+    const fit=()=>{if(!img.naturalWidth||!img.naturalHeight)return;const ratio=img.naturalWidth/img.naturalHeight;const slide=frame.closest('.featured-slide');slide.style.setProperty('--figure-ratio',ratio);slide.style.setProperty('--figure-column',Math.max(29,Math.min(59,ratio*43))+'%');slide.classList.toggle('figure-landscape',ratio>1.65);};img.addEventListener('load',fit);if(img.complete)fit();
     const remoteAllowed=window.SitePrivacy?.allows('external');
     if(!remoteAllowed && img.dataset.externalSrc){
       frame.classList.add('figure-local-fallback');
