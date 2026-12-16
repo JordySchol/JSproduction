@@ -358,3 +358,5 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 .cv-page:has(#cv-traditional:not([hidden])) .cv-portrait-orbit{display:none}
 @media(max-width:700px){.cv-bio{grid-template-columns:1fr}.cv-portrait{max-width:220px}}
 @media(prefers-reduced-motion:reduce){.cv-portrait-orbit{animation:none}}
+
+.cv-bio{grid-template-columns:minmax(0,1.6fr) minmax(190px,.75fr)}.cv-bio-copy{grid-column:1;grid-row:1}.cv-portrait{grid-column:2;grid-row:1}@media(max-width:700px){.cv-bio{grid-template-columns:1fr}.cv-bio-copy{grid-column:1;grid-row:2}.cv-portrait{grid-column:1;grid-row:1}}
