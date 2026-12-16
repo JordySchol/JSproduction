@@ -1,0 +1,45 @@
+/* Visitor dashboard uses the publication-impact palette and card system. */
+.visitor-page [hidden]{display:none!important}
+.vd-auth-actions,.vd-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.vd-auth-actions{flex:0 0 auto}
+.vd-auth .impact-card-header{align-items:center}
+.vd-locked-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 14px}
+.vd-locked-preview>div{background:#0c2334;border:1px solid rgba(134,215,221,.16);border-radius:12px;padding:17px;min-width:0}
+.vd-locked-preview strong{display:block;color:#d9eff4;font-size:.9rem;font-weight:800}
+.vd-locked-preview small{display:block;margin-top:5px;line-height:1.45;color:#92b5c0;font-size:.75rem}
+.vd-auth-note{margin-bottom:0}
+.vd-text-button{background:transparent;border:0;color:#74ded1;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.vd-toolbar{padding:19px 24px}
+.vd-toolbar-inner{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.vd-toolbar .impact-hint{margin-bottom:0}
+.vd-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:25px}
+.vd-kpis .impact-kpi{min-height:143px}
+.vd-kpis strong{font-size:clamp(1.6rem,3vw,2.45rem)}
+.vd-count{color:#90b7c1;font-size:.74rem;font-weight:700}
+.vd-report-body{min-width:0}
+.vd-report-body .impact-table-scroll{max-height:500px}
+.vd-report-body .impact-table th:first-child,.vd-report-body .impact-table td:first-child{width:auto;max-width:400px;overflow-wrap:anywhere}
+.vd-report-body .impact-table td{vertical-align:middle}
+.vd-report-body .impact-table td:not(:first-child),.vd-report-body .impact-table th:not(:first-child){text-align:right}
+.vd-report-body .vd-rank-label{display:block}
+.vd-bar-track{height:5px;border-radius:10px;background:#1c3c4a;margin-top:8px;overflow:hidden;max-width:220px}
+.vd-bar-track>span{display:block;border-radius:inherit;background:#65ded4;height:100%}
+.vd-two-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px}
+.vd-two-columns>div{min-width:0}
+.vd-two-columns h3{font-size:1.08rem;color:#cce7ed;letter-spacing:-.015em;margin:0 0 12px}
+.vd-empty{min-height:94px;display:grid;place-items:center;text-align:center;border:1px dashed rgba(147,207,222,.18);border-radius:10px;color:#95b6c2;font-size:.79rem;padding:16px}
+.vd-map-frame{border-radius:11px;overflow:hidden;background:rgba(6,22,35,.44);border:1px solid rgba(147,207,222,.12)}
+.vd-map-frame svg{display:block;width:100%;height:auto}
+.vd-map-country{stroke:#31555e;stroke-width:.55;stroke-linejoin:round}
+.vd-map-country.vd-map-observed{cursor:pointer}
+.vd-map-country.vd-map-observed:hover,.vd-map-country.vd-map-observed:focus,.vd-map-country.vd-map-selected{stroke:#d6fffb;stroke-width:1.9;outline:none}
+.vd-map-bubble{fill:#69ded1;fill-opacity:.88;stroke:#061d2c;stroke-width:1;cursor:pointer}
+.vd-map-bubble:hover,.vd-map-bubble:focus,.vd-map-bubble.vd-map-selected{stroke:#fff;stroke-width:2;outline:none}
+.vd-map-grid{stroke:#264252;stroke-width:.55;stroke-opacity:.65}
+.vd-map-selection{min-height:1.5em}
+.vd-trend-dot:focus{stroke:#fff;stroke-width:2.8;outline:none}
+.visitor-page .impact-action[disabled]{cursor:not-allowed;opacity:.48}
+.visitor-page .impact-footer a{color:#9ac5cf;text-decoration:none}
+.visitor-page .impact-footer a:hover{text-decoration:underline}
+@media(max-width:950px){.vd-auth-actions{justify-content:flex-start}.vd-auth .impact-card-header{align-items:flex-start}.vd-locked-preview{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-two-columns{grid-template-columns:1fr}}
+@media(max-width:620px){.vd-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vd-kpis .impact-kpi{min-height:128px}.vd-kpis strong{font-size:1.6rem}.vd-toolbar{padding:16px}.vd-toolbar-actions,.vd-auth-actions{width:100%;justify-content:flex-start}.vd-locked-preview{gap:8px}.vd-locked-preview>div{padding:12px}.vd-report-body .impact-table{min-width:290px}.vd-two-columns{gap:27px}.vd-map-frame svg{min-height:175px}}

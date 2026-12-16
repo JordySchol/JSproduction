@@ -148,7 +148,7 @@
     banner.setAttribute('role','region'); banner.setAttribute('aria-labelledby','site-privacy-title');
     banner.hidden = true;
     const headline = el('h2','', 'Your privacy choices'); headline.id = 'site-privacy-title'; headline.tabIndex = -1;
-    const description = el('p','', 'This website uses optional visitor analytics and external publication services. You can accept, reject, or choose which services to allow. The site works without optional cookies.');
+    const description = el('p','', 'This website uses optional visitor analytics and external services. You can accept, reject, or choose which services to allow. The site works without optional cookies.');
     const privacy = el('a','site-privacy-link','Privacy policy'); privacy.href = new URL('privacy.html',document.baseURI).href;
     description.append(' ',privacy,'.');
     const actions = el('div','site-privacy-actions');
@@ -164,7 +164,7 @@
     };
     analyticsInput = row('Visitor analytics' + (configured ? '' : ' (not connected yet)'),
       'Google Analytics 4: approximate country, referral source, page views, sessions and device type. No advertising tracking.',!configured);
-    externalInput = row('External research services','Dimensions and Altmetric badges, live DOI metadata and abstracts, publisher figures, fonts and profile icons.',false);
+    externalInput = row('External services','Dimensions and Altmetric badges, live DOI metadata and abstracts, publisher figures, fonts, profile icons and requested Google sign-in for private visitor reports.',false);
     options.append(button('Save preferences','site-privacy-action site-privacy-primary',()=>commit(analyticsInput.checked,externalInput.checked)));
     status = el('p','site-privacy-status'); status.setAttribute('role','status');
     banner.append(headline,description,actions,options,status);

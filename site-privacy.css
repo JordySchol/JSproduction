@@ -26,3 +26,7 @@ html[data-external-services="allowed"] .external-service-note{display:none}
 .external-service-note button{background:none;border:0;color:#79e4d9;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 @media(max-width:520px){.site-privacy-banner{padding:16px}.site-privacy-actions .site-privacy-action{flex:1 1 130px}.site-privacy-actions .site-privacy-action:last-child{flex:1 1 100%}.site-privacy-settings.site-privacy-inline{margin:7px 0 0}}
 @media print{.site-privacy-banner,.site-privacy-settings,.external-service-note{display:none!important}}
+
+/* Footer links can wrap on small screens; omit the portfolio footer from printed CVs. */
+.footer .footer-legal{flex-wrap:wrap;white-space:normal}
+@media print{.visitor-print-footer{display:none!important}}

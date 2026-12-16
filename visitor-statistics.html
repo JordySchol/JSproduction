@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#081522">
 <title>Website visitor statistics | Jordy Schol</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=20261216privacy">
 <link rel="stylesheet" href="impact-dashboard.css?v=20261216visitor">
-<link rel="stylesheet" href="site-privacy.css?v=20261216privacy">
-<script src="site-privacy.js?v=20261216ga4"></script>
+<link rel="stylesheet" href="site-privacy.css?v=20261216dashboard">
+<link rel="stylesheet" href="visitor-dashboard.css?v=20261216custom">
+<script src="site-privacy.js?v=20261216dashboard"></script>
+<script src="visitor-dashboard.js?v=20261216custom" defer></script>
 </head>
-<body class="impact-page">
+<body class="impact-page visitor-page">
 <div class="glass-atmosphere" aria-hidden="true"><div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div></div>
 <header class="impact-header shell">
  <a class="impact-back" href="impact-history.html">← Publication statistics</a>
@@ -24,26 +26,82 @@
  <section class="impact-intro">
   <div class="kicker">Website audience</div>
   <h1>Visitor<span class="impact-accent"> statistics.</span></h1>
-  <p>View website traffic and audience insights from consenting visitors. Analytics reports are private to the site owner and are not embedded or published here.</p>
-  <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span data-analytics-status role="status">Checking analytics configuration…</span></div>
+  <p>Explore the audience, reach and traffic of my research website. Live reports are available only to an authorized Google Analytics account.</p>
+  <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span id="vd-status" role="status">Checking dashboard configuration…</span><span id="vd-updated"></span></div>
  </section>
- <section class="impact-card">
-  <div class="impact-card-header"><div><h2>Traffic dashboard.</h2><p>Sign in to your Google Analytics account and select the website property.</p></div><a class="impact-action" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Open Google Analytics ↗</a></div>
-  <div class="impact-table-scroll"><table class="impact-table"><thead><tr><th>Metric</th><th>What you can learn</th><th>Google Analytics report</th></tr></thead><tbody>
-   <tr><td>Visitors and visits</td><td>Users, sessions, page views and repeat visits over time</td><td>Reports snapshot / Realtime</td></tr>
-   <tr><td>Countries</td><td>Approximate geographic reach by country</td><td>Demographic details</td></tr>
-   <tr><td>Referral traffic</td><td>How visitors found the website: search engines, links from other sites, social media, direct or unknown</td><td>Traffic acquisition / User acquisition</td></tr>
-   <tr><td>Popular content</td><td>Most viewed pages and entrance pages</td><td>Pages and screens / Landing page</td></tr>
-   <tr><td>Engagement</td><td>Time spent engaging with the site, engaged sessions and views per user</td><td>Engagement overview</td></tr>
-   <tr><td>Technology</td><td>Desktop, tablet or mobile; browser and operating system</td><td>Tech details</td></tr>
-  </tbody></table></div>
-  <p class="impact-hint">Metrics cover consenting visitors only. Visitors who decline, block analytics, or are not measurable are excluded. Referrer information may be unavailable; country is approximate.</p>
+ <section class="impact-card vd-auth" id="vd-auth">
+  <div class="impact-card-header">
+   <div><h2>Private traffic dashboard.</h2><p id="vd-auth-message">Sign in with the Google account that has access to the website's Analytics property. No visitor reports are stored on GitHub.</p></div>
+   <div class="vd-auth-actions"><button class="impact-action" id="vd-connect" type="button" disabled>Connect Google Analytics</button><a class="impact-action impact-action-secondary" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Open Google Analytics ↗</a></div>
+  </div>
+  <div class="vd-locked-preview">
+   <div><strong>Traffic over time</strong><small>Visitors, sessions and page views</small></div>
+   <div><strong>Audience geography</strong><small>Interactive country map</small></div>
+   <div><strong>Acquisition</strong><small>Referral sources and entry pages</small></div>
+   <div><strong>Engagement</strong><small>Devices and new / returning visits</small></div>
+  </div>
+  <p class="impact-hint vd-auth-note">Google sign-in loads only when you request it and permit external services. Read-only authorization stays in this browser tab. <button class="vd-text-button" type="button" data-privacy-settings>Cookie settings</button></p>
  </section>
- <section class="impact-card">
-  <div class="impact-card-header"><div><h2>Privacy controls.</h2><p>No visitor analytics library or third-party publication embeds are loaded without the corresponding permission. The visitor-statistics page itself is excluded from analytics.</p></div><button class="impact-action impact-action-secondary" type="button" data-privacy-settings>Cookie settings</button></div>
+ <section class="impact-card vd-toolbar" id="vd-controls" hidden aria-label="Traffic report controls">
+  <div class="vd-toolbar-inner">
+   <div class="impact-controls">
+    <label for="vd-period">Date range<select id="vd-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option></select></label>
+    <label for="vd-grain">Trend interval<select id="vd-grain"><option value="date">Daily</option><option value="isoYearIsoWeek">Weekly</option><option value="yearMonth">Monthly</option></select></label>
+   </div>
+   <div class="vd-toolbar-actions"><button class="impact-action" type="button" id="vd-refresh">Refresh reports</button><button class="impact-action impact-action-secondary" type="button" id="vd-disconnect">Disconnect</button></div>
+  </div>
+  <p class="impact-hint" id="vd-period-note">Complete calendar days ending yesterday; recent data may still be processing.</p>
+  <p class="impact-hint impact-warning" id="vd-report-notice" hidden></p>
+ </section>
+ <div id="vd-reports" hidden>
+  <section class="vd-kpis" aria-label="Visitor overview">
+   <div class="impact-kpi"><div class="impact-kpi-label">Visitors<span>Distinct GA4 users in period</span></div><strong id="vd-total-users">N/A</strong><small>Consented and measurable</small></div>
+   <div class="impact-kpi"><div class="impact-kpi-label">Sessions<span>Website visits</span></div><strong id="vd-sessions">N/A</strong><small>All recorded sessions</small></div>
+   <div class="impact-kpi"><div class="impact-kpi-label">Page views<span>Including repeated views</span></div><strong id="vd-views">N/A</strong><small>Recorded page views</small></div>
+   <div class="impact-kpi"><div class="impact-kpi-label">New visitors<span>First-time recorded users</span></div><strong id="vd-new-users">N/A</strong><small>Within selected period</small></div>
+   <div class="impact-kpi"><div class="impact-kpi-label">Average engagement<span>Per active user</span></div><strong id="vd-engagement">N/A</strong><small>Foreground engagement time</small></div>
+   <div class="impact-kpi"><div class="impact-kpi-label">Engagement rate<span>Engaged sessions</span></div><strong id="vd-engagement-rate">N/A</strong><small>Percentage of sessions</small></div>
+  </section>
+  <nav class="ia-quicknav" aria-label="Visitor analytics sections"><a href="#vd-history">Traffic history</a><a href="#vd-geography">Geography</a><a href="#vd-acquisition">Referral sources</a><a href="#vd-content">Popular pages</a><a href="#vd-audience">Audience</a></nav>
+  <section class="impact-card" id="vd-history">
+   <div class="impact-card-header"><div><h2>Traffic history.</h2><p>Observed website activity by period.</p></div><span class="vd-count" id="vd-trend-period"></span></div>
+   <div class="impact-provider-switches" id="vd-trend-switches" aria-label="Traffic metrics">
+    <label><input type="checkbox" value="totalUsers" checked><span class="impact-dot" style="background:#65ded4"></span>Visitors</label>
+    <label><input type="checkbox" value="sessions" checked><span class="impact-dot" style="background:#79a9f5"></span>Sessions</label>
+    <label><input type="checkbox" value="screenPageViews" checked><span class="impact-dot" style="background:#bba6f6"></span>Page views</label>
+   </div>
+   <div class="impact-graph-area"><svg id="vd-trend-chart" viewBox="0 0 960 330" role="img" aria-label="Traffic history by selected interval"></svg><div class="impact-graph-empty" id="vd-trend-empty">No recorded observations.</div></div>
+   <p class="impact-hint">Unique visitors are calculated independently for each period, not summed across days, weeks or months. Unreported intervals are not filled with invented counts.</p>
+   <details class="ia-details"><summary>View traffic history table</summary><div id="vd-trend-table" class="vd-report-body"></div></details>
+  </section>
+  <section class="impact-card" id="vd-geography">
+   <div class="impact-card-header"><div><h2>Audience geography.</h2><p>Approximate countries of consenting website visitors.</p></div><span id="vd-country-count" class="vd-count"></span></div>
+   <div class="vd-map-frame" id="vd-map" role="group" aria-label="Visitor country map"></div>
+   <p class="impact-hint" id="vd-map-selection" aria-live="polite">Select a highlighted country to see its visitor count.</p>
+   <div id="vd-country-table" class="vd-report-body"></div>
+   <p class="impact-hint">A person may visit from more than one country. Country-level user counts should not be added together. Unknown countries and small territories may appear only in the table.</p>
+  </section>
+  <section class="impact-card" id="vd-acquisition">
+   <div class="impact-card-header"><div><h2>Referral sources.</h2><p>How sessions arrived at the website, according to Google Analytics.</p></div></div>
+   <div class="vd-report-body" id="vd-source-table"></div>
+   <p class="impact-hint">Direct or unknown traffic can include visits where referrer information was unavailable. Top 20 source / medium combinations.</p>
+  </section>
+  <section class="impact-card" id="vd-content">
+   <div class="impact-card-header"><div><h2>Popular pages.</h2><p>Top pages by views, and entrance pages by sessions.</p></div></div>
+   <div class="vd-two-columns"><div><h3>Page views</h3><div id="vd-page-table" class="vd-report-body"></div></div><div><h3>Landing pages</h3><div id="vd-landing-table" class="vd-report-body"></div></div></div>
+   <p class="impact-hint">Page paths exclude URL query strings. Entry pages identify the first viewed page of a recorded session.</p>
+  </section>
+  <section class="impact-card" id="vd-audience">
+   <div class="impact-card-header"><div><h2>Audience profile.</h2><p>Devices used to browse the website and new versus returning traffic.</p></div></div>
+   <div class="vd-two-columns"><div><h3>Device category</h3><div id="vd-device-table" class="vd-report-body"></div></div><div><h3>New vs. returning</h3><div id="vd-returning-table" class="vd-report-body"></div></div></div>
+   <p class="impact-hint">Device or returning-user categories may overlap across the selected date range. No personal identities are displayed.</p>
+  </section>
+ </div>
+ <section class="impact-card vd-privacy">
+  <div class="impact-card-header"><div><h2>Privacy and data coverage.</h2><p>Reports reflect consenting, measurable visits only. This dashboard itself is excluded from analytics. The report data and your access token stay in this tab and are cleared when you disconnect or the token expires.</p></div><button class="impact-action impact-action-secondary" type="button" data-privacy-settings>Cookie settings</button></div>
   <a class="text-link" href="privacy.html">Read the privacy policy ↗</a>
  </section>
 </main>
-<footer class="impact-footer shell"><span>Jordy Schol · Website visitor statistics</span><span>Private reporting via Google Analytics 4</span></footer>
+<footer class="impact-footer shell"><span>Jordy Schol · Website visitor statistics</span><span><a href="impact-history.html">Publication statistics</a> · <a href="privacy.html">Privacy</a></span></footer>
 </body>
 </html>
