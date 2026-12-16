@@ -2,6 +2,14 @@
    Output types are already grouped into separate visible sections. */
 (()=>{
  'use strict';
+ const normalize=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const searchableText=row=>normalize([
+  row.dataset.search,row.dataset.doi,row.dataset.tags,row.dataset.authorSearch,
+  ...[...row.querySelectorAll('.pub-title,.pub-journal,.pub-authors,.pub-author-full,.pub-all-authors-panel,.conference-authors,.conference-all-authors')].map(el=>el.textContent)
+ ].join(' '));
+ const matchesText=(row,tokens)=>{const haystack=searchableText(row);return tokens.every(token=>haystack.includes(token));};
+ if(typeof module==='object'&&module.exports)module.exports={normalize,searchableText,matchesText};
+ if(typeof document==='undefined')return;
  const search=document.getElementById('archive-search');
  const year=document.getElementById('archive-year');
  const topicSelect=document.getElementById('archive-topic');
@@ -81,7 +89,6 @@
   if(topic===OA_TOPIC||/open[\s-]*access|\bpdf\b/i.test(search.value))document.dispatchEvent(new Event('archive:scan-oa'));
  }
  document.addEventListener('archive:oa-updated',()=>{refreshTagCounts();render()});
- const normalize=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  function render(){
   const q=normalize(search.value);
   const tokens=q.split(/\s+/).filter(Boolean);
@@ -89,8 +96,7 @@
   let visible=0;
   rows.forEach(row=>{
    const yearMatch=!selectedYear||row.dataset.year===selectedYear;
-   const haystack=normalize([row.dataset.search,row.dataset.doi,row.dataset.tags,row.dataset.authorSearch,...[...row.querySelectorAll('.pub-title,.pub-journal,.pub-authors,.pub-author-full,.pub-all-authors-panel')].map(el=>el.textContent)].join(' '));
-   const textMatch=tokens.every(token=>haystack.includes(token));
+   const textMatch=matchesText(row,tokens);
    const topicMatch=!topic||tagsOf(row).includes(topic);
    const show=yearMatch&&textMatch&&topicMatch;
    row.hidden=!show;
