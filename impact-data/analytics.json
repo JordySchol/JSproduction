@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T08:32:45+00:00",
-  "last_attempt_at": "2026-12-16T08:32:45+00:00",
+  "updated_at": "2026-12-16T14:45:06+00:00",
+  "last_attempt_at": "2026-12-16T14:45:06+00:00",
   "date": "2026-12-16",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-16T08:32:45+00:00",
-    "citing_last_attempt_at": "2026-12-16T08:32:45+00:00"
+    "citing_updated_at": "2026-12-16T14:45:06+00:00",
+    "citing_last_attempt_at": "2026-12-16T14:45:06+00:00"
   },
   "works": [
     {
@@ -2303,9 +2303,9 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 28,
-      "fwci": 3.7914,
-      "percentile": 0.95261279,
+      "citations": 29,
+      "fwci": 3.8776,
+      "percentile": 0.95423564,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -2315,7 +2315,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 24
+          "cited_by_count": 25
         }
       ],
       "annual_counts_start": 2012,
@@ -6230,8 +6230,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 69,
-      "fwci": 13.1484,
-      "percentile": 0.9967444,
+      "fwci": 13.1292,
+      "percentile": 0.99674509,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -147533,5 +147533,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-16T08:32:20+00:00"
+  "collection_started_at": "2026-12-16T14:44:40+00:00"
 }
