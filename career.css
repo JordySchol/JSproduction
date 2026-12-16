@@ -398,3 +398,11 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 .cv-portrait-stage.is-dissolved img{opacity:0}
 .cv-portrait-stage.is-dissolved:after{opacity:0}
 @media(prefers-reduced-motion:reduce){.cv-portrait-mosaic{display:none}.cv-portrait-stage.is-dissolved img{opacity:1}}
+
+/* Softer portrait motion and lighting. */
+.cv-portrait-stage{transition:transform .65s cubic-bezier(.22,.61,.36,1)}
+.cv-portrait-stage img{transition:opacity 1s cubic-bezier(.4,0,.2,1);border-color:#9cebe077;box-shadow:0 0 0 6px #64d9cc08,0 0 36px #64d9cc18;transform:none}
+.cv-portrait-stage:before{opacity:.65}
+.cv-portrait-stage:after{transition:opacity 1s ease;opacity:.65}
+.cv-neural-field{opacity:.72}
+@media(prefers-reduced-motion:reduce){.cv-portrait-stage,.cv-portrait-stage img{transition:none}}
