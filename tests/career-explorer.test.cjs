@@ -162,3 +162,71 @@ test('verified archive dates take priority, indexed dates are fallback and year-
  for(const invalid of ['2027','2027-02-30','2027-12-00','2027-01-32','2027-13'])assert.equal(context.validDate(invalid),null);
  assert.equal(context.validDate('2028-02-29'),'2028-02-29');
 });
+
+test('portrait network expands beyond the photo while remaining inside its responsive canvas',()=>{
+ const css=read('career.css');
+ assert(css.includes('inset:-10%;width:120%;height:120%'));
+ assert(css.includes('@media(max-width:800px){.cv-neural-field{inset:-6%;width:112%;height:112%}}'));
+ const script=source.slice(source.indexOf('function initLivingPortrait()'),source.indexOf('function initMosaic()'));
+ const body=script.slice(0,script.indexOf(" if(document.readyState==='loading')"));
+ for(const [size,factor] of [[440,1.2],[250,1.12],[220,1.12]]){
+  const points=[],frames=[],events={};const width=Math.round(size*factor);
+  const ctx={setTransform(){},clearRect(){points.length=0;},beginPath(){},moveTo(){},lineTo(){},stroke(){},fill(){},arc(x,y,r){points.push({x,y,r});}};
+  const canvas={clientWidth:width,clientHeight:width,getContext:()=>ctx,getBoundingClientRect:()=>({left:20,top:20,width,height:width})};
+  const host={clientWidth:size,clientHeight:size,querySelector:s=>s==='.cv-neural-field'?canvas:{classList:{contains:()=>false}},addEventListener:(type,fn)=>{events[type]=fn;}};
+  const reduced={matches:false,addEventListener(){}};
+  const environment={document:{querySelector:()=>host,hidden:false,addEventListener(){}},matchMedia:()=>reduced,devicePixelRatio:2,requestAnimationFrame:fn=>(frames.push(fn),frames.length),ResizeObserver:class{observe(){}},IntersectionObserver:class{observe(){}}};
+  vm.runInNewContext(body+'\ninitLivingPortrait();',environment);
+  assert.equal(canvas.width,width*2);
+  frames.shift()(1000);
+  const radius=p=>Math.hypot(p.x-width/2,p.y-width/2);
+  assert(Math.max(...points.map(radius))>size*.50,'Expanded outer network');
+  assert(points.every(p=>p.x-p.r>=0&&p.y-p.r>=0&&p.x+p.r<=width&&p.y+p.r<=width),'No clipped particles');
+  assert(points.slice(-96).every(p=>radius(p)>size*.36&&radius(p)<size*.41),'Membrane follows unchanged portrait edge');
+  events.pointermove({pointerType:'mouse',clientX:20+width*.83,clientY:20+width*.5});
+  frames.shift()(1040);
+  assert(points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
+  reduced.matches=true;frames.shift()(1080);assert.equal(frames.length,0);
+ }
+});
+
+test('portrait trail follows fast mouse movement, stays inside the photograph and recovers after a second',()=>{
+ const trailCode=source.slice(source.indexOf('function createPortraitTrail('),source.indexOf('function initPortraitTrail()'));
+ const env={};vm.runInNewContext(trailCode+'\nthis.createTrail=createPortraitTrail;',env);
+ const model=env.createTrail({step:5,radius:35,cx:150,cy:150,photoRadius:100,life:1050});
+ model.move(null,{x:90,y:150},0);
+ assert(model.active(0).some(p=>p.strength===1));
+ model.move({x:90,y:150},{x:210,y:150},100);
+ const cells=model.active(100);
+ for(const x of [95,120,150,180,205])assert(cells.some(p=>Math.hypot(p.x-x,p.y-150)<8&&p.strength>.8),'Continuous trail at '+x);
+ model.stamp(240,150,120);
+ assert(model.active(120).every(p=>Math.hypot(p.x-150,p.y-150)<=101.75));
+ const center=(list,x)=>list.find(p=>Math.abs(p.x-x)<4&&Math.abs(p.y-150)<4);
+ const before=center(model.active(120),150),after=center(model.active(650),150);
+ assert(before&&after&&after.strength<before.strength&&after.strength>0);
+ assert.equal(model.active(1171).length,0);
+ model.stamp(150,150,1300);model.stamp(150,150,2000);
+ assert(center(model.active(2100),150).strength>.9,'Stationary pointer refreshes local cells');
+ model.clear();assert.equal(model.active(2101).length,0);
+});
+
+test('portrait trail is mouse-only, cancels for click animation and respects reduced motion',()=>{
+ const code=source.slice(source.indexOf('function createPortraitTrail('),source.lastIndexOf("if(document.readyState==='loading')"));
+ const classes=new Set(),listeners={},frames=new Map(),media={matches:false,addEventListener(type,fn){listeners['media:'+type]=fn;}};
+ let sequence=0,now=1000,drawn=0,erased=0;
+ const style={removeProperty(k){delete this[k];}};
+ const ctx={setTransform(){},clearRect(){},save(){},restore(){},beginPath(){},arc(){},clip(){},fill(){},drawImage(){drawn++;},fillRect(){assert.equal(this.globalCompositeOperation,'destination-out');erased++;}};
+ const img={clientWidth:200,clientHeight:200,clientLeft:1,clientTop:1,offsetWidth:202,offsetLeft:49,offsetTop:49,naturalWidth:400,naturalHeight:400,style,getBoundingClientRect:()=>({left:50,top:50,width:200,height:200}),addEventListener:(name,fn)=>{listeners[name]=fn;}};
+ const canvas={getContext:()=>ctx};
+ const stage={clientWidth:300,clientHeight:300,querySelector:s=>s==='img'?img:canvas,classList:{contains:c=>classes.has(c),add:c=>classes.add(c),remove:c=>classes.delete(c)}};
+ const env={document:{querySelector:()=>stage,hidden:false,addEventListener(){}},matchMedia:()=>media,performance:{now:()=>now},devicePixelRatio:1,requestAnimationFrame(fn){frames.set(++sequence,fn);return sequence;},cancelAnimationFrame(id){frames.delete(id);},ResizeObserver:class{observe(){}}};
+ vm.runInNewContext(code+'\ninitPortraitTrail();',env);
+ const move=(pointerType)=>listeners.pointermove({pointerType,clientX:150,clientY:150});
+ function tick(t){now=t;const [id,fn]=frames.entries().next().value;frames.delete(id);fn(t);}
+ move('touch');assert.equal(frames.size,0);
+ move('mouse');tick(1000);assert(classes.has('is-trailing'));assert(drawn>0&&erased>0);
+ listeners.pointerleave();tick(2051);assert(!classes.has('is-trailing'));assert.equal(frames.size,0);
+ move('mouse');tick(2100);listeners.click();assert(!classes.has('is-trailing'));assert.equal(frames.size,0);
+ classes.add('is-mosaic-playing');move('mouse');assert.equal(frames.size,0);
+ classes.delete('is-mosaic-playing');media.matches=true;listeners['media:change']();move('mouse');assert.equal(frames.size,0);
+});
