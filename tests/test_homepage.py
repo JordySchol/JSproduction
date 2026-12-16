@@ -24,6 +24,16 @@ class HomepageTests(unittest.TestCase):
         self.assertEqual(home.latest_video(xml,CHANNEL)["video_id"],"AAAAAAAAAAA")
         with self.assertRaises(ValueError):
             home.latest_video(xml,OTHER)
+    def test_feed_identifier_without_prefix(self):
+        xml = feed(("AAAAAAAAAAA","2026-01-02","New",CHANNEL))
+        # Real feeds may carry the 22-character identifier in atom:id.
+        xml = xml.replace(f"<yt:channelId>{CHANNEL}</yt:channelId>".encode(), f"<id>yt:channel:{CHANNEL[2:]}</id>".encode(), 1)
+        self.assertEqual(home.latest_video(xml,CHANNEL)["video_id"],"AAAAAAAAAAA")
+        with self.assertRaises(ValueError):
+            home.latest_video(xml,OTHER)
+        xml = xml.replace(f"<id>yt:channel:{CHANNEL[2:]}</id>".encode(),b"")
+        self.assertEqual(home.latest_video(xml,CHANNEL)["video_id"],"AAAAAAAAAAA")
+        self.assertIsNone(home.latest_video(xml,OTHER))
     def test_partial_collection(self):
         pubs = [{"doi":"10.1/a"},{"doi":"10.1/b"},{"doi":"10.1/c"}]
         old = {"date":"2026-01-01","collected_at":"2026-01-01T00:00:00Z","papers":{"10.1/a":{"dimensions_citations":999}}}

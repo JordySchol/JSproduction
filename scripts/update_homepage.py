@@ -45,16 +45,25 @@ def channel_from_page(page):
     raise ValueError("No verified channel ID in the public channel metadata; set YOUTUBE_CHANNEL_ID.")
 
 
+def normalize_channel(value):
+    value = (value or "").strip().removeprefix("yt:channel:")
+    # YouTube feeds sometimes omit the UC prefix on the feed-level identifier.
+    if re.fullmatch(r"[A-Za-z0-9_-]{22}", value):
+        value = "UC" + value
+    return value if CHANNEL_ID.fullmatch(value) else None
+
+
 def latest_video(xml, channel):
     root = ET.fromstring(xml)
-    if root.findtext("yt:channelId", namespaces=NS) != channel:
+    declared = normalize_channel(root.findtext("yt:channelId", namespaces=NS)) or normalize_channel(root.findtext("a:id", namespaces=NS))
+    if declared and declared != channel:
         raise ValueError("Unexpected channel in YouTube feed")
     videos = []
     for item in root.findall("a:entry", NS):
         video = item.findtext("yt:videoId", namespaces=NS) or ""
         title = (item.findtext("a:title", namespaces=NS) or "").strip()
         published = item.findtext("a:published", namespaces=NS) or ""
-        if not VIDEO_ID.fullmatch(video) or not title or item.findtext("yt:channelId", namespaces=NS) != channel:
+        if not VIDEO_ID.fullmatch(video) or not title or normalize_channel(item.findtext("yt:channelId", namespaces=NS)) != channel:
             continue
         try:
             stamp = dt.datetime.fromisoformat(published.replace("Z", "+00:00"))
