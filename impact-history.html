@@ -33,7 +33,7 @@
   <div class="impact-kpi"><div class="impact-kpi-label">Tracked papers <span>DOI-linked</span></div><strong id="kpi-papers">50</strong><small id="kpi-papers-note">Current curated bibliography</small></div>
  </section>
  <section class="impact-card" aria-labelledby="paper-trend-title">
-  <div class="impact-card-header"><div><span class="impact-overline">01 / CITATION HISTORY</span><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for your entire curated collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency"><option value="weekly">All observations</option><option value="monthly">Monthly (last automated observation)</option></select></label></div>
+  <div class="impact-card-header"><div><span class="impact-overline">01 / CITATION HISTORY</span><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency"><option value="weekly">All observations</option><option value="monthly">Monthly (last automated observation)</option></select></label></div>
   <label class="impact-paper-picker">Publication<select id="impact-paper"><option value="all">Entire collection (all tracked DOI papers)</option></select></label>
   <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose citation series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="dimensions_history" checked> <span class="impact-dot" style="background:#bba6f6"></span>Dimensions (historical)</label></div>
   <div id="impact-collection-notice" class="impact-hint"></div>
@@ -64,7 +64,7 @@
  </section>
 
  <section class="impact-card" aria-labelledby="paper-table-title">
-  <div class="impact-card-header"><div><span class="impact-overline">02 / YOUR BIBLIOGRAPHY</span><h2 id="paper-table-title">Paper citations</h2><p>Current citation counts alongside a selectable historical Dimensions month.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
+  <div class="impact-card-header"><div><span class="impact-overline">02 / PUBLICATION RECORD</span><h2 id="paper-table-title">Paper citations</h2><p>Current citation counts alongside a selectable historical Dimensions month.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
   <div class="ia-controls"><label class="ia-control" for="impact-history-month">Historical Dimensions month<select id="impact-history-month" disabled><option value="">Historical data loading…</option></select></label></div>
   <div class="ia-table-toggle"><button class="impact-action impact-action-secondary" type="button" id="impact-expand-papers" aria-expanded="false">Show all papers</button><span id="impact-paper-visible-count"></span></div>
   <div class="impact-table-scroll impact-bibliography-scroll"><table class="impact-table"><thead><tr><th>Publication</th><th>Year</th><th>Dimensions (latest)</th><th>OpenAlex (latest)</th><th>Dimensions (historical)</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="5">Loading bibliography…</td></tr></tbody></table></div>
@@ -93,8 +93,8 @@
 </main>
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, historical Dimensions records, and OpenAlex. · <a href="visitor-statistics.html">Visitor statistics</a></span></footer>
 <script src="impact-historical.js?v=20261216dimensions" defer></script>
-<script src="impact-dashboard.js?v=20261216recent50" defer></script>
-<script src="impact-analytics.js?v=20261216portraits" defer></script>
+<script src="impact-dashboard.js?v=20261216publicvoice" defer></script>
+<script src="impact-analytics.js?v=20261216publicvoice" defer></script>
 <script src="impact-benchmarks.js?v=20261216donut2" defer></script>
 <script src="impact-readership.js?v=20261216readership" defer></script>
 </body>
