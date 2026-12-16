@@ -209,3 +209,79 @@ test('sortable metric tables order signed numbers and dates, with unavailable va
     [['Dec 31, 2025'], ['Jan 2, 2026'], ['N/A']]);
   assert.equal(rows[0][0], '-2.00', 'sorting must not mutate the supplied rows');
 });
+
+
+test('historical workbook velocity uses matched DOIs and month-anchor estimated intervals', () => {
+  const workbook=metrics.workbookSnapshots([
+    {doi:'a',month:'2025-01',dimensions_citations:10,estimated_dimensions:false},
+    {doi:'b',month:'2025-01',dimensions_citations:20},
+    {doi:'a',month:'2025-02',dimensions_citations:15,estimated_dimensions:true},
+    {doi:'c',month:'2025-02',dimensions_citations:100},
+    {doi:'b',month:'2025-02',dimensions_citations:null},
+    {doi:'invalid',month:'2025-13',dimensions_citations:5},
+    {doi:'a',month:'2025-04',dimensions_citations:25}
+  ]);
+  assert.equal(workbook.length,3);
+  const rows=metrics.workbookVelocityRows(workbook);
+  assert.equal(rows.length,1); // no invented March reading or interval
+  const r=rows[0];
+  assert.deepEqual([r.change,r.days,r.count,r.added,r.dropped,r.perDay,r.percent,r.estimatedCount,r.approximateDays],
+    [5,31,1,1,1,5/31,50,1,true]);
+  assert.equal(r.source,'Workbook');
+  assert.equal(r.datePrecision,'month');
+});
+
+test('Dimensions cumulative growth selects one observation per month, matches cohorts and flags mixed estimates', () => {
+  const workbook=metrics.workbookSnapshots([
+    {doi:'a',month:'2025-02',dimensions_citations:10,estimated_dimensions:true},
+    {doi:'b',month:'2025-02',dimensions_citations:100},
+    {doi:'a',month:'2026-01',dimensions_citations:19},
+    {doi:'a',month:'2026-02',dimensions_citations:20},
+    {doi:'b',month:'2026-02',dimensions_citations:110}
+  ]);
+  const auto=(day,values)=>({date:day,collected_at:day+'T00:00:00Z',papers:Object.fromEntries(Object.entries(values).map(([k,v])=>[k,{dimensions_citations:v}]))});
+  const automatic=[auto('2026-02-02',{a:22}),auto('2026-02-20',{a:25,c:90}),auto('2026-03-08',{a:30})];
+  const [yoy]=metrics.monthlyGrowthRows(workbook,automatic,12);
+  assert.deepEqual([yoy.month,yoy.oldTotal,yoy.newTotal,yoy.change,yoy.percent,yoy.count,yoy.estimatedCount,yoy.source],
+    ['2026-02',10,25,15,150,1,1,'Mixed workbook / automated']);
+  const mom=metrics.monthlyGrowthRows(workbook,automatic,1);
+  assert.deepEqual(mom.map(r=>[r.month,r.change,r.count,r.source]),[['2026-02',6,1,'Mixed workbook / automated'],['2026-03',5,1,'Automated']]);
+  const negative=metrics.workbookVelocityRows(metrics.workbookSnapshots([
+    {doi:'z',month:'2024-01',dimensions_citations:3},{doi:'z',month:'2024-02',dimensions_citations:0}
+  ]))[0];assert.equal(negative.change,-3);
+  const zero=metrics.workbookVelocityRows(metrics.workbookSnapshots([
+    {doi:'z',month:'2024-01',dimensions_citations:0},{doi:'z',month:'2024-02',dimensions_citations:2}
+  ]))[0];assert.equal(zero.percent,null);
+});
+
+test('historical collection indices use available citation vectors, zero and interpolation provenance', () => {
+  const workbook=metrics.workbookSnapshots([
+    {doi:'a',month:'2025-01',dimensions_citations:10},{doi:'b',month:'2025-01',dimensions_citations:2},
+    {doi:'c',month:'2025-01',dimensions_citations:0},{doi:'d',month:'2025-01',dimensions_citations:null},
+    {doi:'a',month:'2025-02',dimensions_citations:12,estimated_dimensions:true},{doi:'b',month:'2025-02',dimensions_citations:10}
+  ]);
+  const rows=metrics.workbookIndexRows(workbook);
+  assert.deepEqual(rows.map(r=>[r.month,r.h,r.i10,r.measured,r.estimatedCount,r.datePrecision]),
+    [['2025-01',2,1,3,0,'month'],['2025-02',2,2,2,1,'month']]);
+});
+
+test('all imported Dimensions months feed historical momentum and both collection indices', () => {
+  const data=require('../impact-data/imported-monthly-history.json');
+  const bibliography=require('../publications.json');
+  const prepared=require('../impact-historical.js').prepare(data,bibliography.map(p=>p.doi));
+  const workbook=metrics.workbookSnapshots(prepared.rows());
+  const velocity=metrics.workbookVelocityRows(workbook),indices=metrics.workbookIndexRows(workbook);
+  assert.equal(workbook.length,41);
+  assert.equal(velocity.length,40);
+  assert.equal(metrics.monthlyGrowthRows(workbook,[],12).length,29);
+  assert.equal(metrics.monthlyGrowthRows(workbook,[],1).length,40);
+  assert.equal(indices.length,41);
+  for (const row of indices) {
+    const vals=prepared.rows().filter(r=>r.month===row.month).map(r=>r.dimensions_citations);
+    assert.equal(row.total,vals.reduce((a,b)=>a+b,0));
+    assert.equal(row.h,Math.max(0,...Array.from({length:vals.length},(_,i)=>i+1).filter(n=>vals.filter(v=>v>=n).length>=n)));
+  }
+  assert.equal(indices.at(-1).total,1174);
+  assert.equal(indices.at(-1).measured,50);
+  assert.ok(velocity.some(r=>r.estimatedCount>0));
+});

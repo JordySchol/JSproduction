@@ -57,6 +57,65 @@
     return days.slice(1).map((snapshot, index) => compareSnapshots(days[index], snapshot, metric)).filter(Boolean);
   }
 
+  // Workbook dates have month precision. Month starts are plotting/interval anchors only.
+  const MONTH = /^\d{4}-(?:0[1-9]|1[0-2])$/;
+  const monthNumber = month => Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 1;
+  const monthLabel = value => new Date(dateTime(value)).toLocaleDateString('en-US', {year: 'numeric', month: 'short', timeZone: 'UTC'});
+  function workbookSnapshots(rows) {
+    const months = new Map();
+    for (const row of rows || []) {
+      if (!MONTH.test(row.month || '') || !row.doi || valid(row.dimensions_citations) === null) continue;
+      const month = row.month, doi = doiKey(row.doi);
+      const snapshot = months.get(month) || {date: month + '-01', month, datePrecision: 'month', source: 'Workbook', papers: {}};
+      if (!Object.hasOwn(snapshot.papers, doi)) snapshot.papers[doi] = {
+        dimensions_citations: row.dimensions_citations, estimated: row.estimated_dimensions === true
+      };
+      months.set(month, snapshot);
+    }
+    return [...months.values()].sort((a, b) => a.month.localeCompare(b.month));
+  }
+
+  function compareMonthly(previous, current) {
+    if (!previous || !current) return null;
+    const result = compareSnapshots(previous, current, 'dimensions_citations');
+    if (!result) return null;
+    const matched = Object.keys(current.papers || {}).filter(doi =>
+      valid(current.papers[doi]?.dimensions_citations) !== null && valid(previous.papers?.[doi]?.dimensions_citations) !== null);
+    return {...result, month: current.month, datePrecision: 'month',
+      source: previous.source === current.source ? current.source : 'Mixed workbook / automated',
+      estimatedCount: matched.filter(doi => previous.papers[doi].estimated || current.papers[doi].estimated).length,
+      approximateDays: true};
+  }
+
+  // Historical daily averages use calendar-month anchor distances, not known observation days.
+  function workbookVelocityRows(workbook) {
+    return workbook.slice(1).map((current, i) => {
+      const previous = workbook[i];
+      return monthNumber(current.month) - monthNumber(previous.month) === 1 ? compareMonthly(previous, current) : null;
+    }).filter(Boolean);
+  }
+
+  // For monthly growth, select one observation per month; the last available automated
+  // observation takes priority over the workbook for an overlapping month. Never add them.
+  function monthlyGrowthRows(workbook, automatic, lag = 1) {
+    const byMonth = new Map(workbook.map(snapshot => [snapshot.month, snapshot]));
+    dailySnapshots(automatic).forEach(snapshot => {
+      if (!Object.values(snapshot.papers || {}).some(p => valid(p?.dimensions_citations) !== null)) return;
+      const month = snapshot.date.slice(0, 7);
+      if (!MONTH.test(month)) return;
+      byMonth.set(month, {month, date: month + '-01', datePrecision: 'month', source: 'Automated', papers: snapshot.papers});
+    });
+    const sorted = [...byMonth.values()].sort((a,b) => a.month.localeCompare(b.month));
+    const byNumber = new Map(sorted.map(snapshot => [monthNumber(snapshot.month), snapshot]));
+    return sorted.map(snapshot => compareMonthly(byNumber.get(monthNumber(snapshot.month) - lag), snapshot)).filter(Boolean);
+  }
+
+  function workbookIndexRows(workbook) {
+    return workbook.map(snapshot => ({date: snapshot.date, month: snapshot.month, datePrecision: 'month',
+      source: 'Workbook', ...snapshotIndices(snapshot, 'dimensions_citations'),
+      estimatedCount: Object.values(snapshot.papers || {}).filter(p => p.estimated && valid(p.dimensions_citations) !== null).length}));
+  }
+
   function indices(values) {
     const ordered = values.map(valid).filter(value => value !== null).sort((a, b) => b - a);
     return {h: ordered.filter((value, index) => value >= index + 1).length,
@@ -479,19 +538,25 @@
         chart.append(svgNode('line', {x1: left, x2: right, y1: y(value), y2: y(value), class: 'impact-gridline'}));
         chart.append(svgNode('text', {x: left - 10, y: y(value) + 4, 'text-anchor': 'end', class: 'impact-axis'}, fmt(value, Math.abs(value) < 10 ? 1 : 0)));
       }
+      const monthAxis = points.some(point => point.datePrecision === 'month');
+      const axisLabel = monthAxis ? monthLabel : dateLabel;
       for (let i = 0; i < 3; i++) chart.append(svgNode('text', {x: left + (right - left) * i / 2, y: 274,
-        'text-anchor': i === 0 ? 'start' : i === 2 ? 'end' : 'middle', class: 'impact-axis'}, dateLabel(new Date(loDate + (hiDate - loDate) * i / 2).toISOString())));
+        'text-anchor': i === 0 ? 'start' : i === 2 ? 'end' : 'middle', class: 'impact-axis'}, axisLabel(new Date(loDate + (hiDate - loDate) * i / 2).toISOString())));
       series.forEach((item, index) => {
         const color = item.color || COLORS[index % COLORS.length];
         let path = '', continues = false;
         item.points.forEach(point => {
           if (number(point.value) === null) {continues = false; return;}
           path += (continues ? ' L' : ' M') + x(point) + ' ' + y(point.value); continues = true;
-          const circle = svgNode('circle', {cx: x(point), cy: y(point.value), r: 4.5, fill: color, class: 'impact-mark', tabindex: 0});
-          circle.append(svgNode('title', {}, item.name + ' · ' + dateLabel(point.date) + ': ' + fmt(point.value) + (point.count !== undefined ? ' · ' + point.count + ' papers' : '')));
+          const circle = svgNode('circle', {cx: x(point), cy: y(point.value), r: 4.5,
+            fill: color, class: 'impact-mark', tabindex: 0});
+          circle.append(svgNode('title', {}, item.name + ' · ' + (point.datePrecision === 'month' ? monthLabel(point.date) : dateLabel(point.date)) + ': ' + fmt(point.value) +
+            (point.count !== undefined ? ' · ' + point.count + ' papers' : '') + (point.source ? ' · ' + point.source : '') +
+            (point.estimatedCount ? ' · ' + point.estimatedCount + ' papers with estimated values' : '') +
+            (point.approximateDays ? ' · calendar-month interval (approximate dates)' : '')));
           chart.append(circle);
         });
-        if (path) chart.prepend(svgNode('path', {d: path, stroke: color, class: 'impact-line'}));
+        if (path) chart.prepend(svgNode('path', {d: path, stroke: color, class: 'impact-line', ...(item.historical ? {'stroke-dasharray': '6 4'} : {})}));
       });
       const scroll = el('div', 'ia-chart-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', title); scroll.append(chart); parent.append(scroll);
       legend(parent, series.map((item, index) => [item.name, item.color || COLORS[index % COLORS.length]]));
@@ -504,12 +569,19 @@
     }
 
     const responses = await Promise.allSettled([
-      json('impact-data/analytics.json'), json('impact-data/history.json'), json('publications.json'), json('impact-data/world-map.json'), json('scholarly-outputs.json')
+      json('impact-data/analytics.json'), json('impact-data/history.json'), json('publications.json'), json('impact-data/world-map.json'), json('scholarly-outputs.json'), json('impact-data/imported-monthly-history.json')
     ]);
     const read = (index, fallback) => responses[index].status === 'fulfilled' ? responses[index].value : fallback;
     const history = read(1, {snapshots: []}), bibliography = read(2, []), world = read(3, null), otherOutputs = read(4, {});
     let data = read(0, null);
     const snapshots = dailySnapshots(history.snapshots || []), latest = snapshots.at(-1);
+    let workbook = [];
+    try {
+      const imported = read(5, null);
+      if (imported && globalThis.ImpactHistorical && Array.isArray(bibliography)) {
+        workbook = workbookSnapshots(globalThis.ImpactHistorical.prepare(imported, bibliography.filter(p => p.doi).map(p => p.doi)).rows());
+      }
+    } catch (error) {console.warn('Optional monthly Dimensions metrics unavailable', error);}
     if (!data || !Array.isArray(data.works)) {
       // The original citation history remains useful while the richer collector first runs.
       data = {schema_version: 2, status: 'unavailable', updated_at: latest?.collected_at, date: latest?.date,
@@ -522,7 +594,7 @@
     }
     const works = data.works || [], coverage = data.coverage || {}, asOf = data.date || latest?.date || new Date().toISOString().slice(0, 10);
     const asOfYear = new Date(dateTime(asOf)).getUTCFullYear();
-    let velocityMetric = 'openalex_citations', indexMetric = 'openalex_citations', rankMetric = 'citations', rankLimit = 10;
+    let velocityMetric = workbook.length ? 'dimensions_citations' : 'openalex_citations', indexMetric = workbook.length ? 'dimensions_citations' : 'openalex_citations', rankMetric = 'citations', rankLimit = 10;
     let excludeSelf = true, topicField = 'tags', heatmapLimit = 20;
     const focus = data.author || {orcid: '0000-0001-5489-2591'};
     root.replaceChildren();
@@ -628,21 +700,57 @@
     function renderVelocity() {
       velocityBody.replaceChildren();
       const rows = velocityRows(history.snapshots, velocityMetric), last = rows.at(-1);
-      if (!last) {
-        empty(velocityBody, 'A second observation on a different date is needed to measure citation velocity. No earlier weekly values are reconstructed.');
+      const imported = velocityMetric === 'dimensions_citations' ? workbookVelocityRows(workbook) : [];
+      const latestRow = last || imported.at(-1);
+      if (!latestRow) {
+        empty(velocityBody, 'Two observations with matched papers are needed to measure citation velocity.');
       } else {
-        stats(velocityBody, [['Net count change', signed(last.change), last.count + ' papers measured at both dates'],
-          ['Average daily change', signed(last.perDay), 'Calculated over ' + fmt(last.days, 1) + ' actual elapsed days'],
-          ['Change from baseline', last.percent === null ? 'N/A' : signed(last.percent) + '%', dateLabel(last.from) + ' to ' + dateLabel(last.date)]]);
-        lineChart(velocityBody, [{name: METRICS[velocityMetric] + ' net citations per day', points: rows.map(row => ({date: row.date, value: row.perDay, count: row.count}))}], 'Observed average daily change in indexed citations');
-        table(velocityBody, ['Interval ending', 'Net change', 'Days', 'Change / day', 'Matched papers'], rows.slice(-12).reverse().map(row => [dateLabel(row.date), signed(row.change), fmt(row.days, 1), signed(row.perDay), row.count]), {label: 'Citation velocity intervals'});
-        velocityBody.append(note('Comparison covers papers measured in both periods; '+last.added+' newly measured and '+last.dropped+' unmatched papers excluded.'));
+        const approximate = latestRow.approximateDays;
+        const labelDate = approximate ? monthLabel : dateLabel;
+        stats(velocityBody, [['Net count change', signed(latestRow.change), latestRow.count + ' papers measured at both dates' + (approximate ? ' · workbook' : ' · automated')],
+          ['Average daily change', signed(latestRow.perDay), 'Calculated over ' + (approximate ? 'approximately ' : '') + fmt(latestRow.days, 1) + ' days'],
+          ['Change from baseline', latestRow.percent === null ? 'N/A' : signed(latestRow.percent) + '%', labelDate(latestRow.from) + ' to ' + labelDate(latestRow.date)]]);
+        const series = [];
+        if (rows.length) series.push({name: METRICS[velocityMetric] + ' automated daily change', points: rows.map(row => ({date: row.date, value: row.perDay, count: row.count, source: 'Automated'}))});
+        if (imported.length) series.push({name: 'Dimensions workbook daily average (approx.)', color: '#bba6f6', historical: true,
+          points: imported.map(row => ({...row, value: row.perDay}))});
+        lineChart(velocityBody, series, 'Average daily change in cumulative indexed citations');
+        const intervals = [...rows.map(row => ({...row, source: 'Automated'})), ...imported].sort((a,b) => b.date.localeCompare(a.date));
+        table(velocityBody, ['Interval ending', 'Source', 'Net change', 'Days', 'Change / day', 'Matched papers', 'Estimate'], intervals.map(row => [
+          row.approximateDays ? monthLabel(row.date) : dateLabel(row.date), row.source, signed(row.change),
+          (row.approximateDays ? '≈' : '') + fmt(row.days, 1), (row.approximateDays ? '≈' : '') + signed(row.perDay), row.count,
+          row.estimatedCount ? row.estimatedCount + ' estimated papers' : row.approximateDays ? 'Month precision' : 'Recorded'
+        ]), {label: 'Citation velocity intervals'});
+        velocityBody.append(note('Latest interval: '+latestRow.added+' newly measured and '+latestRow.dropped+' unmatched papers excluded. Each rate compares only papers with counts at both endpoints.'));
+        if (imported.length) velocityBody.append(note('Dashed purple: historical monthly averages, using the distance between calendar-month start anchors because exact observation days are unknown. Formula-derived counts are identified in the observation tooltips. Automated intervals retain their actual elapsed days; no cross-source daily interval is calculated.'));
       }
       velocityBody.append(note('Changes reflect source-index updates and may include corrections.'));
     }
 
     const annual = section(momentum, 'ia-annual', '07 / ANNUAL CITATION GROWTH', 'The longer citation trajectory.',
-      'Citation-year counts from the current OpenAlex index, shown separately from recorded weekly history.', ['backfill', 'calculated']);
+      'Recorded cumulative Dimensions growth and citation-year counts from the current OpenAlex index are different measures.', ['backfill', 'calculated']);
+    if (workbook.length || snapshots.some(s => Object.values(s.papers || {}).some(p => valid(p.dimensions_citations) !== null))) {
+      annual.append(el('h3', '', 'Dimensions cumulative citation growth'));
+      const growthControls = el('div', 'ia-controls'), growthBody = el('div');
+      annual.append(growthControls, growthBody);
+      function renderDimensionsGrowth(lag) {
+        growthBody.replaceChildren();
+        const rows = monthlyGrowthRows(workbook, snapshots, Number(lag)), last = rows.at(-1);
+        if (last) {
+          stats(growthBody, [['Cumulative citation growth', last.percent === null ? 'N/A' : signed(last.percent) + '%', monthLabel(last.from) + ' to ' + monthLabel(last.date)],
+            ['Net citation change', signed(last.change), last.count + ' matched papers · ' + last.source]]);
+          lineChart(growthBody, [{name: Number(lag) === 12 ? 'Same-month year-on-year growth (%)' : 'Month-on-month growth (%)',
+            color: '#bba6f6', points: rows.map(row => ({...row, value: row.percent, approximateDays: false}))}], 'Dimensions cumulative citation growth percentage');
+          table(growthBody, ['Month ending', 'Growth', 'Net change', 'Matched papers', 'Source', 'Estimated papers'], rows.slice().reverse().map(row => [
+            monthLabel(row.date), row.percent === null ? 'N/A' : signed(row.percent) + '%', signed(row.change), row.count, row.source, row.estimatedCount || 'None'
+          ]), {label: 'Dimensions cumulative citation growth'});
+        } else empty(growthBody, 'No matching monthly observations for this comparison period yet.');
+        growthBody.append(note('Growth compares cumulative counts for the same papers in both months, not citations attributed to a citing-publication year. The latest available automated observation within a month takes priority if it overlaps the workbook; monthly dates are approximate and a zero baseline has no percentage. Formula-derived estimates are identified in tooltips and tables.'));
+      }
+      control(growthControls, 'Growth period', 'ia-dimensions-growth-lag', [['12', 'Year-on-year (same month)'], ['1', 'Month-on-month']], '12', renderDimensionsGrowth);
+      renderDimensionsGrowth('12');
+    }
+    annual.append(el('h3', '', 'OpenAlex citation-year growth'));
     const yearRows = annualRows(works, asOfYear), completed = yearRows.filter(row => !row.partialYear), lastFullYear = completed.at(-1), currentYear = yearRows.find(row => row.year === asOfYear);
     if (yearRows.length) {
       stats(annual, [['Latest complete year', fmt(lastFullYear?.total), lastFullYear ? lastFullYear.year + ' · ' + lastFullYear.measured + '/' + lastFullYear.expected + ' eligible papers' : 'No complete calendar year available'],
@@ -665,10 +773,18 @@
         ['Collection i10-index', current.measured ? fmt(current.i10) : 'N/A', 'Papers with at least 10 citations'],
         ['Papers with 100+ citations', current.measured ? fmt(current.hundred) : 'N/A', METRICS[indexMetric] + ' current collection']]);
       const days = snapshots.map(snapshot => ({date: snapshot.date, ...snapshotIndices(snapshot, indexMetric)}));
-      if (days.some(row => row.measured)) lineChart(indexBody, [
-        {name: 'Collection h-index', points: days.map(row => ({date: row.date, value: row.measured ? row.h : null, count: row.measured}))},
-        {name: 'Collection i10-index', points: days.map(row => ({date: row.date, value: row.measured ? row.i10 : null, count: row.measured}))}
-      ], 'Observed collection h-index and i10-index history');
+      const historical = indexMetric === 'dimensions_citations' ? workbookIndexRows(workbook) : [];
+      const series = [];
+      if (days.some(row => row.measured)) series.push(
+        {name: 'Automated h-index', color: '#69ded1', points: days.map(row => ({date: row.date, value: row.measured ? row.h : null, count: row.measured}))},
+        {name: 'Automated i10-index', color: '#79a9f5', points: days.map(row => ({date: row.date, value: row.measured ? row.i10 : null, count: row.measured}))}
+      );
+      if (historical.length) series.push(
+        {name: 'Workbook h-index', color: '#bba6f6', historical: true, points: historical.map(row => ({...row, value: row.measured ? row.h : null, count: row.measured}))},
+        {name: 'Workbook i10-index', color: '#d7bdfb', historical: true, points: historical.map(row => ({...row, value: row.measured ? row.i10 : null, count: row.measured}))}
+      );
+      if (series.length) lineChart(indexBody, series, 'Observed collection h-index and i10-index history');
+      if (historical.length) indexBody.append(note('Dashed lines are monthly workbook-derived collection indices; solid lines use automated observations. Formula-derived counts are identified in the observation tooltips. Each point uses the papers with counts at that date, so earlier coverage can be smaller and missing papers may make the index a lower bound. Current indices above remain automated.'));
       if (current.measured && current.measured < current.expected) indexBody.append(note('Incomplete coverage: these indices are lower bounds for the curated collection, calculated from available papers.'));
       const milestones = milestoneRows(history.snapshots, indexMetric);
       const next = [100, 250, 500, 1000, 1500, 2000, 2500, 5000, 10000, 25000, 50000].find(value => current.total !== null && value > current.total);
@@ -679,7 +795,7 @@
         progress.append(meter, note(fmt(next - current.total) + ' citations below the next displayed milestone.')); indexBody.append(progress);
       }
       table(indexBody, ['Milestone', 'Observed date', 'Evidence'], milestones.slice().reverse().map(row => [row.label, dateLabel(row.date), row.baseline ? 'Already reached at the first observation; crossing date unknown' : 'First observed at or above threshold; actual crossing date unknown']), {empty: 'Milestone dates will appear only when supported by a saved observation.', label: 'Observed citation milestones'});
-      indexBody.append(note('Indices cover the tracked publications, not all works in an author profile. Milestone dates use saved observations.'));
+      indexBody.append(note('Indices cover the tracked publications, not all works in an author profile. Milestone dates use automated saved observations; historical graphs use month-precision workbook records.'));
     }
 
     const output = section(momentum, 'ia-output', '09 / PUBLICATION OUTPUT', 'Publication volume and research types.',
@@ -919,7 +1035,7 @@
     root.append(end);
   }
 
-  return {valid, dailySnapshots, compareSnapshots, velocityRows, indices, snapshotIndices, milestoneRows,
+  return {valid, dailySnapshots, compareSnapshots, velocityRows, workbookSnapshots, compareMonthly, workbookVelocityRows, monthlyGrowthRows, workbookIndexRows, indices, snapshotIndices, milestoneRows,
     annualValue, annualRows, publicationAge, topicRows, uniqueCitingWorks, countryRows, frequentResearchers,
     networkData, authorshipRows, observedSeries, sortRows, concentration, citationIndependence, topicTrajectory, impactCohorts, init};
 });
