@@ -38,6 +38,9 @@ jobs:
       - run: python scripts/update_homepage.py
         env:
           YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
+          LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION || '202609' }}
       - name: Commit and publish changes
         env:
           GH_TOKEN: ${{ secrets.HOMEPAGE_REFRESH_TOKEN || github.token }}
@@ -48,7 +51,12 @@ jobs:
           if test -f assets/home/latest-youtube.jpg; then git add assets/home/latest-youtube.jpg; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh homepage research and video data'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 3
+          done
           # Branch-based Pages does not automatically build token-authored pushes.
           gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "::warning::Pages build request unavailable; next site deployment will publish the cached data."

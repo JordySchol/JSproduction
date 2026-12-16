@@ -7,6 +7,7 @@ import pathlib
 import re
 import sys
 import urllib.request
+import urllib.parse
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -116,6 +117,67 @@ def refresh_youtube(cache, fetch=retrieve):
     cache["youtube"] = video
 
 
+def compact_text(value, limit):
+    text = " ".join(str(value or "").split())
+    if len(text) <= limit:
+        return text
+    truncated = text[:limit-1]
+    return (truncated.rsplit(" ", 1)[0] if " " in truncated else truncated) + "…"
+
+
+def latest_linkedin_post(payload, author):
+    """Only accept this member's public, published authored posts from the official API."""
+    posts = []
+    for post in payload.get("elements", []):
+        if post.get("author") != author or post.get("visibility") != "PUBLIC" or post.get("lifecycleState") != "PUBLISHED":
+            continue
+        urn = post.get("id", "")
+        if not re.fullmatch(r"urn:li:(?:share|ugcPost):\d+", urn):
+            continue
+        commentary = post.get("commentary", "")
+        if not isinstance(commentary, str) or not commentary.strip():
+            continue
+        published = post.get("publishedAt") or post.get("createdAt")
+        if not isinstance(published, (int, float)) or isinstance(published, bool):
+            continue
+        try:
+            stamp = dt.datetime.fromtimestamp(published/1000, tz=dt.timezone.utc)
+        except (ValueError, OverflowError, OSError):
+            continue
+        parts = [part.strip() for part in commentary.splitlines() if part.strip()]
+        posts.append((stamp, {
+            "title": compact_text(parts[0], 115),
+            "description": compact_text(" ".join(parts[1:]), 200),
+            "date": stamp.date().isoformat(),
+            "url": "https://www.linkedin.com/feed/update/" + urn + "/",
+            "source": "linkedin_api"
+        }))
+    return max(posts, key=lambda entry: entry[0])[1] if posts else None
+
+
+def refresh_linkedin(cache):
+    """Optional approved personal-post read access. Never scrape or log tokens."""
+    token = os.environ.get("LINKEDIN_ACCESS_TOKEN", "")
+    author = os.environ.get("LINKEDIN_AUTHOR_URN", "")
+    version = os.environ.get("LINKEDIN_API_VERSION") or "202609"
+    if not token or not re.fullmatch(r"urn:li:person:[A-Za-z0-9_-]+", author) or not re.fullmatch(r"\d{6}", version):
+        return
+    query = urllib.parse.urlencode({"q":"author", "author":author, "count":50, "sortBy":"LAST_MODIFIED"})
+    req = urllib.request.Request("https://api.linkedin.com/rest/posts?" + query, headers={
+        "Authorization": "Bearer " + token,
+        "Linkedin-Version": version,
+        "X-Restli-Protocol-Version": "2.0.0",
+        "Accept": "application/json"
+    })
+    with urllib.request.urlopen(req, timeout=25) as res:
+        body = res.read(2_000_001)
+    if len(body) > 2_000_000:
+        raise ValueError("LinkedIn response too large")
+    post = latest_linkedin_post(json.loads(body), author)
+    if post:
+        cache["linkedin"] = post
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--stats-only", action="store_true")
@@ -131,6 +193,10 @@ def main():
             refresh_youtube(cache)
         except Exception as exc:
             print("Keeping existing YouTube information:", exc, file=sys.stderr)
+        try:
+            refresh_linkedin(cache)
+        except Exception as exc:
+            print("Keeping existing LinkedIn information:", type(exc).__name__, file=sys.stderr)
     output = json.dumps(cache, ensure_ascii=False, indent=2)+"\n"
     if not CACHE.exists() or CACHE.read_text(encoding="utf-8") != output:
         CACHE.write_text(output, encoding="utf-8")

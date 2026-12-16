@@ -28,7 +28,7 @@
     const target=document.getElementById('home-news-feed');if(!target||!list.length)return;
     target.replaceChildren(...list.map(x=>{
       const card=el('article','home-news-card'),a=link(x.url),media=el('div','home-news-image'),img=el('img'),copy=el('div','home-news-copy'),meta=el('div','home-news-meta'),date=el('time',null,formatDate(x.date));
-      img.src=safeImage(x.image)||'news-images/paper.svg';img.alt=typeof x.imageAlt==='string'?x.imageAlt:'';img.loading='lazy';img.decoding='async';media.append(img);
+      img.src=x.image==='assets/awards/2026-biospine-japan.jpg'?'assets/home-biospine.webp':x.image==='assets/awards/2024-issls-milan.jpg'?'assets/home-issls.webp':safeImage(x.image)||'news-images/paper.svg';img.alt=typeof x.imageAlt==='string'?x.imageAlt:'';img.loading='lazy';img.decoding='async';media.append(img);
       date.dateTime=x.date;meta.append(el('span',null,x.category||'News'),date);
       const summary=typeof x.summary==='string'?x.summary:'';
       copy.append(meta,el('h3',null,x.title),el('p',null,summary.length>180?summary.slice(0,177).replace(/\s+\S*$/,'')+'…':summary),el('span','home-card-link',(x.label||'Read more')+' ↗'));
@@ -39,7 +39,7 @@
     const target=document.getElementById('home-youtube-latest');
     if(!target||!v||!VIDEO_ID.test(v.video_id||'')||!v.title||!validDate(v.published))return;
     const url='https://www.youtube.com/watch?v='+v.video_id, row=el('div','home-social-video'),details=el('div');
-    const date=el('time','home-social-date', 'Latest upload · '+formatDate(v.published));date.dateTime=v.published;
+    const date=el('time','home-social-date', 'Latest available upload · '+formatDate(v.published));date.dateTime=v.published;
     details.append(date,el('p','home-social-title',v.title),link(url,'Watch video ↗','home-inline-link'));
     if(v.thumbnail==='assets/home/latest-youtube.jpg'){
       const imageLink=link(url),img=el('img');img.src=v.thumbnail+'?v='+v.video_id;img.alt='Video thumbnail: '+v.title;img.loading='lazy';img.decoding='async';imageLink.append(img);row.append(imageLink,details);
@@ -49,8 +49,8 @@
   function renderLinkedIn(post) {
     const target=document.getElementById('home-linkedin-latest');
     if(!target||!post||!validDate(post.date)||typeof post.title!=='string'||!/^https:\/\/www\.linkedin\.com\/(posts\/|feed\/update\/)/i.test(post.url||'')||!safeLink(post.url))return;
-    const date=el('time','home-social-date','Selected post · '+formatDate(post.date));date.dateTime=post.date;
-    target.replaceChildren(date,el('p','home-social-title',post.title),link(post.url,'Read on LinkedIn ↗','home-inline-link'),link('https://www.linkedin.com/in/jordyschol/recent-activity/all/','All recent activity ↗','home-social-channel'));
+    const date=el('time','home-social-date',(post.source==='linkedin_api'?'Latest available public post · ':'Selected post · ')+formatDate(post.date));date.dateTime=post.date;
+    target.replaceChildren(date,el('p','home-social-title',post.title),...(typeof post.description==='string'&&post.description?[el('p','home-social-description',post.description)]:[]),link(post.url,'Read on LinkedIn ↗','home-inline-link'),link('https://www.linkedin.com/in/jordyschol/recent-activity/all/','All recent activity ↗','home-social-channel'));
   }
   function animateScene() {
     const scene=document.getElementById('home-scene'),canvas=scene?.querySelector('canvas');
