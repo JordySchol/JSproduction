@@ -190,43 +190,76 @@ test('portrait network expands beyond the photo while remaining inside its respo
  }
 });
 
-test('portrait trail follows fast mouse movement, stays inside the photograph and recovers after a second',()=>{
- const trailCode=source.slice(source.indexOf('function createPortraitTrail('),source.indexOf('function initPortraitTrail()'));
- const env={};vm.runInNewContext(trailCode+'\nthis.createTrail=createPortraitTrail;',env);
- const model=env.createTrail({step:5,radius:35,cx:150,cy:150,photoRadius:100,life:1050});
- model.move(null,{x:90,y:150},0);
- assert(model.active(0).some(p=>p.strength===1));
- model.move({x:90,y:150},{x:210,y:150},100);
- const cells=model.active(100);
- for(const x of [95,120,150,180,205])assert(cells.some(p=>Math.hypot(p.x-x,p.y-150)<8&&p.strength>.8),'Continuous trail at '+x);
- model.stamp(240,150,120);
- assert(model.active(120).every(p=>Math.hypot(p.x-150,p.y-150)<=101.75));
- const center=(list,x)=>list.find(p=>Math.abs(p.x-x)<4&&Math.abs(p.y-150)<4);
- const before=center(model.active(120),150),after=center(model.active(650),150);
- assert(before&&after&&after.strength<before.strength&&after.strength>0);
- assert.equal(model.active(1171).length,0);
- model.stamp(150,150,1300);model.stamp(150,150,2000);
- assert(center(model.active(2100),150).strength>.9,'Stationary pointer refreshes local cells');
- model.clear();assert.equal(model.active(2101).length,0);
+function syntheticField({size=200,step=5,cx=150,cy=150}={}){
+ const points=[],n=Math.round(size/step),originX=cx-size/2,originY=cy-size/2;
+ for(let gy=0;gy<n;gy++)for(let gx=0;gx<n;gx++){
+  const x=originX+(gx+.5)*step,y=originY+(gy+.5)*step;
+  if(Math.hypot(x-cx,y-cy)>size/2)continue;
+  points.push({gx,gy,x,y,r:step*.59,rgb:[200,180,160],phase:gx*2.39+gy*3.73,mobility:.65+(gx%5)*.08,scatterScale:1.2});
+ }
+ return {step,size,originX,originY,points};
+}
+
+test('portrait introduction and hover reuse the same sampled, image-coloured circular particle field',()=>{
+ const code=source.slice(source.indexOf('const portraitParticleCache'),source.indexOf('function initMosaic()'));
+ let reads=0;
+ const ctx={drawImage(){},getImageData(x,y,w,h){reads++;const data=new Uint8ClampedArray(w*h*4);for(let i=0;i<data.length;i+=4){data[i]=201;data[i+1]=105;data[i+2]=80;data[i+3]=255;}return {data};}};
+ const env={document:{createElement:()=>({getContext:()=>ctx})}};
+ vm.runInNewContext(code+'\nthis.field=portraitParticleField;this.box=portraitPhotoBox;',env);
+ const img={offsetLeft:50,offsetTop:50,clientLeft:1,clientTop:1,clientWidth:200,clientHeight:200,naturalWidth:400,naturalHeight:400};
+ const box=env.box(img),a=env.field(img,box),b=env.field(img,box);
+ assert.equal(a,b);assert.equal(reads,1);assert(a.points.length>2000);
+ assert(a.points.every(p=>Math.hypot(p.x-box.cx,p.y-box.cy)<=box.radius));
+ assert.deepEqual(Array.from(a.points[0].rgb),[201,105,80]);
+ assert(source.includes('portraitParticleField(img,portraitPhotoBox(img))'));
+ assert(source.includes('const field=portraitParticleField(img,photo)'));
 });
 
-test('portrait trail is mouse-only, cancels for click animation and respects reduced motion',()=>{
+test('the actual portrait particles independently scatter, leave a continuous trail and return to their homes',()=>{
+ const trailCode=source.slice(source.indexOf('function createPortraitTrail('),source.indexOf('function initPortraitTrail()'));
+ const env={};vm.runInNewContext(trailCode+'\nthis.createTrail=createPortraitTrail;',env);
+ const field=syntheticField(),model=env.createTrail({field,radius:35,life:1050});
+ model.move(null,{x:90,y:150},0);
+ assert(model.active(0).every(p=>p.strength===0));
+ const mature=model.active(110);
+ assert(mature.some(p=>Math.hypot(p.x-p.homeX,p.y-p.homeY)>20),'Real particle displacement, not a dot overlay');
+ assert(mature.every(p=>field.points.some(q=>q.gx===p.gx&&q.gy===p.gy&&q.x===p.homeX&&q.y===p.homeY)));
+ model.move({x:90,y:150},{x:210,y:150},120);
+ const cells=model.active(230);
+ for(const x of [95,120,150,180,205])assert(cells.some(p=>Math.hypot(p.homeX-x,p.homeY-150)<8&&p.strength>.45),'Continuous trail at '+x);
+ model.stamp(240,150,240);
+ const nearEdge=model.active(350);
+ assert(nearEdge.some(p=>Math.hypot(p.x-150,p.y-150)>100),'Particles can escape the original circle');
+ assert(nearEdge.every(p=>Math.hypot(p.homeX-150,p.homeY-150)<=100));
+ const center=(list,x)=>list.find(p=>Math.abs(p.homeX-x)<4&&Math.abs(p.homeY-150)<4);
+ const before=center(model.active(350),150),after=center(model.active(850),150);
+ assert(before&&after&&after.strength<before.strength&&after.strength>0);
+ assert(Math.hypot(after.x-after.homeX,after.y-after.homeY)<Math.hypot(before.x-before.homeX,before.y-before.homeY));
+ assert.equal(model.active(1291).length,0);
+ model.stamp(150,150,1400);model.stamp(150,150,2100);
+ assert(center(model.active(2200),150).strength>.65,'Stationary pointer keeps the local particles loose');
+ model.clear();assert.equal(model.active(2201).length,0);
+});
+
+test('portrait trail erases only circular footprints, is mouse-only and cancels for click animation and reduced motion',()=>{
  const code=source.slice(source.indexOf('function createPortraitTrail('),source.lastIndexOf("if(document.readyState==='loading')"));
  const classes=new Set(),listeners={},frames=new Map(),media={matches:false,addEventListener(type,fn){listeners['media:'+type]=fn;}};
- let sequence=0,now=1000,drawn=0,erased=0;
+ let sequence=0,now=1000,drawn=0,erased=0,scattered=0,depth=0;
  const style={removeProperty(k){delete this[k];}};
- const ctx={setTransform(){},clearRect(){},save(){},restore(){},beginPath(){},arc(){},clip(){},fill(){},drawImage(){drawn++;},fillRect(){assert.equal(this.globalCompositeOperation,'destination-out');erased++;}};
+ const stack=[];
+ const ctx={globalCompositeOperation:'source-over',setTransform(){},clearRect(){},save(){stack.push(this.globalCompositeOperation);depth++;},restore(){this.globalCompositeOperation=stack.pop();depth--;},beginPath(){},arc(){},clip(){},fill(){if(this.globalCompositeOperation==='destination-out')erased++;else scattered++;},drawImage(){drawn++;},fillRect(){assert.fail('No square pixel removal');},moveTo(){},lineTo(){},stroke(){}};
  const img={clientWidth:200,clientHeight:200,clientLeft:1,clientTop:1,offsetWidth:202,offsetLeft:49,offsetTop:49,naturalWidth:400,naturalHeight:400,style,getBoundingClientRect:()=>({left:50,top:50,width:200,height:200}),addEventListener:(name,fn)=>{listeners[name]=fn;}};
  const canvas={getContext:()=>ctx};
  const stage={clientWidth:300,clientHeight:300,querySelector:s=>s==='img'?img:canvas,classList:{contains:c=>classes.has(c),add:c=>classes.add(c),remove:c=>classes.delete(c)}};
- const env={document:{querySelector:()=>stage,hidden:false,addEventListener(){}},matchMedia:()=>media,performance:{now:()=>now},devicePixelRatio:1,requestAnimationFrame(fn){frames.set(++sequence,fn);return sequence;},cancelAnimationFrame(id){frames.delete(id);},ResizeObserver:class{observe(){}}};
+ const env={portraitPhotoBox:()=>({x:50,y:50,width:200,height:200,cx:150,cy:150,radius:100}),portraitParticleField:()=>syntheticField(),document:{querySelector:()=>stage,hidden:false,addEventListener(){}},matchMedia:()=>media,performance:{now:()=>now},devicePixelRatio:1,requestAnimationFrame(fn){frames.set(++sequence,fn);return sequence;},cancelAnimationFrame(id){frames.delete(id);},ResizeObserver:class{observe(){}}};
  vm.runInNewContext(code+'\ninitPortraitTrail();',env);
  const move=(pointerType)=>listeners.pointermove({pointerType,clientX:150,clientY:150});
  function tick(t){now=t;const [id,fn]=frames.entries().next().value;frames.delete(id);fn(t);}
  move('touch');assert.equal(frames.size,0);
- move('mouse');tick(1000);assert(classes.has('is-trailing'));assert(drawn>0&&erased>0);
- listeners.pointerleave();tick(2051);assert(!classes.has('is-trailing'));assert.equal(frames.size,0);
- move('mouse');tick(2100);listeners.click();assert(!classes.has('is-trailing'));assert.equal(frames.size,0);
+ move('mouse');tick(1000);tick(1110);assert(classes.has('is-trailing'));assert(drawn>0&&erased>0&&scattered>0);assert.equal(depth,0);
+ listeners.pointerleave();tick(2161);assert(!classes.has('is-trailing'));assert.equal(frames.size,0);
+ move('mouse');tick(2200);listeners.click();assert(!classes.has('is-trailing'));assert.equal(frames.size,0);
  classes.add('is-mosaic-playing');move('mouse');assert.equal(frames.size,0);
  classes.delete('is-mosaic-playing');media.matches=true;listeners['media:change']();move('mouse');assert.equal(frames.size,0);
+ assert(!read('career.html').includes('title="Move the mouse'));
 });

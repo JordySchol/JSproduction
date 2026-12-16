@@ -483,17 +483,41 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 ;(()=>{
+// One shared, image-coloured particle field powers both the intro and local disturbance.
+const portraitParticleCache=new WeakMap();
+function portraitPhotoBox(img){
+ const photo={x:img.offsetLeft+img.clientLeft,y:img.offsetTop+img.clientTop,width:img.clientWidth,height:img.clientHeight};
+ photo.cx=photo.x+photo.width/2;photo.cy=photo.y+photo.height/2;photo.radius=Math.min(photo.width,photo.height)/2;
+ return photo;
+}
+function portraitParticleField(img,photo){
+ const size=photo.radius*2;
+ if(!size||!img.naturalWidth||!img.naturalHeight)return null;
+ const key=[photo.x,photo.y,photo.width,photo.height,img.naturalWidth,img.naturalHeight,img.currentSrc||img.src].join('|');
+ const cached=portraitParticleCache.get(img);if(cached?.key===key)return cached.field;
+ const n=Math.max(40,Math.min(105,Math.round(size/3))),step=size/n,sample=document.createElement('canvas'),sc=sample.getContext('2d',{willReadFrequently:true});
+ if(!sc)return null;sample.width=sample.height=n;
+ const scale=Math.max(n/img.naturalWidth,n/img.naturalHeight),iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;
+ sc.drawImage(img,(n-iw)/2,(n-ih)*.35,iw,ih);
+ let data;try{data=sc.getImageData(0,0,n,n).data}catch{return null}
+ const points=[];
+ for(let gy=0;gy<n;gy++)for(let gx=0;gx<n;gx++){
+  if(Math.hypot(gx+.5-n/2,gy+.5-n/2)>n/2)continue;
+  const i=(gy*n+gx)*4,phase=Math.random()*Math.PI*2;
+  points.push({gx,gy,x:photo.cx+(gx+.5-n/2)*step,y:photo.cy+(gy+.5-n/2)*step,rgb:[data[i],data[i+1],data[i+2]],r:step*.59,phase,mobility:.32+Math.random()*.68,scatterScale:.45+Math.random()*1.25});
+ }
+ const field={points,step,originX:photo.cx-size/2,originY:photo.cy-size/2,size};
+ portraitParticleCache.set(img,{key,field});return field;
+}
 function initMosaic(){
  const stage=document.querySelector('.cv-portrait-stage'),img=stage?.querySelector('img'),canvas=stage?.querySelector('.cv-portrait-mosaic');if(!img||!canvas)return;
- const ctx=canvas.getContext('2d'),sample=document.createElement('canvas'),sc=sample.getContext('2d',{willReadFrequently:true});if(!ctx||!sc)return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');let points=[],w=0,h=0,raf=0,start=0,mode='',played=false,visible=false;
  const allowed=()=>!reduced.matches;
  function stop(){cancelAnimationFrame(raf);raf=0;mode='';stage.classList.remove('is-dissolved','is-mosaic-playing');if(played||reduced.matches)stage.classList.remove('is-awaiting-intro');ctx.clearRect(0,0,w,h)}
  function build(){stop();w=stage.clientWidth;h=stage.clientHeight;if(!w||!h||!img.naturalWidth)return false;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
- const size=Math.min(w,h)*.76,n=Math.max(40,Math.min(105,Math.round(size/3))),step=size/n;sample.width=sample.height=n;
- const scale=Math.max(n/img.naturalWidth,n/img.naturalHeight),iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;sc.drawImage(img,(n-iw)/2,(n-ih)*.35,iw,ih);
- let data;try{data=sc.getImageData(0,0,n,n).data}catch{return false}points=[];
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(Math.hypot(x+.5-n/2,y+.5-n/2)>n/2)continue;const i=(y*n+x)*4,a=Math.random()*Math.PI*2,r=Math.min(w,h)*.47*Math.sqrt(Math.random()),tx=w/2+(x+.5-n/2)*step,ty=h/2+(y+.5-n/2)*step;points.push({x:tx,y:ty,dx:w/2+Math.cos(a)*r-tx,dy:h/2+Math.sin(a)*r-ty,phase:Math.random()*Math.PI*2,bend:(Math.random()-.5)*size*.16,delay:Math.random()*.22,rgb:[data[i],data[i+1],data[i+2]],r:step*.59,scatterScale:.45+Math.random()*1.25})}return true}
+ const field=portraitParticleField(img,portraitPhotoBox(img));if(!field)return false;
+ points=field.points.map(p=>{const a=Math.random()*Math.PI*2,r=Math.min(w,h)*.47*Math.sqrt(Math.random());return{...p,dx:w/2+Math.cos(a)*r-p.x,dy:h/2+Math.sin(a)*r-p.y,bend:(Math.random()-.5)*field.size*.16,delay:Math.random()*.22};});return true}
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*x*(x*(x*6-15)+10);
  function frame(t){if(!allowed()||!visible){stop();return}const elapsed=t-start,initial=mode==='intro',duration=initial?3600:5200;if(elapsed>=duration){stop();return}ctx.clearRect(0,0,w,h);
  const nodes=[];let index=0;for(const p of points){let f;if(initial)f=1-ease(clamp((elapsed/2600-p.delay)/(1-p.delay)));else if(elapsed<1200)f=ease(clamp((elapsed/1200-p.delay)/(1-p.delay)));else if(elapsed<1800)f=1;else f=1-ease(clamp(((elapsed-1800)/2400-p.delay)/(1-p.delay)));const fade=ease(clamp((elapsed-(duration-1000))/1000));const wave=Math.sin(Math.PI*f),x=p.x+p.dx*f+Math.cos(p.phase+elapsed*.0008)*p.bend*wave,y=p.y+p.dy*f+Math.sin(p.phase+elapsed*.0008)*p.bend*wave;const dx=x-w/2,dy=y-h/2,limit=Math.min(w,h)*.48,k=Math.min(1,limit/(Math.hypot(dx,dy)||1));const mix=ease(clamp((1-f)*1.35));ctx.fillStyle='rgb('+p.rgb.map((v,i)=>Math.round([101,190,182][i]+(v-[101,190,182][i])*mix)).join(',')+')';const appear=initial?ease(clamp(elapsed/650)):ease(clamp(elapsed/450));ctx.globalAlpha=(1-.48*f)*(1-fade)*appear;ctx.beginPath();ctx.arc(w/2+dx*k,h/2+dy*k,p.r*(1-f+f*p.scatterScale*.75),0,Math.PI*2);ctx.fill();if(index++%Math.max(1,Math.floor(points.length/85))===0&&f>.08)nodes.push({x:w/2+dx*k,y:h/2+dy*k,f,alpha:appear*(1-fade),r:p.r*p.scatterScale})}ctx.globalAlpha=1;const reach=Math.min(w,h)*.145;ctx.lineWidth=.7;for(let i=0;i<nodes.length;i++){const a=nodes[i];for(let j=i+1;j<nodes.length;j++){const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>=reach)continue;const alpha=.32*(1-d/reach)*Math.min(a.f,b.f)*a.alpha;ctx.strokeStyle='rgba(100,220,210,'+alpha+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();if((i+j)%11===0){const q=(elapsed*.00028+(i+j)*.13)%1;ctx.fillStyle='rgba(162,245,230,'+Math.min(1,alpha*2.5)+')';ctx.beginPath();ctx.arc(a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,1.1,0,Math.PI*2);ctx.fill()}}ctx.fillStyle='rgba(162,245,230,'+(.65*a.f*a.alpha)+')';ctx.beginPath();ctx.arc(a.x,a.y,Math.max(1.3,a.r*1.35)*a.f,0,Math.PI*2);ctx.fill()}if(elapsed>=duration-1000)stage.classList.remove('is-dissolved');raf=requestAnimationFrame(frame)}
@@ -504,53 +528,59 @@ function initMosaic(){
  reduced.addEventListener('change',stop);addEventListener('resize',stop,{passive:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMosaic);else initMosaic();
-})();
 
-
-
-
-;(()=>{
-// Cells retain their last contact time, gradually returning to the original photograph.
-function createPortraitTrail({step,radius,cx,cy,photoRadius,life=1000}){
- const cells=new Map();
- const smooth=x=>x*x*(3-2*x);
+// Disturb the very same particles that assembled the photograph. Each particle
+// has a fixed home, independent movement and its own recovery clock.
+function createPortraitTrail({field,radius,life=1050}){
+ const {points,step,originX,originY}=field;
+ const grid=new Map(points.map(p=>[p.gx+':'+p.gy,p])),loose=new Map();
+ const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>x*x*(3-2*x);
+ function intensity(state,now){return state.force*(1-smooth(clamp((now-state.last)/life)));}
  function stamp(x,y,now){
-  const minX=Math.floor((x-radius)/step),maxX=Math.ceil((x+radius)/step);
-  const minY=Math.floor((y-radius)/step),maxY=Math.ceil((y+radius)/step);
+  const minX=Math.floor((x-radius-originX)/step),maxX=Math.ceil((x+radius-originX)/step);
+  const minY=Math.floor((y-radius-originY)/step),maxY=Math.ceil((y+radius-originY)/step);
   for(let gy=minY;gy<=maxY;gy++)for(let gx=minX;gx<=maxX;gx++){
-   const px=(gx+.5)*step,py=(gy+.5)*step;
-   const d=Math.hypot(px-x,py-y)/radius;
-   if(d>=1||Math.hypot(px-cx,py-cy)>photoRadius+step*.35)continue;
-   const weight=1-smooth(Math.max(0,(d-.62)/.38)),key=gx+':'+gy;
-   const prev=cells.get(key);
-   const remaining=prev?prev.weight*(1-smooth(Math.min(1,Math.max(0,(now-prev.time)/life)))):0;
-   if(weight>=remaining)cells.set(key,{x:px,y:py,weight,time:now,phase:(gx*2.39+gy*3.73)});
+   const key=gx+':'+gy,p=grid.get(key);if(!p)continue;
+   const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)/radius;if(d>=1)continue;
+   const force=(1-smooth(clamp((d-.24)/.76)))*(.37+.63*p.mobility);
+   if(force<.025)continue;
+   // Repel and curl independently rather than painting a circular patch.
+   const angle=(d>.03?Math.atan2(dy,dx):p.phase)+Math.sin(p.phase*1.59)*1.64;
+   const state=loose.get(key);
+   if(!state){loose.set(key,{p,force,last:now,start:now,angle});continue;}
+   if(force>=intensity(state,now)){
+    const turn=Math.atan2(Math.sin(angle-state.angle),Math.cos(angle-state.angle));
+    state.angle+=turn*.24;state.force=force;state.last=now;
+   }
   }
  }
  function move(from,to,now){
   const distance=from?Math.hypot(to.x-from.x,to.y-from.y):0;
-  const count=Math.max(1,Math.ceil(distance/(radius*.46)));
+  const count=Math.max(1,Math.ceil(distance/(radius*.40)));
   for(let i=1;i<=count;i++){
    const f=i/count;stamp(from?from.x+(to.x-from.x)*f:to.x,from?from.y+(to.y-from.y)*f:to.y,now);
   }
  }
  function active(now){
   const result=[];
-  for(const [key,cell] of cells){
-   const age=Math.max(0,now-cell.time);
-   if(age>=life){cells.delete(key);continue;}
-   result.push({...cell,strength:cell.weight*(1-smooth(age/life))});
+  for(const [key,state] of loose){
+   if(now-state.last>=life){loose.delete(key);continue;}
+   const p=state.p,attack=smooth(clamp((now-state.start)/95)),strength=intensity(state,now)*attack;
+   const angle=state.angle+.88*Math.sin(now*.008+p.phase)+.35*Math.sin(now*.017+p.phase*2.1);
+   const flight=radius*(.38+.98*p.mobility)*strength*(.83+.17*Math.sin(now*.012+p.phase*2));
+   const x=p.x+Math.cos(angle)*flight,y=p.y+Math.sin(angle)*flight;
+   result.push({...p,homeX:p.x,homeY:p.y,x,y,strength});
   }
   return result;
  }
- return {stamp,move,active,clear:()=>cells.clear()};
+ return {stamp,move,active,clear:()=>loose.clear()};
 }
 function initPortraitTrail(){
  const stage=document.querySelector('.cv-portrait-stage'),img=stage?.querySelector('img'),canvas=stage?.querySelector('.cv-portrait-trail');
  if(!img||!canvas)return;
  const ctx=canvas.getContext('2d');if(!ctx)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let model=null,cursor=null,w=0,h=0,photo=null,step=0,raf=0,last=0;
+ let model=null,cursor=null,w=0,h=0,photo=null,raf=0,last=0;
  const blocked=()=>reduced.matches||document.hidden||stage.classList.contains('is-awaiting-intro')||stage.classList.contains('is-mosaic-playing')||stage.classList.contains('is-dissolved');
  function stop(){
   cancelAnimationFrame(raf);raf=0;cursor=null;model?.clear();model=null;last=0;
@@ -566,10 +596,9 @@ function initPortraitTrail(){
   if(!w||!h||!size||!img.naturalWidth)return false;
   const d=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
-  photo={x:img.offsetLeft+img.clientLeft,y:img.offsetTop+img.clientTop,width:img.clientWidth,height:img.clientHeight};
-  photo.cx=photo.x+photo.width/2;photo.cy=photo.y+photo.height/2;photo.radius=size/2;
-  step=Math.max(3.4,Math.min(6.2,size/51));
-  model=createPortraitTrail({step,radius:Math.max(22,Math.min(48,size*.135)),cx:photo.cx,cy:photo.cy,photoRadius:photo.radius,life:1050});
+  photo=portraitPhotoBox(img);
+  const field=portraitParticleField(img,photo);if(!field)return false;
+  model=createPortraitTrail({field,radius:Math.max(20,Math.min(46,size*.13)),life:1050});
   return true;
  }
  function frame(t){
@@ -583,16 +612,31 @@ function initPortraitTrail(){
   const scale=Math.max(photo.width/img.naturalWidth,photo.height/img.naturalHeight);
   const iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;
   ctx.drawImage(img,photo.x+(photo.width-iw)/2,photo.y+(photo.height-ih)*.35,iw,ih);
-  // Remove only the affected photograph cells, so the real network stays visible behind.
+  // Only the original circular particle footprints become transparent.
+  // Leave the surrounding image intact, and draw the dislodged particles outside
+  // the clipping circle as well so they can truly break away at the edge.
   ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';
-  for(const p of cells){ctx.globalAlpha=Math.min(1,p.strength*1.12);ctx.fillRect(p.x-step/2,p.y-step/2,step+.25,step+.25);}
-  ctx.globalCompositeOperation='source-over';
   for(const p of cells){
-   const f=p.strength,drift=step*.32*f;
-   const x=p.x+Math.cos(p.phase+t*.002)*drift,y=p.y+Math.sin(p.phase+t*.002)*drift;
-   ctx.globalAlpha=Math.min(1,f*1.35);
-   ctx.fillStyle=Math.sin(p.phase)>.63?'#c4fff0':'#62c6c1';
-   ctx.beginPath();ctx.arc(x,y,(step*.19+step*.14*(.5+.5*Math.sin(p.phase)))*(.64+.36*f),0,Math.PI*2);ctx.fill();
+   const f=p.strength;if(f<.015)continue;
+   ctx.globalAlpha=Math.min(.94,f*1.22);
+   ctx.beginPath();ctx.arc(p.homeX,p.homeY,p.r*(.78+.19*f),0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();ctx.save();
+  const nodes=[];
+  for(const p of cells){
+   const f=p.strength;if(f<.015)continue;
+   const mix=Math.min(1,f*1.7),rgb=p.rgb.map((v,i)=>Math.round(v+([101,190,182][i]-v)*mix));
+   ctx.globalAlpha=Math.min(.92,f*1.55);
+   ctx.fillStyle='rgb('+rgb.join(',')+')';
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.72+(p.scatterScale-.35)*.48*f),0,Math.PI*2);ctx.fill();
+   if(f>.28&&(p.gx+p.gy*3)%13===0)nodes.push(p);
+  }
+  // Sparse, flickering links recall the original ambient particle network.
+  ctx.globalAlpha=1;ctx.lineWidth=.65;const reach=Math.min(photo.width*.075,24);
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+   const a=nodes[i],b=nodes[j],distance=Math.hypot(a.x-b.x,a.y-b.y);if(distance>=reach)continue;
+   ctx.strokeStyle='rgba(100,220,210,'+(.22*(1-distance/reach)*Math.min(a.strength,b.strength))+')';
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
   }
   ctx.restore();stage.classList.add('is-trailing');raf=requestAnimationFrame(frame);
  }
