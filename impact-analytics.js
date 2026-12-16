@@ -130,6 +130,43 @@
     return {...indices(papers.map(paper => paper[metric])), expected: papers.length};
   }
 
+  // Minimum measured-collection path: raise the closest below-target papers until
+  // target distinct papers each have at least target citations. Missing readings never
+  // become zero, and ties at the selection boundary remain interchangeable.
+  function hIndexGoals(snapshot, metric, steps = 3) {
+    const entries = Object.entries(snapshot?.papers || {});
+    const papers = entries.map(([doi, paper]) => ({
+      doi, title: paper?.title || doi, year: paper?.year, citations: valid(paper?.[metric])
+    })).filter(paper => paper.citations !== null)
+      .sort((a, b) => b.citations - a.citations || a.doi.localeCompare(b.doi));
+    const current = indices(papers.map(paper => paper.citations)).h;
+    const goals = [];
+    if (papers.length) {
+      for (let delta = 1; delta <= steps && current + delta <= papers.length; delta++) {
+        const target = current + delta;
+        const qualified = papers.filter(paper => paper.citations >= target).length;
+        const needed = target - qualified;
+        const below = papers.filter(paper => paper.citations < target);
+        const selected = below.slice(0, needed);
+        if (!selected.length || selected.length < needed) continue;
+        const cutoff = selected.at(-1).citations;
+        const required = below.filter(paper => paper.citations > cutoff);
+        const tied = below.filter(paper => paper.citations === cutoff);
+        const slots = needed - required.length;
+        const interchangeable = tied.length > slots;
+        const candidates = [...required, ...tied].map(paper => ({
+          ...paper, additional: Math.ceil(target - paper.citations),
+          interchangeable: interchangeable && paper.citations === cutoff
+        }));
+        goals.push({
+          target, delta, qualified, needed, minimum: sum(selected.map(paper => Math.ceil(target - paper.citations))),
+          candidates, interchangeable, tiedCount: tied.length, tiedSlots: slots, cutoff
+        });
+      }
+    }
+    return {current, measured: papers.length, expected: entries.length, goals};
+  }
+
   function milestoneRows(snapshots, metric) {
     const days = dailySnapshots(snapshots);
     const observations = days.map(snapshot => ({date: snapshot.date, ...snapshotIndices(snapshot, metric)}));
@@ -804,6 +841,75 @@
       indexBody.append(note('Indices cover the tracked publications, not all works in an author profile. Milestone dates use automated saved observations; historical graphs use month-precision workbook records.'));
     }
 
+    const hGoalCard = section(momentum, 'ia-h-goals', 'H-INDEX PROGRESSION', 'H-index advancement',
+      'Minimum additional citations required to reach the next three collection H-index levels.', ['calculated']);
+    const hGoalControls = el('div', 'ia-controls'), hGoalBody = el('div');
+    hGoalCard.append(hGoalControls, hGoalBody);
+    let hGoalMetric = indexMetric;
+    control(hGoalControls, 'Citation source', 'ia-h-goal-provider', Object.entries(METRICS), hGoalMetric, value => {
+      hGoalMetric = value; renderHGoals();
+    });
+    function renderHGoals() {
+      hGoalBody.replaceChildren();
+      const plan = hIndexGoals(latest, hGoalMetric);
+      if (!plan.measured) {
+        empty(hGoalBody, 'No current measured citation counts are available for this source.');
+        return;
+      }
+      const scope = plan.measured + '/' + plan.expected + ' papers measured';
+      const currentLine = el('div', 'ia-h-current');
+      currentLine.append(el('span', '', 'Current collection H-index'), el('strong', '', fmt(plan.current)),
+        el('small', '', METRICS[hGoalMetric] + ' · ' + dateLabel(latest.date) + ' · ' + scope));
+      hGoalBody.append(currentLine);
+      if (!plan.goals.length) {
+        empty(hGoalBody, 'No higher H-index target can be calculated within the measured publication collection.');
+        return;
+      }
+      const selector = el('div', 'ia-h-goal-grid');
+      selector.setAttribute('role', 'group');
+      selector.setAttribute('aria-label', 'Select an H-index target');
+      const details = el('div', 'ia-h-goal-details');
+      const buttons = [];
+      function showGoal(goal) {
+        buttons.forEach(({button, target}) => button.setAttribute('aria-pressed', String(target === goal.target)));
+        details.replaceChildren();
+        details.append(el('h3', '', 'H-index ' + goal.target + ' target'));
+        details.append(note(fmt(goal.qualified) + ' papers already have at least ' + fmt(goal.target) + ' citations. ' +
+          plural(goal.needed, 'additional paper') + ' must reach ' + fmt(goal.target) + ' citations each.'));
+        if (goal.interchangeable) {
+          details.append(note('The closest papers form an interchangeable group: any ' + fmt(goal.tiedSlots) + ' of the ' +
+            fmt(goal.tiedCount) + ' papers marked as alternatives can fill the remaining slots. The total above is the minimum, not the sum of every alternative below.'));
+        }
+        const headings = ['Publication', 'Current citations', 'Additional citations needed'];
+        if (goal.interchangeable) headings.push('Contribution to target');
+        const rows = goal.candidates.map(paper => {
+          const gap = el('strong', 'ia-h-gap', '+' + fmt(paper.additional));
+          gap.dataset.sortKey = String(paper.additional);
+          const cells = [paperLink(paper), fmt(paper.citations), gap];
+          if (goal.interchangeable) cells.push(paper.interchangeable ? 'Interchangeable' : 'Required in minimum route');
+          return cells;
+        });
+        table(details, headings, rows, {label: 'Publications closest to H-index ' + goal.target});
+      }
+      plan.goals.forEach(goal => {
+        const button = el('button', 'ia-h-goal-button');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', 'false');
+        button.append(el('span', 'ia-h-goal-label', 'H-index ' + goal.target),
+          el('strong', '', '+' + fmt(goal.minimum)),
+          el('span', 'ia-h-goal-unit', 'minimum additional citations'),
+          el('small', '', plural(goal.needed, 'paper') + ' to reach threshold'));
+        buttons.push({button, target: goal.target});
+        button.addEventListener('click', () => showGoal(goal));
+        selector.append(button);
+      });
+      hGoalBody.append(selector, details);
+      showGoal(plan.goals[0]);
+      if (plan.measured < plan.expected) hGoalBody.append(note('Incomplete coverage: these goals are based only on measured papers. Unavailable citation counts are excluded and may change the minimum required.'));
+      hGoalBody.append(note('Calculated from the latest automated citation snapshot for the selected source. Each target is measured from the current baseline, not added to the previous target. The closest below-threshold papers minimize the total additional citations; alternative citation patterns may also achieve the target. This is a mathematical illustration, not a forecast of future citations or an author-profile H-index.'));
+    }
+    renderHGoals();
+
     const output = section(momentum, 'ia-output', '09 / PUBLICATION OUTPUT', 'Publication output',
       'The full curated output record, with provider document types and model-based study classifications shown separately.', ['measured', 'calculated']);
     let collection = data.collection;
@@ -1069,7 +1175,7 @@
     root.append(end);
   }
 
-  return {valid, dailySnapshots, compareSnapshots, velocityRows, workbookSnapshots, compareMonthly, workbookVelocityRows, monthlyGrowthRows, workbookIndexRows, indices, snapshotIndices, milestoneRows,
+  return {valid, dailySnapshots, compareSnapshots, velocityRows, workbookSnapshots, compareMonthly, workbookVelocityRows, monthlyGrowthRows, workbookIndexRows, indices, snapshotIndices, hIndexGoals, milestoneRows,
     annualValue, annualRows, publicationAge, topicRows, uniqueCitingWorks, countryRows, frequentResearchers,
     networkData, authorshipRows, observedSeries, sortRows, concentration, citationIndependence, topicTrajectory, impactCohorts, init};
 });

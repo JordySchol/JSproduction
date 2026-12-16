@@ -285,3 +285,50 @@ test('all imported Dimensions months feed historical momentum and both collectio
   assert.equal(indices.at(-1).measured,50);
   assert.ok(velocity.some(r=>r.estimatedCount>0));
 });
+test('H-index goals find the minimum citation route and retain all tied alternatives', () => {
+  const data = snapshot('2026-12-16', {a:10,b:8,c:4,d:3,e:3,f:2,g:1});
+  const plan = metrics.hIndexGoals(data, 'openalex_citations');
+  assert.equal(plan.current, 3);
+  assert.deepEqual(plan.goals.map(g=>[g.target,g.minimum,g.needed]), [[4,1,1],[5,5,3],[6,12,4]]);
+  const first = plan.goals[0];
+  assert.equal(first.qualified,3);
+  assert.equal(first.tiedSlots,1); assert.equal(first.tiedCount,2); assert.equal(first.interchangeable,true);
+  assert.deepEqual(first.candidates.map(p=>[p.doi,p.additional,p.interchangeable]), [['d',1,true],['e',1,true]]);
+  assert.equal(plan.goals[1].interchangeable,false);
+});
+
+test('H-index advancement uses only the selected provider and measured counts', () => {
+  const data = {papers:{
+    'one':{title:'One',year:2020,openalex_citations:6,dimensions_citations:2},
+    'two':{openalex_citations:2,dimensions_citations:2},
+    'three':{openalex_citations:2,dimensions_citations:1},
+    'four':{openalex_citations:null,dimensions_citations:0},
+    'five':{openalex_citations:'3',dimensions_citations:0}
+  }};
+  const open = metrics.hIndexGoals(data, 'openalex_citations');
+  assert.equal(open.current,2); assert.equal(open.measured,3); assert.equal(open.expected,5);
+  assert.deepEqual(open.goals.map(g=>[g.target,g.minimum]),[[3,2]]);
+  assert.deepEqual(open.goals[0].candidates.map(p=>p.doi),['three','two']);
+  const dim = metrics.hIndexGoals(data, 'dimensions_citations');
+  assert.equal(dim.current,2); assert.equal(dim.measured,5); assert.equal(dim.goals[0].minimum,4);
+  assert.deepEqual(metrics.hIndexGoals(null,'openalex_citations'),{current:0,measured:0,expected:0,goals:[]});
+  assert.equal(metrics.hIndexGoals({papers:{one:{openalex_citations:5}}},'openalex_citations').goals.length,0);
+});
+
+test('H-index target gaps agree with exhaustive selection of papers', () => {
+  function minimum(values, target) {
+    let best = Infinity;
+    function visit(i, selected, cost) {
+      if(selected === target) {best=Math.min(best,cost);return;}
+      if(i===values.length || values.length-i < target-selected)return;
+      visit(i+1, selected+1, cost+Math.max(0,target-values[i]));
+      visit(i+1, selected, cost);
+    }
+    visit(0,0,0);return best;
+  }
+  for(const values of [[7,5,3,2,1,0],[4,4,4,3,2,0],[0,0,0,0],[8,6,4,4,3,3,2,0],[10,7,1,1,1,1]]){
+    const sample = snapshot('2026-12-16',Object.fromEntries(values.map((n,i)=>['doi'+i,n])));
+    const plan = metrics.hIndexGoals(sample,'openalex_citations');
+    for(const goal of plan.goals) assert.equal(goal.minimum,minimum(values,goal.target));
+  }
+});

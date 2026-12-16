@@ -231,3 +231,16 @@
 @media(max-width:620px){.impact-readership .impact-mini-grid{grid-template-columns:1fr}}
 
 .impact-recent-more>summary{cursor:pointer;padding:1rem 0;color:#72d6ce;font-weight:600;list-style-position:inside}.impact-recent-more>summary:hover{text-decoration:underline}.impact-recent-more>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Compact, selectable H-index milestones with the exact per-paper citation gap. */
+.ia-h-current{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap;margin:.4rem 0 1rem;color:#b7d0d8;font-size:.85rem}
+.ia-h-current strong{color:#e0f5f0;font-size:1.65rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.ia-h-current small{color:#91b4c0;font-size:.73rem;margin-left:auto}
+.ia-h-goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:12px 0 20px}
+.ia-h-goal-button{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem;border:1px solid #345464;border-radius:12px;background:rgba(12,36,49,.9);color:#c7e1e6;padding:16px;text-align:left;cursor:pointer;font:inherit;min-width:0}
+.ia-h-goal-button:hover,.ia-h-goal-button[aria-pressed=true]{border-color:#69ded1;background:rgba(36,91,91,.32)}
+.ia-h-goal-button:focus-visible{outline:2px solid #a2f4e5;outline-offset:3px}
+.ia-h-goal-label{font-size:.82rem;font-weight:700;color:#deeff1}.ia-h-goal-button strong{font-size:1.9rem;color:#9af1e2;line-height:1.15;font-variant-numeric:tabular-nums}
+.ia-h-goal-unit{font-size:.75rem;color:#d4e9ea}.ia-h-goal-button small{font-size:.7rem;color:#9cbcc8;margin-top:.3rem}
+.ia-h-goal-details h3{color:#deeff1;margin:.5rem 0 .2rem;font-size:1rem}.ia-h-gap{color:#9af1e2;font-weight:800;font-size:.88rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.ia-h-current small{margin-left:0;flex-basis:100%}.ia-h-goal-grid{grid-template-columns:1fr}.ia-h-goal-button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.25rem .7rem}.ia-h-goal-button strong{grid-column:2;grid-row:1/3}.ia-h-goal-unit{grid-column:1;grid-row:2}.ia-h-goal-button small{grid-column:1/3;margin-top:.15rem}}
