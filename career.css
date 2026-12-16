@@ -36,6 +36,7 @@
 .cv-title-link:hover{color:#8deee3}
 .cv-organization{font-size:.76rem;font-weight:600;color:#abd1db;margin:3px 0 5px}
 .cv-description,.cv-sub{font-size:.76rem;line-height:1.65;color:#a7bdc9;margin:5px 0 0}
+.cv-ongoing{display:inline-block;border:1px solid rgba(121,218,209,.32);border-radius:8px;color:#a8e8df;font-size:.67rem;font-weight:700;padding:3px 8px;margin-top:7px}
 .cv-pending{display:inline-block;border:1px solid rgba(239,199,139,.35);border-radius:9px;color:#e7c99b;font-size:.68rem;padding:3px 8px;margin-top:9px}
 .cv-scholarly-entry{display:grid;gap:3px;padding:14px 17px}
 .cv-scholarly-title{display:block;font-size:.84rem;line-height:1.48;font-weight:750;color:#e8f6f8}

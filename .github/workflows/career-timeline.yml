@@ -1,0 +1,44 @@
+name: Career timeline checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'career-data.json'
+      - 'publications.json'
+      - 'publications.html'
+      - 'scholarly-outputs.json'
+      - 'career.js'
+      - 'career-explorer.js'
+      - 'career.css'
+      - 'career.html'
+      - 'career-print.html'
+      - 'tests/career-explorer.test.cjs'
+      - '.github/workflows/career-timeline.yml'
+  pull_request:
+    paths:
+      - 'career-data.json'
+      - 'publications.json'
+      - 'publications.html'
+      - 'scholarly-outputs.json'
+      - 'career.js'
+      - 'career-explorer.js'
+      - 'career.css'
+      - 'career.html'
+      - 'career-print.html'
+      - 'tests/career-explorer.test.cjs'
+      - '.github/workflows/career-timeline.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/career-explorer.test.cjs

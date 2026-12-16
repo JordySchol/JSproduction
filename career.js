@@ -45,6 +45,7 @@ function infoItem(item,kind){
  if(item.place)card.append(E('p','cv-organization',item.place+(item.location?' · '+item.location:'')));
  if(item.role)card.append(E('p','cv-sub',item.role));
  if(item.description)card.append(E('p','cv-description',item.description));
+ if(item.end===null&&item.start&&['position','service'].includes(kind))card.append(E('span','cv-ongoing','Ongoing'));
  if(item.status==='pending')card.append(E('span','cv-pending','Degree pending'));
  // Original award photographs enrich only the dynamic timeline.
  const photo=item.photo;
@@ -141,29 +142,55 @@ function renderProfiles(profile){
 
 const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function validDate(value){
- const date=String(value||'');
- return /^\d{4}-(0[1-9]|1[0-2])(?:-\d{2})?$/.test(date)?date:null;
+ const date=String(value||'').trim();
+ if(!/^\d{4}-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.test(date))return null;
+ if(date.length===10&&new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)return null;
+ return date;
+}
+const normalizeDoi=value=>String(value||'').trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//,'');
+const archiveTitle=value=>String(value||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ').replace(/[.]+$/,'');
+function prepareCareerArchive(pubs,outputs){
+ const seen=new Set();
+ const publications=pubs.filter(p=>{
+  const doi=normalizeDoi(p.doi);
+  const key=doi?'doi:'+doi:'title:'+archiveTitle(p.title);
+  if(seen.has(key))return false;
+  seen.add(key);return true;
+ });
+ // Once an accepted manuscript enters the published archive it is counted only once.
+ // A matching DOI is definitive; otherwise require an exact normalized title.
+ const inPress=(outputs.inPress||[]).filter(p=>!publications.some(work=>{
+  const a=normalizeDoi(p.doi),b=normalizeDoi(work.doi);
+  return a&&b?a===b:!!archiveTitle(p.title)&&archiveTitle(p.title)===archiveTitle(work.title);
+ }));
+ return {publications,outputs:{...outputs,inPress}};
+}
+function publicationArchiveDate(item){
+ return validDate(item.publicationDate)||validDate(item.publication_date_precision!=='year'?item.publication_date:null);
 }
 function timelineDates(item,type,data,dates){
  const override=data.timelineOutputDates?.[item.title];
  const result={...item,...override};
+ let date=null;
  if(type==='paper'){
-  const doi=String(item.doi||'').toLowerCase().replace(/^https:\/\/doi\.org\//,'');
+  const doi=normalizeDoi(item.doi);
   const saved=data.timelinePublicationDates?.[doi];
   const work=dates.get(doi);
-  const date=validDate(saved?.date)||validDate(work?.publication_date_precision!=='year'?work?.publication_date:null)||validDate(item.publicationDate);
+  const archive=publicationArchiveDate(item),verified=validDate(saved?.date);
+  const indexed=validDate(work?.publication_date_precision!=='year'?work?.publication_date:null);
+  date=archive||verified||indexed;
   if(date){
-   result.year=Number(date.slice(0,4));result.month=Number(date.slice(5,7));result.timelineDate=date;
-   result.dateSource=saved?.source||'Indexed publication metadata';
-   if(result.year!==Number(item.year))result.dateNote='Publication date from indexed metadata; bibliographic year '+item.year+'.';
+   result.dateSource=archive?'Publication archive':verified?(saved?.source||'Verified publication date'):'Indexed publication metadata';
+   if(Number(date.slice(0,4))!==Number(item.year))result.dateNote='Publication date; bibliographic year '+item.year+'.';
   }
  }else if(type==='inpress'){
-  const date=validDate(item.acceptedDate);
-  if(date){result.year=Number(date.slice(0,4));result.month=Number(date.slice(5,7));result.timelineDate=date;}
+  date=validDate(result.acceptedDate);
  }else if(type==='abstract'&&!result.month){
-  const date=validDate(result.conferenceStart)||validDate(result.conferenceEnd);
-  if(date){result.year=Number(date.slice(0,4));result.month=Number(date.slice(5,7));}
+  date=validDate(result.conferenceStart)||validDate(result.conferenceEnd);
+ }else if(type==='chapter'||type==='patent'){
+  date=publicationArchiveDate(result)||validDate(result.date);
  }
+ if(date){result.year=Number(date.slice(0,4));result.month=Number(date.slice(5,7));result.timelineDate=date;}
  return result;
 }
 function completionYear(item){
@@ -176,10 +203,10 @@ function chronologyKey(entry){
  return item.timelineDate||validDate(item.acceptedDate)||validDate(item.conferenceEnd)||validDate(item.date)||String(item.year||'0000').padStart(4,'0')+'-'+String(item.month||0).padStart(2,'0')+'-'+String(item.day||0).padStart(2,'0');
 }
 function careerMonths(data,pubs,outputs,analytics){
- const dates=new Map((analytics?.works||[]).filter(w=>w.doi).map(w=>[w.doi.toLowerCase(),w]));
+ const dates=new Map((analytics?.works||[]).filter(w=>w.doi).map(w=>[normalizeDoi(w.doi),w]));
  const years=new Map();
  function add(item,year,side,type){
-  year=Number(year);if(!Number.isInteger(year))return;
+  year=Number(year);if(!Number.isInteger(year)||year<=0)return;
   const m=Number(item.month);
   const month=Number.isInteger(m)&&m>=1&&m<=12?m:0;
   item={...item,year,month};
@@ -197,10 +224,11 @@ function careerMonths(data,pubs,outputs,analytics){
     location:'Kyoto, Japan',description:'International exchange program with research in planarian neuronal determination and bHLH-related developmental biology.'}
   :null;
  function addMilestones(item,type){
-  const start=Number(item.start),end=Number(item.end),hasStart=Number.isInteger(start)&&start>0;
+  const startDate=validDate(item.startDate),endDate=validDate(item.endDate),eventDate=validDate(item.date);
+  const start=Number(item.start||startDate?.slice(0,4)),end=Number(item.end||endDate?.slice(0,4)),hasStart=Number.isInteger(start)&&start>0;
   const hasEnd=item.end!==null&&item.end!==undefined&&Number.isInteger(end)&&end>=start;
-  const startMonth=item.startMonth??(hasStart&&!hasEnd?item.month:null);
-  const endMonth=item.endMonth??null;
+  const startMonth=item.startMonth??(startDate?Number(startDate.slice(5,7)):hasStart&&!hasEnd?item.month:null);
+  const endMonth=item.endMonth??(endDate?Number(endDate.slice(5,7)):null);
   if(hasStart&&(hasEnd&&(end>start||startMonth&&endMonth&&startMonth!==endMonth))){
    const starting={...item,year:start,month:startMonth,
      title:'Started: '+item.title,dateLabel:null,datePrecision:item.startPrecision||item.datePrecision,dateNote:item.startNote||item.dateNote,
@@ -212,7 +240,7 @@ function careerMonths(data,pubs,outputs,analytics){
    finishing.description='';
    add(starting,start,'left',type);
    add(finishing,end,'left',type);
-  }else add({...item,month:item.month??startMonth??endMonth},item.year||item.start,'left',type);
+  }else add({...item,month:item.month??startMonth??endMonth??(eventDate?Number(eventDate.slice(5,7)):null)},item.year||(hasStart?start:null)||eventDate?.slice(0,4),'left',type);
  }
  [['experience','position'],['education','education'],['service','service'],['awards','award'],['grants','grant']].forEach(([key,type])=>
   (data[key]||[]).forEach(item=>{
@@ -399,16 +427,17 @@ async function init(){
   const responses=await Promise.all(urls.map(path=>fetch(path,{cache:'no-store'})));
   if(responses.some(r=>!r.ok))throw Error('Unable to load career data');
   [data,publications,outputs]=await Promise.all(responses.map(r=>r.json()));
+  ({publications,outputs}=prepareCareerArchive(publications,outputs));
   // Existing publication dates are stored locally; the large citation snapshot is only
   // needed if a newly added publication has no month in the career metadata.
-  const needsDates=!!$('cv-dynamic-track')&&publications.some(p=>!validDate(data.timelinePublicationDates?.[String(p.doi||'').toLowerCase().replace(/^https?:\/\/doi\.org\//,'')]?.date)&&!validDate(p.publicationDate)&&!p.month);
+  const needsDates=!!$('cv-dynamic-track')&&publications.some(p=>!validDate(data.timelinePublicationDates?.[normalizeDoi(p.doi)]?.date)&&!publicationArchiveDate(p)&&!p.month);
   const extra=needsDates?await fetch('impact-data/analytics.json',{cache:'no-store'}).catch(()=>null):null;
   analytics=extra?.ok?await extra.json().catch(()=>null):null;
  }catch(e){const el=$('cv-data-status');if(el)el.textContent='Career details unavailable. Please refresh the page.';return;}
  if($('cv-profiles'))renderProfiles(data.profile);
  renderTraditional(data,publications,outputs);
  if($('cv-dynamic-track'))renderDynamic(data,publications,outputs,analytics);
- const meta=$('cv-data-status');if(meta)meta.textContent='Career record updated '+data.updated+'. Publication and presentation listings are drawn from the research archive.';
+ const meta=$('cv-data-status');if(meta)meta.textContent='Career milestones updated '+data.updated+'. Research outputs are synchronized with the publication archive.';
  ['dynamic','traditional'].forEach(key=>{const b=$('cv-tab-'+key);if(b)b.addEventListener('click',()=>switchView(key));});
  if($('cv-dynamic')&&$('cv-traditional'))switchView(new URLSearchParams(location.search).get('view'));
 }
