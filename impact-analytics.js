@@ -18,6 +18,7 @@
   const doiKey = value => String(value || '').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim().toLowerCase();
   const dateTime = value => Date.parse(String(value || '').length === 10 ? value + 'T00:00:00Z' : value);
   const fmt = (value, digits = 2) => number(value) === null ? 'N/A' : value.toLocaleString('en-US', {minimumFractionDigits: Number.isInteger(value) ? 0 : digits, maximumFractionDigits: digits});
+  const formatPercent = (value, showSign = false) => number(value) === null ? 'N/A' : (showSign && value > 0 ? '+' : '') + value.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
   const signed = value => number(value) === null ? 'N/A' : (value > 0 ? '+' : '') + fmt(value);
   const plural = (value, noun) => fmt(value) + ' ' + noun + (value === 1 ? '' : 's');
   const dateLabel = value => Number.isFinite(dateTime(value)) ? new Date(dateTime(value)).toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'}) : 'Date unavailable';
@@ -539,7 +540,7 @@
       for (let i = 0; i <= 4; i++) {
         const value = low + range * i / 4;
         chart.append(svgNode('line', {x1: left, x2: right, y1: y(value), y2: y(value), class: 'impact-gridline'}));
-        chart.append(svgNode('text', {x: left - 10, y: y(value) + 4, 'text-anchor': 'end', class: 'impact-axis'}, fmt(value, Math.abs(value) < 10 ? 1 : 0)));
+        chart.append(svgNode('text', {x: left - 10, y: y(value) + 4, 'text-anchor': 'end', class: 'impact-axis'}, unit === 'Growth (%)' ? formatPercent(value) : fmt(value, Math.abs(value) < 10 ? 1 : 0)));
       }
       const monthAxis = points.some(point => point.datePrecision === 'month');
       const axisLabel = monthAxis ? monthLabel : dateLabel;
@@ -553,7 +554,7 @@
           path += (continues ? ' L' : ' M') + x(point) + ' ' + y(point.value); continues = true;
           const circle = svgNode('circle', {cx: x(point), cy: y(point.value), r: 4.5,
             fill: color, class: 'impact-mark', tabindex: 0});
-          circle.append(svgNode('title', {}, item.name + ' · ' + (point.datePrecision === 'month' ? monthLabel(point.date) : dateLabel(point.date)) + ': ' + fmt(point.value) +
+          circle.append(svgNode('title', {}, item.name + ' · ' + (point.datePrecision === 'month' ? monthLabel(point.date) : dateLabel(point.date)) + ': ' + (unit === 'Growth (%)' ? formatPercent(point.value) : fmt(point.value)) +
             (point.count !== undefined ? ' · ' + point.count + ' papers' : '') + (point.source ? ' · ' + point.source : '') +
             (point.estimatedCount ? ' · ' + point.estimatedCount + ' papers with estimated values' : '') +
             (point.approximateDays ? ' · calendar-month interval (approximate dates)' : '')));
@@ -667,15 +668,15 @@
     const concentrationCard=section(panels.publications,'ia-concentration','QUALITY / CITATION CONCENTRATION','Citation concentration',
       'Share of current indexed citations attributable to the most-cited papers.', ['calculated']);
     const c5=concentration(works,5),c10=concentration(works,10);
-    stats(concentrationCard,[['Top 5 papers',c5.share===null?'N/A':fmt(c5.share,1)+'%','Of '+fmt(c5.total)+' OpenAlex citations'],
-      ['Top 10 papers',c10.share===null?'N/A':fmt(c10.share,1)+'%',c10.measured+'/'+works.length+' papers measured']]);
+    stats(concentrationCard,[['Top 5 papers',c5.share===null?'N/A':formatPercent(c5.share),'Of '+fmt(c5.total)+' OpenAlex citations'],
+      ['Top 10 papers',c10.share===null?'N/A':formatPercent(c10.share),c10.measured+'/'+works.length+' papers measured']]);
     concentrationCard.append(note('Based on current OpenAlex citation counts for indexed publications.'));
 
     const longevity=section(panels.publications,'ia-impact-cohorts','QUALITY / LONGEVITY AND MOMENTUM','Paper longevity',
       'Distinguishes continued influence from early citation uptake.', ['calculated','estimated','backfill']);
     const cohorts=impactCohorts(works,asOfYear),pair=el('div','ia-two'),older=el('div'),newer=el('div');
     older.append(el('h3','','Sustained influence (5+ years)'));
-    table(older,['Publication','Recent annual mean','% of annual peak'],cohorts.sustained.slice(0,10).map(r=>[paperLink(r.work),fmt(r.recent),fmt(r.ratio,1)+'%']),{empty:'No comparable annual records yet.'});
+    table(older,['Publication','Recent annual mean','% of annual peak'],cohorts.sustained.slice(0,10).map(r=>[paperLink(r.work),fmt(r.recent),formatPercent(r.ratio)]),{empty:'No comparable annual records yet.'});
     newer.append(el('h3','','Emerging influence (last 3 years)'));
     table(newer,['Publication','Citations per age-year','Total citations'],cohorts.emerging.slice(0,10).map(r=>[paperLink(r.work),fmt(r.rate),fmt(r.work.citations)]),{empty:'No comparable recent papers.'});
     pair.append(older,newer);longevity.append(pair);
@@ -712,16 +713,16 @@
         const labelDate = approximate ? monthLabel : dateLabel;
         stats(velocityBody, [['Net count change', signed(latestRow.change), latestRow.count + ' papers measured at both dates' + (approximate ? ' · workbook' : ' · automated')],
           ['Average daily change', signed(latestRow.perDay), 'Calculated over ' + (approximate ? 'approximately ' : '') + fmt(latestRow.days, 1) + ' days'],
-          ['Change from baseline', latestRow.percent === null ? 'N/A' : signed(latestRow.percent) + '%', labelDate(latestRow.from) + ' to ' + labelDate(latestRow.date)]]);
+          ['Change from baseline', latestRow.percent === null ? 'N/A' : formatPercent(latestRow.percent, true), labelDate(latestRow.from) + ' to ' + labelDate(latestRow.date)]]);
         const series = [];
         if (rows.length) series.push({name: METRICS[velocityMetric] + ' automated daily change', points: rows.map(row => ({date: row.date, value: row.perDay, count: row.count, source: 'Automated'}))});
         if (imported.length) series.push({name: 'Dimensions workbook daily average (approx.)', color: '#bba6f6', historical: true,
           points: imported.map(row => ({...row, value: row.perDay}))});
         lineChart(velocityBody, series, 'Average daily change in cumulative indexed citations');
         const intervals = [...rows.map(row => ({...row, source: 'Automated'})), ...imported].sort((a,b) => b.date.localeCompare(a.date));
-        table(velocityBody, ['Interval ending', 'Source', 'Net change', 'Days', 'Change / day', 'Matched papers', 'Estimate'], intervals.map(row => [
+        table(velocityBody, ['Interval ending', 'Source', 'Net change', 'Change / day', 'Matched papers', 'Estimate'], intervals.map(row => [
           row.approximateDays ? monthLabel(row.date) : dateLabel(row.date), row.source, signed(row.change),
-          (row.approximateDays ? '≈' : '') + fmt(row.days, 1), (row.approximateDays ? '≈' : '') + signed(row.perDay), row.count,
+          signed(row.perDay), row.count,
           row.estimatedCount ? row.estimatedCount + ' estimated papers' : row.approximateDays ? 'Month precision' : 'Recorded'
         ]), {label: 'Citation velocity intervals'});
         velocityBody.append(note('Latest interval: '+latestRow.added+' newly measured and '+latestRow.dropped+' unmatched papers excluded. Each rate compares only papers with counts at both endpoints.'));
@@ -740,12 +741,12 @@
         growthBody.replaceChildren();
         const rows = monthlyGrowthRows(workbook, snapshots, Number(lag)), last = rows.at(-1);
         if (last) {
-          stats(growthBody, [['Cumulative citation growth', last.percent === null ? 'N/A' : signed(last.percent) + '%', monthLabel(last.from) + ' to ' + monthLabel(last.date)],
+          stats(growthBody, [['Cumulative citation growth', last.percent === null ? 'N/A' : formatPercent(last.percent, true), monthLabel(last.from) + ' to ' + monthLabel(last.date)],
             ['Net citation change', signed(last.change), last.count + ' matched papers · ' + last.source]]);
           lineChart(growthBody, [{name: Number(lag) === 12 ? 'Same-month year-on-year growth (%)' : 'Month-on-month growth (%)',
             color: '#bba6f6', points: rows.map(row => ({...row, value: row.percent, approximateDays: false}))}], 'Dimensions cumulative citation growth percentage');
           table(growthBody, ['Month ending', 'Growth', 'Net change', 'Matched papers', 'Source', 'Estimated papers'], rows.slice().reverse().map(row => [
-            monthLabel(row.date), row.percent === null ? 'N/A' : signed(row.percent) + '%', signed(row.change), row.count, row.source, row.estimatedCount || 'None'
+            monthLabel(row.date), row.percent === null ? 'N/A' : formatPercent(row.percent, true), signed(row.change), row.count, row.source, row.estimatedCount || 'None'
           ]), {label: 'Dimensions cumulative citation growth'});
         } else empty(growthBody, 'No matching monthly observations for this comparison period yet.');
         growthBody.append(note('Growth compares cumulative counts for the same papers in both months, not citations attributed to a citing-publication year. The latest available automated observation within a month takes priority if it overlaps the workbook; monthly dates are approximate and a zero baseline has no percentage. Formula-derived estimates are identified in tooltips and tables.'));
@@ -757,10 +758,10 @@
     const yearRows = annualRows(works, asOfYear), completed = yearRows.filter(row => !row.partialYear), lastFullYear = completed.at(-1), currentYear = yearRows.find(row => row.year === asOfYear);
     if (yearRows.length) {
       stats(annual, [['Latest complete year', fmt(lastFullYear?.total), lastFullYear ? lastFullYear.year + ' · ' + lastFullYear.measured + '/' + lastFullYear.expected + ' eligible papers' : 'No complete calendar year available'],
-        ['Year-on-year growth', lastFullYear?.growth === null || lastFullYear?.growth === undefined ? 'N/A' : signed(lastFullYear.growth) + '%', lastFullYear ? 'Matched annual-data cohort: ' + lastFullYear.growthMeasured + '/' + lastFullYear.growthExpected + ' papers' : 'Complete calendar years only'],
+        ['Year-on-year growth', lastFullYear?.growth === null || lastFullYear?.growth === undefined ? 'N/A' : formatPercent(lastFullYear.growth, true), lastFullYear ? 'Matched annual-data cohort: ' + lastFullYear.growthMeasured + '/' + lastFullYear.growthExpected + ' papers' : 'Complete calendar years only'],
         [asOfYear + ' year to date', fmt(currentYear?.total), 'Partial year, collected ' + dateLabel(asOf)]]);
       bars(annual, yearRows, ['total'], ['Citations by citing-publication year'], 'Retrospective annual OpenAlex citation counts');
-      table(annual, ['Citation year', 'Citations', 'Year-on-year growth', 'Annual / growth coverage'], yearRows.slice().reverse().map(row => [row.year + (row.partialYear ? ' (YTD)' : ''), fmt(row.total), row.partialYear ? 'Partial year' : row.growth === null ? 'N/A' : signed(row.growth) + '%' + (row.growthMeasured < row.growthExpected ? ' (subset)' : ''), row.measured + '/' + row.expected + ' · ' + (row.partialYear ? 'N/A' : row.growthMeasured + '/' + row.growthExpected)]), {label: 'Annual citation backfill'});
+      table(annual, ['Citation year', 'Citations', 'Year-on-year growth', 'Annual / growth coverage'], yearRows.slice().reverse().map(row => [row.year + (row.partialYear ? ' (YTD)' : ''), fmt(row.total), row.partialYear ? 'Partial year' : row.growth === null ? 'N/A' : formatPercent(row.growth, true) + (row.growthMeasured < row.growthExpected ? ' (subset)' : ''), row.measured + '/' + row.expected + ' · ' + (row.partialYear ? 'N/A' : row.growthMeasured + '/' + row.growthExpected)]), {label: 'Annual citation backfill'});
     } else empty(annual, 'Annual citation metadata has not been collected. Historical weekly totals will not be invented to fill this view.');
     annual.append(note('Historical backfill: these bins reflect what OpenAlex indexes now, attributed to citing-publication years. They are not the citation totals that were known at each past date. Growth compares papers with annual data in both years, treating a newly published paper as zero before publication. Missing metadata is excluded from both years and partial cohorts are labelled. No percentage is shown for a zero baseline or an incomplete calendar year.'));
 
@@ -853,7 +854,7 @@
       const selected = rankLimit ? sorted.slice(0, rankLimit) : sorted;
       table(rankingBody, ['Collection rank', 'Publication', 'Citations', 'FWCI', 'Field percentile'], selected.map((work, index) => [
         valid(work[rankMetric]) === null ? 'Unranked' : index + 1, paperLink(work), fmt(work.citations), fmt(work.fwci),
-        valid(work.percentile) === null ? 'N/A' : fmt(work.percentile * 100, 1) + '%'
+        valid(work.percentile) === null ? 'N/A' : formatPercent(work.percentile * 100)
       ]), {label: 'Publication impact rankings'});
     }
     ranking.append(note('FWCI and normalized percentiles are provider estimates relative to comparable type, year and field. A mean FWCI of 1 corresponds to that reference level. The collection rank is a local ordering, distinct from the field percentile. Missing values are not zero; coverage: ' + fwc.length + ' FWCI and ' + pct.length + ' percentile values.'));
@@ -868,7 +869,11 @@
     bars(ageCard, ageBins, ['citations'], ['Mean cumulative citations / measured paper'], 'Citation performance by current publication age');
     table(ageCard, ['Publication age', 'Measured papers', 'Total citations', 'Mean citations', 'Approximate ages'], ageBins.map(bin => [bin.label, bin.papers, fmt(bin.total), fmt(bin.citations), bin.estimates]));
     const ageDetails = el('details', 'ia-details'); ageDetails.append(el('summary', '', 'Inspect age and citation rate for each paper'));
-    table(ageDetails, ['Publication', 'Age in years', 'Citations', 'Citations / year of age'], aged.slice().sort((a, b) => b.work.citations - a.work.citations).map(item => [paperLink(item.work), (item.age.approximate ? '~' : '') + fmt(item.age.years, 1), fmt(item.work.citations), item.age.years >= 1 ? fmt(item.work.citations / item.age.years) : 'Under 1 year: not annualized']));
+    table(ageDetails, ['Publication', 'Age in years', 'Citations', 'Citations / year of age'], aged.slice().sort((a, b) => b.work.citations - a.work.citations).map(item => {
+      const ageValue = el('span', '', fmt(item.age.years, 1));
+      if (item.age.approximate) ageValue.title = 'Approximate publication age';
+      return [paperLink(item.work), ageValue, fmt(item.work.citations), item.age.years >= 1 ? fmt(item.work.citations / item.age.years) : 'Under 1 year: not annualized'];
+    }));
     ageCard.append(ageDetails, note('Publication ages may be approximate. Citations per age-year are lifetime averages, not recent citation velocity.'));
 
     const topicCard = section(publications, 'ia-topics', '12 / RESEARCH TOPICS', 'Research topics',
@@ -964,9 +969,9 @@
     const known=independenceResult.personal+independenceResult.coauthor+independenceResult.independent;
     const knownInst=independenceResult.outside+independenceResult.inside;
     stats(independenceBody,[
-      ['No personal self-citation',known?fmt(100*(known-independenceResult.personal)/known,1)+'%':'N/A',independenceResult.personal+' personally self-citing works'],
-      ['No cited-paper co-author overlap',known?fmt(100*independenceResult.independent/known,1)+'%':'N/A',independenceResult.coauthor+' author-overlap works'],
-      ['Outside known institutions',knownInst?fmt(100*independenceResult.outside/knownInst,1)+'%':'N/A',independenceResult.outside+'/'+knownInst+' with resolved affiliations']
+      ['No personal self-citation',known?formatPercent(100*(known-independenceResult.personal)/known):'N/A',independenceResult.personal+' personally self-citing works'],
+      ['No cited-paper co-author overlap',known?formatPercent(100*independenceResult.independent/known):'N/A',independenceResult.coauthor+' author-overlap works'],
+      ['Outside known institutions',knownInst?formatPercent(100*independenceResult.outside/knownInst):'N/A',independenceResult.outside+'/'+knownInst+' with resolved affiliations']
     ]);
     independenceBody.append(note(independenceResult.total+' unique indexed citing publications; '+independenceResult.unknown+' unresolved author cases, '+independenceResult.unknownInstitution+' missing affiliation cases. Institutional reach compares citing affiliations against institutions in the indexed bibliography; this is an institutional overlap proxy, not verified prior collaboration history. Author overlap is assessed for each cited paper. Indexed citing-work coverage: '+(coverage.citing_status||'unknown')+'.'));
 
@@ -1009,7 +1014,7 @@
         ['Country unavailable', selected.length ? fmt(countries.unknown) : 'N/A', 'Citing works without a usable affiliation country']]);
       if (selected.length) {
         worldMap(mapBody, countries.rows);
-        table(mapBody, ['Affiliation country', 'Citing publications', 'Share of selected citing works'], countries.rows.map(row => [countryName(row.code) + ' (' + row.code + ')', row.count, fmt(row.count / selected.length * 100, 1) + '%']), {label: 'Citation affiliation countries'});
+        table(mapBody, ['Affiliation country', 'Citing publications', 'Share of selected citing works'], countries.rows.map(row => [countryName(row.code) + ' (' + row.code + ')', row.count, formatPercent(row.count / selected.length * 100)]), {label: 'Citation affiliation countries'});
         const institutions = new Map();
         selected.forEach(work => {
           const ids = new Map(); (work.authors || []).forEach(author => (author.institutions || []).forEach(item => {if (item.id) ids.set(item.id, item);}));

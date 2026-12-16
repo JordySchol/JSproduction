@@ -9,7 +9,7 @@ const METRICS=[['citations','Total citations'],['annual_citations','Citations in
  ['h_index','H-index'],['i10_index','i10-index'],['works','Indexed works'],['citations_per_work','Citations per indexed work']];
 const finite=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
 const fmt=v=>finite(v)?v.toLocaleString('en-US',{maximumFractionDigits:2}):'N/A';
-const pct=v=>finite(v)?fmt(v)+'%':'N/A';
+const pct=v=>finite(v)?v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'N/A';
 const method=r=>r?.method==='population'?'Index population':r?.method==='network'?'Retrieved network':'Sample estimate';
 function valid(r){return r&&finite(r.percentile)&&r.percentile<=100&&finite(r.n)&&r.n>0&&[r.below,r.equal,r.above].every(finite)&&r.below+r.equal+r.above===r.n}
 function getMeasurement(snapshot,cohort,metric){if(['debut2017','field2017'].includes(cohort)&&(snapshot?.methodology_version||0)<2)return null;const r=snapshot?.cohorts?.[cohort]?.metrics?.[metric];return valid(r)?r:null}
@@ -35,7 +35,7 @@ function chart(doc,svg,rows,metric){
  const y=v=>T+(H-T-B)*(1-v/100);
  for(const v of [0,25,50,75,100]){
   svg.append(svgEl(doc,'line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#294854','stroke-width':1}),
-   svgEl(doc,'text',{x:L-7,y:y(v)+4,'text-anchor':'end',fill:'#9bb6c2','font-size':12},v+'%'));
+   svgEl(doc,'text',{x:L-7,y:y(v)+4,'text-anchor':'end',fill:'#9bb6c2','font-size':12},pct(v)));
  }
  let previous=null;
  rows.forEach((r,i)=>{
