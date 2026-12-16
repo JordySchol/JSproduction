@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T08:23:45+00:00",
-  "last_attempt_at": "2026-12-16T08:23:45+00:00",
+  "updated_at": "2026-12-16T08:32:45+00:00",
+  "last_attempt_at": "2026-12-16T08:32:45+00:00",
   "date": "2026-12-16",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-16T08:23:45+00:00",
-    "citing_last_attempt_at": "2026-12-16T08:23:45+00:00"
+    "citing_updated_at": "2026-12-16T08:32:45+00:00",
+    "citing_last_attempt_at": "2026-12-16T08:32:45+00:00"
   },
   "works": [
     {
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.8315,
-      "percentile": 0.63079667,
+      "fwci": 0.8204,
+      "percentile": 0.63123899,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1275,8 +1275,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 5.8204,
-      "percentile": 0.96046373,
+      "fwci": 5.7426,
+      "percentile": 0.96007046,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1459,8 +1459,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 6,
-      "fwci": 4.9889,
-      "percentile": 0.9479786,
+      "fwci": 4.9222,
+      "percentile": 0.94715208,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -147429,7 +147429,7 @@
     "name": "Jordy Schol",
     "h_index": 20,
     "i10_index": 37,
-    "citations": 1267,
+    "citations": 1268,
     "status": "measured",
     "scope": "OpenAlex author profile, which can differ from the curated DOI collection"
   },
@@ -147533,5 +147533,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-16T08:23:25+00:00"
+  "collection_started_at": "2026-12-16T08:32:20+00:00"
 }
