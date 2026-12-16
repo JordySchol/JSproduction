@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T04:07:13+00:00",
+  "updated_at": "2026-12-16T04:08:45+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -7529,6 +7529,330 @@
       "date": "2026-12-16",
       "collected_at": "2026-12-16T04:07:13+00:00",
       "collection_started_at": "2026-12-16T04:06:57+00:00",
+      "papers": {
+        "10.1007/s00586-026-10373-w": {
+          "title": "The ISSLS VERTEBRA initiative: establishing reporting standards for regenerative medicine trials in disc degeneration and low back pain",
+          "year": 2026,
+          "dimensions_citations": 0,
+          "openalex_citations": 0
+        },
+        "10.1038/s41536-026-00491-w": {
+          "title": "Tie2-enriched nucleus pulposus cell transplantation enables severity-independent disc repair in a canine model with induced and controlled disc degeneration severity",
+          "year": 2026,
+          "dimensions_citations": 2,
+          "openalex_citations": 2
+        },
+        "10.1002/jsp2.70187": {
+          "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design",
+          "year": 2026,
+          "dimensions_citations": 3,
+          "openalex_citations": 5
+        },
+        "10.1177/21925682261447888": {
+          "title": "Comparative Efficacy and Safety of Osteobiologics in Posterior Lumbar Fusion: A Network Meta-Analysis of Randomized Controlled Trials",
+          "year": 2026,
+          "dimensions_citations": 0,
+          "openalex_citations": 1
+        },
+        "10.14245/ns.26420332.0166": {
+          "title": "Adapt, Mitigate, and Target: The Role of Oxidative Stress in Intervertebral Disc Homeostasis and Disc Degeneration",
+          "year": 2026,
+          "dimensions_citations": 7,
+          "openalex_citations": 7
+        },
+        "10.1186/s12929-026-01220-7": {
+          "title": "TIE2-positive cells in the nucleus pulposus with a purpose: the who, what and why",
+          "year": 2026,
+          "dimensions_citations": 5,
+          "openalex_citations": 6
+        },
+        "10.14245/ns.2551584.792": {
+          "title": "The Gut-Disc Axis: Unraveling the Microbiome’s Role in Lumbar Disc Herniation",
+          "year": 2026,
+          "dimensions_citations": 8,
+          "openalex_citations": 9
+        },
+        "10.2106/jbjs.24.01205": {
+          "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis",
+          "year": 2025,
+          "dimensions_citations": 11,
+          "openalex_citations": 13
+        },
+        "10.3390/app15126660": {
+          "title": "The Vicious Cycle of Obesity and Low Back Pain: A Comprehensive Review",
+          "year": 2025,
+          "dimensions_citations": 21,
+          "openalex_citations": 28
+        },
+        "10.3389/fsurg.2025.1547829": {
+          "title": "The forgotten spine score: study protocol for a novel patient-centered outcome measure in lumbar spine fusion surgery",
+          "year": 2025,
+          "dimensions_citations": 2,
+          "openalex_citations": 2
+        },
+        "10.3390/cells13231984": {
+          "title": "Alginate vs. Hyaluronic Acid as Carriers for Nucleus Pulposus Cells: A Study on Regenerative Outcomes in Disc Degeneration",
+          "year": 2024,
+          "dimensions_citations": 4,
+          "openalex_citations": 4
+        },
+        "10.3390/ijms25158335": {
+          "title": "Assessment of Tie2-Rejuvenated Nucleus Pulposus Cell Transplants from Young and Old Patient Sources Demonstrates That Age Still Matters",
+          "year": 2024,
+          "dimensions_citations": 9,
+          "openalex_citations": 9
+        },
+        "10.3390/jdb12030018": {
+          "title": "Getting to the Core: Exploring the Embryonic Development from Notochord to Nucleus Pulposus",
+          "year": 2024,
+          "dimensions_citations": 17,
+          "openalex_citations": 17
+        },
+        "10.4103/isj.isj_17_24": {
+          "title": "Cell Therapy for Intervertebral Disc Regeneration: Progress and Hurdles in Clinical Translation",
+          "year": 2024,
+          "dimensions_citations": 2,
+          "openalex_citations": 4
+        },
+        "10.1038/s41598-024-62792-8": {
+          "title": "Enzymatic chemonucleolysis for lumbar disc herniation—an assessment of historical and contemporary efficacy and safety: a systematic review and meta-analysis",
+          "year": 2024,
+          "dimensions_citations": 24,
+          "openalex_citations": 26
+        },
+        "10.1002/jsp2.1348": {
+          "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis",
+          "year": 2024,
+          "dimensions_citations": 40,
+          "openalex_citations": 42
+        },
+        "10.3928/24748307-20240515-02": {
+          "title": "Revisiting the Newest Vital Sign Survey: Addressing Concerns About This Health Literacy Assessment Tool",
+          "year": 2024,
+          "dimensions_citations": 2,
+          "openalex_citations": 3
+        },
+        "10.1007/s00586-024-08163-3": {
+          "title": "ISSLS PRIZE in Basic Science 2024: superiority of nucleus pulposus cell- versus mesenchymal stromal cell-derived extracellular vesicles in attenuating disc degeneration and alleviating pain",
+          "year": 2024,
+          "dimensions_citations": 35,
+          "openalex_citations": 35
+        },
+        "10.1016/j.redox.2024.103091": {
+          "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential",
+          "year": 2024,
+          "dimensions_citations": 59,
+          "openalex_citations": 60
+        },
+        "10.1002/jsp2.1296": {
+          "title": "Threats and opportunities of using ChatGPT in scientific writing—The risk of getting spineless",
+          "year": 2023,
+          "dimensions_citations": 14,
+          "openalex_citations": 18
+        },
+        "10.3390/ijms242316713": {
+          "title": "Recombinant Laminin-511 Fragment (iMatrix-511) Coating Supports Maintenance of Human Nucleus Pulposus Progenitor Cells In Vitro",
+          "year": 2023,
+          "dimensions_citations": 11,
+          "openalex_citations": 10
+        },
+        "10.3390/ijms241512289": {
+          "title": "Investigation of the Mitigation of DMSO-Induced Cytotoxicity by Hyaluronic Acid following Cryopreservation of Human Nucleus Pulposus Cells",
+          "year": 2023,
+          "dimensions_citations": 17,
+          "openalex_citations": 16
+        },
+        "10.1016/j.wneu.2023.06.144": {
+          "title": "Adolescent Idiopathic Scoliotic Deformity Correction Surgery Assisted by Smart Glasses Can Enhance Correction Outcomes and Accuracy and Also Improve Surgeon Fatigue",
+          "year": 2023,
+          "dimensions_citations": 13,
+          "openalex_citations": 13
+        },
+        "10.1177/21925682221147867": {
+          "title": "Low Radiation Protocol for Intraoperative Robotic C-Arm Can Enhance Adolescent Idiopathic Scoliosis Deformity Correction Accuracy and Safety",
+          "year": 2023,
+          "dimensions_citations": 16,
+          "openalex_citations": 16
+        },
+        "10.1002/jsp2.1238": {
+          "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods",
+          "year": 2023,
+          "dimensions_citations": 66,
+          "openalex_citations": 69
+        },
+        "10.1016/j.xnsj.2022.100195": {
+          "title": "Comprehensive narrative review on the analysis of outcomes from cell transplantation clinical trials for discogenic low back pain",
+          "year": 2023,
+          "dimensions_citations": 24,
+          "openalex_citations": 25
+        },
+        "10.1002/jsp2.1228": {
+          "title": "Homing of vertebral-delivered mesenchymal stromal cells for degenerative intervertebral discs repair – an in vivo proof-of-concept study",
+          "year": 2022,
+          "dimensions_citations": 18,
+          "openalex_citations": 19
+        },
+        "10.1002/jsp2.1223": {
+          "title": "N-acetylcysteine attenuates oxidative stress-mediated cell viability loss induced by dimethyl sulfoxide in cryopreservation of human nucleus pulposus cells: A potential solution for mass production",
+          "year": 2022,
+          "dimensions_citations": 18,
+          "openalex_citations": 21
+        },
+        "10.3390/medicina58091284": {
+          "title": "Multicenter Retrospective Analysis of Intradiscal Condoliase Injection Therapy for Lumbar Disc Herniation",
+          "year": 2022,
+          "dimensions_citations": 19,
+          "openalex_citations": 19
+        },
+        "10.3390/diagnostics12020551": {
+          "title": "Predictive Factors for Successful Treatment of Deep Incisional Surgical Site Infections following Instrumented Spinal Surgeries: Retrospective Review of 1832 Cases",
+          "year": 2022,
+          "dimensions_citations": 11,
+          "openalex_citations": 10
+        },
+        "10.3390/medicina58020267": {
+          "title": "Clinical Development of Regenerative Medicine Targeted for Intervertebral Disc Disease",
+          "year": 2022,
+          "dimensions_citations": 39,
+          "openalex_citations": 41
+        },
+        "10.1002/jsp2.1147": {
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration and regeneration in rabbit models-An initiative of the ORSspine section",
+          "year": 2021,
+          "dimensions_citations": 23,
+          "openalex_citations": 25
+        },
+        "10.1002/jsp2.1150": {
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section",
+          "year": 2021,
+          "dimensions_citations": 131,
+          "openalex_citations": 137
+        },
+        "10.3390/ijms22094723": {
+          "title": "Effect of Whole Tissue Culture and Basic Fibroblast Growth Factor on Maintenance of Tie2 Molecule Expression in Human Nucleus Pulposus Cells",
+          "year": 2021,
+          "dimensions_citations": 25,
+          "openalex_citations": 24
+        },
+        "10.3390/app11083673": {
+          "title": "Screening for Growth-Factor Combinations Enabling Synergistic Differentiation of Human MSC to Nucleus Pulposus Cell-Like Cells",
+          "year": 2021,
+          "dimensions_citations": 16,
+          "openalex_citations": 17
+        },
+        "10.3390/app11083309": {
+          "title": "Optimization of Spheroid Colony Culture and Cryopreservation of Nucleus Pulposus Cells for the Development of Intervertebral Disc Regenerative Therapeutics",
+          "year": 2021,
+          "dimensions_citations": 17,
+          "openalex_citations": 18
+        },
+        "10.3171/2020.9.spine201486": {
+          "title": "Cobalt-chromium versus titanium alloy rods for correction of adolescent idiopathic scoliosis based on 1-year follow-up: a multicenter randomized controlled clinical trial",
+          "year": 2021,
+          "dimensions_citations": 15,
+          "openalex_citations": 14
+        },
+        "10.3171/case20110": {
+          "title": "Rubinstein-Taybi syndrome with scoliosis treated with single-stage posterior spinal fusion: illustrative case",
+          "year": 2021,
+          "dimensions_citations": 0,
+          "openalex_citations": 0
+        },
+        "10.3171/2020.8.spine201232": {
+          "title": "Simultaneous translation on two rods improves the correction and apex translocation in adolescent patients with hypokyphotic scoliosis",
+          "year": 2021,
+          "dimensions_citations": 12,
+          "openalex_citations": 10
+        },
+        "10.3171/2021.3.spine21368": {
+          "title": "Response to letter to the editor: Correction of thoracic hypokyphosis in the treatment of scoliosis",
+          "year": 2021,
+          "dimensions_citations": null,
+          "openalex_citations": null
+        },
+        "10.14245/ns.2040040.020": {
+          "title": "Wnt3a and wnt5a as Potential Chondrogenic Stimulators for Nucleus Pulposus Cell Induction: A Comprehensive Review",
+          "year": 2020,
+          "dimensions_citations": 20,
+          "openalex_citations": 20
+        },
+        "10.1089/ten.tec.2018.0375": {
+          "title": "Fluorescence-Activated Cell Sorting Is More Potent to Fish Intervertebral Disk Progenitor Cells Than Magnetic and Beads-Based Methods",
+          "year": 2019,
+          "dimensions_citations": 22,
+          "openalex_citations": 26
+        },
+        "10.22603/ssrr.2019-0019": {
+          "title": "Minimal Sustainability of Dedifferentiation by ROCK Inhibitor on Rat Nucleus Pulposus Cells In Vitro",
+          "year": 2019,
+          "dimensions_citations": 10,
+          "openalex_citations": 10
+        },
+        "10.1002/jsp2.1050": {
+          "title": "Annulus fibrosus cell sheets limit disc degeneration in a rat annulus fibrosus injury model",
+          "year": 2019,
+          "dimensions_citations": 21,
+          "openalex_citations": 23
+        },
+        "10.1007/s00264-018-4223-1": {
+          "title": "Cell therapy for intervertebral disc herniation and degenerative disc disease: clinical trials",
+          "year": 2019,
+          "dimensions_citations": 81,
+          "openalex_citations": 86
+        },
+        "10.1002/jsp2.1018": {
+          "title": "Successful fishing for nucleus pulposus progenitor cells of the intervertebral disc across species",
+          "year": 2018,
+          "dimensions_citations": 61,
+          "openalex_citations": 66
+        },
+        "10.1002/jsp2.1013": {
+          "title": "Discogenic cell transplantation directly from a cryopreserved state in an induced intervertebral disc degeneration canine model",
+          "year": 2018,
+          "dimensions_citations": 39,
+          "openalex_citations": 43
+        },
+        "10.2217/rme-2016-0168": {
+          "title": "Sciatic Nerve Regeneration by Transplantation of in Vitro Differentiated Nucleus Pulposus Progenitor Cells",
+          "year": 2017,
+          "dimensions_citations": 18,
+          "openalex_citations": 18
+        },
+        "10.1016/j.jot.2017.02.001": {
+          "title": "Regenerative technologies to bed side: Evolving the regulatory framework",
+          "year": 2017,
+          "dimensions_citations": 25,
+          "openalex_citations": 25
+        },
+        "10.1016/j.jot.2017.02.002": {
+          "title": "Cell therapy for intervertebral disc repair: Clinical perspective",
+          "year": 2017,
+          "dimensions_citations": 121,
+          "openalex_citations": 139
+        }
+      },
+      "profile_totals": {
+        "google_scholar": null,
+        "researchgate": null,
+        "scopus": null,
+        "openalex_author": 1267
+      },
+      "profile_manual_recorded_on": null,
+      "profile_provenance": {
+        "openalex_author": {
+          "source": "OpenAlex author API",
+          "recorded_on": "2026-12-16"
+        }
+      },
+      "coverage": {
+        "dimensions_citations": 49,
+        "openalex_citations": 49
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "collected_at": "2026-12-16T04:08:45+00:00",
+      "collection_started_at": "2026-12-16T04:08:27+00:00",
       "papers": {
         "10.1007/s00586-026-10373-w": {
           "title": "The ISSLS VERTEBRA initiative: establishing reporting standards for regenerative medicine trials in disc degeneration and low back pain",
