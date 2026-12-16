@@ -1,8 +1,8 @@
 from pathlib import Path
 from PIL import Image,ImageFilter,ImageEnhance
 import sys, os
-BASE=Path(os.environ.get('DISC_RENDER_DIR','disc-render-frames'));OUT=Path(os.environ.get('DISC_ASSET_DIR','assets/home/disc-model-biological'));OUT.mkdir(parents=True,exist_ok=True)
-MODES={'cutaway':36,'intact':24,'exploded':24}
+BASE=Path(os.environ.get('DISC_RENDER_DIR','disc-render-frames'));OUT=Path(os.environ.get('DISC_ASSET_DIR','assets/home/disc-model-vascular'));OUT.mkdir(parents=True,exist_ok=True)
+MODES={'cutaway':36,'intact':24,'exploded':24,'assemble':18}
 W,H=600,450
 def prep(path):
  im=Image.open(path).convert('RGBA');rgb=im.convert('RGB')
@@ -21,6 +21,7 @@ for view,n in MODES.items():
    for i,p in enumerate(paths):
     frame=prep(p);atlas.paste(frame,((i%3)*W,(i//3)*H))
     if view=='cutaway' and group==0 and i==0:frame.save(OUT/'cover.webp',quality=88,method=4)
+    if view=='assemble' and group==0 and i==0:frame.save(OUT/'assembly-cover.webp',quality=88,method=4)
    atlas.save(dest,'WEBP',quality=82,method=4)
    print(dest.name,dest.stat().st_size,flush=True)
   except OSError:continue

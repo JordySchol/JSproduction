@@ -4,7 +4,7 @@ from math import sin,cos,pi,sqrt
 random.seed(721)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 S=bpy.context.scene
-S.render.engine='CYCLES';S.cycles.samples=18;S.cycles.use_denoising=False
+S.render.engine='CYCLES';S.cycles.samples=20;S.cycles.use_denoising=False;S.cycles.max_bounces=10;S.cycles.transmission_bounces=7;S.cycles.transparent_max_bounces=12
 S.render.resolution_x=600;S.render.resolution_y=450;S.render.resolution_percentage=100
 S.render.film_transparent=True;S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA'
 S.render.threads_mode='FIXED';S.render.threads=8
@@ -32,26 +32,39 @@ def material(name,c1,c2,rough=.48,sub=.05,scale=15,kind='tissue'):
         v=n.new('ShaderNodeTexVoronoi');v.feature='DISTANCE_TO_EDGE';v.inputs['Scale'].default_value=29;l.new(tc.outputs['Object'],v.inputs['Vector'])
         pores=n.new('ShaderNodeValToRGB');pores.color_ramp.elements[0].position=.045;pores.color_ramp.elements[0].color=(.88,.72,.49,1);pores.color_ramp.elements[1].position=.20;pores.color_ramp.elements[1].color=(.18,.105,.072,1)
         l.new(v.outputs['Distance'],pores.inputs[0])
-        mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.87;l.new(ramp.outputs['Color'],mix.inputs[1]);l.new(pores.outputs['Color'],mix.inputs[2]);l.new(mix.outputs['Color'],bs.inputs['Base Color'])
-        bump2=n.new('ShaderNodeBump');bump2.inputs['Strength'].default_value=.72;bump2.inputs['Distance'].default_value=.047;l.new(pores.outputs['Color'],bump2.inputs['Height']);l.new(bump.outputs['Normal'],bump2.inputs['Normal']);l.new(bump2.outputs['Normal'],bs.inputs['Normal'])
+        mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.67;l.new(ramp.outputs['Color'],mix.inputs[1]);l.new(pores.outputs['Color'],mix.inputs[2]);l.new(mix.outputs['Color'],bs.inputs['Base Color'])
+        bump2=n.new('ShaderNodeBump');bump2.inputs['Strength'].default_value=.53;bump2.inputs['Distance'].default_value=.047;l.new(pores.outputs['Color'],bump2.inputs['Height']);l.new(bump.outputs['Normal'],bump2.inputs['Normal']);l.new(bump2.outputs['Normal'],bs.inputs['Normal'])
     if kind=='gel':
-        bs.inputs['Coat Weight'].default_value=.15;bs.inputs['Coat Roughness'].default_value=.38;bs.inputs['Subsurface Weight'].default_value=.22;bs.inputs['Transmission Weight'].default_value=.055;bs.inputs['IOR'].default_value=1.36
-        bump.inputs['Strength'].default_value=.23;bump.inputs['Distance'].default_value=.019
+        bs.inputs['Coat Weight'].default_value=.65;bs.inputs['Coat Roughness'].default_value=.085;bs.inputs['Subsurface Weight'].default_value=.025;bs.inputs['Transmission Weight'].default_value=.16;bs.inputs['IOR'].default_value=1.34;bs.inputs['Roughness'].default_value=.10
+        bump.inputs['Strength'].default_value=.10;bump.inputs['Distance'].default_value=.009
         # Subtle reticular matrix microtexture, not vascular structures.
         matrix=n.new('ShaderNodeTexVoronoi');matrix.feature='DISTANCE_TO_EDGE';matrix.inputs['Scale'].default_value=17
         l.new(tc.outputs['Object'],matrix.inputs['Vector'])
-        mr=n.new('ShaderNodeValToRGB');mr.color_ramp.elements[0].position=.018;mr.color_ramp.elements[0].color=(.17,.38,.37,1);mr.color_ramp.elements[1].position=.105;mr.color_ramp.elements[1].color=(.66,.80,.76,1)
+        mr=n.new('ShaderNodeValToRGB');mr.color_ramp.elements[0].position=.018;mr.color_ramp.elements[0].color=(.38,.65,.61,1);mr.color_ramp.elements[1].position=.105;mr.color_ramp.elements[1].color=(.88,.97,.93,1)
         l.new(matrix.outputs['Distance'],mr.inputs[0])
-        blend=n.new('ShaderNodeMixRGB');blend.blend_type='MULTIPLY';blend.inputs[0].default_value=.24;l.new(ramp.outputs['Color'],blend.inputs[1]);l.new(mr.outputs['Color'],blend.inputs[2]);l.new(blend.outputs['Color'],bs.inputs['Base Color'])
+        blend=n.new('ShaderNodeMixRGB');blend.blend_type='MULTIPLY';blend.inputs[0].default_value=.10;l.new(ramp.outputs['Color'],blend.inputs[1]);l.new(mr.outputs['Color'],blend.inputs[2]);l.new(blend.outputs['Color'],bs.inputs['Base Color'])
+        # A clear, forward-scattering gel approximation makes embedded cells visible
+        # at the turntable's tissue-scale resolution instead of obscuring them through
+        # multiple strongly refracting surfaces. The glossy surface stays wet.
+        clear=n.new('ShaderNodeBsdfTransparent');clear.inputs['Color'].default_value=(.77,.97,.93,1)
+        optical=n.new('ShaderNodeMixShader')
+        # Fresnel-weighted transparency retains the wet rim and reveals the matrix interior.
+        fres=n.new('ShaderNodeFresnel');fres.inputs['IOR'].default_value=1.34
+        edge=n.new('ShaderNodeMath');edge.operation='MULTIPLY_ADD';edge.inputs[1].default_value=-.70;edge.inputs[2].default_value=.91
+        l.new(fres.outputs[0],edge.inputs[0]);l.new(edge.outputs[0],optical.inputs[0])
+        l.new(bs.outputs[0],optical.inputs[1]);l.new(clear.outputs[0],optical.inputs[2]);l.new(optical.outputs[0],n.get('Material Output').inputs['Surface'])
+    if kind=='cortex':
+        # Dense mineralized cortical shell: finer relief, ivory rather than marrow-colored.
+        bump.inputs['Strength'].default_value=.17;bump.inputs['Distance'].default_value=.025
     return m
 AF=[]
 for i in range(11):
     v=i/10; k=(i%2)*.065
     AF.append(material('Collagen lamella %02d'%i,(.15+.09*v+k,.075+.07*v+k,.052+.06*v),(.57+.16*v,.38+.18*v,.28+.14*v),.55,.09,22,'fiber'))
-core_mat=material('Hydrated nucleus pulposus',(.023,.12,.135),(.18,.43,.43),.40,.16,14,'gel')
+core_mat=material('Hydrated nucleus pulposus',(.56,.77,.74),(.75,.94,.87),.125,.025,10,'gel')
 epmat=material('Hyaline cartilage',(.19,.32,.31),(.49,.64,.58),.52,.12,23)
-boneouter=material('Cortical bone',(.20,.115,.065),(.72,.57,.37),.52,.055,19)
-boneinside=material('Trabecular bone',(.31,.19,.115),(.78,.61,.43),.60,.02,17,'bone')
+boneouter=material('Dense cortical bone shell',(.48,.35,.22),(.87,.78,.59),.40,.04,18,'cortex')
+boneinside=material('Trabecular bone',(.29,.16,.10),(.68,.48,.30),.63,.02,17,'bone')
 def xy(a,r):
     # Broad anterior arc and subtle posterior indentation.
     notch=1-.14*math.exp(-(sin((a-pi)/2)/.25)**2)
@@ -94,11 +107,11 @@ def band(name,r0,r1,h,zc,cut,mat,kind='disc',nu=124,bulge=.055):
     # Geometry orientation checked with recalculated normals after mesh creation.
     fun=[(lambda u,v:pos(u,r1,v),0,17,False)]
     if r0>0:fun.append((lambda u,v:pos(u,r0,v),0,12,True))
-    fun += [(lambda u,v:pos(u,r0+(r1-r0)*v,1),1 if kind=='bone' else 0,13,False),(lambda u,v:pos(u,r0+(r1-r0)*v,0),1 if kind=='bone' else 0,13,True)]
+    fun += [(lambda u,v:pos(u,r0+(r1-r0)*v,1),0,13,False),(lambda u,v:pos(u,r0+(r1-r0)*v,0),0,13,True)]
     if cut:
         for edge in [0,1]:
-            fun.append((lambda u,v,e=edge:pos(e,r0+(r1-r0)*u,v),1 if kind=='bone' else 0,15,edge==1))
-    ob=make_surface(name,fun,[mat,boneinside] if kind=='bone' else [mat],nu)
+            fun.append((lambda u,v,e=edge:pos(e,r0+(r1-r0)*u,v),0,15,edge==1))
+    ob=make_surface(name,fun,[mat],nu)
     # Merge coincident vertices, recalc consistent face normals (UV retained).
     import bmesh
     bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.00005);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(ob.data);bm.free()
@@ -153,26 +166,83 @@ def embedded_cell(key,p,n,t,length,width,obs,offset=0):
     eccentric=random.uniform(-.15,.15)*length
     cellular_shape(key+'_nucleus',p+n*.009+t*eccentric,n,t,(length*(.53 if key=='af' else .45),width*.48,.0048 if key!='af' else .0033),obs,offset)
 
-def gel(u,v):
-    a=2*pi*u;ph=.002+(pi-.004)*v;r=.565*(sin(ph)**.49)
-    z=.268*(1 if cos(ph)>=0 else -1)*abs(cos(ph))**.49
-    x,y=xy(a,r*(1+.012*sin(7*a)*sin(ph)));return (x,y+.06,z+.009*sin(3*a)*r)
+# Cells within the gel volume, with optically transmissive cytoplasm and dark nuclei.
+for key,trans,rough in [('np_halo',.65,.21),('np_body',.26,.28)]:
+    bs=cell_mats[key].node_tree.nodes.get('Principled BSDF')
+    bs.inputs['Transmission Weight'].default_value=trans
+    bs.inputs['IOR'].default_value=1.38
+    bs.inputs['Roughness'].default_value=rough
+    bs.inputs['Base Color'].default_value=(.73,.79,.75,1) if key=='np_halo' else (.53,.25,.39,1)
+cell_mats['np_nucleus'].node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(.085,.020,.075,1)
+npbody=cell_mats['np_body'];n=npbody.node_tree.nodes;l=npbody.node_tree.links;bs=n.get('Principled BSDF')
+bs.inputs['Transmission Weight'].default_value=.08;bs.inputs['Coat Weight'].default_value=0;bs.inputs['Specular IOR Level'].default_value=.20
+clear=n.new('ShaderNodeBsdfTransparent');clear.inputs['Color'].default_value=(.91,.86,.91,1)
+mix=n.new('ShaderNodeMixShader');mix.inputs[0].default_value=.51;l.new(bs.outputs[0],mix.inputs[1]);l.new(clear.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],n.get('Material Output').inputs['Surface'])
+
 def np_cells(obs):
-    # Sparse, rounded and occasionally paired cells on the exposed hydrated matrix.
     placed=[]
-    for k in range(28):
-        for attempt in range(100):
-            a=random.uniform(-1.1,1.1);v=random.uniform(.23,.77)
-            u=(a/(2*pi))%1; p=Vector(gel(u,v))
-            if all((p-other).length>.065 for other in placed):break
+    # Three-dimensional distribution throughout the space enclosed by the inner lamella.
+    for k in range(49):
+        for attempt in range(150):
+            a=random.uniform(-.90,.90) if k<15 else random.uniform(-pi,pi);r=random.uniform(.39,.47) if k<15 else .475*sqrt(random.random());z=random.uniform(-.207,.207)
+            x,y=xy(a,r);p=Vector((x,y,z))
+            if all((p-other).length>.071 for other in placed):break
         else:continue
         placed.append(p)
-        tangent=Vector(gel((u+.0007)%1,v))-Vector(gel((u-.0007)%1,v))
-        dip=Vector(gel(u,v+.0008))-Vector(gel(u,v-.0008))
-        n=tangent.cross(dip).normalized()
-        if n.dot(Vector((p.x,p.y-.06,p.z)))<0:n=-n
-        size=random.uniform(.025,.040)
-        embedded_cell('np',p,n,tangent,size,size*random.uniform(.73,.99),obs)
+        size=random.uniform(.035,.052)
+        n=Vector((random.uniform(-1,1),random.uniform(-1,1),random.uniform(-1,1))).normalized()
+        t=Vector((0,1,0));q=random.uniform(.72,1.0);d=random.uniform(.77,1.10)
+        cellular_shape('np_body',p,n,t,(size,size*q,size*d),obs,0)
+        eccentric=n*size*.16+t*size*.10
+        cellular_shape('np_nucleus',p+eccentric,n,t,(size*.58,size*q*.58,size*d*.60),obs,0)
+
+# Vertebral blood vessels form paired arteriolar/venular branches and fine loops
+# on the marrow side of the cartilage-bone interface. The exposed cross sections
+# reveal the vessels; none extend into the adult disc or cartilaginous endplates.
+arterial=cell_material('Arteriolar vessels',(.35,.018,.024),.38,.05)
+venous=cell_material('Venular vessels',(.18,.018,.040),.42,.05)
+capillary=cell_material('Endplate capillary loops',(.43,.039,.044),.43,.03)
+BONE_H=.37
+BONE_C=.533
+def tube(name,points,radii,mat,obs,delta):
+    cu=bpy.data.curves.new(name,'CURVE');cu.dimensions='3D';cu.resolution_u=7
+    cu.bevel_depth=1;cu.bevel_resolution=3;cu.use_fill_caps=True
+    sp=cu.splines.new('BEZIER');sp.bezier_points.add(len(points)-1)
+    for bp,co,r in zip(sp.bezier_points,points,radii):
+        bp.co=co;bp.radius=r;bp.handle_left_type='AUTO';bp.handle_right_type='AUTO'
+    ob=bpy.data.objects.new(name,cu);bpy.context.collection.objects.link(ob);cu.materials.append(mat)
+    obs.append((ob,delta))
+def vasculature(obs,sign):
+    # Both exposed radial section planes. Capillary loops lie immediately next to
+    # the osseous endplate; terminal vessel tips never cross its cartilage border.
+    for side in (-1,1):
+        a=side*pi*.32
+        tangent=(Vector(pnt(a+.001,1,0))-Vector(pnt(a-.001,1,0))).normalized()
+        outward=tangent*(-side)
+        def co(r,depth,raise_=0):
+            v=depth if sign>0 else 1-depth
+            p=Vector(band_point(a,r,v,BONE_H,sign*BONE_C,'bone',.035))
+            return p+outward*raise_
+        # Three paired branching vascular trees along each radial slice.
+        for j,center in enumerate((.19,.49,.78)):
+            jitter=random.uniform(-.045,.045);center+=jitter
+            for vein in (False,True):
+                shift=.033 if vein else -.033
+                base=center+shift
+                mat=venous if vein else arterial
+                lean=random.uniform(-.06,.065);bend=random.uniform(-.035,.038);depth=random.uniform(.85,.97)
+                tube('Marrow vessel',[co(base+lean,depth,.001),co(base+bend,.70,.002),co(base+lean*.30,.49,.003),co(base,.36,.003)],[.014,.012,.009,.007],mat,obs,sign*.56)
+                for k in (-1,0,1):
+                    end=center+k*.082+shift*.40
+                    tube('Terminal branch',[co(base,.37,.003),co(base+(end-base)*.58,.25,.002),co(end,.13,.001)],[.007,.005,.0038],mat,obs,sign*.56)
+            for k in (-1,0,1):
+                middle=center+k*.082
+                tube('Capillary bed loop',[co(middle-.014,.13,.001),co(middle-.020,.060,.002),co(middle+random.uniform(-.006,.007),random.uniform(.018,.032),.003),co(middle+.019,.055,.002),co(middle+.014,.13,.001)],[.0050,.0048,.0043,.0048,.0050],capillary,obs,sign*.56)
+            # Fine anastomotic connectors close to the marrow/endplate boundary.
+            for k in (-1,0):
+                left=center+k*.082;right=left+.082
+                tube('Capillary anastomosis',[co(left+.018,.075,.001),co((left+right)/2,.047,.001),co(right-.018,.075,.001)],[.0041,.0037,.0041],capillary,obs,sign*.56)
+
 def af_cells(obs):
     # Elongated, directionally oriented cells distributed between collagen lamellae.
     for side in (-1,1):
@@ -197,7 +267,7 @@ def ep_cells(obs,sign,cut):
     # Chondrocytes in lacuna-like pericellular profiles on the disc-facing cartilage.
     # During the exploded view, cells stay attached to their cartilage plate.
     placed=[]
-    is_cut=cut and sign>0
+    is_cut=cut
     for k in range(33):
         for attempt in range(100):
             a=random.uniform(pi*.32,2*pi-pi*.32) if is_cut else random.uniform(-pi,pi)
@@ -223,21 +293,24 @@ def build(cut):
         r0=.53+i*.47/11;r1=.53+(i+1)*.47/11
         ob=band('Annular lamella %02d'%i,r0+.0015,r1-.0015,.53+.012*cos(i),0,cut,AF[i],nu=100)
         obs.append((ob,0))
-    # NP with a rounded, broad, hydrated core that fills the central cavity.
-    ob=make_surface('Nucleus pulposus',[(gel,0,64,False)],[core_mat],132)
-    import bmesh
-    bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(ob.data);bm.free()
+    # Watertight NP fills the complete central cavity to both cartilage endplates.
+    # It shares the inner AF's axial contour with a slight overlap to avoid a false gap.
+    ob=band('Hydrogel nucleus pulposus',0,.534,.544,0,False,core_mat,'disc',144,.055)
     obs.append((ob,0))
     if cut:
         np_cells(obs);af_cells(obs)
     for sign in [-1,1]:
-        istop=sign>0;is_cut=cut and istop
+        is_cut=cut
         ob=band('Cartilage endplate',0,1.005,.075,sign*.304,is_cut,epmat,'plate',140,.018)
         obs.append((ob,sign*.26))
         if cut:ep_cells(obs,sign,cut)
-        # Vertebral body stumps, not complete vertebrae. Contoured cortical boundary and porous cut surface.
-        ob=band('Vertebral body',0,1.055,.29,sign*.495,is_cut,boneouter,'bone',152,.035)
+        # Separate dense lateral cortical wall surrounding the trabecular core.
+        # Cortex and interior share axial and angular boundaries, avoiding a visible gap.
+        ob=band('Vertebral cancellous marrow core',0,1.005,BONE_H,sign*BONE_C,cut,boneinside,'bone',152,.035)
         obs.append((ob,sign*.56))
+        cortex=band('Lateral cortical shell',1.005,1.055,BONE_H,sign*BONE_C,cut,boneouter,'bone',152,.035)
+        obs.append((cortex,sign*.56))
+        if cut:vasculature(obs,sign)
     return obs
 def area(name,location,power,color,size):
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.color=color;d.shape='DISK';d.size=size
@@ -246,20 +319,48 @@ area('Large key',(-3.8,-4.2,5.6),600,(1,.88,.72),4.0)
 area('Cyan rim',(3.6,2.4,3),625,(.44,.75,1),3.0)
 area('Front softbox',(1,-5,1),160,(.72,.88,1),3.0)
 area('Soft lower rim',(-3,1,-3),250,(.65,.87,.9),3.0)
+area('Wet surface highlight',(-2.5,-4.3,2.0),100,(.84,.97,1),1.3)
 camd=bpy.data.cameras.new('Camera');cam=bpy.data.objects.new('Camera',camd);bpy.context.collection.objects.link(cam);S.camera=cam
 camd.type='ORTHO';camd.ortho_scale=3.95
 def position(angle,view):
     # Turntable around axial axis, at a modest elevation for clear tissue cross-sections.
     theta=angle+pi*.10;cam.location=(6*sin(theta),-6*cos(theta),2.5 if view!='exploded' else 2.48);cam.rotation_euler=(-cam.location).to_track_quat('-Z','Y').to_euler()
-    camd.ortho_scale=3.90 if view!='exploded' else 4.55
+    camd.ortho_scale=3.90 if view!='exploded' else 5.10
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['preview']
 mode=args[0];dest=os.path.abspath(os.environ.get('DISC_RENDER_DIR','disc-render-frames'));os.makedirs(dest,exist_ok=True)
-if mode=='preview':
-    obs=build(True);position(0,'cutaway');S.cycles.samples=24;S.render.filepath=os.path.join(dest,'preview.png');bpy.ops.render.render(write_still=True)
+if mode=='validate':
+    obs=build(True)
+    gel_ob=next(ob for ob,_ in obs if ob.name.startswith('Hydrogel nucleus pulposus'))
+    bm=bmesh.new();bm.from_mesh(gel_ob.data)
+    assert all(e.is_manifold for e in bm.edges), 'NP geometry must be a closed volume'
+    bm.free()
+    cells=[ob for ob,_ in obs if ob.name.startswith('np_body')]
+    assert len(cells)>=40, 'Volumetric NP cells missing'
+    assert all(abs(ob.location.z)<.23 for ob in cells)
+    assert max(ob.location.y for ob in cells)-min(ob.location.y for ob in cells)>.50, 'NP cells need depth distribution'
+    shells=[ob for ob,_ in obs if ob.name.startswith('Lateral cortical shell')]
+    assert len(shells)==2
+    caps=[(ob,delta) for ob,delta in obs if ob.name.startswith('Capillary bed loop')]
+    assert len(caps)==36, 'Capillary loops must be present in both vertebral bodies'
+    for ob,delta in caps:
+        assert all((p.co.z if delta>0 else -p.co.z)>.31 for p in ob.data.splines[0].bezier_points), 'Capillaries cannot cross into disc'
+    print('Geometry validation passed: %s NP cells, %s cortical shells, %s capillary loops'%(len(cells),len(shells),len(caps)))
+elif mode=='preview':
+    obs=build(True);position(0,'cutaway');S.cycles.samples=32;S.render.filepath=os.path.join(dest,'preview.png');bpy.ops.render.render(write_still=True)
 else:
     view=mode;n=int(args[1]) if len(args)>1 else 24;start=int(args[2]) if len(args)>2 else 0;end=int(args[3]) if len(args)>3 else n
     obs=build(view!='intact')
     if view=='exploded':
-        for ob,delta in obs:ob.location.z=delta
-    for i in range(start,end):
-        position(2*pi*i/n,view);S.render.filepath=os.path.join(dest,f'{view}-{i:02d}.png');bpy.ops.render.render(write_still=True)
+        for ob,delta in obs:ob.location.z+=delta
+    if view=='assemble':
+        # Keep each object's local cell/structure position, then translate tissue layers together.
+        base=[(ob,ob.location.z,delta) for ob,delta in obs]
+        for i in range(start,end):
+            t=i/(n-1)
+            for ob,z,delta in base:ob.location.z=z+delta*(1-t)
+            position(0,'exploded');camd.ortho_scale=5.10-1.20*t
+            cam.location.z=2.48+.02*t;cam.rotation_euler=(-cam.location).to_track_quat('-Z','Y').to_euler()
+            S.render.filepath=os.path.join(dest,f'{view}-{i:02d}.png');bpy.ops.render.render(write_still=True)
+    else:
+        for i in range(start,end):
+            position(2*pi*i/n,view);S.render.filepath=os.path.join(dest,f'{view}-{i:02d}.png');bpy.ops.render.render(write_still=True)

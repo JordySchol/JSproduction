@@ -3,14 +3,19 @@
  * No WebGL, outside model service, or tracking dependency is required. */
 (function(root){
 "use strict";
-const MODES={cutaway:{count:36,scale:3.90,elevation:2.5,label:"Cutaway view"},intact:{count:24,scale:3.90,elevation:2.5,label:"Intact view"},exploded:{count:24,scale:4.55,elevation:2.48,label:"Exploded view"}};
-const TAU=Math.PI*2,W=600,H=450,PER=6;
+const MODES={cutaway:{count:36,scale:3.90,elevation:2.5,label:"Cutaway view"},intact:{count:24,scale:3.90,elevation:2.5,label:"Intact view"},exploded:{count:24,scale:5.10,elevation:2.48,label:"Exploded view"}};
+const TAU=Math.PI*2,W=600,H=450,PER=6,ASSEMBLY_COUNT=18,ASSEMBLY_DURATION=1450;
 const wrap=(n,max)=>((n%max)+max)%max,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 function atlasFrame(view,angle){const n=MODES[view].count,index=wrap(Math.round(angle/TAU*n),n),group=Math.floor(index/PER),slot=index%PER;return{index,group,x:(slot%3)*W,y:Math.floor(slot/3)*H}}
+function assemblyFrame(progress){
+ const t=clamp(progress,0,1),eased=t*t*(3-2*t),position=eased*(ASSEMBLY_COUNT-1);
+ const slot=i=>({index:i,group:Math.floor(i/PER),x:i%3*W,y:Math.floor(i%PER/3)*H});
+ return {a:slot(Math.floor(position)),b:slot(Math.min(ASSEMBLY_COUNT-1,Math.ceil(position))),mix:position-Math.floor(position)};
+}
 const PARTS={
-np:{title:"Nucleus pulposus",desc:"Rounded nucleus pulposus cells maintain a hydrated, proteoglycan-rich matrix that helps distribute compressive loads. Loss of cellular and matrix homeostasis is central to disc degeneration.",link:"Explore disc cell biology",href:"research.html#progenitors",point:[.05,-.52,.025]},
+np:{title:"Nucleus pulposus",desc:"Rounded nucleus pulposus cells are dispersed within a highly hydrated, proteoglycan-rich matrix that fills the central disc cavity and distributes compressive loads.",link:"Explore disc cell biology",href:"research.html#progenitors",point:[.05,-.52,.025]},
 af:{title:"Annulus fibrosus",desc:"Elongated fibroblast-like cells in the outer annulus align with collagen-rich lamellae. The concentric layers surround the nucleus pulposus and resist tensile forces.",link:"Explore regenerative therapeutics",href:"research.html#therapeutics",point:[.96,-.47,.025]},
-ep:{title:"Cartilaginous endplates",desc:"Chondrocytes occupy lacunae within the thin cartilaginous endplates. These interfaces help transmit loads and provide a route for nutrient transport into the disc.",link:"Explore clinical translation",href:"research.html#measurement",point:[.56,-.64,-.304]}
+ep:{title:"Cartilaginous endplates",desc:"Chondrocytes occupy lacunae within the thin, avascular cartilaginous endplates. Nutrients diffuse into the disc from vertebral capillary beds adjoining the endplates.",link:"Explore clinical translation",href:"research.html#measurement",point:[.85,-.39,-.304]}
 };
 function projection(view,angle,part){
  const m=MODES[view],theta=angle+Math.PI*.10,p=PARTS[part].point.slice();if(view==="exploded"&&part==="ep")p[2]-=.26;
@@ -25,9 +30,10 @@ function init(){
  const stage=panel.querySelector("#disc-stage"),canvas=panel.querySelector("#disc-canvas"),ctx=canvas.getContext("2d"),hint=panel.querySelector("#disc-hint"),viewLabel=panel.querySelector("#disc-view-label"),hotspot=panel.querySelector("#disc-hotspot");
  const parts=[...panel.querySelectorAll("[data-disc-part]")],views=[...panel.querySelectorAll("[data-disc-view]")],spinButton=panel.querySelector("#disc-spin");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const state={view:"cutaway",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
+ const state={view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
+ let intro=reduced?"done":"waiting",introAssets=false,introVisible=false,introElapsed=0,booting=false;
  const atlases=new Map();let active=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null;
- function path(v,g){return "assets/home/disc-model-biological/"+v+"-"+g+".webp"}
+ function path(v,g){return "assets/home/disc-model-vascular/"+v+"-"+g+".webp"}
  function load(v,g){
   const key=v+":"+g;if(atlases.has(key))return atlases.get(key);
   const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=path(v,g)});
@@ -44,7 +50,16 @@ function init(){
  function displayState(view){
   views.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discView===view)));viewLabel.textContent=MODES[view].label
  }
+ function finishIntro(){
+  if(intro==="done")return;
+  intro="done";state.view="cutaway";state.angle=0;state.phase=0;state.selected=false;
+  currentFrameKey="";lastDraw=null;fadeFrom=null;
+  displayState("cutaway");hint.textContent="Drag horizontally to rotate · Select a view below";
+  for(const key of atlases.keys())if(key.startsWith("assemble:"))atlases.delete(key);
+  if(ready){request();prefetch("cutaway")}
+ }
  function selection(p,focus=true){
+  if(focus)finishIntro();
   if(!PARTS[p])return;state.part=p;const d=PARTS[p];
   parts.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discPart===p)));
   panel.querySelector("#disc-part-title").textContent=d.title;panel.querySelector("#disc-part-description").textContent=d.desc;
@@ -52,7 +67,7 @@ function init(){
   if(focus){state.selected=true;stop();state.angle=0;if(state.view==="intact")changeView("cutaway",true);request()}
  }
  function changeView(v,focus=false){
-  if(!MODES[v]||!ready)return;const id=++requestedView;stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
+  if(!MODES[v])return;finishIntro();if(!ready)return;const id=++requestedView;stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
   load(v,0).promise.then(()=>{
    if(id!==requestedView)return;
    state.view=v;state.angle=0;state.phase=0;
@@ -66,6 +81,13 @@ function init(){
   return{x:(canvas.width-W*factor)/2,y:(canvas.height-H*factor)/2,w:W*factor,h:H*factor}
  }
  function drawFrame(desc,alpha,rect){if(!desc)return;ctx.globalAlpha=alpha;ctx.drawImage(desc.image,desc.x,desc.y,W,H,rect.x,rect.y,rect.w,rect.h);ctx.globalAlpha=1}
+ function drawAssembly(progress){
+  resize();const d=assemblyFrame(progress),rect=frameRect(),a=load("assemble",d.a.group),b=load("assemble",d.b.group);
+  if(!a.image||!b.image){a.promise.catch(()=>{});b.promise.catch(()=>{});return}
+  hotspot.hidden=true;ctx.clearRect(0,0,canvas.width,canvas.height);
+  drawFrame({...d.a,image:a.image},1-d.mix,rect);
+  if(d.mix>0){ctx.globalCompositeOperation="lighter";drawFrame({...d.b,image:b.image},d.mix,rect);ctx.globalCompositeOperation="source-over"}
+ }
  function positionHotspot(rect,actualAngle){
   const p=state.selected?projection(state.view,actualAngle,state.part):null;
   hotspot.hidden=!p;if(!p)return;
@@ -85,33 +107,56 @@ function init(){
  }
  function tick(ts){
   frame=0;if(!active||!ready)return;const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;
+  if(intro!=="done"){
+   if(intro==="waiting"&&introAssets&&introVisible){intro="playing";introElapsed=0;viewLabel.textContent="Assembling disc";hint.textContent="Assembling the disc…"}
+   if(intro==="playing"){
+    introElapsed+=dt*1000;drawAssembly(clamp(introElapsed/ASSEMBLY_DURATION,0,1));
+    if(introElapsed>=ASSEMBLY_DURATION){finishIntro();return}
+    frame=root.requestAnimationFrame(tick);
+   }else {drawAssembly(0);last=0}
+   return;
+  }
   if(state.spin&&!drag){state.phase+=dt*.56;state.angle=.62*Math.sin(state.phase);state.selected=false;dirty=true}
   if(dirty||fadeFrom){draw(ts);dirty=false}
   if(state.spin||fadeFrom)frame=root.requestAnimationFrame(tick);else last=0;
  }
- function zoom(n){state.zoom=clamp(state.zoom*n,.72,1.55);request()}
- function reset(){state.angle=0;state.phase=0;state.zoom=1;state.selected=false;request()}
+ function zoom(n){finishIntro();state.zoom=clamp(state.zoom*n,.72,1.55);request()}
+ function reset(){finishIntro();state.angle=0;state.phase=0;state.zoom=1;state.selected=false;request()}
  function start(){
-  if(ready||failed)return;
+  if(ready||failed||booting)return;booting=true;
   if(!ctx){failed=true;hint.textContent="Static anatomical illustration";views.forEach(b=>b.disabled=true);return}
-  load("cutaway",0).promise.then(()=>{
-   ready=true;stage.classList.add("disc-ready");displayState("cutaway");request();prefetch("cutaway");
-  }).catch(()=>{failed=true;hint.textContent="Static anatomical illustration";views.forEach(b=>b.disabled=true)})
+  function markReady(){
+   ready=true;stage.classList.add("disc-ready");displayState(state.view);request();
+   if(intro==="done")prefetch(state.view);
+  }
+  function fallback(){
+   if(intro!=="done")finishIntro();
+   load("cutaway",0).promise.then(markReady).catch(()=>{failed=true;hint.textContent="Static anatomical illustration";views.forEach(b=>b.disabled=true)});
+  }
+  if(intro==="done"){fallback();return}
+  // Load the first frame in advance, then the complete one-time assembly sequence.
+  const first=load("assemble",0),cutaway=load("cutaway",0);
+  first.promise.then(markReady).catch(fallback);
+  Promise.all([first.promise,cutaway.promise,...Array.from({length:ASSEMBLY_COUNT/PER-1},(_,i)=>load("assemble",i+1).promise)])
+   .then(()=>{introAssets=true;request()}).catch(()=>{finishIntro();if(!ready)fallback()});
  }
  parts.forEach(b=>b.addEventListener("click",()=>selection(b.dataset.discPart)));
  views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView)));
- spinButton.addEventListener("click",()=>{state.spin=!state.spin;state.phase=0;state.selected=false;updateSpin();request()});updateSpin();
+ spinButton.addEventListener("click",()=>{finishIntro();state.spin=!state.spin;state.phase=0;state.selected=false;updateSpin();request()});updateSpin();
  panel.querySelector("#disc-zoom-in").addEventListener("click",()=>zoom(1.14));panel.querySelector("#disc-zoom-out").addEventListener("click",()=>zoom(1/1.14));panel.querySelector("#disc-reset").addEventListener("click",reset);
- canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX};stop();state.selected=false;canvas.setPointerCapture(e.pointerId);request()});
+ canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;finishIntro();drag={id:e.pointerId,x:e.clientX};stop();state.selected=false;canvas.setPointerCapture(e.pointerId);request()});
  canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;state.angle+=(e.clientX-drag.x)*.011;drag.x=e.clientX;request()});
  function end(e){if(drag&&drag.id===e.pointerId)drag=null}
  canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);canvas.addEventListener("lostpointercapture",end);
- canvas.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","+","=","-"].includes(e.key))return;e.preventDefault();stop();state.selected=false;
+ canvas.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","+","=","-"].includes(e.key))return;e.preventDefault();finishIntro();stop();state.selected=false;
  if(e.key==="ArrowLeft")state.angle-=TAU/MODES[state.view].count;if(e.key==="ArrowRight")state.angle+=TAU/MODES[state.view].count;if(e.key==="+"||e.key==="=")zoom(1.14);if(e.key==="-")zoom(1/1.14);request()});
- if("IntersectionObserver" in root)new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){start();request()}else{if(frame)root.cancelAnimationFrame(frame);frame=0;last=0}},{rootMargin:"180px 0px"}).observe(stage);
- else {active=true;start()}
+ if("IntersectionObserver" in root){
+  new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){start();request()}else{if(frame)root.cancelAnimationFrame(frame);frame=0;last=0}},{rootMargin:"200px 0px"}).observe(stage);
+  // Animation starts only once the model itself, not merely its preloading margin, is visible.
+  new IntersectionObserver(entries=>{introVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.24;if(introVisible){start();request()}},{threshold:[0,.24]}).observe(stage);
+ }else {active=true;introVisible=true;start()}
  if("ResizeObserver" in root)new ResizeObserver(request).observe(stage);else root.addEventListener("resize",request)
 }
-if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap};
+if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
