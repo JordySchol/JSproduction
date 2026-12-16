@@ -44,9 +44,9 @@
   <details class="ia-details" id="impact-observation-details" hidden><summary>View citation history table</summary><div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Recorded date</th><th>Source</th><th>Citations</th><th>Papers measured</th><th>Value status</th></tr></thead><tbody id="impact-observation-rows"></tbody></table></div></details>
  </section>
  <section class="impact-card bench-section" id="impact-benchmarks" aria-labelledby="bench-title">
-  <div class="impact-card-header"><div><span class="impact-overline">RESEARCHER BENCHMARKS</span><h2 id="bench-title">Researcher benchmarks</h2><p>Compare Jordy Schol's research indicators with other authors indexed by OpenAlex. Select a comparison group and metric to explore his relative standing.</p></div></div>
+  <div class="impact-card-header"><div><span class="impact-overline">RESEARCHER BENCHMARKS</span><h2 id="bench-title">Researcher benchmarks</h2><p>Compare research indicators across OpenAlex author cohorts. Select a comparison group and metric to explore relative standing.</p></div></div>
   <div class="ia-controls">
-   <label class="ia-control" for="bench-cohort">Comparison group<select id="bench-cohort" disabled><option value="global">All indexed authors</option><option value="debut2017">2017 debut cohort</option><option value="field">Schol's research topics</option><option value="field2017" selected>2017 debut + Schol's research topics</option><option value="coauthors">Schol's co-authors</option><option value="citers">Authors citing Schol's work</option></select></label>
+   <label class="ia-control" for="bench-cohort">Comparison group<select id="bench-cohort" disabled><option value="global">All indexed authors</option><option value="debut2017">2017 debut cohort</option><option value="field">Research topic cohort</option><option value="field2017" selected>2017 debut + research topics</option><option value="coauthors">Co-author network</option><option value="citers">Citing-author network</option></select></label>
    <label class="ia-control" for="bench-metric">Metric<select id="bench-metric" disabled><option value="citations">Total citations</option><option value="annual_citations">Citations in last complete year</option><option value="h_index">H-index</option><option value="i10_index">i10-index</option><option value="works">Indexed works</option><option value="citations_per_work">Citations per indexed work</option></select></label>
   </div>
   <p class="impact-hint" id="bench-status" role="status">Checking monthly benchmark records…</p>
@@ -64,15 +64,15 @@
    <summary>How to interpret the benchmarks</summary>
    <div class="bench-guide">
     <h3>What does the percentile mean?</h3>
-    <p>A higher percentile indicates stronger relative performance on the selected metric. For example, a percentile of 90.0% could mean that 88.0% of peers have a lower value and 4.0% have the same value. The percentile is calculated as the percentage below plus half the percentage tied. The ring shows the proportions of peers below, tied with and above him. The table also reports the peer median (middle value), mean (average) and number of peers included in the rank.</p>
+    <p>A higher percentile indicates stronger relative performance on the selected metric. For example, a percentile of 90.0% could mean that 88.0% of peers have a lower value and 4.0% have the same value. The percentile is calculated as the percentage below plus half the percentage tied. The ring shows the proportions of peers with lower, equal or higher values than the reference profile. The table also reports the peer median (middle value), mean (average) and number of peers included in the rank.</p>
     <h3>Who is included in each comparison?</h3>
     <dl>
      <dt>All indexed authors</dt><dd>Author profiles indexed by OpenAlex, across all disciplines and career stages. Sample-based rankings use eligible profiles with indexed works.</dd>
-     <dt>2017 debut cohort</dt><dd>Authors whose first indexed publication year is 2017, the same as Schol's. Only profiles with verifiable, complete publication-year counts qualify.</dd>
-     <dt>Schol's research topics</dt><dd>Authors associated with at least one of the three OpenAlex research topics shown above. The topics were selected from Schol's most frequent topic classifications and kept fixed for comparison over time.</dd>
-     <dt>2017 debut + Schol's research topics</dt><dd>The intersection of the previous career-stage and research-area groups. This offers the closest available comparison of similar research fields and publishing experience, although first publication year is only a proxy for career stage.</dd>
-     <dt>Schol's co-authors</dt><dd>Unique, identified authors who have published with Schol in the tracked publication collection.</dd>
-     <dt>Authors citing Schol's work</dt><dd>Unique, identified authors of articles that cite publications in the tracked collection. This group may overlap with the co-author group. Schol himself is excluded from every peer group.</dd>
+     <dt>2017 debut cohort</dt><dd>Authors whose first indexed publication year is 2017, matching the reference profile's publication debut. Only profiles with verifiable, complete publication-year counts qualify.</dd>
+     <dt>Research topic cohort</dt><dd>Authors associated with at least one of the three OpenAlex research topics shown above. The three most frequent OpenAlex topic classifications of the reference profile were selected and are held constant for comparisons over time.</dd>
+     <dt>2017 debut + research topics</dt><dd>The intersection of the previous career-stage and research-area groups. This offers the closest available comparison of similar research fields and publishing experience, although first publication year is only a proxy for career stage.</dd>
+     <dt>Co-author network</dt><dd>Unique, identified co-authors from the tracked publication collection.</dd>
+     <dt>Citing-author network</dt><dd>Unique, identified authors of articles that cite publications in the tracked collection. This group may overlap with the co-author group. The reference author profile is excluded from every peer group.</dd>
     </dl>
     <h3>What do the metrics measure?</h3>
     <ul>
@@ -84,7 +84,7 @@
      <li><strong>Citations per indexed work:</strong> total citations divided by the number of indexed works.</li>
     </ul>
     <h3>Where do the data come from?</h3>
-    <p>All benchmarks use <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a> author-profile data, with Schol's profile identified through his verified ORCID. These data have a different scope from the Dimensions citation counts and curated publication collection elsewhere on this page.</p>
+    <p>All benchmarks use <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a> author-profile data, with the reference profile matched through a verified ORCID. These data have a different scope from the Dimensions citation counts and curated publication collection elsewhere on this page.</p>
     <ul>
      <li><strong>Index population:</strong> direct OpenAlex index counts for global and topic-based comparisons, where the selected metric supports them.</li>
      <li><strong>Sample estimate:</strong> reproducible seeded samples of up to 10,000 authors for global and topical comparisons. The 2017 groups are eligible subsets of those samples; at least 200 valid peers are required to display a debut-cohort rank.</li>
@@ -130,7 +130,7 @@
 <script src="impact-historical.js?v=20261216dimensions" defer></script>
 <script src="impact-dashboard.js?v=20261216reveal" defer></script>
 <script src="impact-analytics.js?v=20261216reveal" defer></script>
-<script src="impact-benchmarks.js?v=20261216reveal" defer></script>
+<script src="impact-benchmarks.js?v=20261216neutralguide" defer></script>
 <script src="impact-readership.js?v=20261216reveal" defer></script>
 </body>
 </html>

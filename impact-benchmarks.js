@@ -2,8 +2,8 @@
 'use strict';
 const COHORTS=[
  ['global','All indexed authors'],['debut2017','2017 debut cohort'],
- ['field',"Schol's research topics"],['field2017',"2017 debut + Schol's research topics"],
- ['coauthors',"Schol's co-authors"],['citers',"Authors citing Schol's work"]
+ ['field',"Research topic cohort"],['field2017',"2017 debut + research topics"],
+ ['coauthors',"Co-author network"],['citers',"Citing-author network"]
 ];
 const METRICS=[['citations','Total citations'],['annual_citations','Citations in last complete year'],
  ['h_index','H-index'],['i10_index','i10-index'],['works','Indexed works'],['citations_per_work','Citations per indexed work']];
