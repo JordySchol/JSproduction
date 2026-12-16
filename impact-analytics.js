@@ -378,7 +378,7 @@
 
   // Sort displayed numbers as numbers and keep missing values last in both directions.
   function sortValue(value) {
-    const raw = String(value?.nodeType ? value.textContent ?? '' : value ?? '').trim();
+    const raw = String(value?.nodeType ? value.dataset?.sortKey ?? value.textContent ?? '' : value ?? '').trim();
     if (!raw || /^(?:n\/a|unavailable|unknown|unranked|not available|[·–])$/i.test(raw)) return {type: 'missing', value: null};
     const cleaned = raw.replace(/,/g, '').replace(/[%+]/g, '');
     if (/^-?\d+(?:\.\d+)?$/.test(cleaned)) return {type: 'number', value: Number(cleaned)};
@@ -569,7 +569,7 @@
     }
 
     const responses = await Promise.allSettled([
-      json('impact-data/analytics.json'), json('impact-data/history.json'), json('publications.json'), json('impact-data/world-map.json'), json('scholarly-outputs.json'), json('impact-data/imported-monthly-history.json')
+      json('impact-data/analytics.json'), json('impact-data/history.json'), json('publications.json'), json('impact-data/world-map.json'), json('scholarly-outputs.json'), json('impact-data/imported-monthly-history.json'), json('impact-data/author-portraits.json')
     ]);
     const read = (index, fallback) => responses[index].status === 'fulfilled' ? responses[index].value : fallback;
     const history = read(1, {snapshots: []}), bibliography = read(2, []), world = read(3, null), otherOutputs = read(4, {});
@@ -1018,14 +1018,35 @@
       mapBody.append(note('This is affiliation geography, not readership, nationality or audience location. A multinational paper counts once in each represented country, so percentages can sum above 100%. Small territories absent from the basemap remain in the table. Retrieval status: ' + (coverage.citing_status || 'unavailable') + '; unindexed or unresolved works remain outside coverage.'));
     }
 
+    const portraits = read(6, {portraits:{}})?.portraits || {};
+    function researcherCell(person) {
+      const row=el('div','ia-researcher-cell'), avatar=el('span','ia-researcher-avatar');
+      avatar.setAttribute('aria-hidden','true');
+      const name=person.name||'Researcher';row.dataset.sortKey=name;
+      const words=name.trim().split(/\s+/).filter(Boolean);
+      avatar.textContent=(Array.from(words[0]||'?')[0]||'?')+(words.length>1?(Array.from(words[words.length-1])[0]||''):'');
+      const aid=shortId(person.id), photo=portraits[aid];
+      if(photo && /^impact-data\/portraits\/A\d+\.(jpg|png|webp)$/.test(photo.path||'') && photo.path.split('/').pop().split('.')[0]===aid && /^https:\/\/commons\.wikimedia\.org\//.test(photo.source||'')) {
+        const img=el('img');img.src=photo.path;img.alt='';img.loading='lazy';img.decoding='async';
+        img.addEventListener('error',()=>img.remove(),{once:true});
+        const credit=link('',photo.source);
+        credit.className='ia-researcher-avatar';
+        credit.title=[name,photo.creator,photo.license,'Photo source and license'].filter(Boolean).join(' · ');
+        credit.setAttribute('aria-label',name+' photograph attribution');
+        credit.append(avatar.textContent,img);
+        row.append(credit);
+      } else row.append(avatar);
+      row.append(link(name,person.id));return row;
+    }
     const citingCard = section(networks, 'ia-citing-authors', '15 / CITING RESEARCHERS', 'Researchers most frequently citing this work.',
       'Ranked by distinct citing publications, deduplicated per OpenAlex author identity.', ['measured', 'calculated']);
     const citingBody = el('div'); citingCard.append(citingBody);
     function renderCitingResearchers() {
       citingBody.replaceChildren(); const selected = citingSelection(), researchers = frequentResearchers(selected);
-      table(citingBody, ['Researcher', 'Citing publications', 'References to tracked papers'], researchers.slice(0, 30).map(person => [link(person.name, person.id), person.count, person.links]), {empty: 'Identified citing researchers will appear after citing-publication metadata is collected.', label: 'Most frequent citing researchers'});
+      table(citingBody, ['Researcher', 'Citing publications', 'References to tracked papers'], researchers.slice(0, 30).map(person => [researcherCell(person), person.count, person.links]), {empty: 'Identified citing researchers will appear after citing-publication metadata is collected.', label: 'Most frequent citing researchers'});
       const trunc = selected.filter(work => work.authors_truncated).length;
       citingBody.append(note('Top 30 of ' + researchers.length + ' identified researchers in ' + selected.length + ' selected citing works. One paper can reference several tracked papers; the last column counts those links. This is a ranking of observed indexed works, not a global census. ' + (trunc ? trunc + ' works have truncated author lists.' : 'Authors without a usable ID are excluded.')));
+      citingBody.append(note('Portraits are displayed only when a verified, locally stored image is available. Otherwise initials are shown. Select a portrait to see its source and license.'));
     }
 
     renderVelocity(); renderIndices(); renderRanking(); renderTopics(); renderHeatmap(); renderGeography(); renderCitingResearchers();

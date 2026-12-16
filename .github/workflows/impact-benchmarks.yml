@@ -1,0 +1,57 @@
+name: Researcher benchmarks (monthly)
+on:
+  schedule:
+    - cron: "43 4 2 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/impact-benchmarks.yml"
+      - "scripts/collect_benchmarks.py"
+      - "tests/test_benchmarks.py"
+      - "tests/impact-benchmarks.test.cjs"
+      - "impact-benchmarks.js"
+
+permissions:
+  contents: write
+concurrency:
+  group: impact-benchmarks
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test benchmark methodology
+        run: |
+          python -m unittest discover -s tests -p 'test_benchmarks.py' -v
+          node --test tests/impact-benchmarks.test.cjs
+      - name: Capture author-level comparison
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/collect_benchmarks.py
+      - name: Save monthly aggregate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add impact-data/benchmarks.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Capture monthly researcher benchmarks"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              exit 1
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 6
+          done
+          exit 1

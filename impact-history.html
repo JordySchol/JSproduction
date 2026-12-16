@@ -10,6 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=20261216privacy">
 <link rel="stylesheet" href="impact-dashboard.css?v=20261216visitor">
+<link rel="stylesheet" href="impact-benchmarks.css?v=20261216benchmarks">
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="site-privacy.css?v=20261216dashboard"><script src="site-privacy.js?v=20261216dashboard"></script></head>
 <body class="impact-page">
 <div class="glass-atmosphere" aria-hidden="true"><div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div></div>
@@ -25,7 +26,7 @@
   <p>Explore publication impact, citation trends and the reach of my research over time.</p>
   <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span id="impact-status" role="status">Loading citation history…</span><span id="impact-last-update"></span></div>
  </section>
- <nav class="ia-quicknav" aria-label="Dashboard sections"><a href="#impact-kpis">Overview</a><a href="#ia-concentration" data-impact-tab="publications">Impact</a><a href="#paper-table-title">Publications</a><a href="#impact-readership">Readership</a><a href="#ia-geography" data-impact-tab="networks">Geography</a><a href="#paper-trend-title">Citation history</a><a href="visitor-statistics.html">Visitor statistics</a></nav>
+ <nav class="ia-quicknav" aria-label="Dashboard sections"><a href="#impact-kpis">Overview</a><a href="#impact-benchmarks">Peer benchmarks</a><a href="#ia-concentration" data-impact-tab="publications">Impact</a><a href="#paper-table-title">Publications</a><a href="#impact-readership">Readership</a><a href="#ia-geography" data-impact-tab="networks">Geography</a><a href="#paper-trend-title">Citation history</a><a href="visitor-statistics.html">Visitor statistics</a></nav>
  <section aria-label="Impact overview" class="impact-kpis" id="impact-kpis">
   <div class="impact-kpi"><div class="impact-kpi-label">Dimensions citations <span>Collection</span></div><strong id="kpi-dim">N/A</strong><small id="kpi-dim-note">Awaiting verified observations</small></div>
   <div class="impact-kpi"><div class="impact-kpi-label">OpenAlex citations <span>Collection</span></div><strong id="kpi-openalex">N/A</strong><small id="kpi-openalex-note">Awaiting verified observations</small></div>
@@ -42,6 +43,26 @@
   <button class="impact-action impact-action-secondary" id="impact-download-profile" type="button">Export selected citation comparison CSV ↓</button>
   <details class="ia-details" id="impact-observation-details" hidden><summary>View citation history table</summary><div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Recorded date</th><th>Source</th><th>Citations</th><th>Papers measured</th><th>Value status</th></tr></thead><tbody id="impact-observation-rows"></tbody></table></div></details>
  </section>
+ <section class="impact-card bench-section" id="impact-benchmarks" aria-labelledby="bench-title">
+  <div class="impact-card-header"><div><span class="impact-overline">RESEARCHER BENCHMARKS</span><h2 id="bench-title">My impact relative to peers.</h2><p>Compare like-for-like OpenAlex author profile metrics and track relative standing month by month.</p></div></div>
+  <div class="ia-controls">
+   <label class="ia-control" for="bench-cohort">Comparison group<select id="bench-cohort" disabled><option value="global">All indexed authors</option><option value="debut2017">2017 debut cohort</option><option value="field">My main research topics</option><option value="field2017" selected>2017 debut + my research topics</option><option value="coauthors">My co-authors</option><option value="citers">Authors citing my work</option></select></label>
+   <label class="ia-control" for="bench-metric">Metric<select id="bench-metric" disabled><option value="citations">Total citations</option><option value="annual_citations">Citations in last complete year</option><option value="h_index">H-index</option><option value="i10_index">i10-index</option><option value="works">Indexed works</option><option value="citations_per_work">Citations per indexed work</option></select></label>
+  </div>
+  <p class="impact-hint" id="bench-status" role="status">Checking monthly benchmark records…</p>
+  <p class="impact-hint" id="bench-topics"></p>
+  <div class="bench-grid">
+   <div class="bench-panel"><h3>Relative standing</h3><div class="bench-donut-wrap"><div class="bench-ring" id="bench-ring" role="img" aria-label="Awaiting peer ranks"><div class="bench-ring-center"><strong id="bench-rank">N/A</strong><span>Percentile</span></div></div></div>
+    <div class="bench-legend"><span><i class="bench-dot" style="background:#65d9cf"></i>Below <b id="bench-below">N/A</b></span><span><i class="bench-dot" style="background:#bba6f6"></i>Tied <b id="bench-equal">N/A</b></span><span><i class="bench-dot" style="background:#345367"></i>Above <b id="bench-above">N/A</b></span></div>
+    <p class="bench-target-line"><span id="bench-metric-label">Total citations</span>: <strong id="bench-target">N/A</strong></p>
+    <p class="impact-hint" id="bench-method"></p><p class="impact-hint" id="bench-peer-note"></p>
+   </div>
+   <div class="bench-panel bench-trend"><h3>Monthly percentile history</h3><svg id="bench-line" viewBox="0 0 620 260" role="img" aria-label="Monthly percentile history, 0 to 100 percent"></svg><p class="impact-hint" id="bench-chart-note">Rank history begins with the first successful comparison.</p></div>
+  </div>
+  <div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Comparison group</th><th>Percentile</th><th>Peer median</th><th>Peer mean</th><th>Peers ranked</th><th>Method</th></tr></thead><tbody id="bench-rows"><tr><td colspan="6">Awaiting measured comparisons.</td></tr></tbody></table></div>
+  <details class="ia-details"><summary>How benchmarks are calculated</summary><p class="impact-hint">Percentile equals the fraction of peers with lower values plus half of ties. Global and topic-based ranks use OpenAlex index counts where supported; other ranks and distribution summaries use reproducible samples. The 2017 cohort uses the first indexed publication year, not account creation. The matched topic cohort is the most relevant career-stage comparison. Network comparisons include unique identified co-authors and authors of citing articles from the curated collection, excluding this profile. They may overlap; results depend on addressable index coverage. Annual citations refer to the last complete calendar year, and the year changes at January. All comparisons use the same OpenAlex author-profile scope, not Dimensions or the curated DOI totals. Index changes, sampling variability and authorship errors can affect trends. No historical peer ranks are inferred from citation-only history.</p></details>
+ </section>
+
  <section class="impact-card" aria-labelledby="paper-table-title">
   <div class="impact-card-header"><div><span class="impact-overline">02 / YOUR BIBLIOGRAPHY</span><h2 id="paper-table-title">Latest measurements by paper.</h2><p>Current citation counts alongside a selectable historical Dimensions month.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
   <div class="ia-controls"><label class="ia-control" for="impact-history-month">Historical Dimensions month<select id="impact-history-month" disabled><option value="">Historical data loading…</option></select></label></div>
@@ -73,7 +94,8 @@
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, historical Dimensions records, and OpenAlex. · <a href="visitor-statistics.html">Visitor statistics</a></span></footer>
 <script src="impact-historical.js?v=20261216dimensions" defer></script>
 <script src="impact-dashboard.js?v=20261216unified-history" defer></script>
-<script src="impact-analytics.js?v=20261216monthly-momentum" defer></script>
+<script src="impact-analytics.js?v=20261216portraits" defer></script>
+<script src="impact-benchmarks.js?v=20261216benchmarks" defer></script>
 <script src="impact-readership.js?v=20261216readership" defer></script>
 </body>
 </html>
