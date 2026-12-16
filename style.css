@@ -989,3 +989,16 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 @media(prefers-reduced-motion:reduce){
  .archive-record[data-kind="journal"] .pub-all-authors-toggle::before{transition:none}
 }
+
+/* Natural-aspect scientific figure layout; no cropping or letterboxing. */
+.featured-publications .featured-grid.featured-carousel{align-items:flex-start}
+.featured-carousel .featured-slide{grid-template-columns:minmax(0,var(--figure-column,46%)) minmax(0,1fr);min-height:0;align-items:center;background:#102638}
+.featured-carousel .featured-slide .featured-figure{height:auto;min-height:0;padding:0;margin:0;background:#102638;align-self:center;justify-content:flex-start;border:0;border-radius:0}
+.featured-carousel .featured-slide .featured-figure img,.featured-carousel .featured-slide .featured-figure.figure-wide img,.featured-carousel .featured-slide .featured-figure.figure-wide-strong img,.featured-carousel .featured-slide .featured-figure.figure-local-fallback img{position:static;inset:auto;display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:transparent;transform:none}
+.featured-carousel .featured-slide .featured-figure-caption{position:static;min-height:0;padding:12px 15px}
+.featured-carousel .featured-slide .featured-paper{min-height:0;align-self:stretch}
+.featured-carousel .featured-slide.figure-landscape{display:flex;flex-direction:column;align-items:stretch}
+.featured-carousel .featured-slide.figure-landscape .featured-figure{width:100%;align-self:stretch}
+.featured-carousel .featured-slide.figure-landscape .featured-paper{padding:22px 28px}
+.featured-carousel .featured-slide.figure-landscape .featured-paper-top{margin-bottom:12px}
+@media(max-width:700px){.featured-carousel .featured-slide{display:flex;flex-direction:column;align-items:stretch}.featured-carousel .featured-slide .featured-figure{width:100%;align-self:stretch}.featured-carousel .featured-slide .featured-paper{min-height:0}}
