@@ -9,8 +9,8 @@
 })(typeof globalThis==='object'?globalThis:this,function(){
   'use strict';
   const CONFIG=Object.freeze({
-    clientId:'',
-    propertyId:'',
+    clientId:'527032456175-shm89otfdlfu6eauvhq3q843c05cfup0.apps.googleusercontent.com',
+    propertyId:'570271760',
     streamId:'16559280189'
   });
   const SCOPE='https://www.googleapis.com/auth/analytics.readonly';

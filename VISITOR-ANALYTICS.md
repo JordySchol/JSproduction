@@ -25,6 +25,8 @@ The analytics page is unlisted/noindex, not access-controlled by itself. Its act
 
 The visitor page is excluded from collection. It requires explicit external-services consent plus a user-requested Google authorization; the Google Identity Services library itself is not loaded before that action. The OAuth access token is kept in memory only, reports are requested with the Analytics read-only scope, and report data are cleared on disconnect, token expiry, or page exit. No API token is written to localStorage, cookies, logs, or GitHub. Google enforces property access on every API request. This is not an authentication wall around the public HTML shell.
 
+The dashboard is now configured with GA4 Property ID `570271760` and a public OAuth web client ID. Live access depends on the owner enabling the Analytics Data API, keeping the account on the OAuth test-user list, and authorizing the read-only scope.
+
 Google Cloud setup:
 
 1. At https://console.cloud.google.com/ create or select a Google Cloud project. In APIs & Services → Library, enable **Google Analytics Data API** (not Analytics Admin API).

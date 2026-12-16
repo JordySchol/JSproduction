@@ -122,3 +122,14 @@ test('public portfolio pages link to visitor statistics without publishing repor
  const visitor=fs.readFileSync(path.join(root,'visitor-statistics.html'),'utf8');
  assert.match(visitor,/id="vd-reports" hidden/);assert.doesNotMatch(visitor,/GTM-|accounts\.google\.com\/gsi\/client|analyticsdata\.googleapis\.com/);
 });
+
+test('the production client is connected to the correct property and remains authorization-gated',async()=>{
+ assert.equal(vd.CONFIG.clientId,'527032456175-shm89otfdlfu6eauvhq3q843c05cfup0.apps.googleusercontent.com');assert.equal(vd.CONFIG.propertyId,'570271760');assert.equal(vd.configured(),true);
+ const a=app(vd.CONFIG,true);assert.equal(a.nodes.get('vd-connect').disabled,false);assert.equal(a.nodes.get('vd-reports').hidden,true);assert.deepEqual(a.calls,[]);
+ a.click('vd-connect');a.click('vd-connect');assert.equal(a.authorization().client_id,vd.CONFIG.clientId);
+ assert.deepEqual(a.calls,[]);
+ a.authorization().callback({access_token:'test-token',scope:vd.SCOPE,expires_in:3600});await flush();
+ assert.ok(a.calls.filter(url=>url.includes('analyticsdata.googleapis.com')).every(url=>url.includes('/properties/570271760:batchRunReports')));
+ assert.equal(a.nodes.get('vd-total-users').textContent,'5');
+ a.click('vd-disconnect');assert.equal(a.nodes.get('vd-reports').hidden,true);
+});
