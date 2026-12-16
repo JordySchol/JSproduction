@@ -29,7 +29,8 @@ function monthLabel(s){const [y,m]=s.split('-').map(Number);return new Date(y,m-
 const svgNS='http://www.w3.org/2000/svg';
 function svgEl(doc,tag,attrs,text){const el=doc.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));if(text!==undefined)el.textContent=text;return el}
 function chart(doc,svg,rows,metric){
- svg.replaceChildren();const W=620,H=260,L=55,R=18,T=16,B=38;
+ svg.replaceChildren();const W=620,H=260,L=76,R=18,T=16,B=38;
+ svg.append(svgEl(doc,'text',{x:14,y:119,transform:'rotate(-90 14 119)','text-anchor':'middle',fill:'#9bb6c2','font-size':12},'Percentile (%)'));
  const x=i=>L+(W-L-R)*(rows.length===1?.5:i/Math.max(1,rows.length-1));
  const y=v=>T+(H-T-B)*(1-v/100);
  for(const v of [0,25,50,75,100]){
@@ -53,18 +54,18 @@ function chart(doc,svg,rows,metric){
 }
 function mount(doc,data){
  const by=id=>doc.getElementById(id);const snapshots=(data.snapshots||[]).filter(s=>s&&/^\d{4}-\d{2}$/.test(s.month)).sort((a,b)=>a.month.localeCompare(b.month));
- if(!snapshots.length){by('bench-status').textContent='Awaiting the first monthly OpenAlex comparison. No historical peer percentiles have been fabricated.';return}
+ if(!snapshots.length){by('bench-status').textContent='Awaiting OpenAlex benchmarks.';return}
  const latest=snapshots.at(-1),metricPicker=by('bench-metric'),cohortPicker=by('bench-cohort');
  const topics=(latest.topics||[]).map(t=>t.name).join(' · ');
  by('bench-topics').textContent=topics?'Research topics: '+topics:'Research topic classification unavailable.';
- by('bench-status').textContent='Latest snapshot: '+monthLabel(latest.month)+' · OpenAlex author profiles · Weekly collection, monthly observations';
+ by('bench-status').textContent='Updated: '+monthLabel(latest.month)+' · OpenAlex · Weekly updates';
  for(const picker of [metricPicker,cohortPicker])picker.disabled=false;
  const update=()=>{
   const m=metricPicker.value,c=cohortPicker.value,group=latest.cohorts?.[c],r=getMeasurement(latest,c,m);
   const rows=history(data,c,m);
   by('bench-target').textContent=fmt(latest.target?.[m]);
   by('bench-metric-label').textContent=METRICS.find(v=>v[0]===m)?.[1]+(m==='annual_citations'?' ('+latest.annual_year+')':'');
-  by('bench-rank').textContent=r?pct(r.percentile)+' percentile (top '+pct(Math.max(100/(r.n+1),100-r.percentile))+')':'N/A';
+  by('bench-rank').textContent=r?pct(r.percentile):'N/A';
   by('bench-method').textContent=r?method(r)+' · '+fmt(r.n)+' peers':'Insufficient comparable records';
   by('bench-peer-note').textContent=group?.requested!=null?fmt(group.peer_count)+' matched peer profiles'+(group.source_status?' · '+group.source_status+' source coverage':''):'';
   const ring=by('bench-ring');if(r){
@@ -76,7 +77,7 @@ function mount(doc,data){
   by('bench-equal').textContent=r?pct(100*r.equal/r.n):'N/A';
   by('bench-above').textContent=r?pct(100*r.above/r.n):'N/A';
   const count=rows.filter(v=>v.value!==null).length;
-  by('bench-chart-note').textContent=count===0?'No comparable observations yet.':count===1?'First measured observation; monthly history will build automatically.':'Higher is better; gaps indicate unavailable or method-incompatible observations.';
+  by('bench-chart-note').textContent=count===0?'No comparable observations yet.':count===1?'First observation.':'Gaps indicate missing or incomparable data.';
   chart(doc,by('bench-line'),rows,m);
   const tbody=by('bench-rows');tbody.replaceChildren();
   for(const [id,label] of COHORTS){
