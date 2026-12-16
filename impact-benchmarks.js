@@ -67,7 +67,7 @@ function mount(doc,data){
   by('bench-metric-label').textContent=METRICS.find(v=>v[0]===m)?.[1]+(m==='annual_citations'?' ('+latest.annual_year+')':'');
   by('bench-rank').textContent=r?pct(r.percentile):'N/A';
   by('bench-method').textContent=r?method(r)+' · '+fmt(r.n)+' peers':'Insufficient comparable records';
-  by('bench-peer-note').textContent=group?.requested!=null?fmt(group.peer_count)+' matched peer profiles'+(group.source_status?' · '+group.source_status+' source coverage':''):'';
+  by('bench-peer-note').textContent=group?.source_status==='verified year bins; conditional sample'?'Verified publication-year records':group?.source_status&&group.source_status!=='complete'?group.source_status:'';
   const ring=by('bench-ring');if(r){
    const a=100*r.below/r.n,b=a+100*r.equal/r.n;
    ring.style.background='conic-gradient(#65d9cf 0 '+a+'%, #bba6f6 '+a+'% '+b+'%, #345367 '+b+'% 100%)';
