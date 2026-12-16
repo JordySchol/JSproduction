@@ -990,3 +990,8 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
  .archive-record[data-kind="journal"] .pub-all-authors-toggle::before{transition:none}
 }
 
+
+/* Fixed-size featured cards, width-fitted figures anchored to the top. */
+.featured-carousel .featured-slide .featured-figure img,.featured-carousel .featured-slide .featured-figure.figure-wide img,.featured-carousel .featured-slide .featured-figure.figure-wide-strong img{position:absolute;inset:0 0 auto;width:100%;height:auto;max-width:none;max-height:none;object-fit:initial;object-position:top center;transform:none}
+.featured-carousel .featured-slide .featured-figure{background:#fff;overflow:hidden}
+.featured-carousel .featured-figure-caption{z-index:2;background:#102b38}
