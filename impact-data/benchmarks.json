@@ -1,1 +1,499 @@
-{"schema_version":1,"topics":[],"snapshots":[]}
+{
+  "schema_version": 1,
+  "topics": [
+    {
+      "id": "T10238",
+      "name": "Spine and Intervertebral Disc Pathology"
+    },
+    {
+      "id": "T10105",
+      "name": "Osteoarthritis Treatment and Mechanisms"
+    },
+    {
+      "id": "T10084",
+      "name": "Musculoskeletal pain and rehabilitation"
+    }
+  ],
+  "snapshots": [
+    {
+      "month": "2026-12",
+      "collected_at": "2026-12-16T01:51:49.915441+00:00",
+      "annual_year": 2025,
+      "topics": [
+        {
+          "id": "T10238",
+          "name": "Spine and Intervertebral Disc Pathology"
+        },
+        {
+          "id": "T10105",
+          "name": "Osteoarthritis Treatment and Mechanisms"
+        },
+        {
+          "id": "T10084",
+          "name": "Musculoskeletal pain and rehabilitation"
+        }
+      ],
+      "target_first_year": 2017,
+      "target": {
+        "citations": 1267,
+        "h_index": 20,
+        "i10_index": 37,
+        "works": 58,
+        "citations_per_work": 21.844827586206897,
+        "annual_citations": 274
+      },
+      "cohorts": {
+        "global": {
+          "peer_count": 5000,
+          "population": 100928889,
+          "requested": 5000,
+          "method": "sample",
+          "metrics": {
+            "citations": {
+              "percentile": 97.838,
+              "below": 98745775,
+              "equal": 1438,
+              "above": 2181676,
+              "n": 100928889,
+              "method": "population",
+              "mean": 139.391,
+              "median": 1.0,
+              "summary_n": 5000
+            },
+            "h_index": {
+              "percentile": 98.492,
+              "below": 99342543,
+              "equal": 127976,
+              "above": 1458370,
+              "n": 100928889,
+              "method": "population",
+              "mean": 1.833,
+              "median": 1.0,
+              "summary_n": 5000
+            },
+            "i10_index": {
+              "percentile": 98.828,
+              "below": 99727447,
+              "equal": 37244,
+              "above": 1164198,
+              "n": 100928889,
+              "method": "population",
+              "mean": 1.914,
+              "median": 0.0,
+              "summary_n": 5000
+            },
+            "works": {
+              "percentile": 98.035,
+              "below": 98921814,
+              "equal": 48102,
+              "above": 1958973,
+              "n": 100928889,
+              "method": "population",
+              "mean": 6.689,
+              "median": 1.0,
+              "summary_n": 5000
+            },
+            "citations_per_work": {
+              "percentile": 90.46,
+              "below": 4523,
+              "equal": 0,
+              "above": 477,
+              "n": 5000,
+              "method": "sample",
+              "mean": 8.503,
+              "median": 0.5,
+              "summary_n": 5000
+            },
+            "annual_citations": {
+              "percentile": 99.056,
+              "below": 4933,
+              "equal": 0,
+              "above": 47,
+              "n": 4980,
+              "method": "sample",
+              "mean": 14.504,
+              "median": 0.0,
+              "summary_n": 4980
+            }
+          }
+        },
+        "debut2017": {
+          "peer_count": 159,
+          "population": null,
+          "requested": 5000,
+          "method": "sample",
+          "metrics": {
+            "citations": {
+              "percentile": 100.0,
+              "below": 159,
+              "equal": 0,
+              "above": 0,
+              "n": 159,
+              "method": "sample",
+              "mean": 21.371,
+              "median": 1,
+              "summary_n": 159
+            },
+            "h_index": {
+              "percentile": 100.0,
+              "below": 159,
+              "equal": 0,
+              "above": 0,
+              "n": 159,
+              "method": "sample",
+              "mean": 1.101,
+              "median": 1,
+              "summary_n": 159
+            },
+            "i10_index": {
+              "percentile": 100.0,
+              "below": 159,
+              "equal": 0,
+              "above": 0,
+              "n": 159,
+              "method": "sample",
+              "mean": 0.553,
+              "median": 0,
+              "summary_n": 159
+            },
+            "works": {
+              "percentile": 100.0,
+              "below": 159,
+              "equal": 0,
+              "above": 0,
+              "n": 159,
+              "method": "sample",
+              "mean": 3.491,
+              "median": 1,
+              "summary_n": 159
+            },
+            "citations_per_work": {
+              "percentile": 93.082,
+              "below": 148,
+              "equal": 0,
+              "above": 11,
+              "n": 159,
+              "method": "sample",
+              "mean": 5.537,
+              "median": 1.0,
+              "summary_n": 159
+            },
+            "annual_citations": {
+              "percentile": 100.0,
+              "below": 159,
+              "equal": 0,
+              "above": 0,
+              "n": 159,
+              "method": "sample",
+              "mean": 3.824,
+              "median": 0,
+              "summary_n": 159
+            }
+          }
+        },
+        "field": {
+          "peer_count": 3000,
+          "population": 709161,
+          "requested": 3000,
+          "method": "sample",
+          "metrics": {
+            "citations": {
+              "percentile": 96.654,
+              "below": 685428,
+              "equal": 14,
+              "above": 23719,
+              "n": 709161,
+              "method": "population",
+              "mean": 333.161,
+              "median": 5.0,
+              "summary_n": 3000
+            },
+            "h_index": {
+              "percentile": 97.609,
+              "below": 691483,
+              "equal": 1438,
+              "above": 16240,
+              "n": 709161,
+              "method": "population",
+              "mean": 3.002,
+              "median": 1.0,
+              "summary_n": 3000
+            },
+            "i10_index": {
+              "percentile": 98.199,
+              "below": 696183,
+              "equal": 415,
+              "above": 12563,
+              "n": 709161,
+              "method": "population",
+              "mean": 3.929,
+              "median": 0.0,
+              "summary_n": 3000
+            },
+            "works": {
+              "percentile": 96.67,
+              "below": 685303,
+              "equal": 490,
+              "above": 23368,
+              "n": 709161,
+              "method": "population",
+              "mean": 11.764,
+              "median": 3.0,
+              "summary_n": 3000
+            },
+            "citations_per_work": {
+              "percentile": 85.833,
+              "below": 2575,
+              "equal": 0,
+              "above": 425,
+              "n": 3000,
+              "method": "sample",
+              "mean": 10.276,
+              "median": 1.667,
+              "summary_n": 3000
+            },
+            "annual_citations": {
+              "percentile": 98.499,
+              "below": 2953,
+              "equal": 0,
+              "above": 45,
+              "n": 2998,
+              "method": "sample",
+              "mean": 30.261,
+              "median": 0.0,
+              "summary_n": 2998
+            }
+          }
+        },
+        "field2017": {
+          "peer_count": 90,
+          "population": null,
+          "requested": 3000,
+          "method": "sample",
+          "metrics": {
+            "citations": {
+              "percentile": 98.889,
+              "below": 89,
+              "equal": 0,
+              "above": 1,
+              "n": 90,
+              "method": "sample",
+              "mean": 52.533,
+              "median": 3.5,
+              "summary_n": 90
+            },
+            "h_index": {
+              "percentile": 98.889,
+              "below": 89,
+              "equal": 0,
+              "above": 1,
+              "n": 90,
+              "method": "sample",
+              "mean": 1.733,
+              "median": 1.0,
+              "summary_n": 90
+            },
+            "i10_index": {
+              "percentile": 98.889,
+              "below": 89,
+              "equal": 0,
+              "above": 1,
+              "n": 90,
+              "method": "sample",
+              "mean": 1.156,
+              "median": 0.0,
+              "summary_n": 90
+            },
+            "works": {
+              "percentile": 98.889,
+              "below": 89,
+              "equal": 0,
+              "above": 1,
+              "n": 90,
+              "method": "sample",
+              "mean": 5.122,
+              "median": 2.5,
+              "summary_n": 90
+            },
+            "citations_per_work": {
+              "percentile": 87.778,
+              "below": 79,
+              "equal": 0,
+              "above": 11,
+              "n": 90,
+              "method": "sample",
+              "mean": 7.662,
+              "median": 1.417,
+              "summary_n": 90
+            },
+            "annual_citations": {
+              "percentile": 98.889,
+              "below": 89,
+              "equal": 0,
+              "above": 1,
+              "n": 90,
+              "method": "sample",
+              "mean": 10.122,
+              "median": 0.0,
+              "summary_n": 90
+            }
+          }
+        },
+        "coauthors": {
+          "peer_count": 194,
+          "population": 194,
+          "requested": 194,
+          "method": "network",
+          "metrics": {
+            "citations": {
+              "percentile": 52.577,
+              "below": 102,
+              "equal": 0,
+              "above": 92,
+              "n": 194,
+              "method": "network",
+              "mean": 3673.155,
+              "median": 1158.5,
+              "summary_n": 194
+            },
+            "h_index": {
+              "percentile": 55.155,
+              "below": 105,
+              "equal": 4,
+              "above": 85,
+              "n": 194,
+              "method": "network",
+              "mean": 22.871,
+              "median": 17.0,
+              "summary_n": 194
+            },
+            "i10_index": {
+              "percentile": 60.825,
+              "below": 118,
+              "equal": 0,
+              "above": 76,
+              "n": 194,
+              "method": "network",
+              "mean": 53.902,
+              "median": 22.5,
+              "summary_n": 194
+            },
+            "works": {
+              "percentile": 51.031,
+              "below": 99,
+              "equal": 0,
+              "above": 95,
+              "n": 194,
+              "method": "network",
+              "mean": 120.438,
+              "median": 56.0,
+              "summary_n": 194
+            },
+            "citations_per_work": {
+              "percentile": 56.186,
+              "below": 109,
+              "equal": 0,
+              "above": 85,
+              "n": 194,
+              "method": "network",
+              "mean": 23.403,
+              "median": 19.346,
+              "summary_n": 194
+            },
+            "annual_citations": {
+              "percentile": 65.464,
+              "below": 127,
+              "equal": 0,
+              "above": 67,
+              "n": 194,
+              "method": "network",
+              "mean": 384.753,
+              "median": 133.5,
+              "summary_n": 194
+            }
+          },
+          "source_status": "partial",
+          "source_observed_at": "2026-12-16T01:09:50+00:00"
+        },
+        "citers": {
+          "peer_count": 1500,
+          "population": 4483,
+          "requested": 1500,
+          "method": "sample",
+          "metrics": {
+            "citations": {
+              "percentile": 65.667,
+              "below": 985,
+              "equal": 0,
+              "above": 515,
+              "n": 1500,
+              "method": "sample",
+              "mean": 2639.751,
+              "median": 433.5,
+              "summary_n": 1500
+            },
+            "h_index": {
+              "percentile": 68.933,
+              "below": 1021,
+              "equal": 26,
+              "above": 453,
+              "n": 1500,
+              "method": "sample",
+              "mean": 16.825,
+              "median": 10.0,
+              "summary_n": 1500
+            },
+            "i10_index": {
+              "percentile": 72.133,
+              "below": 1079,
+              "equal": 6,
+              "above": 415,
+              "n": 1500,
+              "method": "sample",
+              "mean": 40,
+              "median": 11.0,
+              "summary_n": 1500
+            },
+            "works": {
+              "percentile": 63.3,
+              "below": 948,
+              "equal": 3,
+              "above": 549,
+              "n": 1500,
+              "method": "sample",
+              "mean": 90.873,
+              "median": 32.0,
+              "summary_n": 1500
+            },
+            "citations_per_work": {
+              "percentile": 67.4,
+              "below": 1011,
+              "equal": 0,
+              "above": 489,
+              "n": 1500,
+              "method": "sample",
+              "mean": 18.537,
+              "median": 13.765,
+              "summary_n": 1500
+            },
+            "annual_citations": {
+              "percentile": 73.2,
+              "below": 1098,
+              "equal": 0,
+              "above": 402,
+              "n": 1500,
+              "method": "sample",
+              "mean": 303.393,
+              "median": 73.0,
+              "summary_n": 1500
+            }
+          },
+          "source_status": "partial",
+          "source_observed_at": "2026-12-16T01:09:50+00:00"
+        }
+      },
+      "source": "OpenAlex author profiles",
+      "analytics_source_at": "2026-12-16T01:09:50+00:00"
+    }
+  ]
+}
