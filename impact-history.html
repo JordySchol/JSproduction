@@ -41,10 +41,10 @@
   <details class="ia-details" id="impact-observation-details" hidden><summary>View citation history table</summary><div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Recorded date</th><th>Source</th><th>Citations</th><th>Papers measured</th><th>Value status</th></tr></thead><tbody id="impact-observation-rows"></tbody></table></div></details>
  </section>
  <section class="impact-card" aria-labelledby="profile-trend-title">
-  <div class="impact-card-header"><div><span class="impact-overline">02 / CITATION SOURCE COMPARISON</span><h2 id="profile-trend-title">Citations across platforms.</h2><p>Google Scholar, ResearchGate, Dimensions, Scopus and OpenAlex, tracked independently.</p></div><label class="impact-frequency-label">Frequency<select id="profile-frequency"><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label></div>
-  <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="google_scholar" checked> <span class="impact-dot scholar"></span>Google Scholar</label><label><input type="checkbox" value="researchgate" checked> <span class="impact-dot rg"></span>ResearchGate</label><label><input type="checkbox" value="scopus" checked> <span class="impact-dot scopus"></span>Scopus</label></div>
+  <div class="impact-card-header"><div><span class="impact-overline">02 / CITATION SOURCE COMPARISON</span><h2 id="profile-trend-title">Citations across platforms.</h2><p>Compare citation totals from Dimensions and OpenAlex.</p></div><label class="impact-frequency-label">Frequency<select id="profile-frequency"><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label></div>
+  <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label></div>
   <div class="impact-graph-area"><svg id="impact-profile-plot" viewBox="0 0 960 350" role="img" aria-label="Citation counts across providers"></svg><div class="impact-graph-empty" id="impact-profile-empty">Series appear as their first verified observations are recorded.</div></div>
-  <p class="impact-hint">Dimensions and OpenAlex are publication-level totals; other platforms show author-profile totals. Dashed purple shows monthly Dimensions workbook counts; gold points include estimates. Source coverage differs.</p><button class="impact-action impact-action-secondary" id="impact-download-profile" type="button">Export citation comparison CSV ↓</button>
+  <p class="impact-hint">Both sources report publication-level citation totals. Dashed purple shows monthly Dimensions workbook counts; gold points include estimates. Source coverage differs.</p><button class="impact-action impact-action-secondary" id="impact-download-profile" type="button">Export citation comparison CSV ↓</button>
  </section>
  <section class="impact-card" aria-labelledby="paper-table-title">
   <div class="impact-card-header"><div><span class="impact-overline">03 / YOUR BIBLIOGRAPHY</span><h2 id="paper-table-title">Latest measurements by paper.</h2><p>Current citation counts alongside a selectable historical Dimensions month.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
@@ -74,9 +74,9 @@
  <div id="impact-extended" aria-label="Extended research bibliometrics"><p class="impact-hint">Loading additional bibliometric analyses…</p></div>
 
 </main>
-<footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, OpenAlex, optional Scopus, manually recorded Scholar and ResearchGate totals.</span></footer>
+<footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, historical Dimensions records, and OpenAlex.</span></footer>
 <script src="impact-historical.js?v=20261216dimensions" defer></script>
-<script src="impact-dashboard.js?v=20261216dimensions" defer></script>
+<script src="impact-dashboard.js?v=20261216two-providers" defer></script>
 <script src="impact-analytics.js?v=20261216visitor" defer></script>
 <script src="impact-readership.js?v=20261216readership" defer></script>
 </body>
