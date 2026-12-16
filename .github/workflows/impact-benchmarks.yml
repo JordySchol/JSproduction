@@ -1,7 +1,7 @@
-name: Researcher benchmarks (monthly)
+name: Researcher benchmarks (weekly)
 on:
   schedule:
-    - cron: "43 4 2 * *"
+    - cron: "43 4 * * 1"
   workflow_dispatch:
   push:
     branches: [main]
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 17
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
