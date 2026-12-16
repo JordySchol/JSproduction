@@ -52,7 +52,9 @@
       "title": "Research Fellow",
       "place": "Tokai University School of Medicine",
       "location": "Isehara, Japan",
-      "description": "Regenerative medicine and intervertebral disc research, including nucleus pulposus progenitors, cell therapy, extracellular vesicles, preclinical canine models, transcription factors, and translational outcomes."
+      "description": "Regenerative medicine and intervertebral disc research, including nucleus pulposus progenitors, cell therapy, extracellular vesicles, preclinical canine models, transcription factors, and translational outcomes.",
+      "startMonth": 2,
+      "dateSource": "Public professional profile"
     },
     {
       "start": 2017,
@@ -61,7 +63,10 @@
       "title": "Researcher",
       "place": "Novumcella Inc.",
       "location": "Tokyo, Japan",
-      "description": "Biotechnology research and regenerative therapeutic development."
+      "description": "Biotechnology research and regenerative therapeutic development.",
+      "startMonth": 2,
+      "endMonth": 2,
+      "dateSource": "Public professional profile"
     },
     {
       "start": 2017,
@@ -70,7 +75,12 @@
       "title": "Research intern",
       "place": "Tokai University, Regenerative Medicine Science",
       "location": "Isehara, Japan",
-      "description": "Review of vasculogenic conditioned mononuclear cell therapies for spine-related conditions."
+      "description": "Review of vasculogenic conditioned mononuclear cell therapies for spine-related conditions.",
+      "startMonth": 2,
+      "endMonth": 6,
+      "startPrecision": "estimated",
+      "endPrecision": "estimated",
+      "dateNote": "Estimated from the documented master’s thesis research period; exact internship dates are unverified."
     },
     {
       "start": 2016,
@@ -79,7 +89,10 @@
       "title": "Research intern",
       "place": "Tokai University, Orthopaedic Surgery",
       "location": "Isehara, Japan",
-      "description": "Preclinical assessment of discogenic cell transplantation in canine disc degeneration."
+      "description": "Preclinical assessment of discogenic cell transplantation in canine disc degeneration.",
+      "startMonth": 1,
+      "endMonth": 1,
+      "dateSource": "Public professional profile"
     },
     {
       "start": 2016,
@@ -88,7 +101,10 @@
       "title": "Researcher",
       "place": "Regience K.K.",
       "location": "Tokyo, Japan",
-      "description": "Regenerative medicine research."
+      "description": "Regenerative medicine research.",
+      "startMonth": 1,
+      "endMonth": 1,
+      "dateSource": "Public professional profile"
     },
     {
       "start": 2015,
@@ -97,7 +113,10 @@
       "title": "Research intern",
       "place": "University Medical Center Utrecht",
       "location": "Utrecht, Netherlands",
-      "description": "Bioreactor culture of nucleus pulposus tissue under confined and loaded conditions."
+      "description": "Bioreactor culture of nucleus pulposus tissue under confined and loaded conditions.",
+      "startMonth": 1,
+      "endMonth": 12,
+      "dateSource": "Public professional profile"
     },
     {
       "start": 2014,
@@ -106,7 +125,10 @@
       "title": "Research intern",
       "place": "University Medical Center Utrecht",
       "location": "Utrecht, Netherlands",
-      "description": "Bioactivity of scaffolds for in situ heart valve tissue engineering."
+      "description": "Bioactivity of scaffolds for in situ heart valve tissue engineering.",
+      "startMonth": 2,
+      "endMonth": 12,
+      "dateSource": "Public professional profile"
     },
     {
       "start": 2013,
@@ -115,7 +137,10 @@
       "title": "Shift Supervisor",
       "place": "Starbucks",
       "location": "Utrecht, Netherlands",
-      "description": "Team supervision and day-to-day operations."
+      "description": "Team supervision and day-to-day operations.",
+      "startMonth": 6,
+      "endMonth": 12,
+      "dateSource": "Public professional profile"
     },
     {
       "start": 2012,
@@ -124,7 +149,12 @@
       "title": "Research intern",
       "place": "Kyoto University",
       "location": "Kyoto, Japan",
-      "description": "Planarian neuronal determination and bHLH-related developmental biology."
+      "description": "Planarian neuronal determination and bHLH-related developmental biology.",
+      "startMonth": 10,
+      "endMonth": 9,
+      "startPrecision": "estimated",
+      "endPrecision": "estimated",
+      "dateNote": "Estimated from the Kyoto University exchange-program academic calendar."
     },
     {
       "start": 2007,
@@ -133,7 +163,10 @@
       "title": "Team Leader and Department Manager",
       "place": "Albert Heijn",
       "location": "Barneveld, Netherlands",
-      "description": "Retail operations and team leadership."
+      "description": "Retail operations and team leadership.",
+      "endMonth": 8,
+      "dateSource": "Public professional profile",
+      "startNote": "Exact starting month is not available."
     }
   ],
   "education": [
@@ -151,7 +184,12 @@
       "year": 2017,
       "title": "MSc Regenerative Medicine and Technology",
       "place": "Utrecht University / Eindhoven University of Technology",
-      "description": "Master's thesis on therapeutic potential of unfractionated vasculogenic conditioned mononuclear cell transplantation."
+      "description": "Master's thesis on therapeutic potential of unfractionated vasculogenic conditioned mononuclear cell transplantation.",
+      "startMonth": 9,
+      "endMonth": 10,
+      "startPrecision": "estimated",
+      "startNote": "Estimated from the Dutch university academic-year start.",
+      "endNote": "Graduation ceremony documented in October 2017."
     },
     {
       "start": 2012,
@@ -159,7 +197,12 @@
       "year": 2013,
       "title": "KUINEP Exchange Program",
       "place": "Kyoto University",
-      "description": "International exchange program, Japan."
+      "description": "International exchange program, Japan.",
+      "startMonth": 10,
+      "endMonth": 9,
+      "startPrecision": "estimated",
+      "endPrecision": "estimated",
+      "dateNote": "Estimated from the Kyoto University exchange-program academic calendar."
     },
     {
       "start": 2010,
@@ -167,13 +210,20 @@
       "year": 2014,
       "title": "BSc Biomedical Sciences",
       "place": "Utrecht University",
-      "description": "Thesis on bioactive approaches to in situ tissue-engineered heart valves."
+      "description": "Thesis on bioactive approaches to in situ tissue-engineered heart valves.",
+      "startMonth": 9,
+      "endMonth": 8,
+      "startPrecision": "estimated",
+      "startNote": "Estimated from the Dutch academic-year start.",
+      "endNote": "Qualification month from professional profile."
     },
     {
       "year": 2021,
       "title": "Web Development Coursework",
       "place": "Johns Hopkins University / Coursera",
-      "description": "HTML, CSS and JavaScript for Web Developers."
+      "description": "HTML, CSS and JavaScript for Web Developers.",
+      "month": 2,
+      "dateSource": "Public professional profile"
     }
   ],
   "service": [
@@ -182,21 +232,29 @@
       "start": 2024,
       "end": null,
       "title": "Spine Section Membership Committee",
-      "place": "Orthopaedic Research Society"
+      "place": "Orthopaedic Research Society",
+      "startMonth": 4,
+      "dateNote": "Committee invitation received in April 2024."
     },
     {
       "year": 2023,
       "start": 2023,
       "end": null,
       "title": "Social Media Committee",
-      "place": "International Society for the Study of the Lumbar Spine"
+      "place": "International Society for the Study of the Lumbar Spine",
+      "startMonth": 9,
+      "datePrecision": "documented",
+      "dateNote": "Committee activity documented by September 2023; exact appointment date is unverified."
     },
     {
       "year": 2021,
       "start": 2021,
       "end": null,
       "title": "Scientific Advisory Board",
-      "place": "JOR Spine"
+      "place": "JOR Spine",
+      "startMonth": 6,
+      "datePrecision": "documented",
+      "dateNote": "Board activity documented by June 2021; exact appointment date is unverified."
     }
   ],
   "awards": [
@@ -217,17 +275,32 @@
     {
       "year": 2026,
       "title": "ISSLS Best Poster Award",
-      "place": "International Society for the Study of the Lumbar Spine"
+      "place": "International Society for the Study of the Lumbar Spine",
+      "month": 5,
+      "description": "Extracellular matrix restoration following transplantation of Tie2-enriched nucleus pulposus cells in a canine disc degeneration model.",
+      "url": "https://www.issls.org/best-paper-and-poster-awards/",
+      "photo": {
+        "src": "assets/awards/2026-issls-cape-town.jpg",
+        "alt": "Jordy Schol standing beside the award-winning research poster at ISSLS 2026 in Cape Town",
+        "width": 1108,
+        "height": 1477,
+        "caption": "ISSLS Best Poster Award, Cape Town, May 2026."
+      }
+    },
+    {
+      "year": 2026,
+      "title": "Top Reviewer recognition (2025 review year)",
+      "place": "JOR Spine",
+      "month": 2,
+      "description": "Recognition published in February 2026 for peer-review contributions during 2025.",
+      "url": "https://doi.org/10.1002/jsp2.70162"
     },
     {
       "year": 2025,
       "title": "BioSpine Japan Best Oral Presentation Award",
-      "place": "BioSpine Japan"
-    },
-    {
-      "year": 2025,
-      "title": "Top Reviewer recognition",
-      "place": "JOR Spine"
+      "place": "BioSpine Japan",
+      "month": 11,
+      "dateSource": "Public professional profile"
     },
     {
       "year": 2024,
@@ -247,27 +320,38 @@
     {
       "year": 2024,
       "title": "Spine Section Best Poster Award",
-      "place": "Orthopaedic Research Society"
+      "place": "Orthopaedic Research Society",
+      "month": 2,
+      "dateSource": "https://www.ors.org/spine-awards-2/"
     },
     {
       "year": 2024,
       "title": "Preclinical Models Section Best Poster Award",
-      "place": "Orthopaedic Research Society"
+      "place": "Orthopaedic Research Society",
+      "month": 2,
+      "dateSource": "https://www.ors.org/spine-awards-2/"
     },
     {
       "year": 2020,
       "title": "Spine Section Best Poster Award",
-      "place": "Orthopaedic Research Society"
+      "place": "Orthopaedic Research Society",
+      "month": 2,
+      "dateSource": "https://www.ors.org/spine-awards-2/"
     },
     {
       "year": 2019,
       "title": "Best Poster Award",
-      "place": "Philadelphia Spine Research Society"
+      "place": "Philadelphia Spine Research Society",
+      "month": 11,
+      "dateNote": "November 2019 is the documented meeting date; the professional awards record lists September 2019. The precise award notification date remains unverified.",
+      "datePrecision": "meeting",
+      "dateSource": "https://doi.org/10.1002/jsp2.1134"
     },
     {
       "year": 2014,
       "title": "Partner of the Quarter",
-      "place": "Starbucks"
+      "place": "Starbucks",
+      "dateNote": "Award year recorded; exact month is not available."
     }
   ],
   "grants": [
@@ -276,7 +360,9 @@
       "title": "KAKENHI Grant-in-Aid for Scientific Research (C)",
       "place": "JSPS",
       "role": "Principal Investigator",
-      "description": "CRISPR/AAVS1-based nucleus pulposus cell induction technology."
+      "description": "CRISPR/AAVS1-based nucleus pulposus cell induction technology.",
+      "month": 2,
+      "dateNote": "Award selection announced in February 2026; funding period began in April."
     },
     {
       "year": 2024,
@@ -295,32 +381,42 @@
       "month": 5
     },
     {
-      "year": 2024,
+      "year": 2023,
       "title": "Literature Grant, Spine Fusion",
       "place": "ON Foundation",
       "role": "Co-investigator",
-      "description": "Evidence synthesis for osteobiologics in lumbar fusion."
+      "description": "Evidence synthesis for osteobiologics in lumbar fusion.",
+      "month": 12,
+      "dateNote": "Selection notification received in December 2023."
     },
     {
       "year": 2023,
       "title": "Asia Pacific Research National Grant",
       "place": "AO Spine",
       "role": "Co-investigator",
-      "description": "FOXQ1 and PITX1 in nucleus pulposus cell and tissue homeostasis."
+      "description": "FOXQ1 and PITX1 in nucleus pulposus cell and tissue homeostasis.",
+      "month": 10,
+      "dateNote": "Award notification documented in October 2023."
     },
     {
       "year": 2019,
       "title": "School of Medicine Research Fellowship",
       "place": "Tokai University",
       "role": "Fellowship recipient",
-      "description": "Transcription-factor-driven reprogramming of nucleus pulposus-like cells."
+      "description": "Transcription-factor-driven reprogramming of nucleus pulposus-like cells.",
+      "month": 4,
+      "datePrecision": "estimated",
+      "dateNote": "Estimated from the Japanese fiscal-year start; exact selection date is unverified."
     },
     {
       "year": 2018,
       "title": "School of Medicine Research Fellowship",
       "place": "Tokai University",
       "role": "Fellowship recipient",
-      "description": "Transcription-factor-driven reprogramming of nucleus pulposus-like cells."
+      "description": "Transcription-factor-driven reprogramming of nucleus pulposus-like cells.",
+      "month": 4,
+      "datePrecision": "estimated",
+      "dateNote": "Estimated from the Japanese fiscal-year start; exact selection date is unverified."
     }
   ],
   "memberships": [
@@ -374,9 +470,12 @@
       "title": "Secondary education",
       "place": "Johannes Fontanus College (JFC)",
       "location": "Barneveld, Netherlands",
-      "description": "Secondary school education. Dates and qualification not specified.",
-      "dateLabel": "Before university",
-      "kind": "education"
+      "description": "Secondary education. Completion month estimated from the transition to university.",
+      "kind": "education",
+      "year": 2010,
+      "month": 7,
+      "datePrecision": "estimated",
+      "dateNote": "Estimated from the school examination period and subsequent university enrollment."
     },
     {
       "year": 1989,
@@ -387,5 +486,253 @@
       "kind": "milestone",
       "month": 12
     }
-  ]
+  ],
+  "timelinePublicationDates": {
+    "10.1007/s00586-026-10373-w": {
+      "date": "2026-10-20",
+      "source": "Indexed publication metadata"
+    },
+    "10.1038/s41536-026-00491-w": {
+      "date": "2026-07-10",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.70187": {
+      "date": "2026-07-03",
+      "source": "Indexed publication metadata"
+    },
+    "10.1177/21925682261447888": {
+      "date": "2026-04-29",
+      "source": "Indexed publication metadata"
+    },
+    "10.14245/ns.26420332.0166": {
+      "date": "2026-04-29",
+      "source": "Indexed publication metadata"
+    },
+    "10.1186/s12929-026-01220-7": {
+      "date": "2026-03-02",
+      "source": "Indexed publication metadata"
+    },
+    "10.14245/ns.2551584.792": {
+      "date": "2026-01-30",
+      "source": "Indexed publication metadata"
+    },
+    "10.2106/jbjs.24.01205": {
+      "date": "2025-07-29",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/app15126660": {
+      "date": "2025-06-13",
+      "source": "Indexed publication metadata"
+    },
+    "10.3389/fsurg.2025.1547829": {
+      "date": "2025-05-22",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/cells13231984": {
+      "date": "2024-11-30",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/ijms25158335": {
+      "date": "2024-07-30",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/jdb12030018": {
+      "date": "2024-07-03",
+      "source": "Indexed publication metadata"
+    },
+    "10.4103/isj.isj_17_24": {
+      "date": "2024-07",
+      "source": "Indexed publication metadata"
+    },
+    "10.1038/s41598-024-62792-8": {
+      "date": "2024-06-04",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1348": {
+      "date": "2024-06",
+      "source": "Indexed publication metadata"
+    },
+    "10.3928/24748307-20240515-02": {
+      "date": "2024-04",
+      "source": "Indexed publication metadata"
+    },
+    "10.1007/s00586-024-08163-3": {
+      "date": "2024-02-28",
+      "source": "Indexed publication metadata"
+    },
+    "10.1016/j.redox.2024.103091": {
+      "date": "2024-02-19",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1296": {
+      "date": "2023-12-13",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/ijms242316713": {
+      "date": "2023-11-24",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/ijms241512289": {
+      "date": "2023-07-31",
+      "source": "Indexed publication metadata"
+    },
+    "10.1016/j.wneu.2023.06.144": {
+      "date": "2023-07-07",
+      "source": "Indexed publication metadata"
+    },
+    "10.1177/21925682221147867": {
+      "date": "2023-01-25",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1238": {
+      "date": "2023-01-10",
+      "source": "Indexed publication metadata"
+    },
+    "10.1016/j.xnsj.2022.100195": {
+      "date": "2022-12-21",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1228": {
+      "date": "2022-11-14",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1223": {
+      "date": "2022-10",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/medicina58091284": {
+      "date": "2022-09-15",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/diagnostics12020551": {
+      "date": "2022-02-21",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/medicina58020267": {
+      "date": "2022-02-10",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1147": {
+      "date": "2021-06",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1150": {
+      "date": "2021-05-26",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/ijms22094723": {
+      "date": "2021-04-29",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/app11083673": {
+      "date": "2021-04-19",
+      "source": "Indexed publication metadata"
+    },
+    "10.3390/app11083309": {
+      "date": "2021-04-07",
+      "source": "Indexed publication metadata"
+    },
+    "10.3171/2020.9.spine201486": {
+      "date": "2021-03-19",
+      "source": "Indexed publication metadata"
+    },
+    "10.3171/case20110": {
+      "date": "2021-03-15",
+      "source": "Indexed publication metadata"
+    },
+    "10.3171/2020.8.spine201232": {
+      "date": "2021-02-05",
+      "source": "Indexed publication metadata"
+    },
+    "10.14245/ns.2040040.020": {
+      "date": "2020-03-30",
+      "source": "Indexed publication metadata"
+    },
+    "10.1089/ten.tec.2018.0375": {
+      "date": "2019-10-01",
+      "source": "Indexed publication metadata"
+    },
+    "10.22603/ssrr.2019-0019": {
+      "date": "2019-08-15",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1050": {
+      "date": "2019-06",
+      "source": "Indexed publication metadata"
+    },
+    "10.1007/s00264-018-4223-1": {
+      "date": "2018-11-29",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1018": {
+      "date": "2018-06",
+      "source": "Indexed publication metadata"
+    },
+    "10.1002/jsp2.1013": {
+      "date": "2018-05-11",
+      "source": "Indexed publication metadata"
+    },
+    "10.2217/rme-2016-0168": {
+      "date": "2017-06",
+      "source": "Indexed publication metadata"
+    },
+    "10.1016/j.jot.2017.02.001": {
+      "date": "2017-03-02",
+      "source": "Indexed publication metadata"
+    },
+    "10.1016/j.jot.2017.02.002": {
+      "date": "2017-02-23",
+      "source": "Indexed publication metadata"
+    },
+    "10.3171/2021.3.spine21368": {
+      "date": "2021-05",
+      "source": "https://www.researchgate.net/publication/352178346_Response_to_letter_to_the_editor_Correction_of_thoracic_hypokyphosis_in_the_treatment_of_scoliosis"
+    }
+  },
+  "timelineOutputDates": {
+    "Growth factor-mediated preconditioning of MSCs for enhancement of cell therapy against intervertebral disc degeneration": {
+      "month": 4,
+      "datePrecision": "scheduled",
+      "dateNote": "Scheduled April 2020 meeting; the date refers to the abstract or programme, not confirmed in-person presentation.",
+      "dateSource": "https://www.issls.org/s/prel-program-spineweek.pdf"
+    },
+    "Different isolation methods for nucleus pulposus progenitor cells": {
+      "month": 4,
+      "conference": "BioSPINE 7",
+      "country": "Italy",
+      "conferenceStart": "2019-04-03",
+      "conferenceEnd": "2019-04-05",
+      "dateSource": "https://www.ors.org/wp-content/uploads/2019/02/SCIENTIFIC-PROGRAMME-BIOSPINE-UPD-19_2_2019.pdf"
+    },
+    "Search for master transcription factor of nucleus pulposus cell by iPS cell technology": {
+      "month": 10,
+      "dateSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "dateNote": "Month recorded in the abstract publication profile."
+    },
+    "Extracellular Vesicles for Intervertebral Disc Regeneration (Extracellular Vesicles for Therapeutic and Diagnostic Applications)": {
+      "year": 2025,
+      "month": 1,
+      "dateSource": "https://shop.elsevier.com/books/extracellular-vesicles-for-therapeutic-and-diagnostic-applications/krishnan/978-0-443-23891-8",
+      "dateNote": "Publisher release date: January 2025."
+    },
+    "Intervertebral Disk Repair and Regeneration - Bioactive Factors and Cell-Based Therapy (Orthobiologics: Scientific and Clinical Solutions for Orthopaedic Surgeons)": {
+      "month": 2,
+      "dateSource": "https://shop.lww.com/Orthobiologics/p/9781975175450"
+    },
+    "Treatment of Degenerative Disc Disease and Disc Regeneration: Proteins and Genes (Biological Approaches to Spinal Disc Repair and Regeneration for Clinicians)": {
+      "month": 7,
+      "dateSource": "https://libguides.southalabama.edu/neurosurgery",
+      "dateNote": "Publication month from library catalog."
+    },
+    "Differentiation inducer containing nucleus pulposus progenitor cell master regulator transcription factors, method for producing induced nucleus pulposus progenitor cells, and use of induced nucleus pulposus progenitor cells": {
+      "month": 4,
+      "dateSource": "https://patents.google.com/patent/WO2022070578A1/en",
+      "dateNote": "International patent publication month."
+    },
+    "Differentiation inducer containing nucleus pulposus cell master regulator transcription factors, method for producing induced nucleus pulposus cells, and use of induced nucleus pulposus cells": {
+      "month": 10,
+      "dateSource": "https://patents.google.com/patent/WO2020202781A1/en",
+      "dateNote": "International patent publication month."
+    }
+  }
 }

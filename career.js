@@ -13,7 +13,18 @@ function detailList(items,limit,render,label){
  const content=E('div','cv-item-list cv-expanded');items.slice(limit).forEach(item=>content.append(render(item)));details.append(content);wrap.append(details);}
  return wrap;
 }
-const describeDate=item=>item.start?item.start+(item.end===null?' – present':item.end===item.start?'':' – '+item.end):String(item.year||'');
+function monthYearLabel(item){
+ const m=Number(item.month);
+ const base=m>=1&&m<=12?MONTH_NAMES[m-1]+' '+item.year:String(item.year||'')+' · month unverified';
+ const prefix=item.milestonePhase==='start'?'Start · ':item.milestonePhase==='finish'?'Finish · ':'';
+ const suffix=item.datePrecision==='estimated'?' (estimated)':item.datePrecision==='documented'?' (documented)':item.datePrecision==='scheduled'?' (scheduled)':item.datePrecision==='meeting'?' (meeting date)':'';
+ return prefix+base+suffix;
+}
+function timelineDateElement(tag,cls,item,text){
+ const el=E(tag,cls,text||monthYearLabel(item));
+ if(item.dateNote)el.title=item.dateNote;
+ return el;
+}
 function infoItem(item,kind){
  const card=E('article','cv-event-card cv-'+kind+(item.milestonePhase?' cv-phase-'+item.milestonePhase:''));
  const top=E('div','cv-card-meta');
@@ -27,7 +38,7 @@ function infoItem(item,kind){
   grantIcon.setAttribute('aria-hidden','true');
   typeLabel.prepend(grantIcon);
  }
- top.append(typeLabel,E('span','cv-date',item.dateLabel||describeDate(item)));
+ top.append(typeLabel,timelineDateElement('span','cv-date',item,item.dateLabel||null));
  card.append(top);
  const heading=E('h3','',item.title);
  if(item.url)card.append(link(item.title,item.url,'cv-title-link'));else card.append(heading);
@@ -63,15 +74,14 @@ function scholarlyItem(item,type){
  row.append(badge);
  const url=safeUrl(item.url)||safeUrl(item.sourceUrl);
  row.append(url?link(item.title,url,'cv-scholarly-title'):E('span','cv-scholarly-title',item.title));
- const meetingDate=type==='abstract'&&Number(item.month)>=1&&Number(item.month)<=12?MONTH_NAMES[Number(item.month)-1]+' '+item.year:null;
- row.append(E('span','cv-scholarly-meta',[item.journal||item.conference||item.publisher||item.family,item.country,meetingDate].filter(Boolean).join(' · ')));
+ row.append(timelineDateElement('span','cv-scholarly-meta',item,[item.journal||item.conference||item.publisher||item.family,item.country,monthYearLabel(item)].filter(Boolean).join(' · ')));
  return row;
 }
 function inPressItem(item){
  const row=E('article','cv-scholarly-entry cv-inpress-entry');
  row.append(E('span','cv-paper-type','IN PRESS · '+(item.abbreviation||item.journal)));
  row.append(E('span','cv-scholarly-title',item.title));
- row.append(E('span','cv-scholarly-meta','Accepted '+(item.acceptedDate||item.year)+' · '+item.journal+' · '+(item.manuscript||'Manuscript awaiting publication')));
+ row.append(E('span','cv-scholarly-meta','Accepted '+monthYearLabel(item)+' · '+item.journal+' · '+(item.manuscript||'Manuscript awaiting publication')));
  return row;
 }
 function conferenceGroupItem(entries){
@@ -82,8 +92,8 @@ function conferenceGroupItem(entries){
  identity.append(E('span','cv-paper-type','CONFERENCE'));
  identity.append(E('span','cv-conference-name',first.conference||'Conference'));
  const where=String(first.country||first.location||'Location not specified').replace('South-Africa','South Africa');
- const when=Number(first.month)>=1&&Number(first.month)<=12?MONTH_NAMES[Number(first.month)-1]+' '+first.year:String(first.year||'');
- identity.append(E('span','cv-conference-location',[where,when].filter(Boolean).join(' · ')));
+ const when=monthYearLabel(first);
+ identity.append(timelineDateElement('span','cv-conference-location',first,[where,when].filter(Boolean).join(' · ')));
  const right=E('span','cv-conference-summary-end');
  right.append(E('span','cv-conference-count',entries.length+' '+(entries.length===1?'abstract':'abstracts')));
  const chevron=E('span','cv-conference-chevron','⌄');chevron.setAttribute('aria-hidden','true');right.append(chevron);
@@ -107,7 +117,7 @@ function groupConferenceEntries(entries){
   if(entry.type!=='abstract'){result.push(entry);return;}
   const p=entry.item;
   const country=String(p.country||p.location||'').trim().toLowerCase().replace(/[-_]/g,' ').replace(/\\s+/g,' ');
-  const key=[p.year,p.conference||'',country,p.conferenceStart||''].join('|').toLowerCase();
+  const key=[p.year,p.month,p.conference||'',country,p.conferenceStart||'',p.datePrecision||''].join('|').toLowerCase();
   let group=meetings.get(key);
   if(!group){group={type:'conference-group',members:[]};meetings.set(key,group);result.push(group);}
   group.members.push(entry);
@@ -128,43 +138,49 @@ function renderProfiles(profile){
 }
 
 const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function verifiedMonth(item,year,type,dateLookup){
- const month=Number(item.month);
- if(Number.isInteger(month)&&month>=1&&month<=12)return month;
+function validDate(value){
+ const date=String(value||'');
+ return /^\d{4}-(0[1-9]|1[0-2])(?:-\d{2})?$/.test(date)?date:null;
+}
+function timelineDates(item,type,data,dates){
+ const override=data.timelineOutputDates?.[item.title];
+ const result={...item,...override};
  if(type==='paper'){
-  const doi=String(item.doi||'').toLowerCase().replace('https://doi.org/','');
-  const work=dateLookup.get(doi);
-  const date=work?.publication_date||'';
-  if(work&&work.publication_date_precision!=='year'&&date.length>=7&&Number(date.slice(0,4))===year){
-   const m=Number(date.slice(5,7));if(m>=1&&m<=12)return m;
+  const doi=String(item.doi||'').toLowerCase().replace(/^https:\/\/doi\.org\//,'');
+  const saved=data.timelinePublicationDates?.[doi];
+  const work=dates.get(doi);
+  const date=validDate(saved?.date)||validDate(work?.publication_date_precision!=='year'?work?.publication_date:null)||validDate(item.publicationDate);
+  if(date){
+   result.year=Number(date.slice(0,4));result.month=Number(date.slice(5,7));result.timelineDate=date;
+   result.dateSource=saved?.source||'Indexed publication metadata';
+   if(result.year!==Number(item.year))result.dateNote='Publication date from indexed metadata; bibliographic year '+item.year+'.';
   }
+ }else if(type==='inpress'){
+  const date=validDate(item.acceptedDate);
+  if(date){result.year=Number(date.slice(0,4));result.month=Number(date.slice(5,7));result.timelineDate=date;}
+ }else if(type==='abstract'&&!result.month){
+  const date=validDate(result.conferenceStart)||validDate(result.conferenceEnd);
+  if(date){result.year=Number(date.slice(0,4));result.month=Number(date.slice(5,7));}
  }
- if(type==='abstract'&&year===2026&&String(item.conference||'').toLowerCase().includes('biospine japan'))return 11;
- return null;
+ return result;
 }
 function completionYear(item){
  if(item.end===null&&Number.isInteger(Number(item.start))&&Number(item.start)>0)return 9999;
  if(item.end!==undefined&&item.end!==null&&Number.isInteger(Number(item.end))&&Number(item.end)>0)return Number(item.end);
  return Number(item.year||item.start)||0;
 }
-function chronologyKey(entry,lookup){
- const item=entry.item,type=entry.type;
- if(type==='inpress')return item.acceptedDate||String(item.year||'')+'-00-00';
- if(type==='paper'){
-  const doi=String(item.doi||'').toLowerCase().replace('https://doi.org/','');
-  const work=lookup.get(doi);
-  if(work?.publication_date&&work.publication_date_precision!=='year')return work.publication_date;
- }
- if(type==='abstract'&&item.conferenceEnd)return item.conferenceEnd;
- if(item.date&&/^\\d{4}-\\d{2}-\\d{2}$/.test(item.date))return item.date;
- return String(item.year||'0000').padStart(4,'0')+'-'+String(item.endMonth||item.month||0).padStart(2,'0')+'-'+String(item.day||0).padStart(2,'0');
+function chronologyKey(entry){
+ const item=entry.item;
+ return item.timelineDate||validDate(item.acceptedDate)||validDate(item.conferenceEnd)||validDate(item.date)||String(item.year||'0000').padStart(4,'0')+'-'+String(item.month||0).padStart(2,'0')+'-'+String(item.day||0).padStart(2,'0');
 }
 function careerMonths(data,pubs,outputs,analytics){
  const dates=new Map((analytics?.works||[]).filter(w=>w.doi).map(w=>[w.doi.toLowerCase(),w]));
  const years=new Map();
  function add(item,year,side,type){
   year=Number(year);if(!Number.isInteger(year))return;
-  const month=verifiedMonth(item,year,type,dates)||0;
+  const m=Number(item.month);
+  const month=Number.isInteger(m)&&m>=1&&m<=12?m:0;
+  item={...item,year,month};
   if(!years.has(year))years.set(year,new Map());
   const months=years.get(year);
   if(!months.has(month))months.set(month,{left:[],right:[]});
@@ -185,16 +201,16 @@ function careerMonths(data,pubs,outputs,analytics){
   const endMonth=item.endMonth??null;
   if(hasStart&&(hasEnd&&(end>start||startMonth&&endMonth&&startMonth!==endMonth))){
    const starting={...item,year:start,month:startMonth,
-     title:'Started: '+item.title,dateLabel:'Start · '+start,
+     title:'Started: '+item.title,dateLabel:null,datePrecision:item.startPrecision||item.datePrecision,dateNote:item.startNote||item.dateNote,
      milestonePhase:'start',originalTitle:item.title};
    const finishing={...item,year:end,month:endMonth,
      title:(type==='education'?'Completed: ':'Finished: ')+item.title,
-     dateLabel:'Finish · '+end,milestonePhase:'finish',originalTitle:item.title};
+     dateLabel:null,datePrecision:item.endPrecision||item.datePrecision,dateNote:item.endNote||item.dateNote,milestonePhase:'finish',originalTitle:item.title};
    // Full project description is shown at the start; the exit event stays concise.
    finishing.description='';
    add(starting,start,'left',type);
    add(finishing,end,'left',type);
-  }else add(item,item.year||item.start,'left',type);
+  }else add({...item,month:item.month??startMonth??endMonth},item.year||item.start,'left',type);
  }
  [['experience','position'],['education','education'],['service','service'],['awards','award'],['grants','grant']].forEach(([key,type])=>
   (data[key]||[]).forEach(item=>{
@@ -202,17 +218,15 @@ function careerMonths(data,pubs,outputs,analytics){
    addMilestones(item,type);
   }));
  if(mergedKyoto)addMilestones(mergedKyoto,'education');
- (outputs.patents||[]).forEach(item=>add({title:item.title,year:item.year,place:item.family,url:item.url,month:item.month},item.year,'left','patent'));
- pubs.forEach(item=>add(item,item.year,'right','paper'));
- (outputs.abstracts||[]).forEach(item=>add(item,item.year,'right','abstract'));
- (outputs.chapters||[]).forEach(item=>add(item,item.year,'right','chapter'));
- (outputs.inPress||[]).forEach(item=>add(item,item.year,'right','inpress'));
+ (data.earlyLife||[]).forEach(item=>add(item,item.year,'left',item.kind||'milestone'));
+ (outputs.patents||[]).forEach(item=>{const dated=timelineDates(item,'patent',data,dates);add({...dated,place:dated.family},dated.year,'left','patent');});
+ [['paper',pubs],['abstract',outputs.abstracts||[]],['chapter',outputs.chapters||[]],['inpress',outputs.inPress||[]]].forEach(([type,items])=>
+  items.forEach(item=>{const dated=timelineDates(item,type,data,dates);add(dated,dated.year,'right',type);}));
  return years;
 }
 function renderDynamic(data,pubs,outputs,analytics){
  const host=$('cv-dynamic-track');if(!host)return;
  const groups=careerMonths(data,pubs,outputs,analytics);
- const dateLookup=new Map((analytics?.works||[]).filter(w=>w.doi).map(w=>[w.doi.toLowerCase(),w]));
  const years=[...groups.keys()].sort((a,b)=>b-a);
  host.replaceChildren();
  years.forEach(year=>{
@@ -222,9 +236,9 @@ function renderDynamic(data,pubs,outputs,analytics){
   [...months.keys()].sort((a,b)=>b-a).forEach(month=>{
    const bucket=months.get(month),row=E('div','cv-month-row');
    if(!month)row.classList.add('cv-undated-month');
-   const label=month?MONTH_NAMES[month-1]:'Other milestones';
+   const label=month?MONTH_NAMES[month-1]+' '+year:'Month unverified';
    const pill=E('div','cv-month-marker',label);
-   pill.setAttribute('aria-label',month?label+' '+year:'Year-only or unverified date for '+year);
+   pill.setAttribute('aria-label',month?label:'Month unverified for '+year);
    row.append(pill);
    const left=E('div','cv-side cv-life'),right=E('div','cv-side cv-science');
    if(bucket.left.length){
@@ -234,23 +248,13 @@ function renderDynamic(data,pubs,outputs,analytics){
    if(bucket.right.length){
     right.append(E('h3','cv-side-title','Research & conferences'));
     const rank={inpress:0,paper:1,chapter:2,abstract:3};
-    bucket.right.sort((x,y)=>chronologyKey(y,dateLookup).localeCompare(chronologyKey(x,dateLookup))||(rank[x.type]-rank[y.type]));
+    bucket.right.sort((x,y)=>chronologyKey(y).localeCompare(chronologyKey(x))||(rank[x.type]-rank[y.type]));
     const grouped=groupConferenceEntries(bucket.right);
     right.append(detailList(grouped,5,x=>x.type==='conference-group'?conferenceGroupItem(x.members):x.type==='inpress'?inPressItem(x.item):scholarlyItem(x.item,x.type),'research outputs'));
    }
    row.append(left,right);section.append(row);
   });
   host.append(section);
- });
- (data.earlyLife||[]).forEach(item=>{
-   const section=E('section','cv-year cv-early-year');
-   const label=item.dateLabel||String(item.year||'Early years');
-   section.id=item.year?'cv-year-'+item.year:'cv-year-early';
-   section.append(E('div','cv-year-marker',item.year?String(item.year):'EARLY YEARS'));
-   const left=E('div','cv-side cv-life');left.append(E('h2','cv-side-title',item.year?'Origins':'Education'));
-   const entry=infoItem({...item,year:item.year||null},item.kind||'milestone');
-   const dateEl=entry.querySelector('.cv-date');if(dateEl)dateEl.textContent=label;
-   left.append(entry);section.append(left,E('div','cv-side cv-science'));host.append(section);
  });
  // Reversible reveal on both scroll directions. Observe individual entries rather
  // than entire years, since some years extend well beyond one viewport.
@@ -459,5 +463,6 @@ function initMosaic(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMosaic);else initMosaic();
 })();
+
 
 

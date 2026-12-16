@@ -43,12 +43,15 @@
     "category": "Awards",
     "title": "ISSLS Best Poster Award for Tie2-enriched nucleus pulposus cell research",
     "summary": "At the 2026 ISSLS annual meeting in Cape Town, work on extracellular matrix restoration following Tie2-enriched nucleus pulposus cell transplantation in a canine degeneration model received a Best Poster Award. The recognition highlights the importance of controlled preclinical models in regenerative spine research.",
-    "url": "https://jp.linkedin.com/in/jordyschol",
-    "label": "Professional awards record",
-    "image": "news-images/poster.svg",
-    "imageAlt": "Illustrated academic research poster with scientific charts",
+    "url": "https://www.issls.org/best-paper-and-poster-awards/",
+    "label": "ISSLS awards record",
+    "image": "assets/awards/2026-issls-cape-town.jpg",
+    "imageAlt": "Jordy Schol standing beside the award-winning research poster at ISSLS 2026 in Cape Town",
     "featured": false,
-    "id": "2026-05-issls-best-poster-award-for-tie2-enriched-nuc"
+    "id": "2026-05-issls-best-poster-award-for-tie2-enriched-nuc",
+    "imageWidth": 1108,
+    "imageHeight": 1477,
+    "imageCaption": "ISSLS Best Poster Award, Cape Town, May 2026."
   },
   {
     "date": "2026-03",
