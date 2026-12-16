@@ -1002,3 +1002,17 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .featured-carousel .featured-slide .featured-paper{height:auto;min-height:0;box-sizing:border-box}
 .featured-carousel .featured-slide .featured-figure img,.featured-carousel .featured-slide .featured-figure.figure-wide img,.featured-carousel .featured-slide .featured-figure.figure-wide-strong img{inset:0 0 50px;width:100%;height:calc(100% - 50px);object-fit:contain;object-position:top center;transform:none}
 @media(max-width:620px){.featured-carousel .featured-slide .featured-figure{width:100%;height:auto;min-height:0;aspect-ratio:210/297}.featured-carousel .featured-slide .featured-paper{min-height:290px}}
+
+
+/* Original event photographs: preserve all award recipients within the frame. */
+.news-media.news-photo{background:#0b1724}
+.news-media.news-photo::after{display:none}
+.news-media.news-photo img,.news-grid.news-archive .news-media.news-photo img{object-fit:contain;object-position:center;transform:none!important}
+.news-grid.news-archive .news-card-photo .news-card-link{grid-template-columns:minmax(235px,320px) minmax(0,1fr)}
+.news-grid.news-archive .news-card-photo .news-media{min-height:180px;max-height:240px}
+@media(max-width:700px){
+ .news-grid.news-archive .news-card-photo .news-card-link{grid-template-columns:minmax(0,1fr)}
+ .news-grid.news-archive .news-card-photo .news-media{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;border-right:0;border-bottom:1px solid rgba(174,228,234,.16)}
+ .news-grid.news-archive .news-card-photo .news-content{padding:15px}
+ .news-grid.news-archive .news-card-photo p{display:block;-webkit-line-clamp:unset}
+}

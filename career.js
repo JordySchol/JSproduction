@@ -35,6 +35,23 @@ function infoItem(item,kind){
  if(item.role)card.append(E('p','cv-sub',item.role));
  if(item.description)card.append(E('p','cv-description',item.description));
  if(item.status==='pending')card.append(E('span','cv-pending','Degree pending'));
+ // Original award photographs enrich only the dynamic timeline.
+ const photo=item.photo;
+ if(photo&&/^assets\/awards\/[a-z0-9-]+\.jpe?g$/i.test(photo.src||'')){
+  const figure=E('figure','cv-award-photo');
+  const preview=E('a','cv-award-photo-preview');
+  preview.href=photo.src;preview.target='_blank';preview.rel='noopener noreferrer';
+  preview.setAttribute('aria-label','View full-size photograph: '+(photo.caption||item.title)+' (opens in a new tab)');
+  const img=E('img','');img.src=photo.src;img.alt=photo.alt||item.title;
+  img.loading='lazy';img.decoding='async';
+  if(Number(photo.width)>0&&Number(photo.height)>0){img.width=Number(photo.width);img.height=Number(photo.height);}
+  preview.append(img);figure.append(preview);
+  const caption=E('figcaption','',photo.caption||'');
+  const full=E('a','cv-award-photo-link','Full-size photo ↗');
+  full.href=photo.src;full.target='_blank';full.rel='noopener noreferrer';
+  caption.append(document.createTextNode(' '),full);
+  figure.append(caption);card.append(figure);
+ }
  return card;
 }
 function scholarlyItem(item,type){
@@ -437,3 +454,4 @@ function initMosaic(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMosaic);else initMosaic();
 })();
+

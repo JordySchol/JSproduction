@@ -6,10 +6,13 @@
     "summary": "At BioSpine Japan during SpineWeek Japan, our work comparing Tie2-enriched nucleus pulposus cells with their extracellular vesicles in a canine disc degeneration model received an Outstanding Mini-Oral Presentation Award. The presentation brought together our cell-based and cell-free research directions in a translational preclinical setting.",
     "url": "publications.html#abstracts",
     "label": "Conference contributions",
-    "image": "news-images/award.svg",
-    "imageAlt": "Illustrated gold research award medal",
+    "image": "assets/awards/2026-biospine-japan.jpg",
+    "imageAlt": "Award recipients holding certificates on stage at BioSpine Japan 2026",
     "featured": true,
-    "id": "2026-11-outstanding-presentation-recognition-at-biosp"
+    "id": "2026-11-outstanding-presentation-recognition-at-biosp",
+    "imageWidth": 4032,
+    "imageHeight": 3024,
+    "imageCaption": "Outstanding Mini-Oral Presentation Award, BioSpine Japan, November 2026."
   },
   {
     "date": "2026-10",
@@ -114,10 +117,13 @@
     "summary": "Our collaborative study comparing extracellular vesicles derived from nucleus pulposus cells and mesenchymal stromal cells received the 2024 ISSLS Prize in Basic Science, presented at the May annual meeting in Milan. Published in the European Spine Journal, the work investigates whether the cellular source of EVs influences their ability to attenuate disc degeneration and pain-related outcomes.",
     "url": "https://doi.org/10.1007/s00586-024-08163-3",
     "label": "Read the ISSLS Prize paper",
-    "image": "news-images/vesicle.svg",
-    "imageAlt": "Original illustration of a cell releasing extracellular vesicles",
+    "image": "assets/awards/2024-issls-milan.jpg",
+    "imageAlt": "ISSLS award and research grant recipients holding certificates at the 2024 meeting in Milan",
     "featured": false,
-    "id": "2024-03-issls-basic-science-prize-recognizes-extracel"
+    "id": "2024-03-issls-basic-science-prize-recognizes-extracel",
+    "imageWidth": 2048,
+    "imageHeight": 1151,
+    "imageCaption": "ISSLS 2024, Milan: Basic Science Prize, Clinical Science Research Grant and Basic Science Research Grant."
   },
   {
     "date": "2024-02",

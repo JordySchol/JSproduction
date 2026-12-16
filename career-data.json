@@ -205,7 +205,14 @@
       "title": "BioSpine Japan Outstanding Mini-Oral Presentation Award",
       "place": "BioSpine Japan",
       "description": "Comparative evaluation of Tie2-enriched nucleus pulposus cells and extracellular vesicles.",
-      "month": 11
+      "month": 11,
+      "photo": {
+        "src": "assets/awards/2026-biospine-japan.jpg",
+        "alt": "Award recipients holding certificates on stage at BioSpine Japan 2026",
+        "width": 4032,
+        "height": 3024,
+        "caption": "Outstanding Mini-Oral Presentation Award, BioSpine Japan, November 2026."
+      }
     },
     {
       "year": 2026,
@@ -227,7 +234,15 @@
       "title": "ISSLS Prize for Lumbar Spine Research",
       "place": "ISSLS",
       "description": "Basic science prize for a study of nucleus pulposus versus MSC-derived extracellular vesicles.",
-      "url": "https://doi.org/10.1007/s00586-024-08163-3"
+      "url": "https://doi.org/10.1007/s00586-024-08163-3",
+      "month": 5,
+      "photo": {
+        "src": "assets/awards/2024-issls-milan.jpg",
+        "alt": "ISSLS award and research grant recipients holding certificates at the 2024 meeting in Milan",
+        "width": 2048,
+        "height": 1151,
+        "caption": "ISSLS 2024, Milan: Basic Science Prize, Clinical Science Research Grant and Basic Science Research Grant."
+      }
     },
     {
       "year": 2024,
@@ -268,14 +283,16 @@
       "title": "Clinical Science Research Grant",
       "place": "ISSLS",
       "role": "Principal Investigator",
-      "description": "Forgotten Spine Score, a patient-centered outcome measure after lumbar fusion."
+      "description": "Forgotten Spine Score, a patient-centered outcome measure after lumbar fusion.",
+      "month": 5
     },
     {
       "year": 2024,
       "title": "Basic Science Research Grant",
       "place": "ISSLS",
       "role": "Principal Investigator",
-      "description": "Adipose dysfunction and inflammatory mechanisms of disc degeneration."
+      "description": "Adipose dysfunction and inflammatory mechanisms of disc degeneration.",
+      "month": 5
     },
     {
       "year": 2024,
