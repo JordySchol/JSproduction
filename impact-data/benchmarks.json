@@ -18,7 +18,7 @@
     {
       "methodology_version": 2,
       "month": "2026-12",
-      "collected_at": "2026-12-16T02:55:05.965426+00:00",
+      "collected_at": "2026-12-16T08:10:44.921791+00:00",
       "annual_year": 2025,
       "topics": [
         {
@@ -416,7 +416,7 @@
             }
           },
           "source_status": "partial",
-          "source_observed_at": "2026-12-16T01:09:50+00:00"
+          "source_observed_at": "2026-12-16T04:23:04+00:00"
         },
         "citers": {
           "peer_count": 4483,
@@ -492,11 +492,11 @@
             }
           },
           "source_status": "partial",
-          "source_observed_at": "2026-12-16T01:09:50+00:00"
+          "source_observed_at": "2026-12-16T04:23:04+00:00"
         }
       },
       "source": "OpenAlex author profiles",
-      "analytics_source_at": "2026-12-16T01:09:50+00:00"
+      "analytics_source_at": "2026-12-16T04:23:04+00:00"
     }
   ]
 }
