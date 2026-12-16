@@ -419,7 +419,7 @@ function initMosaic(){
  const allowed=()=>!reduced.matches&&document.getElementById('cv-traditional')?.hidden!==false;
  function stop(){cancelAnimationFrame(raf);raf=0;mode='';stage.classList.remove('is-dissolved');ctx.clearRect(0,0,w,h)}
  function build(){stop();w=stage.clientWidth;h=stage.clientHeight;if(!w||!h||!img.naturalWidth)return false;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
- const size=Math.min(w,h)*.66,n=Math.max(40,Math.min(105,Math.round(size/3))),step=size/n;sample.width=sample.height=n;
+ const size=Math.min(w,h)*.76,n=Math.max(40,Math.min(105,Math.round(size/3))),step=size/n;sample.width=sample.height=n;
  const scale=Math.max(n/img.naturalWidth,n/img.naturalHeight),iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;sc.drawImage(img,(n-iw)/2,(n-ih)*.35,iw,ih);
  let data;try{data=sc.getImageData(0,0,n,n).data}catch{return false}points=[];
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(Math.hypot(x+.5-n/2,y+.5-n/2)>n/2)continue;const i=(y*n+x)*4,a=Math.random()*Math.PI*2,r=Math.min(w,h)*.47*Math.sqrt(Math.random()),tx=w/2+(x+.5-n/2)*step,ty=h/2+(y+.5-n/2)*step;points.push({x:tx,y:ty,dx:w/2+Math.cos(a)*r-tx,dy:h/2+Math.sin(a)*r-ty,phase:Math.random()*Math.PI*2,bend:(Math.random()-.5)*size*.32,delay:Math.random()*.32,rgb:[data[i],data[i+1],data[i+2]],r:step*.59})}return true}
