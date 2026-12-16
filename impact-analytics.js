@@ -499,8 +499,9 @@
       if (!rows.length || !rows.some(row => keys.some(key => valid(row[key]) !== null))) {empty(parent, 'No observations available to plot.'); return;}
       const chart = svgNode('svg', {viewBox: '0 0 960 290', role: 'img', 'aria-label': title, class: 'ia-chart'});
       chart.append(svgNode('title', {}, title));
+      chart.append(svgNode('text',{x:15,y:128,transform:'rotate(-90 15 128)',class:'impact-axis','text-anchor':'middle'}, /citation/i.test(title)?'Citations (n)':'Publications (n)'));
       const max = Math.max(1, ...rows.map(row => sum(keys.map(key => valid(row[key]) ?? 0))));
-      const left = 58, top = 16, bottom = 240, width = 872, step = width / rows.length;
+      const left = 84, top = 16, bottom = 240, width = 846, step = width / rows.length;
       for (let tick = 0; tick <= 4; tick++) {
         const value = max * tick / 4, y = bottom - (bottom - top) * value / max;
         chart.append(svgNode('line', {x1: left, x2: 938, y1: y, y2: y, class: 'impact-gridline'}));
@@ -527,10 +528,12 @@
       if (!points.length) {empty(parent, 'No dated observations available for this chart.'); return;}
       const chart = svgNode('svg', {viewBox: '0 0 960 290', role: 'img', 'aria-label': title, class: 'ia-chart'});
       chart.append(svgNode('title', {}, title));
+      const unit = /percentage|growth/i.test(title)?'Growth (%)':/daily change/i.test(title)?'Citations/day':/index/i.test(title)?'Index (n)':'Citations (n)';
+      chart.append(svgNode('text',{x:15,y:128,transform:'rotate(-90 15 128)',class:'impact-axis','text-anchor':'middle'},unit));
       let loDate = Math.min(...points.map(point => dateTime(point.date))), hiDate = Math.max(...points.map(point => dateTime(point.date)));
       if (loDate === hiDate) {loDate -= DAY * 3; hiDate += DAY * 3;}
       const low = Math.min(0, ...points.map(point => point.value)), high = Math.max(1, ...points.map(point => point.value));
-      const range = (high - low) || 1, left = 62, right = 936, top = 16, bottom = 242;
+      const range = (high - low) || 1, left = 84, right = 936, top = 16, bottom = 242;
       const x = point => left + (dateTime(point.date) - loDate) / (hiDate - loDate) * (right - left);
       const y = value => bottom - (value - low) / range * (bottom - top);
       for (let i = 0; i <= 4; i++) {
@@ -661,14 +664,14 @@
     }
 
 
-    const concentrationCard=section(panels.publications,'ia-concentration','QUALITY / CITATION CONCENTRATION','How broadly is impact distributed?',
+    const concentrationCard=section(panels.publications,'ia-concentration','QUALITY / CITATION CONCENTRATION','Citation concentration',
       'Share of current indexed citations attributable to the most-cited papers.', ['calculated']);
     const c5=concentration(works,5),c10=concentration(works,10);
     stats(concentrationCard,[['Top 5 papers',c5.share===null?'N/A':fmt(c5.share,1)+'%','Of '+fmt(c5.total)+' OpenAlex citations'],
       ['Top 10 papers',c10.share===null?'N/A':fmt(c10.share,1)+'%',c10.measured+'/'+works.length+' papers measured']]);
     concentrationCard.append(note('Based on current OpenAlex citation counts for indexed publications.'));
 
-    const longevity=section(panels.publications,'ia-impact-cohorts','QUALITY / LONGEVITY AND MOMENTUM','Sustained and emerging paper impact.',
+    const longevity=section(panels.publications,'ia-impact-cohorts','QUALITY / LONGEVITY AND MOMENTUM','Paper longevity',
       'Distinguishes continued influence from early citation uptake.', ['calculated','estimated','backfill']);
     const cohorts=impactCohorts(works,asOfYear),pair=el('div','ia-two'),older=el('div'),newer=el('div');
     older.append(el('h3','','Sustained influence (5+ years)'));
@@ -678,7 +681,7 @@
     pair.append(older,newer);longevity.append(pair);
     longevity.append(note('Sustained impact compares the last two completed years with a paper\'s annual peak. Emerging impact adjusts citations for publication age. Annual values are retrospective reconstructions.'));
 
-    const trajectories=section(panels.publications,'ia-topic-trajectory','QUALITY / TOPIC TRAJECTORIES','How your research directions evolved.',
+    const trajectories=section(panels.publications,'ia-topic-trajectory','QUALITY / TOPIC TRAJECTORIES','Topic trajectories',
       'Cumulative citation-year histories reconstructed by tagged research portfolio.', ['backfill','calculated']);
     const trajectoryControls=el('div','ia-controls');trajectories.append(trajectoryControls);
     const trajectoryBody=el('div');trajectories.append(trajectoryBody);
@@ -692,7 +695,7 @@
     renderTrajectories('tags');
 
     const momentum = panels.momentum;
-    const velocity = section(momentum, 'ia-velocity', '06 / CITATION VELOCITY', 'How quickly citations are changing.',
+    const velocity = section(momentum, 'ia-velocity', '06 / CITATION VELOCITY', 'Citation velocity',
       'Net indexed citation change between saved observations, using only papers measured at both dates.', ['measured', 'calculated']);
     const velocityControls = el('div', 'ia-controls'); velocity.append(velocityControls);
     control(velocityControls, 'Citation source', 'ia-velocity-provider', Object.entries(METRICS), velocityMetric, value => {velocityMetric = value; renderVelocity();});
@@ -727,7 +730,7 @@
       velocityBody.append(note('Changes reflect source-index updates and may include corrections.'));
     }
 
-    const annual = section(momentum, 'ia-annual', '07 / ANNUAL CITATION GROWTH', 'The longer citation trajectory.',
+    const annual = section(momentum, 'ia-annual', '07 / ANNUAL CITATION GROWTH', 'Citation growth',
       'Recorded cumulative Dimensions growth and citation-year counts from the current OpenAlex index are different measures.', ['backfill', 'calculated']);
     if (workbook.length || snapshots.some(s => Object.values(s.papers || {}).some(p => valid(p.dimensions_citations) !== null))) {
       annual.append(el('h3', '', 'Dimensions cumulative citation growth'));
@@ -761,7 +764,7 @@
     } else empty(annual, 'Annual citation metadata has not been collected. Historical weekly totals will not be invented to fill this view.');
     annual.append(note('Historical backfill: these bins reflect what OpenAlex indexes now, attributed to citing-publication years. They are not the citation totals that were known at each past date. Growth compares papers with annual data in both years, treating a newly published paper as zero before publication. Missing metadata is excluded from both years and partial cohorts are labelled. No percentage is shown for a zero baseline or an incomplete calendar year.'));
 
-    const indexCard = section(momentum, 'ia-indices', '08 / INDICES & MILESTONES', 'H-index, i10-index and progress.',
+    const indexCard = section(momentum, 'ia-indices', '08 / INDICES & MILESTONES', 'Citation indices',
       'Collection indices calculated independently for each citation provider.', ['measured', 'calculated']);
     const indexControls = el('div', 'ia-controls'); indexCard.append(indexControls);
     control(indexControls, 'Citation source', 'ia-index-provider', Object.entries(METRICS), indexMetric, value => {indexMetric = value; renderIndices();});
@@ -798,7 +801,7 @@
       indexBody.append(note('Indices cover the tracked publications, not all works in an author profile. Milestone dates use automated saved observations; historical graphs use month-precision workbook records.'));
     }
 
-    const output = section(momentum, 'ia-output', '09 / PUBLICATION OUTPUT', 'Publication volume and research types.',
+    const output = section(momentum, 'ia-output', '09 / PUBLICATION OUTPUT', 'Publication output',
       'The full curated output record, with provider document types and model-based study classifications shown separately.', ['measured', 'calculated']);
     let collection = data.collection;
     if (!collection || !Array.isArray(collection.by_year)) {
@@ -833,7 +836,7 @@
     output.append(note('Output counts use the existing curated records. Conference abstracts are counted separately from articles, and patent entries represent families. The current calendar year is incomplete.'));
 
     const publications = panels.publications;
-    const ranking = section(publications, 'ia-ranking', '10 / NORMALIZED & ABSOLUTE IMPACT', 'Field-weighted impact and leading papers.',
+    const ranking = section(publications, 'ia-ranking', '10 / NORMALIZED & ABSOLUTE IMPACT', 'Publication impact',
       'Absolute citation rankings within the collection alongside OpenAlex field-normalized indicators.', ['measured', 'calculated', 'estimated']);
     const fwc = works.map(work => valid(work.fwci)).filter(value => value !== null);
     const pct = works.filter(work => valid(work.percentile) !== null), top10Known = works.filter(work => typeof work.top_10_percent === 'boolean'), top1Known = works.filter(work => typeof work.top_1_percent === 'boolean');
@@ -855,7 +858,7 @@
     }
     ranking.append(note('FWCI and normalized percentiles are provider estimates relative to comparable type, year and field. A mean FWCI of 1 corresponds to that reference level. The collection rank is a local ordering, distinct from the field percentile. Missing values are not zero; coverage: ' + fwc.length + ' FWCI and ' + pct.length + ' percentile values.'));
 
-    const ageCard = section(publications, 'ia-age', '11 / CITATION PERFORMANCE BY AGE', 'Impact at different publication ages.',
+    const ageCard = section(publications, 'ia-age', '11 / CITATION PERFORMANCE BY AGE', 'Impact by paper age',
       'Current cumulative citations grouped by the time since publication.', ['measured', 'calculated', 'estimated']);
     const aged = works.map(work => ({work, age: publicationAge(work, asOf)})).filter(item => item.age && valid(item.work.citations) !== null);
     const ageBins = [{label: '<1 yr', low: 0, high: 1}, {label: '1–<3 yr', low: 1, high: 3}, {label: '3–<5 yr', low: 3, high: 5}, {label: '5–<10 yr', low: 5, high: 10}, {label: '10+ yr', low: 10, high: Infinity}]
@@ -868,7 +871,7 @@
     table(ageDetails, ['Publication', 'Age in years', 'Citations', 'Citations / year of age'], aged.slice().sort((a, b) => b.work.citations - a.work.citations).map(item => [paperLink(item.work), (item.age.approximate ? '~' : '') + fmt(item.age.years, 1), fmt(item.work.citations), item.age.years >= 1 ? fmt(item.work.citations / item.age.years) : 'Under 1 year: not annualized']));
     ageCard.append(ageDetails, note('Publication ages may be approximate. Citations per age-year are lifetime averages, not recent citation velocity.'));
 
-    const topicCard = section(publications, 'ia-topics', '12 / RESEARCH TOPICS', 'Compare research portfolios.',
+    const topicCard = section(publications, 'ia-topics', '12 / RESEARCH TOPICS', 'Research topics',
       'Publication counts, citations per paper and available normalized impact within each topic.', ['measured', 'calculated']);
     const topicControls = el('div', 'ia-controls'); topicCard.append(topicControls);
     control(topicControls, 'Topic source', 'ia-topic-source', [['tags', 'Curated research tags'], ['topics', 'OpenAlex model topics']], topicField, value => {topicField = value; renderTopics();});
@@ -881,7 +884,7 @@
       topicBody.append(note('Papers may belong to multiple topics. Topic totals should not be added together.'));
     }
 
-    const heatmap = section(publications, 'ia-heatmap', '13 / PUBLICATION IMPACT HEATMAP', 'When each paper is cited.',
+    const heatmap = section(publications, 'ia-heatmap', '13 / PUBLICATION IMPACT HEATMAP', 'Citation heatmap',
       'Each cell contains an annual OpenAlex citation count for one publication.', ['backfill']);
     const heatmapControls = el('div', 'ia-controls'); heatmap.append(heatmapControls);
     control(heatmapControls, 'Rows', 'ia-heatmap-limit', [['20', 'Top 20 cited papers'], ['0', 'All papers']], '20', value => {heatmapLimit = Number(value); renderHeatmap();});
@@ -954,7 +957,7 @@
       return selected;
     }
 
-    const independenceCard=section(networks,'ia-independence','QUALITY / INDEPENDENT CITATIONS','Impact beyond your co-author network.',
+    const independenceCard=section(networks,'ia-independence','QUALITY / INDEPENDENT CITATIONS','Independent citations',
       'Resolved authorship and affiliations across unique OpenAlex citing publications.', ['calculated']);
     const independenceBody=el('div');independenceCard.append(independenceBody);
     const independenceResult=citationIndependence(works,data.citing_works||[],focus);
@@ -967,7 +970,7 @@
     ]);
     independenceBody.append(note(independenceResult.total+' unique indexed citing publications; '+independenceResult.unknown+' unresolved author cases, '+independenceResult.unknownInstitution+' missing affiliation cases. Institutional reach compares citing affiliations against institutions on your indexed bibliography; this is an institutional overlap proxy, not verified prior collaboration history. Author overlap is assessed for each cited paper. Indexed citing-work coverage: '+(coverage.citing_status||'unknown')+'.'));
 
-    const mapCard = section(networks, 'ia-geography', '14 / GLOBAL CITATION MAP', 'Where citing research comes from.',
+    const mapCard = section(networks, 'ia-geography', '14 / GLOBAL CITATION MAP', 'Citation geography',
       'Countries attached to the institutional affiliations of authors of citing publications.', ['measured', 'calculated']);
     const mapBody = el('div'); mapCard.append(mapBody);
     let displayNames;
@@ -1038,7 +1041,7 @@
       } else row.append(avatar);
       row.append(link(name,person.id));return row;
     }
-    const citingCard = section(networks, 'ia-citing-authors', '15 / CITING RESEARCHERS', 'Researchers most frequently citing this work.',
+    const citingCard = section(networks, 'ia-citing-authors', '15 / CITING RESEARCHERS', 'Top citing researchers',
       'Ranked by distinct citing publications, deduplicated per OpenAlex author identity.', ['measured', 'calculated']);
     const citingBody = el('div'); citingCard.append(citingBody);
     function renderCitingResearchers() {
