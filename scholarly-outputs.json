@@ -107,7 +107,15 @@
       "conferenceEnd": "2026-11-21",
       "month": 11,
       "conferenceDateSource": "https://site2.convention.co.jp/swj2026/english/overview.html",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "Jordy Schol",
+        "Luca Ambrosio",
+        "Gianluca Vadalà",
+        "Daisuke Sakai"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Original submitted abstract"
     },
     {
       "year": 2026,
@@ -115,6 +123,7 @@
       "country": "Japan",
       "conference": "JSIS",
       "tags": [
+        "First author",
         "Forgotten Spine Score",
         "Patient-Reported Outcomes",
         "Spinal Fusion"
@@ -123,7 +132,22 @@
       "conferenceEnd": "2026-11-21",
       "month": 11,
       "conferenceDateSource": "https://site2.convention.co.jp/swj2026/english/overview.html",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "Jordy Schol",
+        "Luca Ambrosio",
+        "Shota Tamagawa",
+        "Koichi Seto",
+        "Giorgia Petrucci",
+        "Elisabetta de Rinaldis",
+        "Gianluca Vadalà",
+        "Daisuke Sakai"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Original submitted abstract",
+      "authorSource": "https://site2.convention.co.jp/swj2026/assets/download/program/day1.pdf#page=70",
+      "sourceUrl": "https://site2.convention.co.jp/swj2026/assets/download/program/day1.pdf#page=70",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2026,
@@ -131,6 +155,7 @@
       "country": "Japan",
       "conference": "JOA",
       "tags": [
+        "First author",
         "Glycobiology",
         "Hydrogels",
         "Hyaluronic Acid",
@@ -140,7 +165,20 @@
       "conferenceEnd": "2026-10-16",
       "month": 10,
       "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "Jordy Schol",
+        "Kieran Joyce",
+        "Aert Scheper",
+        "Takayuki Warita",
+        "Abhay Pandit",
+        "Daisuke Sakai"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceUrl": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2026,
@@ -156,7 +194,20 @@
       "conferenceEnd": "2026-10-16",
       "month": 10,
       "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "Clara Ruiz-Fernandez",
+        "Jordy Schol",
+        "Hazuki Soma",
+        "Daisuke Sakai",
+        "Masato Sato",
+        "Masahiko Watanabe"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceUrl": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2026,
@@ -172,7 +223,20 @@
       "conferenceEnd": "2026-10-16",
       "month": 10,
       "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "瀬戸孝一",
+        "Jordy Schol",
+        "高野晋",
+        "割田貴之",
+        "渡辺雅彦",
+        "酒井大輔"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceUrl": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2026,
@@ -188,7 +252,20 @@
       "conferenceEnd": "2026-10-16",
       "month": 10,
       "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "相馬葉月",
+        "Jordy Schol",
+        "Clara Ruiz-Fernandez",
+        "佐藤正人",
+        "渡辺雅彦",
+        "酒井大輔"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceUrl": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2026,
@@ -204,7 +281,24 @@
       "conferenceEnd": "2026-10-16",
       "month": 10,
       "conferenceDateSource": "https://www.joa.or.jp/joa/files/AnnualMeeting.pdf",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "清水結",
+        "割田貴之",
+        "Jordy Schol",
+        "田中幸恵",
+        "堀秀帆",
+        "荻原早苗",
+        "岩尾佳代子",
+        "粟野若枝",
+        "渡辺雅彦",
+        "酒井大輔"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceUrl": "https://mol.medicalonline.jp/archive/search?issue=8&jo=fj2ortho&vo=100&ye=2026",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2026,
@@ -655,7 +749,18 @@
       "conferenceEnd": "2025-06-21",
       "month": 6,
       "conferenceDateSource": "https://ioa.ie/uploads/7/7/8/5/77857540/ioa_programme_june_2025.pdf",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "Kieran Joyce",
+        "Aert Scheper",
+        "Jordy Schol",
+        "Daisuke Sakai",
+        "Marianna Tryfonidou",
+        "Martina Marchetti-Deschmann",
+        "Abhay Pandit"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Submitted conference abstract"
     },
     {
       "year": 2025,
@@ -698,7 +803,20 @@
       "conferenceEnd": "2025-11-08",
       "month": 11,
       "conferenceDateSource": "https://congressosiot.it/2025/en/",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "L. Ambrosio",
+        "G. Vadalà",
+        "Jordy Schol",
+        "D. Sakai",
+        "R. Papalia",
+        "V. Denaro"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://congressosiot.it/wp-content/uploads/2025/09/Programma-SIOT-2025.pdf#page=155",
+      "sourceUrl": "https://congressosiot.it/wp-content/uploads/2025/09/Programma-SIOT-2025.pdf#page=155",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2025,
@@ -883,7 +1001,18 @@
       "month": 6,
       "conferenceDateSource": "https://www.maynoothuniversity.ie/research/maynoothworks/news-events/upcoming-events/16th-jenner-glycobiology-medicine-symposium",
       "datePrecision": "meeting",
-      "location": "Maynooth, Ireland"
+      "location": "Maynooth, Ireland",
+      "authorsKnown": [
+        "Aert Scheper",
+        "Kieran Joyce",
+        "Jordy Schol",
+        "Daisuke Sakai",
+        "Marianna Tryfonidou",
+        "Martina Marchetti-Deschmann",
+        "Abhay Pandit"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Submitted conference abstract"
     },
     {
       "year": 2025,
@@ -978,7 +1107,19 @@
       "conferenceEnd": "2025-04-19",
       "month": 4,
       "conferenceDateSource": "https://ssl.jssr.gr.jp/english/meeting/past.html",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "大谷優斗",
+        "Jordy Schol",
+        "小笠原頌太",
+        "割田貴之",
+        "中村嘉彦"
+      ],
+      "authorListComplete": false,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502211329475491",
+      "sourceUrl": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502211329475491",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2024,
@@ -1040,6 +1181,7 @@
       "country": "China",
       "conference": "APSS",
       "tags": [
+        "First author",
         "Chemonucleolysis",
         "Disc Herniation",
         "Systematic Reviews"
@@ -1048,7 +1190,21 @@
       "conferenceEnd": "2024-06-16",
       "month": 6,
       "conferenceDateSource": "https://www.apss2024hk.org/meeting-information.html",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "Jordy Schol",
+        "Luca Ambrosio",
+        "Shota Tamagawa",
+        "Kieran Joyce",
+        "Clara Ruiz-Fernández",
+        "Akira Nomura",
+        "Daisuke Sakai"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://www.apssonline.org/pdf/asj-special-issue-2024.pdf#page=167",
+      "sourceUrl": "https://www.apssonline.org/pdf/asj-special-issue-2024.pdf#page=167",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2024,
@@ -1086,13 +1242,27 @@
         "Aging",
         "Disc Degeneration"
       ],
-      "sourceUrl": "https://www.issls.org/s/ISSLS2024Program.pdf",
-      "sourceLabel": "Conference program",
+      "sourceUrl": "https://issls-2024.p.asnevents.com.au/days/2024-05-30/abstract/100879",
+      "sourceLabel": "Conference author record",
       "conferenceStart": "2024-05-27",
       "conferenceEnd": "2024-05-31",
       "month": 5,
       "conferenceDateSource": "https://www.issls.org/news-2024",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "Shota Tamagawa",
+        "Daisuke Sakai",
+        "Hidetoshi Nojiri",
+        "Takayuki Warita",
+        "Jordy Schol",
+        "Takahiko Shimizu",
+        "Masato Sato",
+        "Muneaki Ishijima",
+        "Masahiko Watanabe"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://issls-2024.p.asnevents.com.au/days/2024-05-30/abstract/100879"
     },
     {
       "year": 2024,
@@ -1419,7 +1589,14 @@
       "conferenceEnd": "2022-11-10",
       "month": 11,
       "conferenceDateSource": "https://www.ors.org/psrs-2022-registration/",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "Kieran Joyce",
+        "Jordy Schol",
+        "Aert Scheper"
+      ],
+      "authorListComplete": false,
+      "authorSourceType": "CV author-order record"
     },
     {
       "year": 2022,
