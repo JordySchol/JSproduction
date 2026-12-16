@@ -1,0 +1,91 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const explorer=require('../career-explorer.js');
+const read=name=>fs.readFileSync(require.resolve('../'+name),'utf8');
+const record=JSON.parse(read('career-data.json'));
+const publications=JSON.parse(read('publications.json'));
+const outputs=JSON.parse(read('scholarly-outputs.json'));
+const source=read('career.js');
+const context={};
+vm.createContext(context);
+vm.runInContext(source.slice(0,source.indexOf('function renderDynamic'))+'\nObject.assign(globalThis,{careerMonths});})();',context);
+const groups=context.careerMonths(record,publications,outputs,null);
+const all=explorer.flatten(groups);
+const categories=new Set(explorer.CATEGORIES.map(c=>c.id));
+const state=(mode='overview',cats=categories,topicId=null)=>({mode,categories:cats,topicId});
+test('overview and full record preserve all 187 entries, dates and archive items',()=>{
+ const overview=explorer.flatten(explorer.filterGroups(groups,state()));
+ const full=explorer.flatten(explorer.filterGroups(groups,state('full')));
+ assert.equal(overview.length,all.length);assert.equal(full.length,all.length);
+ assert.equal(overview.filter(e=>e.type==='paper').length,publications.length);
+ assert.equal(overview.filter(e=>e.type==='abstract').length,outputs.abstracts.length);
+ assert(overview.every(e=>e.year===e.item.year&&e.month===e.item.month));
+ assert(overview.find(e=>e.item.title==='ISSLS Best Poster Award'&&e.year===2026&&e.month===5));
+ assert.equal(explorer.flatten(groups).length,all.length);
+});
+test('category filtering combines independent types and removes empty years/months',()=>{
+ const result=explorer.filterGroups(groups,state('overview',new Set(['awards','grants'])));
+ const visible=explorer.flatten(result);
+ assert.equal(visible.length,record.awards.length+record.grants.length);
+ assert(visible.every(e=>['award','grant'].includes(e.type)));
+ for(const months of result.values())for(const bucket of months.values())assert(bucket.left.length+bucket.right.length>0);
+ assert.equal(explorer.filterGroups(groups,state('overview',new Set())).size,0);
+ const p=explorer.flatten(explorer.filterGroups(groups,state('overview',new Set(['publications']))));
+ assert.equal(p.length,publications.length+outputs.chapters.length+outputs.inPress.length);
+});
+test('highlights are deliberately selective and retain landmark paper, award and academic progress',()=>{
+ const highlight=explorer.flatten(explorer.filterGroups(groups,state('highlights')));
+ assert(highlight.length<all.length);
+ assert(highlight.some(e=>e.type==='award'&&e.item.title==='ISSLS Best Poster Award'));
+ assert(highlight.some(e=>e.type==='paper'&&e.item.doi.toLowerCase()==='10.1007/s00586-024-08163-3'));
+ assert(highlight.some(e=>e.item.title==='Research Fellow'));
+ assert(!highlight.some(e=>e.item.place==='Albert Heijn'||e.item.place==='Starbucks'));
+ for(const y of new Set(all.filter(e=>e.type==='paper').map(e=>e.year)))assert(highlight.some(e=>e.type==='paper'&&e.year===y));
+});
+test('cumulative statistics use all archive records and count neither future years nor in-press work as published',()=>{
+ const now=explorer.cumulative(all,2026);
+ assert.deepEqual(now,{papers:publications.length,abstracts:outputs.abstracts.length,awards:record.awards.length,grants:record.grants.length});
+ assert.deepEqual(explorer.cumulative(all,1989),{papers:0,abstracts:0,awards:0,grants:0});
+ const earlier=explorer.cumulative(all,2024);
+ assert(earlier.papers<now.papers&&earlier.abstracts<now.abstracts);
+ assert.equal(earlier.papers,all.filter(e=>e.type==='paper'&&e.year<=2024).length);
+});
+test('research theme filtering preserves career records and matches titles/tags without inflated counts',()=>{
+ const evs=explorer.TOPICS.find(x=>x.id==='evs');
+ const visible=explorer.flatten(explorer.filterGroups(groups,state('overview',categories,'evs')));
+ assert(visible.some(e=>e.type==='paper'&&/extracellular vesicle/i.test(e.item.title)));
+ assert.equal(visible.filter(e=>e.type==='award').length,record.awards.length);
+ assert(visible.filter(e=>['paper','abstract','chapter','inpress','patent'].includes(e.type)).every(e=>explorer.topicMatch(e,evs)));
+ const hist=explorer.topicHistories(all);
+ assert.equal(hist.years[0],2017);assert.equal(hist.years.at(-1),2026);
+ const series=hist.series.find(x=>x.id==='evs');
+ assert.equal(series.total,all.filter(e=>explorer.topicMatch(e,evs)).length);
+ assert.equal(series.total,Object.values(series.counts).reduce((a,b)=>a+b,0));
+ assert(hist.series.length>=5);
+});
+test('year navigation resolves to an available year when a filter removes a year',()=>{
+ assert.equal(explorer.nearestYear(2025,[2026,2024,2017]),2026);
+ assert.equal(explorer.nearestYear(2016,[2026,2024,2017]),2017);
+ assert.equal(explorer.nearestYear(2025,[]),null);
+});
+test('gallery draws unique verified local award photos in chronological order',()=>{
+ const photos=explorer.photosFor(all);
+ assert.equal(photos.length,3);
+ assert.equal(photos[0].src,'assets/awards/2026-biospine-japan.jpg');
+ assert.equal(photos[1].src,'assets/awards/2026-issls-cape-town.jpg');
+ assert.equal(photos[2].src,'assets/awards/2024-issls-milan.jpg');
+ assert.equal(explorer.photosFor([{item:{photo:{src:'https://other.example/image.jpg'}}},...all,...all]).length,3);
+});
+test('career page includes responsive controls and accessible dialog; full mode expands conference details',()=>{
+ const page=read('career.html'),css=read('career.css');
+ for(const id of ['cv-explorer-toolbar','cv-explorer-mode-select','cv-explorer-filter-button','cv-explorer-year-select','cv-explorer-stats','cv-explorer-year-list','cv-explorer-topic-rows','cv-explorer-gallery','cv-gallery-close','cv-gallery-original'])assert(page.includes('id="'+id+'"'),id);
+ assert(page.includes('career-explorer.js?v='));
+ assert(page.indexOf('career-explorer.js?v=')<page.indexOf('career.js?v='));
+ assert(page.includes('<dialog class="cv-explorer-gallery"'));
+ assert(css.includes('@media(max-width:580px)'));assert(css.includes('prefers-reduced-motion:reduce'));
+ assert(css.includes('.cv-explorer-mode-select{display:block'));assert(css.includes('position:sticky'));
+ assert(source.includes("conferenceGroupItem(x.members,mode==='full')"));
+ assert(source.includes("mode==='full'?Infinity:5"));
+});

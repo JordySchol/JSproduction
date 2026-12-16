@@ -48,18 +48,19 @@ function infoItem(item,kind){
  if(item.status==='pending')card.append(E('span','cv-pending','Degree pending'));
  // Original award photographs enrich only the dynamic timeline.
  const photo=item.photo;
- if(photo&&/^assets\/awards\/[a-z0-9-]+\.jpe?g$/i.test(photo.src||'')){
+ if(photo&&/^assets\/awards\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/i.test(photo.src||'')){
   const figure=E('figure','cv-award-photo');
   const preview=E('a','cv-award-photo-preview');
   preview.href=photo.src;preview.target='_blank';preview.rel='noopener noreferrer';
-  preview.setAttribute('aria-label','View full-size photograph: '+(photo.caption||item.title)+' (opens in a new tab)');
+  preview.dataset.cvPhoto=photo.src;
+  preview.setAttribute('aria-label','View photograph: '+(photo.caption||item.title));
   const img=E('img','');img.src=photo.src;img.alt=photo.alt||item.title;
   img.loading='lazy';img.decoding='async';
   if(Number(photo.width)>0&&Number(photo.height)>0){img.width=Number(photo.width);img.height=Number(photo.height);}
   preview.append(img);figure.append(preview);
   const caption=E('figcaption','',photo.caption||'');
-  const full=E('a','cv-award-photo-link','Full-size photo ↗');
-  full.href=photo.src;full.target='_blank';full.rel='noopener noreferrer';
+  const full=E('a','cv-award-photo-link','View photo ↗');
+  full.href=photo.src;full.target='_blank';full.rel='noopener noreferrer';full.dataset.cvPhoto=photo.src;
   caption.append(document.createTextNode(' '),full);
   figure.append(caption);
   const pair=E('div','cv-award-pair');
@@ -84,9 +85,10 @@ function inPressItem(item){
  row.append(E('span','cv-scholarly-meta','Accepted '+monthYearLabel(item)+' · '+item.journal+' · '+(item.manuscript||'Manuscript awaiting publication')));
  return row;
 }
-function conferenceGroupItem(entries){
+function conferenceGroupItem(entries,expanded=false){
  const first=entries[0].item;
  const details=E('details','cv-scholarly-entry cv-conference-entry cv-conference-group');
+ details.open=expanded;
  const summary=E('summary','cv-conference-summary');
  const identity=E('span','cv-conference-identity');
  identity.append(E('span','cv-paper-type','CONFERENCE'));
@@ -227,12 +229,13 @@ function careerMonths(data,pubs,outputs,analytics){
 function renderDynamic(data,pubs,outputs,analytics){
  const host=$('cv-dynamic-track');if(!host)return;
  const groups=careerMonths(data,pubs,outputs,analytics);
- const years=[...groups.keys()].sort((a,b)=>b-a);
+ const draw=(visibleGroups,mode='overview')=>{
+ const years=[...visibleGroups.keys()].sort((a,b)=>b-a);
  host.replaceChildren();
  years.forEach(year=>{
-  const section=E('section','cv-year cv-year-monthly');section.id='cv-year-'+year;
-  section.append(E('div','cv-year-marker',year===years[0]?'NOW · '+year:String(year)));
-  const months=groups.get(year);
+  const section=E('section','cv-year cv-year-monthly');section.id='cv-year-'+year;section.dataset.cvYear=String(year);
+  section.append(E('div','cv-year-marker',year===new Date().getFullYear()?'NOW · '+year:String(year)));
+  const months=visibleGroups.get(year);
   [...months.keys()].sort((a,b)=>b-a).forEach(month=>{
    const bucket=months.get(month),row=E('div','cv-month-row');
    if(!month)row.classList.add('cv-undated-month');
@@ -243,14 +246,14 @@ function renderDynamic(data,pubs,outputs,analytics){
    const left=E('div','cv-side cv-life'),right=E('div','cv-side cv-science');
    if(bucket.left.length){
     left.append(E('h3','cv-side-title','Career & milestones'));
-    left.append(detailList(bucket.left,5,x=>infoItem(x.item,x.type),'milestones'));
+    left.append(detailList(bucket.left,mode==='full'?Infinity:5,x=>infoItem(x.item,x.type),'milestones'));
    }
    if(bucket.right.length){
     right.append(E('h3','cv-side-title','Research & conferences'));
     const rank={inpress:0,paper:1,chapter:2,abstract:3};
     bucket.right.sort((x,y)=>chronologyKey(y).localeCompare(chronologyKey(x))||(rank[x.type]-rank[y.type]));
     const grouped=groupConferenceEntries(bucket.right);
-    right.append(detailList(grouped,5,x=>x.type==='conference-group'?conferenceGroupItem(x.members):x.type==='inpress'?inPressItem(x.item):scholarlyItem(x.item,x.type),'research outputs'));
+    right.append(detailList(grouped,mode==='full'?Infinity:5,x=>x.type==='conference-group'?conferenceGroupItem(x.members,mode==='full'):x.type==='inpress'?inPressItem(x.item):scholarlyItem(x.item,x.type),'research outputs'));
    }
    row.append(left,right);section.append(row);
   });
@@ -259,12 +262,13 @@ function renderDynamic(data,pubs,outputs,analytics){
  // Reversible reveal on both scroll directions. Observe individual entries rather
  // than entire years, since some years extend well beyond one viewport.
  host.querySelectorAll('.cv-year').forEach(el=>el.classList.add('cv-visible'));
+ let revealObserver=null;
  const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  if(!reducedMotion&&typeof IntersectionObserver!=='undefined'){
   // An illustrated award reveals as one unit so the photo and details stay aligned.
   const entries=[...host.querySelectorAll('.cv-month-row .cv-award-pair, .cv-month-row .cv-event-card, .cv-month-row .cv-scholarly-entry, .cv-month-marker, .cv-year-marker, .cv-early-year .cv-event-card')]
    .filter(el=>!el.matches('.cv-award-pair .cv-event-card'));
-  const revealObserver=new IntersectionObserver(changes=>{
+  revealObserver=new IntersectionObserver(changes=>{
    const height=window.innerHeight||document.documentElement.clientHeight;
    changes.forEach(({target,isIntersecting,boundingClientRect})=>{
     const visible=isIntersecting&&boundingClientRect.bottom>0&&boundingClientRect.top<height;
@@ -284,8 +288,12 @@ function renderDynamic(data,pubs,outputs,analytics){
    revealObserver.observe(el);
   });
  }
+ return ()=>revealObserver?.disconnect();
+ };
+ if(window.CareerExplorer?.mount({host,groups,draw}))return;
+ draw(groups);
  const meta=$('cv-timeline-meta');
- if(meta)meta.textContent=years.length+' years with recorded milestones · '+pubs.length+' journal papers · '+(outputs.abstracts||[]).length+' conference abstracts';
+ if(meta)meta.textContent=groups.size+' years with recorded milestones · '+pubs.length+' journal papers · '+(outputs.abstracts||[]).length+' conference abstracts';
 }
 function cvSection(host,title){
  const section=E('section','cv-resume-section');
@@ -391,8 +399,11 @@ async function init(){
   const responses=await Promise.all(urls.map(path=>fetch(path,{cache:'no-store'})));
   if(responses.some(r=>!r.ok))throw Error('Unable to load career data');
   [data,publications,outputs]=await Promise.all(responses.map(r=>r.json()));
-  const extra=await fetch('impact-data/analytics.json',{cache:'no-store'}).catch(()=>null);
-  analytics=extra?.ok?await extra.json():null;
+  // Existing publication dates are stored locally; the large citation snapshot is only
+  // needed if a newly added publication has no month in the career metadata.
+  const needsDates=!!$('cv-dynamic-track')&&publications.some(p=>!validDate(data.timelinePublicationDates?.[String(p.doi||'').toLowerCase().replace(/^https?:\/\/doi\.org\//,'')]?.date)&&!validDate(p.publicationDate)&&!p.month);
+  const extra=needsDates?await fetch('impact-data/analytics.json',{cache:'no-store'}).catch(()=>null):null;
+  analytics=extra?.ok?await extra.json().catch(()=>null):null;
  }catch(e){const el=$('cv-data-status');if(el)el.textContent='Career details unavailable. Please refresh the page.';return;}
  if($('cv-profiles'))renderProfiles(data.profile);
  renderTraditional(data,publications,outputs);
