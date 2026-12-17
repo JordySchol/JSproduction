@@ -81,7 +81,7 @@ def cellbody(p,sc=(.4,.34,.35),ang=0,progenitor=False,halo=True):
    a=2*pi*j/14; q=p+Vector((rx*cos(a),ry*sin(a),rz*.16));end=q+Vector((.10*cos(a),.10*sin(a),.045));stems.append([q,end]);sphere('Tie2 receptor head',end,(.036,.036,.040),tie,noise=0)
   paths('Tie2 receptor stems',stems,.016,tie)
  return p
-labels={};flows={};secretors=[]
+labels={};flows={};secretors=[];cep_stats={}
 def lab(id,p):labels[id]=tuple(p)
 def flow(id,points):flows.setdefault(id,[]).append([tuple(p) for p in points])
 def pg_mesh(points,seed=0):
@@ -206,30 +206,78 @@ def af_scene():
     x=cx-ww*.40+j*ww*.75/max(1,14-grade*2);p=Vector((x,cy-.17,-hh*.40));q=p+Vector((.12,-.37,.04));bridges.append(wave(p,q,.018+.02*deg,j,10))
    paths('Elastic interlamellar bridges',bridges,.006,elastic,1)
  lab('fibers',(-.40,-.72,.62));lab('cells',(-.75,-.82,-.62));lab('lamella',(-2.40,.5,.42));lab('bridges',(-1.4,-.35,-.90))
+def irregular_cep(holes):
+ # Continuous plate at early grades, jagged fibrotic segments separated by
+ # focal full-thickness fissures at late grades. Vascular loops pass only through defects.
+ if not grade:
+  slab('Continuous healthy cartilage',(0,.16,.42),(5.55,2.28,.42),plate,.055)
+  return
+ cuts=[(-2.775,2.775)]
+ for x,w in holes:
+  next_cuts=[]
+  for low,high in cuts:
+   if low<x-w<high:
+    next_cuts.extend([(low,x-w),(x+w,high)])
+   else:next_cuts.append((low,high))
+  cuts=next_cuts
+ for j,(low,high) in enumerate(cuts):
+  vertices=[];faces=[];nx=max(8,int(20*(high-low)/5.55));ny=8
+  for i in range(nx+1):
+   x=low+(high-low)*i/nx
+   for k in range(ny+1):
+    y=-.985+2.29*k/ny
+    wi=.026*grade*sin(x*5.4+y*2.8)+.014*grade*cos(x*11-y*3.1)
+    edge=.014*grade*sin(x*7+y*5)
+    bottom=.21+wi*.50
+    top=.63-.028*grade+wi
+    vertices.extend([(x,y+edge,bottom),(x,y+edge,top)])
+  def ix(i,k,v):return (i*(ny+1)+k)*2+v
+  for i in range(nx):
+   for k in range(ny):
+    faces.extend([(ix(i,k,0),ix(i,k+1,0),ix(i+1,k+1,0),ix(i+1,k,0)),(ix(i,k,1),ix(i+1,k,1),ix(i+1,k+1,1),ix(i,k+1,1))])
+  for i in range(nx):
+   for k in (0,ny):faces.append((ix(i,k,0),ix(i+1,k,0),ix(i+1,k,1),ix(i,k,1)))
+  for i in (0,nx):
+   for k in range(ny):faces.append((ix(i,k,0),ix(i,k+1,0),ix(i,k+1,1),ix(i,k,1)))
+  mesh=bpy.data.meshes.new('Irregular cartilage segment');mesh.from_pydata(vertices,[],faces);mesh.update();o=bpy.data.objects.new('Fibrotic, irregular endplate segment',mesh);bpy.context.collection.objects.link(o);o.data.materials.append(plate)
+  bevel=o.modifiers.new('Soft irregular edges','BEVEL');bevel.width=.018;bevel.segments=2
+  o.modifiers.new('Surface normals','WEIGHTED_NORMAL')
+
 def ep_scene():
- # Healthy CEP: nucleus above, continuous cartilage middle, vertebral bone below.
+ # Reuse the original NP/CEP/bone orientation. Changes represent a plausible
+ # sequence, not required histological findings in every patient.
  slab('NP hydrated matrix',(0,.20,1.03-.13*deg),(5.55,2.25,.80-.25*deg),gel,.15)
  for j,p in enumerate([(-1.65,-.63,1.15),(.02,-.46,1.15),(1.62,-.52,1.08),(-.7,.55,1.22),(.7,.62,1.29)][:5-grade//2]):cellbody((p[0],p[1],p[2]-.17*deg),(.20,.17,.19))
  pg_mesh([(random.uniform(-2.5,2.5),random.uniform(-.86,1.24),random.uniform(.78,1.43)) for _ in range(320-grade*60)],141)
  fibers=[wave((random.uniform(-2.5,1.6),random.uniform(-.9,1.15),random.uniform(.82,1.39)),(random.uniform(-1.5,2.5),random.uniform(-.9,1.15),random.uniform(.82,1.39)),.05,random.random()*6,20) for _ in range(34)]
  paths('NP collagen network',fibers,.005+.005*deg,coll2 if grade<2 else fibrotic)
- slab('Cartilaginous endplate',(0,.16,.42),(5.55,2.28,.42),plate,.055)
+ holes=[] if grade<3 else [(.20,.13 if grade==3 else .18)] if grade==3 else [(.20,.18),(1.38,.16)]
+ irregular_cep(holes)
  if grade:
-  for j in range(grade*9):
-   x=-2.55+random.random()*5.1;y=(-.995 if j%2==0 else -1+random.random()*2.0);z=.30+random.random()*.23
-   sphere('Focal calcified cartilage',(x,y,z),(.06+.09*deg,.06+.07*deg,.04+.045*deg),mineral,noise=.25)
- if grade>=3:
-  for j in range(grade-2):
-   x=.60+j*.72;slab('Focal damaged endplate cleft',(x,-.985,.43),(.10+.07*deg,.10,.42),fibrotic,.02)
- # Lacunae in the exposed CEP cross section, rounded flattened chondrocytes.
- for row in range(2):
-  for j in range(8-grade//2):
-   p=(-2.38+j*.67+(row%2)*.13,-.985,.32+row*.19)
-   sphere('Chondrocyte lacuna',p,(.16,.075,.095),lacuna)
-   cellbody((p[0],p[1]-.045,p[2]),(.103,.062,.066),halo=False)
- paths('Cartilage collagen parallel to interface',[wave((-2.65,-.991,.27+i*.076),(2.65,-.991,.27+i*.076),.016,i,55) for i in range(5)],.013,coll2)
- # Bony endplate: mineralized struts immediately below cartilage, open pores.
- paths('Subchondral plate struts',[wave((-2.70,-.95+j*.26,.13),(2.70,-.95+j*.26,.13),.032,j,55) for j in range(9)],.085,bone)
+  for j in range(grade*12):
+   x=-2.55+random.random()*5.1;y=(-.995 if j%2==0 else -1+random.random()*2.0);z=.28+random.random()*.24
+   if not any(abs(x-c)<w+.04 for c,w in holes):sphere('Focal calcified cartilage',(x,y,z),(.05+.11*deg,.05+.08*deg,.035+.06*deg),mineral,noise=.25)
+ # Declining representative chondrocytes; distribute remaining cells throughout
+ # the field rather than simply removing the rightmost column.
+ count=[16,13,9,6,3][grade]
+ locs=[(-2.38+j*.67+(row%2)*.13,-.985,.32+row*.19) for row in range(2) for j in range(8)]
+ locs=[p for p in locs if not any(abs(p[0]-x)<w+.12 for x,w in holes)]
+ selected=[locs[round(i*(len(locs)-1)/max(1,count-1))] for i in range(count)]
+ for p in selected:
+  if grade:p=(p[0],p[1]-.02,p[2]-.025*grade+sin(p[0]*5)*.018*grade)
+  sphere('Chondrocyte lacuna',p,(.16,.075,.095),lacuna)
+  cellbody((p[0],p[1]-.045,p[2]),(.103,.062,.066),halo=False)
+ # Collagen becomes irregular, thickened, and fibrotic.
+ cartilage_fibers=[]
+ for i in range(5+grade*3):
+  if grade<2:
+   cartilage_fibers.append(wave((-2.65,-1.01,.27+i*.055),(2.65,-1.01,.27+i*.055),.012+.006*grade,i,55))
+  else:
+   x=random.uniform(-2.5,2.1);length=random.uniform(.35,1.10);z=random.uniform(.24,.53)
+   cartilage_fibers.append(wave((x,-1.025,z),(min(2.65,x+length),-1.035,z+random.uniform(-.10,.07)),.025+.009*grade,i,22))
+ paths('Cartilage collagen bundles',cartilage_fibers,.011+.003*deg,coll2 if grade<2 else fibrotic,1)
+ # The bony endplate thickens and becomes less porous with degeneration.
+ paths('Sclerosing subchondral plate struts',[wave((-2.70,-.95+j*.26,.13),(2.70,-.95+j*.26,.13),.028,j,55) for j in range(9)],.082+.050*deg,bone)
  nodes={}
  for i in range(8):
   for j in range(4):
@@ -240,20 +288,48 @@ def ep_scene():
   i,j,k=key
   for q in [(i+1,j,k),(i,j+1,k),(i,j,k+1),(i+1,j,k+1),(i,j+1,k+1)]:
    if q in nodes and random.random()<(.85 if q[2]>k else .53):struts.append(wave(p,nodes[q],.055,random.random()*6,8))
- paths('Trabecular bone lattice',struts,.095,bone,2)
- for j in range(5):
-  x=-2.0+j; y=-.97
-  # Loops end just below cartilage, with return limb; no intrachondral vessel.
+ paths('Trabecular bone lattice',struts,.095+.020*deg,bone,2)
+ foreground=[v for v in struts if v[len(v)//2].x>1.15 and v[len(v)//2].y<-.55 and v[len(v)//2].z<-.45]
+ lab('bone',foreground[0][len(foreground[0])//2] if foreground else struts[0][len(struts[0])//2])
+ # Reduction of the ordinary capillary bed and lumen diameter with IDD,
+ # distinct from focal pathological neovascularization at fissures.
+ normal_x=[[-2,-1,0,1,2],[-2,-.67,.67,2],[-1.9,0,1.9],[-1.8,2.05],[-1.75]][grade]
+ radius=[.065,.055,.046,.037,.029][grade]
+ cep_stats.update(chondrocytes=len(selected),normalCapillaries=len(normal_x),radius=radius,ingrownVessels=len(holes),immuneCells=len(holes)*(2 if grade==3 else 3))
+ for j,x in enumerate(normal_x):
+  y=-1.055
   loop=[(x-.20,y,-1.43),(x-.23,y,-.78),(x-.17,y,-.32),(x-.11,y+.02,.02),(x+.03,y+.02,.08),(x+.17,y+.02,.01),(x+.21,y,-.38),(x+.26,y,-.94),(x+.30,y,-1.43)]
-  paths('Capillary loop stops at BEP',[loop],.065,artery,3)
+  paths('Terminal nutritive capillary',[loop],radius,artery,3)
   flow('bloodIn',loop[:5]);flow('bloodOut',loop[4:])
-  for k in range(max(1,3-grade//2)):
-   xx=x+(k-1)*.14
-   flow('nutrient',[(xx,y-.05,.085),(xx+.06,y-.10,.31),(xx-.03,y-.12,.58),(xx+.13,y-.13,1.17-.13*deg)])
+  if j==0:lab('capillary',loop[4])
+  for k in range([4,3,2,1,1][grade]):
+   xx=x+(k-1)*.12
+   flow('nutrient',[(xx,y-.04,.085),(xx+.06,y-.10,.31),(xx-.03,y-.12,.58),(xx+.13,y-.13,1.17-.13*deg)])
    flow('waste',[(xx+.25,y-.14,1.10-.13*deg),(xx+.16,y-.12,.60),(xx+.20,y-.10,.29),(xx+.09,y-.06,.09)])
-   flow('water',[(x+.18,y-.12,1.15-.12*deg),(x+.12,y-.11,.76),(x+.08,y-.09,.49),(x+.06,y-.05,.10)])
- paths('Marrow vessels',[wave((-2.6,-.98,-1.37),(2.6,-.98,-1.37),.12,0,40)],.10,vein)
- lab('np',(1.6,-.62,1.20));lab('cep',(1.95,-.99,.43));lab('bone',(2.25,-.62,-.83));lab('capillary',(-1.05,-.96,.065))
+   flow('water',[(xx+.18,y-.12,1.15-.12*deg),(xx+.12,y-.11,.76),(xx+.08,y-.09,.49),(xx+.06,y-.05,.10)])
+ paths('Marrow vessels',[wave((-2.6,-1.05,-1.37),(2.6,-1.05,-1.37),.12,0,40)],.10-.045*deg,vein)
+ if grade>=3:
+  immat=mat('Macrophage-like immune cell',(.91,.39,.09),.35,.15,0,.18)
+  imnuc=mat('Immune cell nucleus',(.29,.13,.38),.40,.10)
+  for j,(x,w) in enumerate(holes):
+   y=-1.16
+   # Narrow, tortuous vessel grows through a discrete fissure into the NP;
+   # a returning limb connects to the marrow, not to the ordinary transport paths.
+   top=.91 if grade==3 else 1.03-.05*j
+   inpath=[(x-.18,y,-1.43),(x-.17,y,-.70),(x-.09,y,-.15),(x-.055,y,.19),(x-.04,y+.01,.44),(x-.045,y,.62),(x-.03,y,top-.16),(x+.06,y+.02,top)]
+   outpath=[inpath[-1],(x+.13,y,top-.12),(x+.07,y,.64),(x+.045,y,.44),(x+.065,y,.19),(x+.15,y,-.15),(x+.23,y,-.75),(x+.26,y,-1.43)]
+   paths('Focal pathological vessel ingrowth',[inpath+outpath[1:]],radius*.92,artery,3)
+   flow('bloodIn',inpath);flow('bloodOut',outpath)
+   if j==0:lab('ingrowth',inpath[-1])
+   # Macrophage-like cells (orange, larger than molecular transport dots)
+   # appear next to the focal vascular defect, with animated emigrating cells.
+   for k in range(2 if grade==3 else 3):
+    pp=Vector((x+(-.23 if k%2==0 else .37)+.07*k,y-.02,top+.04-.12*(k%2)))
+    sphere('Infiltrating macrophage-like cell',pp,(.115,.083,.10),immat,noise=.22)
+    sphere('Macrophage nucleus',pp+Vector((-.018,-.065,.012)),(.052,.03,.045),imnuc,noise=.12)
+    if j==0 and k==0:lab('immune',pp)
+   flow('immune',[inpath[-3],inpath[-1],(x-.12,y-.04,top+.04),(x-.43,y-.05,top+.10)])
+ lab('np',(1.6,-.62,1.20-.13*deg));lab('cep',(1.95,-.99,.43-.035*grade))
 {'np':np_scene,'af':af_scene,'ep':ep_scene}[mode]()
 def light(name,loc,energy,color,size,target=(0,0,0)):
  d=bpy.data.lights.new(name,'AREA');d.energy=energy;d.color=color;d.shape='DISK';d.size=size;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
@@ -268,6 +344,7 @@ bpy.context.view_layer.update()
 def project(p):
  q=world_to_camera_view(S,cam,Vector(p));return [round(q.x*800,2),round((1-q.y)*600,2)]
 metadata={'labels':{k:project(p) for k,p in labels.items()},'flows':{k:[[project(p) for p in line] for line in v] for k,v in flows.items()}}
+if mode=='ep':metadata['cepStats']=cep_stats
 if mode=='np':
  metadata['secretors']=[{'center':project(v['center']),'edgeX':project(v['edgeX']),'edgeZ':project(v['edgeZ']),'tie':v['tie']} for v in secretors]
 with open(os.path.join(out,mode+'-'+str(grade)+'.json'),'w') as f:json.dump(metadata,f,separators=(',',':'))

@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud}=require('../disc-tissue.js');
+const {GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud,cepExchange}=require('../disc-tissue.js');
 test('five severity stages have unique local rendered assets and descriptions',()=>{
  assert.equal(GRADES.length,5);assert.equal(GRADES[0][0],'Healthy');assert.equal(GRADES[3][0],'Severe');assert.equal(GRADES[4][0],'Advanced');
  for(let i=0;i<GRADES.length;i++){const p=path.join(__dirname,'..',gradePath(i));assert.ok(fs.statSync(p).size>10000);assert.equal(fs.readFileSync(p).subarray(8,12).toString(),'WEBP');assert.ok(GRADES[i][1].length>30)}
@@ -48,7 +48,7 @@ test('15 distinct 3D anatomy renders have projected callouts and flows',()=>{
  const hashes=new Set();
  for(const part of ['np','af','ep'])for(let grade=0;grade<5;grade++){
   const b=fs.readFileSync(path.join(__dirname,'..',microPath(part,grade)));assert.ok(b.length>20000);assert.equal(b.subarray(8,12).toString(),'WEBP');hashes.add(require('node:crypto').createHash('sha256').update(b).digest('hex'));
-  const expected=Object.keys(TISSUES[part].labels).filter(k=>!(part==='np'&&k==='tie2'&&grade>=2));
+  const expected=Object.keys(TISSUES[part].labels).filter(k=>!(part==='np'&&k==='tie2'&&grade>=2)&&!(part==='ep'&&grade<3&&['ingrowth','immune'].includes(k)));
   assert.deepEqual(Object.keys(MICRO_GEOMETRY[part][grade].labels).sort(),expected.sort());
   const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(){return true}});
   paint3D(ctx,0,part,{},grade);assert.ok(calls.some(c=>c[0]==='drawImage'));const before=JSON.stringify(calls);calls.length=0;paint3D(ctx,5,part,{},grade);assert.notEqual(JSON.stringify(calls),before);
@@ -57,10 +57,15 @@ test('15 distinct 3D anatomy renders have projected callouts and flows',()=>{
  assert.equal(TISSUES.np.labels.cell[0],'NP cell');
  assert.deepEqual(MICRO_GEOMETRY.np.map(g=>g.secretors.filter(s=>s.tie).length),[1,1,0,0,0]);
  assert.deepEqual(MICRO_GEOMETRY.np.map(g=>g.flows.water.length),[48,37,25,14,6]);
- for(const g of MICRO_GEOMETRY.ep){
-  assert.deepEqual(Object.keys(g.flows),['bloodIn','bloodOut','nutrient','waste','water']);
-  assert.ok([...g.flows.bloodIn,...g.flows.bloodOut].flat().every(p=>p[1]>295));
+ for(const [grade,g] of MICRO_GEOMETRY.ep.entries()){
+  assert.deepEqual(Object.keys(g.flows),['bloodIn','bloodOut','nutrient','waste','water',...(grade>=3?['immune']:[])]);
+  const blood=[...g.flows.bloodIn,...g.flows.bloodOut].flat();
+  if(grade<3)assert.ok(blood.every(p=>p[1]>295));else assert.ok(blood.some(p=>p[1]<260));
  }
+ assert.deepEqual(MICRO_GEOMETRY.ep.map(g=>g.cepStats.chondrocytes),[16,13,9,6,3]);
+ assert.deepEqual(MICRO_GEOMETRY.ep.map(g=>g.cepStats.normalCapillaries),[5,4,3,2,1]);
+ assert.deepEqual(MICRO_GEOMETRY.ep.map(g=>g.cepStats.ingrownVessels),[0,0,0,1,2]);
+ assert.deepEqual(MICRO_GEOMETRY.ep.map(g=>g.flows.nutrient.length),[20,12,6,2,1]);
  assert.equal(CHANGES.af.length,5);
 });
 test('mechanical loading deforms NP and AF, leaves bone stationary, and reverses during recovery',()=>{
@@ -76,4 +81,14 @@ test('NP secretions form independently moving rounded clouds rather than streams
  assert.ok(cloud.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.r>0&&p.a>=0));
  assert.ok(cloud.some(p=>p.x<tie.center[0]&&p.y<tie.center[1]));assert.ok(cloud.some(p=>p.x>tie.center[0]&&p.y>tie.center[1]));
  assert.equal(MICRO_GEOMETRY.np[2].labels.tie2,undefined);
+});
+
+test('CEP exchange is synchronized with loading and recovery, and reduced at later IDD grades',()=>{
+ assert.ok(cepExchange('nutrient',0,7).intensity>cepExchange('nutrient',0,3).intensity);
+ assert.ok(cepExchange('waste',0,3).intensity>cepExchange('waste',0,7).intensity);
+ assert.equal(cepExchange('water',0,3).reverse,false);assert.equal(cepExchange('water',0,7).reverse,true);
+ assert.ok(cepExchange('nutrient',0,3).intensity>0);assert.ok(cepExchange('waste',0,7).intensity>0);
+ for(const k of ['nutrient','waste','water'])for(let g=0;g<4;g++)assert.ok(cepExchange(k,g,3).intensity>cepExchange(k,g+1,3).intensity);
+ const stats=MICRO_GEOMETRY.ep.map(g=>g.cepStats);
+ assert.ok(stats.every((g,i)=>!i||g.radius<stats[i-1].radius));assert.equal(stats[2].immuneCells,0);assert.ok(stats[3].immuneCells>0&&stats[4].immuneCells>stats[3].immuneCells);
 });
