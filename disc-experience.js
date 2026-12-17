@@ -75,7 +75,7 @@ function init(){
   if(intro==="done")return;
   intro="done";state.view="cutaway";state.angle=0;state.phase=0;state.selected=false;
   currentFrameKey="";lastDraw=null;fadeFrom=null;
-  displayState("cutaway");hint.textContent="Drag horizontally to rotate · Select a view below";
+  displayState("cutaway");hint.textContent="Drag to rotate · Click the nucleus to zoom in";
   for(const key of atlases.keys())if(key.startsWith("assemble:"))atlases.delete(key);
   if(ready){request();prefetch("cutaway");prefetchDetail("cutaway")}
  }
@@ -93,7 +93,7 @@ function init(){
    if(id!==requestedView)return;
    state.view=v;state.angle=0;state.phase=0;
    if(v==="intact"&&state.part==="np")selection("af",false);
-   displayState(v);hint.textContent="Drag horizontally to rotate · Select a view below";for(const key of atlases.keys())if(!key.startsWith(v+":")&&key!=="cutaway:0")atlases.delete(key);for(const key of details.keys())if(!key.startsWith(v+":"))details.delete(key);detailPrefetchView=null;request();prefetch(v);prefetchDetail(v);
+   displayState(v);hint.textContent="Drag to rotate · Click the nucleus to zoom in";for(const key of atlases.keys())if(!key.startsWith(v+":")&&key!=="cutaway:0")atlases.delete(key);for(const key of details.keys())if(!key.startsWith(v+":"))details.delete(key);detailPrefetchView=null;request();prefetch(v);prefetchDetail(v);
   }).catch(()=>{if(id===requestedView)hint.textContent="Unable to load this view · Try again"});
  }
  function resize(){const r=Math.min(root.devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*r)),h=Math.max(1,Math.round(canvas.clientHeight*r));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}}
@@ -165,12 +165,24 @@ function init(){
    .then(()=>{introAssets=true;request()}).catch(()=>{finishIntro();if(!ready)fallback()});
  }
  parts.forEach(b=>b.addEventListener("click",()=>selection(b.dataset.discPart)));
+ // The extension owns the severity/micro views. Stop the original turntable underneath.
+ panel.addEventListener?.("disc:pause",()=>{finishIntro();stop();request()});
  views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView)));
  spinButton.addEventListener("click",()=>{finishIntro();state.spin=!state.spin;state.phase=0;state.selected=false;updateSpin();request()});updateSpin();
  panel.querySelector("#disc-zoom-in").addEventListener("click",()=>zoom(1.14));panel.querySelector("#disc-zoom-out").addEventListener("click",()=>zoom(1/1.14));panel.querySelector("#disc-reset").addEventListener("click",reset);
- canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;finishIntro();drag={id:e.pointerId,x:e.clientX};stop();state.selected=false;canvas.setPointerCapture(e.pointerId);request()});
+ canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;finishIntro();drag={id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY};stop();state.selected=false;canvas.setPointerCapture(e.pointerId);request()});
  canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;state.angle+=(e.clientX-drag.x)*.011;drag.x=e.clientX;request()});
- function end(e){if(drag&&drag.id===e.pointerId)drag=null}
+ function end(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const click=e.type==="pointerup"&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7;
+  drag=null;
+  if(click&&ready&&state.view!=="intact"){
+   const b=canvas.getBoundingClientRect(),r=frameRect(),p=projection(state.view,state.angle,"np");
+   if(p&&Math.hypot((e.clientX-b.left)/b.width*canvas.width-(r.x+p.x*r.w),(e.clientY-b.top)/b.height*canvas.height-(r.y+p.y*r.h))<r.w*.145){
+    selection("np");panel.dispatchEvent(new CustomEvent("disc:micro"));
+   }
+  }
+ }
  canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);canvas.addEventListener("lostpointercapture",end);
  canvas.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","+","=","-"].includes(e.key))return;e.preventDefault();finishIntro();stop();state.selected=false;
  if(e.key==="ArrowLeft")state.angle-=TAU/MODES[state.view].count;if(e.key==="ArrowRight")state.angle+=TAU/MODES[state.view].count;if(e.key==="+"||e.key==="=")zoom(1.14);if(e.key==="-")zoom(1/1.14);request()});
@@ -184,3 +196,4 @@ function init(){
 if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
+

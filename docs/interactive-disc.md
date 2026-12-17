@@ -40,3 +40,35 @@ blender -b -t 8 --python scripts/render_disc_model.py -- exploded 24 0 24 '0,1,2
 python scripts/pack_disc_detail.py disc-detail-frames assets/home/disc-model-detail
 node --test tests/*.cjs
 ```
+
+
+## Interactive degeneration and NP microenvironment
+
+The former Intact button is replaced by Degeneration. The five stages are
+illustrative, not Pfirrmann grades or any validated grading system. Each slider
+position loads a local, fixed-angle Blender render using the same original
+anatomical geometry. Disc height, NP cellularity and optical material,
+annular irregularity, focal endplate disruption, and illustrative late
+vascular ingrowth vary with severity. Ingrowth is a possible feature, not
+a universal finding. Existing cutaway, exploded, assembly and HD assets
+are unchanged.
+
+Click the visible NP in a frontal cutaway, or choose the Nucleus pulposus
+anatomy button, to enter a Canvas 2D conceptual tissue magnification. The
+animated cells have surrounding pericellular matrix and membrane attachment
+points, within type II collagen fibrils and aggrecan-like proteoglycan units.
+Moving particles illustrate molecular secretion, diffusion and matrix
+production; they are not measured trajectories or true spatial scales.
+Close with Back to anatomy or Escape. Pause/resume and reduced-motion are
+supported, and animation stops outside the viewport.
+
+Regenerate the comparison sequence (requires Blender, FFmpeg and Pillow):
+
+```sh
+mkdir -p assets/home/disc-model-idd
+for grade in 0 1 2 3 4; do
+  DISC_IDD_GRADE=$grade DISC_RENDER_DIR=disc-idd-frames DISC_RENDER_WIDTH=960 DISC_RENDER_THREADS=8 DISC_RENDER_SAMPLES=16 DISC_RENDER_DETAIL=1 blender -b -t 8 --python scripts/render_disc_model.py -- cutaway 1
+  python scripts/pack_disc_idd.py disc-idd-frames/cutaway-00.png assets/home/disc-model-idd/grade-$grade.webp
+done
+node --test tests/disc-experience.test.cjs tests/assembly-runtime.test.cjs tests/disc-tissue.test.cjs
+```

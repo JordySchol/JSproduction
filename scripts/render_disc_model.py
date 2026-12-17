@@ -2,11 +2,18 @@ import bpy, math, random, os, sys
 from mathutils import Vector
 from math import sin,cos,pi,sqrt
 random.seed(721)
+# Optional illustrative degeneration level (0=healthy, 4=advanced).
+GRADE=int(os.environ.get('DISC_IDD_GRADE','0'))
+assert 0<=GRADE<=4
+D=GRADE/4
+COLOR_D=min(1,D*1.65)
+HEIGHT=1-.37*D
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 S=bpy.context.scene
 S.render.engine='CYCLES';S.cycles.samples=int(os.environ.get('DISC_RENDER_SAMPLES','20'));S.cycles.use_denoising=False;S.cycles.max_bounces=10;S.cycles.transmission_bounces=7;S.cycles.transparent_max_bounces=12
 # Use adaptive sampling to concentrate the ray budget on high-variance translucent tissue.
-S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=float(os.environ.get('DISC_RENDER_NOISE','0.035'));S.cycles.adaptive_min_samples=min(8,S.cycles.samples)
+S.cycles.use_adaptive_sampling=True;
+S.cycles.adaptive_threshold=float(os.environ.get('DISC_RENDER_NOISE','0.035'));S.cycles.adaptive_min_samples=min(8,S.cycles.samples)
 if os.environ.get('DISC_RENDER_DETAIL')=='1':
     S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=3;S.cycles.sample_clamp_indirect=3.0
 S.render.resolution_x=int(os.environ.get('DISC_RENDER_WIDTH','600'));S.render.resolution_y=round(S.render.resolution_x*.75);S.render.resolution_percentage=100
@@ -50,11 +57,11 @@ def material(name,c1,c2,rough=.48,sub=.05,scale=15,kind='tissue'):
         # A clear, forward-scattering gel approximation makes embedded cells visible
         # at the turntable's tissue-scale resolution instead of obscuring them through
         # multiple strongly refracting surfaces. The glossy surface stays wet.
-        clear=n.new('ShaderNodeBsdfTransparent');clear.inputs['Color'].default_value=(.77,.97,.93,1)
+        clear=n.new('ShaderNodeBsdfTransparent');clear.inputs['Color'].default_value=(.77+.12*D,.97-.60*D,.93-.72*D,1)
         optical=n.new('ShaderNodeMixShader')
         # Fresnel-weighted transparency retains the wet rim and reveals the matrix interior.
         fres=n.new('ShaderNodeFresnel');fres.inputs['IOR'].default_value=1.34
-        edge=n.new('ShaderNodeMath');edge.operation='MULTIPLY_ADD';edge.inputs[1].default_value=-.70;edge.inputs[2].default_value=.91
+        edge=n.new('ShaderNodeMath');edge.operation='MULTIPLY_ADD';edge.inputs[1].default_value=-.70;edge.inputs[2].default_value=.91-.86*D
         l.new(fres.outputs[0],edge.inputs[0]);l.new(edge.outputs[0],optical.inputs[0])
         l.new(bs.outputs[0],optical.inputs[1]);l.new(clear.outputs[0],optical.inputs[2]);l.new(optical.outputs[0],n.get('Material Output').inputs['Surface'])
     if kind=='cortex':
@@ -65,7 +72,11 @@ AF=[]
 for i in range(11):
     v=i/10; k=(i%2)*.065
     AF.append(material('Collagen lamella %02d'%i,(.15+.09*v+k,.075+.07*v+k,.052+.06*v),(.57+.16*v,.38+.18*v,.28+.14*v),.55,.09,22,'fiber'))
-core_mat=material('Hydrated nucleus pulposus',(.56,.77,.74),(.75,.94,.87),.125,.025,10,'gel')
+core_mat=material('Hydrated nucleus pulposus' if not GRADE else 'Fibrotic nucleus pulposus',tuple(a*(1-COLOR_D)+b*COLOR_D for a,b in zip((.56,.77,.74),(.16,.037,.01))),tuple(a*(1-COLOR_D)+b*COLOR_D for a,b in zip((.75,.94,.87),(.50,.17,.038))),.125+.38*D,.025,10+12*D,'gel' if GRADE<2 else 'tissue')
+if GRADE>=2:
+    bs=core_mat.node_tree.nodes.get('Principled BSDF')
+    bs.inputs['Specular IOR Level'].default_value=.17
+    bs.inputs['Roughness'].default_value=.64
 epmat=material('Hyaline cartilage',(.19,.32,.31),(.49,.64,.58),.52,.12,23)
 boneouter=material('Dense cortical bone shell',(.48,.35,.22),(.87,.78,.59),.40,.04,18,'cortex')
 boneinside=material('Trabecular bone',(.29,.16,.10),(.68,.48,.30),.63,.02,17,'bone')
@@ -101,8 +112,10 @@ def band_point(a,r,v,h,zc,kind='disc',bulge=.055):
         bul+=.014*sin(a*17+v*8)+.007*cos(a*29-v*11)
     elif kind=='disc':
         bul+=.004*sin(a*24+v*4)+.002*sin(a*49-v*12)
+        bul+=D*(.022*sin(a*15+v*8+r*18)+.015*sin(a*29-v*9+r*16))
     z=zc+(v-.5)*h + .023*cos(a)*r + .009*sin(4*a)*r + .012*(1-r)*(2*v-1)
     if kind=='bone':z+=.008*sin(a*26+v*6)*r
+    if kind=='plate':z+=D*(.014*sin(a*12+r*17)+.009*cos(a*23-r*12))
     return pnt(a,r*bul,z)
 def band(name,r0,r1,h,zc,cut,mat,kind='disc',nu=124,bulge=.055):
     a0=pi*.32 if cut else 0;a1=2*pi-a0
@@ -186,7 +199,7 @@ mix=n.new('ShaderNodeMixShader');mix.inputs[0].default_value=.51;l.new(bs.output
 def np_cells(obs):
     placed=[]
     # Three-dimensional distribution throughout the space enclosed by the inner lamella.
-    for k in range(49):
+    for k in range(round(49*(1-.78*D))):
         for attempt in range(150):
             a=random.uniform(-.90,.90) if k<15 else random.uniform(-pi,pi);r=random.uniform(.39,.47) if k<15 else .475*sqrt(random.random());z=random.uniform(-.207,.207)
             x,y=xy(a,r);p=Vector((x,y,z))
@@ -303,6 +316,14 @@ def build(cut):
     obs.append((ob,0))
     if cut:
         np_cells(obs);af_cells(obs)
+        if GRADE>=2:
+            # Sparse visible cell profiles in the exposed fibrotic matrix.
+            for j in range(9-GRADE):
+                a=-.68+1.36*(j+.5)/(9-GRADE)
+                p=Vector(band_point(a,.534,.31+.38*((j*3)%7)/6,.544,0))
+                n=Vector((p.x,p.y,0)).normalized()
+                embedded_cell('np',p,n,Vector((0,0,1)),.03,.026,obs)
+
     for sign in [-1,1]:
         is_cut=cut
         ob=band('Cartilage endplate',0,1.005,.075,sign*.304,is_cut,epmat,'plate',140,.018)
@@ -315,6 +336,24 @@ def build(cut):
         cortex=band('Lateral cortical shell',1.005,1.055,BONE_H,sign*BONE_C,cut,boneouter,'bone',152,.035)
         obs.append((cortex,sign*.56))
         if cut:vasculature(obs,sign)
+    if GRADE:
+        # Conceptual focal defects and neovascular ingrowth, not universal features.
+        for sign in (-1,1):
+            for j in range(GRADE-1):
+                a=(-1 if j%2 else 1)*pi*.32
+                r=.69+.07*j
+                outward=Vector((cos(a),sin(a),0))*(-1 if a>0 else 1)
+                def v(z,rr):
+                    return Vector(pnt(a,rr,z))+outward*.008
+                tube('Focal vascular ingrowth',[v(sign*.41,r),v(sign*.30,r),v(sign*(.26-.027*GRADE),r-.055),v(sign*(.19-.018*GRADE),r-.09)],[.011,.009,.006,.003],arterial,obs,0)
+                tube('Endplate fissure',[v(sign*.343,r-.025),v(sign*.31,r),v(sign*.265,r+.024)],[.012,.017,.009],boneinside,obs,0)
+        # Compress the disc and move both vertebral bodies and endplates inward coherently.
+        for ob,delta in obs:
+            if delta==0:
+                ob.location.z*=HEIGHT
+                ob.scale.z*=HEIGHT
+            else:
+                ob.location.z-=math.copysign(.27*(1-HEIGHT),delta)
     return obs
 def area(name,location,power,color,size):
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.color=color;d.shape='DISK';d.size=size
@@ -368,3 +407,4 @@ else:
     else:
         for i in ([int(v) for v in args[4].split(',')] if len(args)>4 else range(start,end)):
             position(2*pi*i/n,view);S.render.filepath=os.path.join(dest,f'{view}-{i:02d}.png');bpy.ops.render.render(write_still=True)
+

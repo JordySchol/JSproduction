@@ -54,3 +54,30 @@
 .disc-stage.disc-ready .disc-canvas{animation:disc-model-in .85s cubic-bezier(.22,.75,.22,1) both}
 @keyframes disc-model-in{from{opacity:0;transform:translateY(9px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.disc-stage.disc-ready .disc-canvas{animation:none!important}}
+
+
+/* IDD and NP microscopy are layered into the existing borderless stage. */
+.disc-experience [hidden]{display:none!important}
+.disc-tissue-layer{position:absolute;inset:0;z-index:5;background:transparent;overflow:hidden}
+.disc-tissue-layer img,.disc-tissue-layer canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.disc-tissue-layer img{filter:drop-shadow(0 13px 18px rgba(2,10,17,.47))}
+.disc-stage.disc-tissue-open .disc-canvas,.disc-stage.disc-tissue-open .disc-fallback,.disc-stage.disc-tissue-open .disc-stage-top,.disc-stage.disc-tissue-open .disc-view-tools,.disc-stage.disc-tissue-open .disc-view-hint,.disc-stage.disc-tissue-open .disc-hotspot{visibility:hidden}
+.disc-tissue-top{position:absolute;inset:8px 6px auto;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2;font-size:11px;color:#a8d8d3;font-weight:700}
+.disc-tissue-top button,#disc-micro-pause{font:inherit;font-size:11px;color:#b1f6eb;background:#102732eb;border:1px solid #3b7779;border-radius:7px;padding:7px 10px;cursor:pointer}
+#disc-micro-pause{position:absolute;bottom:8px;right:6px;z-index:2}
+.disc-tissue-status{position:absolute;bottom:10px;left:8px;max-width:65%;font-size:11px;color:#eaf7f6;background:#102732e8;border-radius:6px;padding:6px 9px;z-index:2}
+.disc-tissue-status:empty{display:none}
+.disc-idd-controls,.disc-micro-legend{margin:12px 3px 0;padding:14px 0 0;border-top:1px solid #29414a;color:#a6bcc8;font-size:12px;line-height:1.5}
+.disc-idd-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:#eaf7f6}
+.disc-idd-heading output{color:#91e2c8}
+#disc-idd-slider{width:100%;margin:12px 0 3px;accent-color:#80dfcf;cursor:pointer}
+.disc-idd-ticks{display:flex;justify-content:space-between;gap:2px;color:#a6bcc8;font-size:10px}
+.disc-idd-controls p{margin:10px 0 3px;color:#d2e3e8}
+.disc-idd-controls small,.disc-micro-legend small{font-size:10px;color:#91a8b4}
+.disc-micro-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px}
+.disc-micro-legend span{display:flex;align-items:center;gap:6px;min-width:0}
+.disc-micro-legend i{width:8px;height:8px;border-radius:50%;background:var(--swatch);flex:none;box-shadow:0 0 6px var(--swatch)}
+.disc-micro-legend small{grid-column:1/-1}
+@media(max-width:480px){.disc-micro-legend{grid-template-columns:repeat(2,minmax(0,1fr))}.disc-tissue-top{font-size:10px}.disc-tissue-top button,#disc-micro-pause{font-size:10px;padding:5px 7px}}
+.disc-tissue-layer:not([hidden]) #disc-micro-canvas:not([hidden]){animation:disc-micro-in .5s cubic-bezier(.2,.75,.25,1) both}
+@keyframes disc-micro-in{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}

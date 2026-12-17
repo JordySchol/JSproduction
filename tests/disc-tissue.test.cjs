@@ -1,0 +1,35 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {GRADES,gradePath,scene,drawMicro}=require('../disc-tissue.js');
+test('five severity stages have unique local rendered assets and descriptions',()=>{
+ assert.equal(GRADES.length,5);assert.equal(GRADES[0][0],'Healthy');assert.equal(GRADES[4][0],'Advanced');
+ for(let i=0;i<GRADES.length;i++){const p=path.join(__dirname,'..',gradePath(i));assert.ok(fs.statSync(p).size>10000);assert.equal(fs.readFileSync(p).subarray(8,12).toString(),'WEBP');assert.ok(GRADES[i][1].length>30)}
+});
+test('micro scene is deterministic and contains distinct cells, collagen, proteoglycans and secretion particles',()=>{
+ const a=scene();assert.deepEqual(a,scene());assert.equal(a.cells.length,4);assert.ok(a.fibers.length>100);assert.ok(a.pgs.length>150);assert.ok(a.particles.length>50);assert.equal(new Set(a.particles.map(p=>p.cell)).size,4);
+ const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(t,k,v){return true}});
+ drawMicro(ctx,0);const first=JSON.stringify(calls);calls.length=0;drawMicro(ctx,3);assert.notEqual(JSON.stringify(calls),first);assert.ok(calls.some(c=>c[0]==='bezierCurveTo'));assert.ok(calls.some(c=>c[0]==='arc'));
+});
+test('homepage has one accessible IDD slider and microenvironment affordances',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+ for(const id of ['disc-idd-slider','disc-idd-mode','disc-micro-canvas','disc-tissue-back','disc-micro-pause'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
+ assert.match(html,/label for="disc-idd-slider"/);assert.match(html,/not a clinical grading system/);assert.match(html,/disc-tissue.js/);assert.doesNotMatch(html,/data-disc-view="intact"/);
+});
+test('interactive severity loads latest selection, micro view pauses and exits',async()=>{
+ const vm=require('node:vm'),source=fs.readFileSync(path.join(__dirname,'../disc-tissue.js'),'utf8'),ids={},frames=new Map();let frame=0;
+ function el(dataset={}){return {dataset,hidden:false,textContent:'',value:'0',attrs:{},events:{},classList:{toggle(){}},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.events[k]=f},click(){this.events.click?.()},focus(){}}}
+ for(const k of ['disc-stage','disc-tissue-layer','disc-idd-image','disc-micro-canvas','disc-idd-slider','disc-idd-mode','disc-tissue-back','disc-micro-pause','disc-tissue-status','disc-tissue-title','disc-idd-controls','disc-micro-legend','disc-idd-grade','disc-idd-description'])ids[k]=el();
+ const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return ()=>{}},set(){return true}});
+ Object.assign(ids['disc-micro-canvas'],{clientWidth:600,clientHeight:450,getContext:()=>ctx});
+ const views=[el({discView:'cutaway'}),el({discView:'exploded'})],parts=[el({discPart:'np'}),el({discPart:'af'})],panel=el();
+ panel.querySelectorAll=s=>s==='[data-disc-part]'?parts:views;panel.querySelector=()=>views[0];panel.dispatchEvent=e=>panel.events[e.type]?.(e);
+ class Image{set src(v){this.url=v;queueMicrotask(()=>this.onload())}get src(){return this.url}}
+ class CustomEvent{constructor(type){this.type=type}}
+ const window={devicePixelRatio:1,matchMedia:()=>({matches:false}),requestAnimationFrame(f){frames.set(++frame,f);return frame},cancelAnimationFrame(i){frames.delete(i)}};
+ vm.runInNewContext(source,{document:{getElementById:id=>ids[id],querySelector:()=>panel},window,Image,CustomEvent,performance:{now:()=>100}});
+ const flush=()=>new Promise(resolve=>setImmediate(resolve));
+ ids['disc-idd-mode'].click();ids['disc-idd-slider'].value='2';ids['disc-idd-slider'].events.input();ids['disc-idd-slider'].value='4';ids['disc-idd-slider'].events.input();await flush();
+ assert.equal(ids['disc-idd-image'].src,gradePath(4));assert.equal(ids['disc-idd-grade'].textContent,'Advanced');assert.equal(ids['disc-idd-controls'].hidden,false);
+ parts[0].click();assert.equal(ids['disc-micro-canvas'].hidden,false);assert.equal(ids['disc-idd-controls'].hidden,true);assert.equal(frames.size,1);
+ ids['disc-micro-pause'].click();assert.equal(frames.size,0);assert.equal(ids['disc-micro-pause'].attrs['aria-pressed'],'true');
+ panel.events.keydown({key:'Escape'});assert.equal(ids['disc-tissue-layer'].hidden,true);assert.equal(ids['disc-micro-legend'].hidden,true);
+});
