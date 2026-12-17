@@ -74,3 +74,16 @@ test('whole-disc loading expands the annulus, compresses axial distance and pres
  assert.deepEqual(anatomyDeform('exploded',1,.8,.52),{x:.8,y:.52});
  assert.ok(anatomyDeform('idd4',1,.8,.52).x<anatomyDeform('cutaway',1,.8,.52).x);
 });
+
+test('all five stages support exploded rotations and pixel-perfect compression bands',()=>{
+ const {gradeView,isExploded,anatomyBands,calloutProjection}=require('../disc-experience.js'),fs=require('node:fs'),path=require('node:path');
+ for(let g=0;g<=4;g++){
+  const view=gradeView(g,true);assert.ok(isExploded(view));assert.equal(MODES[view].grade||0,g);
+  if(g)for(let i=0;i<4;i++){const b=fs.readFileSync(path.join(__dirname,'..','assets/home/disc-model-idd/exploded-'+g+'-'+i+'.webp'));assert.ok(b.length>50000);assert.equal(b.subarray(8,12).toString(),'WEBP')}
+  for(let i=0;i<24;i++)for(const part of ['np','af','ep']){const p=calloutProjection(view,i*Math.PI/12,part);assert.ok(p.x>0&&p.x<1&&p.y>0&&p.y<1)}
+ }
+ for(const h of [233.25,450,875.8,1200])for(const strain of [.1,.6,1]){
+  const bands=anatomyBands('cutaway',strain,{x:17.3,y:-6.72,w:h*4/3,h},1200,900);
+  for(let i=0;i<bands.length;i++){const b=bands[i];assert.ok([b.x,b.y,b.w,b.h].every(Number.isInteger));if(i)assert.ok(bands[i-1].y+bands[i-1].h===b.y)}
+ }
+});

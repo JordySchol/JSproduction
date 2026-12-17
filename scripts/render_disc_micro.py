@@ -8,6 +8,7 @@ assert mode in ('np','af','ep')
 grade=int(sys.argv[sys.argv.index('--')+2]) if len(sys.argv)>sys.argv.index('--')+2 else 0
 assert 0<=grade<=4
 deg=grade/4
+exploded=os.environ.get('MICRO_EXPLODED')=='1'
 out=os.environ.get('MICRO_RENDER_DIR','micro-render-frames')
 os.makedirs(out,exist_ok=True); random.seed({'np':44,'af':45,'ep':46}[mode])
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
@@ -186,6 +187,7 @@ def af_scene():
  # in circumferential/axial x-z plane. Exposed cut edges reveal neighboring layers.
  slabmat=[mat('Lamellar matrix '+str(i),(.30+.055*i,.17+.033*i,.08+.02*i),.52,.06,.53,.20) for i in range(5)]
  for i in range(5):
+  layer_before=set(bpy.context.scene.objects)
   cy=.9-i*.39;cx=(i-2)*.38;ww=5.4-i*.56;hh=2.34-i*.12
   if i%2 and grade>=2:cy-=.12*deg
   if grade>=3 and i>=2:
@@ -217,7 +219,14 @@ def af_scene():
    for j in range(14-grade*2):
     x=cx-ww*.40+j*ww*.75/max(1,14-grade*2);p=Vector((x,cy-.17,-hh*.40));q=p+Vector((.12,-.37,.04));bridges.append(wave(p,q,.018+.02*deg,j,10))
    paths('Elastic interlamellar bridges',bridges,.006,elastic,1)
+  if exploded:
+   shift=Vector(((i-2)*.87,-(i-2)*.22,-(i-2)*.12))
+   for o in set(bpy.context.scene.objects)-layer_before:o.location+=shift
+   if i==4 and 'cells' in labels:labels['cells']=tuple(Vector(labels['cells'])+shift)
  lab('fibers',(-.40,-.72,.62));lab('lamella',(-2.40,.5,.42));lab('bridges',(-1.4,-.35,-.90))
+ if exploded:
+  for key,i in [('fibers',4),('lamella',0),('bridges',3)]:
+   labels[key]=tuple(Vector(labels[key])+Vector(((i-2)*.87,-(i-2)*.22,-(i-2)*.12)))
 def irregular_cep(holes):
  # Continuous plate at early grades, jagged fibrotic segments separated by
  # focal full-thickness fissures at late grades. Vascular loops pass only through defects.
@@ -330,7 +339,12 @@ def ep_scene():
    top=.91 if grade==3 else 1.03-.05*j
    inpath=[(x-.18,y,-1.43),(x-.17,y,-.70),(x-.09,y,-.15),(x-.055,y,.19),(x-.04,y+.01,.44),(x-.045,y,.62),(x-.03,y,top-.16),(x+.06,y+.02,top)]
    outpath=[inpath[-1],(x+.13,y,top-.12),(x+.07,y,.64),(x+.045,y,.44),(x+.065,y,.19),(x+.15,y,-.15),(x+.23,y,-.75),(x+.26,y,-1.43)]
-   paths('Focal pathological vessel ingrowth',[inpath+outpath[1:]],radius*.92,artery,3)
+   if exploded:
+    # Disconnected vessel sections remain attached to the separated tissue.
+    for idx,(a,b) in enumerate([(0,4),(3,6),(5,8)]):
+     first=inpath[a:b];second=list(reversed(outpath))[a:b]
+     paths('Exploded pathological vessel '+str(idx),[first,second],radius*.92,artery,3)
+   else:paths('Focal pathological vessel ingrowth',[inpath+outpath[1:]],radius*.92,artery,3)
    flow('bloodIn',inpath);flow('bloodOut',outpath)
    if j==0:lab('ingrowth',inpath[-1])
    # Macrophage-like cells (orange, larger than molecular transport dots)
@@ -343,6 +357,37 @@ def ep_scene():
    flow('immune',[inpath[-3],inpath[-1],(x-.12,y-.04,top+.04),(x-.43,y-.05,top+.10)])
  lab('np',(1.6,-.62,1.20-.13*deg));lab('cep',(1.95,-.99,.43-.035*grade))
 {'np':np_scene,'af':af_scene,'ep':ep_scene}[mode]()
+if exploded and mode!='af':
+ from mathutils import Matrix
+ def offset_object(o,scale,shift):
+  o.matrix_world=Matrix.Translation(Vector(shift)) @ Matrix.Diagonal((*scale,1)) @ o.matrix_world
+ def offset_point(p,scale,shift):return tuple(v*k+b for v,k,b in zip(p,scale,shift))
+ if mode=='np':
+  cellscale=(.82,.82,.82);cellshift=(0,0,1.85)
+  collscale=(.85,.85,.42);collshift=(0,0,-1.85)
+  pgscale=(.85,.85,.39);pgshift=(0,0,0)
+  bpy.context.view_layer.update()
+  for o in list(S.objects):
+   if o.name.startswith(('Fine collagen','Fibrotic type')):offset_object(o,collscale,collshift)
+   elif o.name.startswith(('Hydrated translucent extracellular','Hyaluronan filaments','Aggrecan protein','Aggrecan GAG')):offset_object(o,pgscale,pgshift)
+   else:offset_object(o,cellscale,cellshift)
+  for key in labels:
+   sc,sh=(collscale,collshift) if key=='collagen' else (pgscale,pgshift) if key=='aggrecan' else (cellscale,cellshift)
+   labels[key]=offset_point(labels[key],sc,sh)
+ elif mode=='ep':
+  bpy.context.view_layer.update()
+  for o in list(S.objects):
+   name=o.name
+   if name.startswith(('NP hydrated','NP collagen','Hyaluronan aggregate','Aggrecan aggregate','Infiltrating macrophage','Macrophage nucleus','Pericellular matrix sheath')):z=1.05
+   elif name.startswith(('Cell membrane','Intracellular nucleus')):z=1.05 if o.location.z>.65 else 0
+   elif name.startswith(('Sclerosing','Trabecular','Terminal nutritive','Marrow vessels')):z=-.78
+   elif name.startswith('Exploded pathological vessel'):z={'0':-.78,'1':0,'2':1.05}[name.split()[3].split('.')[0]]
+   else:z=0
+   o.location.z+=z
+  for key in labels:
+   z=1.05 if key in ('np','ingrowth','immune') else -.78 if key in ('bone','capillary') else 0
+   labels[key]=offset_point(labels[key],(1,1,1),(0,0,z))
+
 def light(name,loc,energy,color,size,target=(0,0,0)):
  d=bpy.data.lights.new(name,'AREA');d.energy=energy;d.color=color;d.shape='DISK';d.size=size;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
 light('Large softbox',(-3.8,-5,6.5),950,(1,.89,.76),5)
@@ -351,11 +396,11 @@ light('Frontal fill',(2,-7,1.8),420,(.81,.92,1),4)
 light('Lower rim',(-3,2,-4),500,(.47,.71,.9),3)
 camd=bpy.data.cameras.new('Tissue camera');cam=bpy.data.objects.new('Tissue camera',camd);bpy.context.collection.objects.link(cam);S.camera=cam
 cam.location=(-3.8,-11,3.8) if mode=='af' else ((2.6,-12,3.0) if mode=='ep' else (2.5,-11,5.0))
-target=Vector((0,.05,-.04));cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camd.type='ORTHO';camd.ortho_scale=7.65 if mode=='af' else 7.25
+target=Vector((0,.05,-.04));cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camd.type='ORTHO';camd.ortho_scale=(11.6 if mode=='af' else 9.5 if mode=='ep' else 8.7) if exploded else (7.65 if mode=='af' else 7.25)
 bpy.context.view_layer.update()
 def project(p):
  q=world_to_camera_view(S,cam,Vector(p));return [round(q.x*800,2),round((1-q.y)*600,2)]
-metadata={'labels':{k:project(p) for k,p in labels.items()},'flows':{k:[[project(p) for p in line] for line in v] for k,v in flows.items()}}
+metadata={'labels':{k:project(p) for k,p in labels.items()},'flows':{} if exploded else {k:[[project(p) for p in line] for line in v] for k,v in flows.items()}}
 # Project the actual intracelluar ellipsoid axes for a subtle nucleus
 # contrast pass in the canvas (the 3D nuclei are also in the render).
 metadata['nuclei']=[]
@@ -368,7 +413,7 @@ for o in S.objects:
  delta=math.sqrt((xx-yy)**2+4*xy*xy)
  metadata['nuclei'].append([*c,round(math.sqrt((xx+yy+delta)/2),2),round(math.sqrt(max(.01,(xx+yy-delta)/2)),2),round(.5*math.atan2(2*xy,xx-yy),4)])
 if mode=='ep':metadata['cepStats']=cep_stats
-if mode=='np':
+if mode=='np' and not exploded:
  metadata['secretors']=[{'center':project(v['center']),'edgeX':project(v['edgeX']),'edgeZ':project(v['edgeZ']),'tie':v['tie']} for v in secretors]
 with open(os.path.join(out,mode+'-'+str(grade)+'.json'),'w') as f:json.dump(metadata,f,separators=(',',':'))
 if not os.environ.get('MICRO_METADATA_ONLY'):

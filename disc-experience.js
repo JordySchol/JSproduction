@@ -3,14 +3,20 @@
  * No WebGL, outside model service, or tracking dependency is required. */
 (function(root){
 "use strict";
-const MODES={cutaway:{count:36,scale:3.90,elevation:2.5,label:"Cutaway view"},intact:{count:24,scale:3.90,elevation:2.5,label:"Intact view"},exploded:{count:24,scale:5.10,elevation:2.48,label:"Exploded view"}};
+const MODES={cutaway:{count:36,scale:3.90,elevation:2.5,label:"Cutaway view"},intact:{count:24,scale:3.90,elevation:2.5,label:"Intact view"},exploded:{count:24,scale:5.10,elevation:2.48,label:"Exploded view",exploded:true}};
 const GRADE_NAMES=["Healthy","Mild","Moderate","Severe","Advanced"];
-for(let g=1;g<=4;g++)MODES["idd"+g]={count:24,scale:3.90,elevation:2.5,label:GRADE_NAMES[g]+" degeneration",grade:g};
+for(let g=1;g<=4;g++){
+ MODES["idd"+g]={count:24,scale:3.90,elevation:2.5,label:GRADE_NAMES[g]+" degeneration",grade:g};
+ MODES["exploded"+g]={count:24,scale:5.10,elevation:2.48,label:GRADE_NAMES[g]+" · Exploded",grade:g,exploded:true};
+}
+const isExploded=view=>Boolean(MODES[view]?.exploded);
+const gradeView=(grade,exploded=false)=>exploded?(grade?"exploded"+grade:"exploded"):(grade?"idd"+grade:"cutaway");
 const TAU=Math.PI*2,W=600,H=450,PER=6,ASSEMBLY_COUNT=18,ASSEMBLY_DURATION=1450;
 // High-resolution cutaway and exploded frames, covering the exposed anatomy.
 const HD_W=1200,HD_H=900,DETAIL_FRAMES={cutaway:[0,1,35,2,34,3,33,4,32,5,31],exploded:[0,1,23,2,22]};
 function detailFrame(view,index){
  const grade=MODES[view]?.grade;
+ if(grade&&isExploded(view))return null;
  if(grade)return index===0?{index,x:0,y:0,w:960,h:720,path:"assets/home/disc-model-idd/grade-"+grade+".webp"}:null;
  return (DETAIL_FRAMES[view]||[]).includes(index)?{index,x:0,y:0,w:HD_W,h:HD_H,path:"assets/home/disc-model-detail/"+view+"-"+String(index).padStart(2,"0")+".webp"}:null;
 }
@@ -27,7 +33,7 @@ af:{title:"Annulus fibrosus",desc:"Elongated fibroblast-like cells in the outer 
 ep:{title:"Cartilaginous endplates",desc:"Chondrocytes occupy lacunae within the thin, avascular cartilaginous endplates. Nutrients diffuse into the disc from vertebral capillary beds adjoining the endplates.",link:"Explore clinical translation",href:"research.html#measurement",point:[.85,-.39,-.304]}
 };
 function projection(view,angle,part){
- const m=MODES[view],theta=angle+Math.PI*.10,p=PARTS[part].point.slice();if(view==="exploded"&&part==="ep")p[2]-=.26;
+ const m=MODES[view],theta=angle+Math.PI*.10,p=PARTS[part].point.slice();if(isExploded(view)&&part==="ep")p[2]-=.26;
  const el=Math.atan2(m.elevation,6),right=[Math.cos(theta),Math.sin(theta),0],up=[-Math.sin(el)*Math.sin(theta),Math.sin(el)*Math.cos(theta),Math.cos(el)],dot=(x,y)=>x.reduce((n,v,i)=>n+v*y[i],0);
  if(view==="intact"&&part==="np")return null;
  // Annotations appear only near the front of the cutaway, where their target is visible.
@@ -38,7 +44,7 @@ function projection(view,angle,part){
  // In rear-facing frames the NP is internal; a dashed leader signals occlusion.
  function calloutProjection(view,angle,part,{assembly=null,grade=MODES[view]?.grade||0}={}){
   const m=MODES[view],theta=angle+Math.PI*.10,p=PARTS[part].point.slice();
-  const f=assembly===null?(view==="exploded"?0:1):clamp(assembly,0,1);
+  const f=assembly===null?(isExploded(view)?0:1):clamp(assembly,0,1);
   if(part==="ep")p[2]-=.26*(1-f);
   if(grade){const h=1-.37*grade/4;p[2]=part==="ep"?p[2]+.27*(1-h):p[2]*h}
   const scale=assembly===null?m.scale:5.10-1.20*f,elevation=assembly===null?m.elevation:2.48+.02*f;
@@ -52,7 +58,7 @@ function projection(view,angle,part){
   const m=MODES[view],theta=angle+Math.PI*.10,el=Math.atan2(m.elevation,6),grade=m.grade||0,h=1-.37*grade/4;
   const r=[Math.cos(theta),Math.sin(theta),0],u=[-Math.sin(el)*Math.sin(theta),Math.sin(el)*Math.cos(theta),Math.cos(el)],n=[Math.cos(el)*Math.sin(theta),-Math.cos(el)*Math.cos(theta),Math.sin(el)];
   const px=(sx-.5)*m.scale,py=(.5-sy)*m.scale*H/W,base=r.map((v,i)=>v*px+u[i]*py);
-  const exploded=view==="exploded",cut=view!=="intact",shift=.27*(1-h),ez=.304-shift+(exploded?.26:0),bz=.533-shift+(exploded?.56:0);
+  const exploded=isExploded(view),cut=view!=="intact",shift=.27*(1-h),ez=.304-shift+(exploded?.26:0),bz=.533-shift+(exploded?.56:0);
   for(let depth=2;depth>=-2;depth-=.012){
    const [x,y,z]=base.map((v,i)=>v+n[i]*depth),a=Math.atan2(x/1.42,-y/1.04),shape=(1+.035*Math.cos(3*a)+.016*Math.sin(5*a)+.012*Math.cos(8*a)),notch=1-.14*Math.exp(-Math.pow(Math.sin((a-Math.PI)/2)/.25,2)),rad=Math.hypot(x/1.42,y/(1.04*notch))/shape;
    const wedge=cut&&Math.abs(a)<Math.PI*.32,az=Math.abs(z-.023*Math.cos(a)*rad-.009*Math.sin(4*a)*rad);
@@ -73,7 +79,7 @@ function projection(view,angle,part){
 // across the disc band and expand the annulus radially during loading.
 function anatomyStrain(t){const u=clamp(((t%12)-1)/10,0,1);return Math.sin(Math.PI*u)**2}
 function anatomyDeform(view,strain,x,y){
- if(view==="exploded"||!strain)return {x,y};
+ if(isExploded(view)||!strain)return {x,y};
  const grade=MODES[view]?.grade||0,a=strain*(1-.42*grade/4),center=.52,band=.145-.035*grade/4;
  const z=(y-center)/band,bulge=Math.exp(-z*z*1.85);
  return {x:.5+(x-.5)*(1+.085*a*bulge),y:y-.021*a*Math.tanh(z*1.65)};
@@ -84,6 +90,17 @@ function anatomyUndeform(view,strain,x,y){
  const sy=(low+high)/2,scale=(anatomyDeform(view,strain,1,sy).x-.5)*2;
  return {x:.5+(x-.5)/scale,y:sy};
 }
+function anatomyBands(view,strain,rect,sw,sh){
+ const strips=Math.max(72,Math.min(220,Math.round(rect.h/3))),bands=[];
+ for(let i=0;i<strips;i++){
+  const y=i/strips,next=(i+1)/strips,top=anatomyDeform(view,strain,0,y),bottom=anatomyDeform(view,strain,1,next);
+  const left=anatomyDeform(view,strain,0,(y+next)/2),right=anatomyDeform(view,strain,1,(y+next)/2);
+  const dx=Math.round(rect.x+left.x*rect.w),ex=Math.round(rect.x+right.x*rect.w),dy=Math.round(rect.y+top.y*rect.h),ey=Math.round(rect.y+bottom.y*rect.h);
+  // Integer destination boundaries tile exactly, without subpixel gaps or alpha overlap.
+  if(ey>dy&&ex>dx)bands.push({srcY:sh*y,srcH:sh/strips,x:dx,y:dy,w:ex-dx,h:ey-dy});
+ }
+ return bands;
+}
 function init(){
  const panel=document.querySelector(".disc-experience");if(!panel)return;
  const stage=panel.querySelector("#disc-stage"),canvas=panel.querySelector("#disc-canvas"),ctx=canvas.getContext("2d"),hint=panel.querySelector("#disc-hint"),viewLabel=panel.querySelector("#disc-view-label");
@@ -91,10 +108,10 @@ function init(){
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const loadButton=panel.querySelector("#disc-load"),loadPhase=panel.querySelector("#disc-load-phase");
  const state={loading:!reduced,loadTime:0,strain:0,view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
- let pendingView=null;
+ let pendingView=null,preferExploded=false,requestedGrade=0;
  let intro=reduced?"done":"waiting",introAssets=false,introVisible=false,introElapsed=0,booting=false;
  const atlases=new Map(),details=new Map();let active=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null;
- function path(v,g){return MODES[v]?.grade?"assets/home/disc-model-idd/turntable-"+MODES[v].grade+"-"+g+".webp":"assets/home/disc-model-vascular/"+v+"-"+g+".webp"}
+ function path(v,g){return MODES[v]?.grade?"assets/home/disc-model-idd/"+(isExploded(v)?"exploded-":"turntable-")+MODES[v].grade+"-"+g+".webp":"assets/home/disc-model-vascular/"+v+"-"+g+".webp"}
  function load(v,g){
   const key=v+":"+g;if(atlases.has(key))return atlases.get(key);
   const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=path(v,g)});
@@ -125,7 +142,7 @@ function init(){
  function stop(){state.spin=false;updateSpin()}
  function request(){dirty=true;if(active&&ready&&!frame)frame=root.requestAnimationFrame(tick)}
  function displayState(view){
-  views.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discView===(MODES[view].grade?"cutaway":view))));viewLabel.textContent=MODES[view].label
+  views.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discView===(isExploded(view)?"exploded":MODES[view].grade?"cutaway":view))));viewLabel.textContent=MODES[view].label
  }
  function finishIntro(){
   if(intro==="done")return;
@@ -143,7 +160,7 @@ function init(){
   if(focus){state.selected=true;if(state.view==="intact")changeView("cutaway",true);request()}
  }
  function changeView(v,focus=false,preserve=false){
-  if(!MODES[v])return;finishIntro();if(!ready){pendingView={v,focus,preserve};return}const id=++requestedView;if(!preserve)stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
+  if(!MODES[v])return;finishIntro();preferExploded=isExploded(v);requestedGrade=MODES[v].grade||0;if(!ready){pendingView={v,focus,preserve};return}const id=++requestedView;if(!preserve)stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
   const angle=preserve?state.angle:0;
   // Commit the new severity only once its current view is decoded.
   load(v,atlasFrame(v,angle).group).promise.then(()=>{
@@ -165,17 +182,12 @@ function init(){
  function drawFrame(desc,alpha,rect){
   if(!desc)return;ctx.globalAlpha=alpha;
   const sw=desc.w||W,sh=desc.h||H,strain=desc.view?state.strain:0;
-  if(!strain||desc.view==="exploded")ctx.drawImage(desc.image,desc.x,desc.y,sw,sh,rect.x,rect.y,rect.w,rect.h);
+  if(!strain||isExploded(desc.view))ctx.drawImage(desc.image,desc.x,desc.y,sw,sh,rect.x,rect.y,rect.w,rect.h);
   else{
    // Thin horizontal strips share a smooth strain field; tissue interiors,
    // including the rendered NP cells and AF lamellae, move with that field.
-   const strips=72;
-   for(let i=0;i<strips;i++){
-    const y=i/strips,next=(i+1)/strips;
-    const top=anatomyDeform(desc.view,strain,0,y),bottom=anatomyDeform(desc.view,strain,1,next);
-    const left=anatomyDeform(desc.view,strain,0,(y+next)/2),right=anatomyDeform(desc.view,strain,1,(y+next)/2);
-    ctx.drawImage(desc.image,desc.x,desc.y+sh*y,sw,sh/strips,rect.x+left.x*rect.w,rect.y+top.y*rect.h,(right.x-left.x)*rect.w,(bottom.y-top.y)*rect.h+.25);
-   }
+   for(const band of anatomyBands(desc.view,strain,rect,sw,sh))
+    ctx.drawImage(desc.image,desc.x,desc.y+band.srcY,sw,band.srcH,band.x,band.y,band.w,band.h);
   }
   ctx.globalAlpha=1;
  }
@@ -227,9 +239,9 @@ function init(){
    }else {drawAssembly(0);last=0}
    return;
   }
-  const loadActive=state.loading&&state.view!=="exploded"&&!stage.classList.contains?.("disc-tissue-open");
+  const loadActive=state.loading&&!isExploded(state.view)&&!stage.classList.contains?.("disc-tissue-open");
   if(loadActive){state.loadTime=(state.loadTime+dt)%12;state.strain=anatomyStrain(state.loadTime);dirty=true}
-  if(loadPhase)loadPhase.textContent=state.view==="exploded"?"":!state.loading?"Loading paused":state.loadTime<1||state.loadTime>=11?"Resting":state.loadTime<6?"Gentle compression · AF tension":"Relaxation · NP rehydration";
+  if(loadPhase)loadPhase.textContent=isExploded(state.view)?"":!state.loading?"Loading paused":state.loadTime<1||state.loadTime>=11?"Resting":state.loadTime<6?"Gentle compression · AF tension":"Relaxation · NP rehydration";
   if(state.spin&&!drag){state.phase+=dt*.56;state.angle=.62*Math.sin(state.phase);state.selected=false;dirty=true}
   if(dirty||fadeFrom){draw(ts);dirty=false}
   if(state.spin||fadeFrom||loadActive)frame=root.requestAnimationFrame(tick);else last=0;
@@ -256,8 +268,8 @@ function init(){
  }
  // The extension owns the severity/micro views. Stop the original turntable underneath.
  panel.addEventListener?.("disc:pause",()=>{hideTooltip();finishIntro();stop();request()});
- panel.addEventListener?.("disc:grade",e=>changeView(e.detail.grade?"idd"+e.detail.grade:"cutaway",false,true));
- views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView==="cutaway"&&MODES[state.view].grade?state.view:b.dataset.discView)));
+ panel.addEventListener?.("disc:grade",e=>changeView(gradeView(e.detail.grade,preferExploded),false,true));
+ views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView==="intact"?"intact":gradeView(requestedGrade,b.dataset.discView==="exploded"),false,false)));
  spinButton.addEventListener("click",()=>{finishIntro();state.spin=!state.spin;state.phase=0;state.selected=false;updateSpin();request()});updateSpin();
  panel.querySelector("#disc-zoom-in").addEventListener("click",()=>zoom(1.14));panel.querySelector("#disc-zoom-out").addEventListener("click",()=>zoom(1/1.14));panel.querySelector("#disc-reset").addEventListener("click",reset);
  const tooltip=panel.querySelector("#disc-tissue-tooltip");
@@ -312,7 +324,7 @@ function init(){
  }else {active=true;introVisible=true;start()}
  if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready&&lastDraw){resize();positionCallouts(frameRect(),lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view)}}).observe(stage);else root.addEventListener("resize",request)
 }
-if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform};
+if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform,isExploded,gradeView,anatomyBands};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
 

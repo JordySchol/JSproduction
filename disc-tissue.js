@@ -78,7 +78,8 @@ const TISSUES={
  af:{title:"Annulus fibrosus",alt:"Alternating angle-ply collagen lamellae with elongated annulus cells between fibers and interlamellar bridges",labels:{fibers:["Aligned collagen",25,106,"#f2cd9b"],cells:["Fibroblast-like AF cells",23,505,"#e3abdf"],lamella:["Alternating lamellae",579,119,"#f2cd9b"],bridges:["Interlamellar bridges",572,505,"#a1e6d6"]}},
  ep:{title:"Cartilaginous endplate",alt:"NP above cartilage with chondrocytes, vertebral trabecular bone and stage-specific vascular supply",labels:{np:["Nucleus pulposus",582,98,"#b6e3e4"],cep:["Cartilage",580,244,"#8fecd8"],bone:["Trabecular bone",588,508,"#f0d9ba"],capillary:["Terminal capillaries",23,492,"#ff9a92"],ingrowth:["Vascular ingrowth",24,106,"#ff9a92"],immune:["Immune cells",24,177,"#f9bf78"]}}
 };
-const microPath=(part,grade=0)=>"assets/home/disc-micro-3d/"+part+"-"+grade+".webp";
+const microPath=(part,grade=0,exploded=false)=>"assets/home/disc-micro-3d/"+(exploded?"exploded-":"")+part+"-"+grade+".webp";
+const EXPLODED_GEOMETRY = {"np":[{"labels":{"tie2":[262.93,137.27],"cell":[500.04,165.24],"collagen":[230.05,488.37],"aggrecan":[438.15,357.24]},"flows":{},"nuclei":[[265.22,141.75,17.79,17.48,0.7256],[406.26,110.01,12.6,12.38,0.7016],[502.42,166.92,17.78,17.48,0.7414],[367.07,158.32,12.6,12.38,0.7445],[527.16,175.54,12.6,12.38,0.7233],[301.66,215.28,12.6,12.38,0.7233]]},{"labels":{"tie2":[262.98,137.31],"cell":[500.09,165.23],"collagen":[230.05,488.37],"aggrecan":[438.15,357.24]},"flows":{},"nuclei":[[265.24,141.72,17.42,16.77,0.2472],[406.28,109.99,12.33,11.88,0.248],[502.43,166.89,17.43,16.77,0.2443],[367.08,158.3,12.34,11.88,0.2437],[527.17,175.52,12.34,11.88,0.2437],[301.67,215.26,12.34,11.87,0.2392]]},{"labels":{"cell":[500.15,165.23],"collagen":[230.05,488.37],"aggrecan":[438.15,357.24]},"flows":{},"nuclei":[[265.25,141.69,17.14,16.0,0.1377],[432.59,125.89,12.14,11.34,0.1355],[502.45,166.87,17.14,16.01,0.1329],[367.09,158.28,12.15,11.34,0.1318],[527.18,175.5,12.15,11.33,0.1396]]},{"labels":{"cell":[500.2,165.23],"collagen":[230.05,488.37],"aggrecan":[438.15,357.24]},"flows":{},"nuclei":[[265.27,141.66,16.87,15.24,0.0948],[432.6,125.87,11.95,10.8,0.0922],[502.46,166.84,16.87,15.25,0.0936],[367.1,158.26,11.95,10.8,0.0905]]},{"labels":{"cell":[500.25,165.22],"collagen":[230.05,488.37],"aggrecan":[438.15,357.24]},"flows":{},"nuclei":[[265.28,141.64,16.6,14.51,0.0704],[432.61,125.85,11.76,10.28,0.0731],[502.48,166.81,16.6,14.51,0.0718]]}],"af":[{"labels":{"cells":[561.51,328.03],"fibers":[514.53,287.74],"lamella":[110.04,265.0],"bridges":[379.34,380.54]},"flows":{},"nuclei":[[60.41,340.15,9.14,2.99,-0.6053],[60.41,295.69,9.14,2.99,-0.6053],[60.41,251.22,9.14,2.98,-0.604],[171.32,347.55,8.39,3.09,0.4378],[171.32,305.37,8.39,3.1,0.438],[171.32,263.19,8.39,3.1,0.438],[282.22,354.96,9.14,2.98,-0.605],[282.22,315.06,9.14,2.98,-0.605],[282.22,275.16,9.14,2.98,-0.605],[393.13,362.37,8.38,3.1,0.4369],[393.13,324.74,8.39,3.09,0.4378],[393.13,287.12,8.39,3.09,0.4378],[504.04,369.77,9.13,2.99,-0.6043],[561.74,328.24,9.14,2.98,-0.605],[619.44,286.7,9.14,2.98,-0.604]]},{"labels":{"cells":[561.51,328.03],"fibers":[514.53,287.74],"lamella":[110.04,265.0],"bridges":[379.34,380.54]},"flows":{},"nuclei":[[60.41,340.15,9.14,2.99,-0.6053],[60.41,295.69,9.14,2.99,-0.6053],[60.41,251.22,9.14,2.98,-0.604],[171.32,347.55,8.39,3.09,0.4378],[171.32,305.37,8.39,3.1,0.438],[171.32,263.19,8.39,3.1,0.438],[282.22,354.96,9.14,2.98,-0.605],[282.22,315.06,9.14,2.98,-0.605],[282.22,275.16,9.14,2.98,-0.605],[393.13,362.37,8.38,3.1,0.4369],[393.13,324.74,8.39,3.09,0.4378],[393.13,287.12,8.39,3.09,0.4378],[504.04,369.77,9.13,2.99,-0.6043],[561.74,328.24,9.14,2.98,-0.605],[619.44,286.7,9.14,2.98,-0.604]]},{"labels":{"cells":[561.51,328.03],"fibers":[514.53,287.74],"lamella":[110.04,265.0],"bridges":[379.34,380.54]},"flows":{},"nuclei":[[60.41,340.15,9.14,2.99,-0.6053],[60.41,295.69,9.14,2.99,-0.6053],[60.41,251.22,9.14,2.98,-0.604],[172.66,348.77,8.39,3.09,0.4378],[172.66,306.59,8.39,3.09,0.4378],[172.66,264.41,8.39,3.09,0.4378],[282.22,354.96,9.14,2.98,-0.605],[282.22,315.06,9.14,2.98,-0.605],[282.22,275.16,9.14,2.98,-0.605],[394.47,363.59,8.39,3.11,0.4375],[394.47,325.97,8.38,3.11,0.4363],[394.47,288.35,8.38,3.11,0.4363],[504.04,369.77,9.13,2.99,-0.6043],[561.74,328.24,9.14,2.98,-0.605],[619.44,286.7,9.14,2.98,-0.604]]},{"labels":{"cells":[561.51,328.03],"fibers":[514.53,287.74],"lamella":[110.04,265.0],"bridges":[379.34,380.54]},"flows":{},"nuclei":[[60.41,340.15,9.14,2.99,-0.6053],[60.41,295.69,9.14,2.99,-0.6053],[173.34,349.38,8.38,3.09,0.4384],[173.34,307.2,8.38,3.09,0.4384],[282.22,354.96,9.14,2.98,-0.605],[282.22,315.06,9.14,2.98,-0.605],[395.15,364.2,8.39,3.1,0.438],[395.15,326.58,8.39,3.1,0.438],[504.04,369.77,9.13,2.99,-0.6043],[561.74,328.24,9.14,2.98,-0.605]]},{"labels":{"cells":[561.51,328.03],"fibers":[514.53,287.74],"lamella":[110.04,265.0],"bridges":[379.34,380.54]},"flows":{},"nuclei":[[60.41,340.15,9.14,2.99,-0.6053],[60.41,295.69,9.14,2.99,-0.6053],[174.01,350.0,8.38,3.1,0.4368],[174.01,307.81,8.39,3.09,0.4378],[282.22,354.96,9.14,2.98,-0.605],[282.22,315.06,9.14,2.98,-0.605],[395.82,364.81,8.39,3.1,0.438],[395.82,327.19,8.39,3.1,0.438],[504.04,369.77,9.13,2.99,-0.6043],[561.74,328.24,9.14,2.98,-0.605]]}],"ep":[{"labels":{"bone":[508.6,511.19],"capillary":[218.57,366.97],"np":[519.81,132.78],"cep":[542.04,290.36]},"flows":{},"nuclei":[[251.62,123.78,8.74,8.22,1.5198],[392.11,127.53,8.75,8.22,1.5109],[522.75,141.24,8.75,8.22,1.5109],[350.78,98.84,8.74,8.22,1.5198],[467.26,97.69,8.74,8.23,1.5184],[184.73,281.93,4.19,3.04,0.0595],[239.88,284.78,4.2,3.04,0.0592],[295.03,287.63,4.21,3.04,0.0583],[350.18,290.47,4.21,3.03,0.0634],[405.34,293.32,4.19,3.03,0.0646],[460.49,296.17,4.19,3.04,0.0651],[515.64,299.02,4.19,3.04,0.0645],[570.79,301.87,4.21,3.04,0.0632],[195.43,266.94,4.19,3.03,0.0646],[250.58,269.79,4.21,3.03,0.0634],[305.73,272.64,4.21,3.03,0.0634],[360.89,275.49,4.19,3.04,0.0645],[416.04,278.34,4.19,3.04,0.0645],[471.19,281.19,4.19,3.04,0.0645],[526.34,284.04,4.21,3.04,0.0583],[581.49,286.89,4.21,3.04,0.0583]],"cepStats":{"chondrocytes":16,"normalCapillaries":5,"radius":0.065,"ingrownVessels":0,"immuneCells":0}},{"labels":{"bone":[500.94,448.7],"capillary":[218.57,366.97],"np":[519.81,135.43],"cep":[542.04,293.22]},"flows":{},"nuclei":[[251.62,127.25,8.73,8.22,1.5077],[392.11,131.0,8.73,8.22,1.5077],[522.75,144.71,8.73,8.22,1.5077],[350.78,102.31,8.73,8.22,1.5077],[467.26,101.16,8.73,8.22,1.506],[184.37,283.45,4.21,3.03,0.0634],[239.53,288.34,4.19,3.03,0.0646],[294.68,288.76,4.19,3.03,0.0646],[404.98,294.29,4.21,3.03,0.0634],[460.13,300.07,4.21,3.04,0.0583],[515.29,300.08,4.19,3.04,0.0595],[195.08,267.96,4.19,3.04,0.0595],[250.23,273.7,4.19,3.04,0.0645],[305.38,273.63,4.19,3.04,0.0595],[360.53,279.3,4.2,3.04,0.0641],[415.68,279.55,4.21,3.04,0.0583],[525.99,285.68,4.19,3.04,0.0595],[581.14,289.85,4.19,3.03,0.0646]],"cepStats":{"chondrocytes":13,"normalCapillaries":4,"radius":0.055,"ingrownVessels":0,"immuneCells":0}},{"labels":{"bone":[507.92,513.54],"capillary":[226.8,367.39],"np":[519.81,138.09],"cep":[542.04,296.09]},"flows":{},"nuclei":[[251.62,130.73,8.74,8.22,1.5198],[392.11,134.48,8.74,8.22,1.5198],[522.75,148.19,8.74,8.22,1.5198],[350.78,105.79,8.74,8.22,1.5198],[184.37,284.59,4.21,3.04,0.0583],[294.68,289.51,4.19,3.04,0.0595],[404.98,294.87,4.21,3.04,0.0583],[515.29,300.74,4.19,3.04,0.0595],[195.08,268.58,4.19,3.04,0.0595],[250.23,277.22,4.19,3.04,0.0595],[360.53,282.72,4.2,3.04,0.0592],[470.83,287.75,4.21,3.04,0.0583],[581.14,292.43,4.19,3.04,0.0595]],"cepStats":{"chondrocytes":9,"normalCapillaries":3,"radius":0.046,"ingrownVessels":0,"immuneCells":0}},{"labels":{"bone":[501.4,504.69],"capillary":[235.03,367.82],"ingrowth":[400.27,161.04],"immune":[375.68,157.32],"np":[519.81,140.75],"cep":[542.04,298.95]},"flows":{},"nuclei":[[251.62,134.2,8.73,8.22,1.5077],[392.11,137.95,8.73,8.22,1.5077],[522.75,151.66,8.73,8.22,1.5077],[350.78,109.26,8.73,8.22,1.5077],[184.37,285.72,4.21,3.03,0.0634],[349.83,301.24,4.19,3.03,0.0646],[515.29,301.39,4.19,3.03,0.0646],[250.23,280.73,4.19,3.04,0.0645],[360.53,286.13,4.2,3.03,0.0642],[581.14,295.0,4.19,3.04,0.0595],[374.79,157.05,4.37,3.79,0.053],[429.95,169.71,4.36,3.78,0.0548]],"cepStats":{"chondrocytes":6,"normalCapillaries":2,"radius":0.037,"ingrownVessels":1,"immuneCells":2}},{"labels":{"bone":[501.96,512.92],"capillary":[239.15,368.03],"ingrowth":[400.27,151.23],"immune":[375.68,147.51],"np":[519.81,143.41],"cep":[542.04,301.81]},"flows":{},"nuclei":[[251.62,137.68,8.74,8.22,1.5198],[392.11,141.43,8.74,8.22,1.5198],[522.75,155.14,8.74,8.22,1.5198],[184.37,286.86,4.21,3.04,0.0583],[195.08,269.82,4.19,3.04,0.0595],[581.14,297.57,4.19,3.04,0.0595],[374.79,147.24,4.37,3.79,0.0439],[429.95,159.9,4.36,3.79,0.0463],[386.32,147.84,4.36,3.8,0.0426],[471.93,156.35,4.36,3.8,0.0448],[527.08,169.01,4.36,3.8,0.0426],[483.45,156.94,4.36,3.79,0.0535]],"cepStats":{"chondrocytes":3,"normalCapillaries":1,"radius":0.029,"ingrownVessels":2,"immuneCells":6}}]};
 const FLOW={matrix:["#d9e3ef",.11,1.5],signal:["#b9ccdf",.16,1.7],tieSignal:["#75ff9d",.22,2.2],bloodIn:["#ff9d91",.25,2.6],bloodOut:["#7fb8ff",.25,2.8],nutrient:["#89f9e0",.16,1.8],waste:["#ffd08a",.12,1.7],water:["#71c8ff",.30,2.1]};
 const CHANGES={
  np:["Hydrated aggrecan-rich matrix; rounded cells and a highlighted Tie2+ subset.","Early loss of aggrecan and hydration; highlighted Tie2+ subset remains.","Reduced hydration, increased fibrosis and loss of the illustrated Tie2+ progenitor subset.","Sparse cells, reduced water exchange and extensive fibrosis.","Pronounced fibrosis and proteoglycan depletion; the highlighted progenitor subset is absent."],
@@ -120,9 +121,13 @@ function drawDeformed(ctx,image,part,grade,t){
  }
  // Horizontal strips approximate smoothly varying axial strain in the NP,
  // retaining the bone/endplate interface at its original projected position.
- for(let i=0;i<60;i++){
-  const y=i*10,lo=deform(part,grade,t,0,y),hi=deform(part,grade,t,800,y+10);
-  ctx.drawImage(image,0,ih*y/600,iw,ih*10/600,lo[0],lo[1],hi[0]-lo[0],hi[1]-lo[1]+.35);
+ const transform=ctx.getTransform?.(),sx=transform?.a||1,sy=transform?.d||1,tx=transform?.e||0,ty=transform?.f||0;
+ const snapX=x=>(Math.round(x*sx+tx)-tx)/sx,snapY=y=>(Math.round(y*sy+ty)-ty)/sy;
+ const strips=120;
+ for(let i=0;i<strips;i++){
+  const y=i*600/strips,next=(i+1)*600/strips,lo=deform(part,grade,t,0,y),hi=deform(part,grade,t,800,next),left=deform(part,grade,t,0,(y+next)/2),right=deform(part,grade,t,800,(y+next)/2);
+  const dx=snapX(left[0]),ex=snapX(right[0]),dy=snapY(lo[1]),ey=snapY(hi[1]);
+  if(ey>dy&&ex>dx)ctx.drawImage(image,0,ih*y/600,iw,ih/strips,dx,dy,ex-dx,ey-dy);
  }
 }
 function noise01(n){const v=Math.sin(n*127.1+311.7)*43758.5453123;return v-Math.floor(v)}
@@ -168,14 +173,31 @@ function drawImmuneCell(ctx,x,y,r,alpha,t){
  ctx.fillStyle="#55316d";ctx.beginPath();ctx.ellipse(x-r*.12,y+r*.08,r*.42,r*.30,-.35,0,TAU);ctx.fill();
  ctx.globalAlpha=1;
 }
-function paint3D(ctx,t,part,image,grade=0){
+function forceArrows(ctx,part,t){
+ const c=loadCycle(t),alpha=c.rest?.24:.40+.6*c.strain,color="#f6d5a2";
+ ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.font="600 12px system-ui, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+ function arrow(x1,y1,x2,y2){
+  const a=Math.atan2(y2-y1,x2-x1),head=8;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.moveTo(x2-head*Math.cos(a-.55),y2-head*Math.sin(a-.55));ctx.lineTo(x2,y2);ctx.lineTo(x2-head*Math.cos(a+.55),y2-head*Math.sin(a+.55));ctx.stroke();
+ }
+ if(part==="af"){
+  ctx.fillText("Circumferential (hoop) tension",400,66);
+  arrow(350,91,288,91);arrow(450,91,512,91);
+ }else{
+  const top=part==="np"?82:54;
+  ctx.fillText("Axial compression",400,top-14);arrow(400,top,400,top+43);
+  const base=part==="np"?478:540;arrow(400,base+26,400,base-12);
+  ctx.fillText(part==="ep"?"Supporting bone reaction":"Axial compression",400,base+39);
+ }
+ ctx.textAlign="left";ctx.globalAlpha=1;
+}
+function paint3D(ctx,t,part,image,grade=0,exploded=false){
  ctx.clearRect(0,0,800,600);
  const bg=ctx.createRadialGradient(400,295,50,400,295,480);bg.addColorStop(0,part==="np"?"#19333caa":"#19333c");bg.addColorStop(.64,part==="np"?"#10212d55":"#10212d");bg.addColorStop(1,"#0a142000");ctx.fillStyle=bg;ctx.fillRect(0,0,800,600);
  if(!image)return;
- drawDeformed(ctx,image,part,grade,t);
- const {flows,labels,secretors,nuclei}=MICRO_GEOMETRY[part][grade],cycle=loadCycle(t);
- drawNuclei(ctx,part,grade,t,nuclei);
- if(part==="np")drawNPSecretion(ctx,t,grade,secretors||[]);
+ if(exploded)ctx.drawImage(image,0,0,800,600);else drawDeformed(ctx,image,part,grade,t);
+ const {flows,labels,secretors,nuclei}=(exploded?EXPLODED_GEOMETRY:MICRO_GEOMETRY)[part][grade],cycle=loadCycle(t);
+ drawNuclei(ctx,part,grade,exploded?0:t,nuclei);
+ if(part==="np"&&!exploded)drawNPSecretion(ctx,t,grade,secretors||[]);
  for(const [kind,paths] of Object.entries(flows)){
   if(kind==="immune"){
    // Macrophage-like cell moves up an ingrown vessel and exits locally.
@@ -203,22 +225,23 @@ function paint3D(ctx,t,part,image,grade=0){
   });
  }
  ctx.globalAlpha=1;ctx.font="600 13px system-ui, sans-serif";ctx.textBaseline="middle";
- for(const [key,[original,x,y,color]] of Object.entries(TISSUES[part].labels)){
+ const explodedPositions={np:{tie2:[22,75],cell:[625,102],aggrecan:[590,300],collagen:[21,500]},af:{fibers:[25,106],cells:[23,475],lamella:[579,119],bridges:[572,505]},ep:{np:[582,75],cep:[580,298],bone:[588,508],capillary:[23,492],ingrowth:[24,106],immune:[24,177]}};
+ for(const [key,[original,bx,by,color]] of Object.entries(TISSUES[part].labels)){
+  const [x,y]=exploded?(explodedPositions[part][key]||[bx,by]):[bx,by];
   if(!labels[key] || (part==="np"&&key==="tie2"&&grade>=2))continue;
   const name=part==="np"&&key==="collagen"&&grade>=2?"Fibrotic collagen":part==="ep"&&key==="cep"&&grade>=2?"Fibrotic cartilage":part==="af"&&key==="fibers"&&grade>=2?"Disrupted bundles":original;
-  const [ax,ay]=deform(part,grade,t,...labels[key]),width=Math.min(212,name.length*7.1+22),end=x>400?x:x+width;
+  const [ax,ay]=exploded?labels[key]:deform(part,grade,t,...labels[key]),width=Math.min(212,name.length*7.1+22),end=x>400?x:x+width;
   ctx.strokeStyle=color+"bf";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(end,y);ctx.stroke();
   ctx.fillStyle="#0a1b27";ctx.beginPath();ctx.arc(ax,ay,4.5,0,TAU);ctx.fill();ctx.strokeStyle=color;ctx.stroke();
   ctx.fillStyle="#0c1e2aee";ctx.fillRect(x,y-13,width,26);ctx.strokeStyle=color+"77";ctx.strokeRect(x,y-13,width,26);ctx.fillStyle=color;ctx.fillText(name,x+10,y);
  }
- if(part!=="ep"){
+ if(part!=="ep"&&!exploded){
   // Approximate micro-scale for the undeformed 3D tissue field (1 scene unit ~20 µm).
   const bar=400/(part==="af"?7.65:7.25),bx=part==="np"?555:650,by=part==="np"?522:556;ctx.strokeStyle="#cfdfdf";ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+bar,by);ctx.stroke();ctx.font="10px system-ui, sans-serif";ctx.fillStyle="#d1e4e9";ctx.fillText("~10 µm (reference)",bx,by+12);
  }
- if(part==="af"&&!cycle.rest){
-  const a=cycle.strain;ctx.globalAlpha=.25+.7*a;ctx.strokeStyle="#f6d5a2";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(340,91);ctx.lineTo(292,91);ctx.lineTo(300,85);ctx.moveTo(292,91);ctx.lineTo(300,97);ctx.moveTo(460,91);ctx.lineTo(508,91);ctx.lineTo(500,85);ctx.moveTo(508,91);ctx.lineTo(500,97);ctx.stroke();ctx.globalAlpha=1;
- }
+ if(!exploded)forceArrows(ctx,part,t);
+ if(exploded)return;
  const phase=cycle.rest?"Resting":cycle.loading?"Gentle compression":"Unloading / recovery";
  const phaseDetail=part==="ep"?(cycle.loading?" · water / waste out":cycle.rest?" · nutrient diffusion":" · water / nutrient influx"):(cycle.rest?"":part==="af"?(cycle.loading?" · hoop tension":" · tension release"):(cycle.loading?" · fluid outflow":" · rehydration"));
  ctx.font="600 13px system-ui, sans-serif";ctx.fillStyle="#a0e4df";ctx.fillText(phase+phaseDetail,24,part==="np"?527:563);
@@ -226,17 +249,17 @@ function paint3D(ctx,t,part,image,grade=0){
 function init(){
  const panel=document.querySelector(".disc-experience"),el=id=>document.getElementById(id);
  if(!panel||!el("disc-tissue-layer"))return;
- const stage=el("disc-stage"),layer=el("disc-tissue-layer"),micro=el("disc-micro-canvas"),ctx=micro.getContext("2d"),slider=el("disc-idd-slider"),back=el("disc-tissue-back"),pause=el("disc-micro-pause"),status=el("disc-tissue-status"),title=el("disc-tissue-title"),legend=el("disc-micro-legend");
+ const stage=el("disc-stage"),layer=el("disc-tissue-layer"),micro=el("disc-micro-canvas"),ctx=micro.getContext("2d"),slider=el("disc-idd-slider"),back=el("disc-tissue-back"),pause=el("disc-micro-pause"),status=el("disc-tissue-status"),title=el("disc-tissue-title"),legend=el("disc-micro-legend"),explodeButton=el("disc-micro-explode");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let mode="",visible=true,playing=!reduced,frame=0,elapsed=0,last=0,activePart="np",activeGrade=0,image=null,generation=0,failed=false;
+ let mode="",visible=true,playing=!reduced,exploded=false,frame=0,elapsed=0,last=0,activePart="np",activeGrade=0,image=null,generation=0,failed=false;
  const cache={};
  function stop(){if(frame)root.cancelAnimationFrame(frame);frame=0;last=0}
- function updatePause(){pause.textContent=playing?"Pause animation":"Play animation";pause.setAttribute("aria-pressed",String(!playing))}
+ function updatePause(){pause.textContent=playing?"Pause animation":"Play animation";pause.setAttribute("aria-pressed",String(!playing));pause.hidden=exploded; if(explodeButton){explodeButton.textContent=exploded?"Assembled view":"Exploded view";explodeButton.setAttribute("aria-pressed",String(exploded))}}
  function render(ts){frame=0;if(mode!=="micro"||!ctx)return;const d=Math.min(root.devicePixelRatio||1,2),w=Math.max(1,Math.round(micro.clientWidth*d)),h=Math.max(1,Math.round(micro.clientHeight*d));
   if(micro.width!==w||micro.height!==h){micro.width=w;micro.height=h}
-  if(playing&&last)elapsed+=Math.max(0,Math.min(.05,(ts-last)/1000));
-  last=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"?515:600,y0=activePart==="np"?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,activeGrade);
-  if(playing&&visible&&image)frame=root.requestAnimationFrame(render);
+  if(playing&&!exploded&&last)elapsed+=Math.max(0,Math.min(.05,(ts-last)/1000));
+  last=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,activeGrade,exploded);
+  if(playing&&!exploded&&visible&&image)frame=root.requestAnimationFrame(render);
  }
  function show(next){stop();generation++;mode=next;layer.hidden=!mode;stage.classList.toggle("disc-tissue-open",!!mode);
   stage.dataset.discMode=mode;if(!mode)stage.dataset.microPart="";panel.querySelectorAll(".disc-view-tools button").forEach(b=>{b.disabled=!!mode});legend.hidden=mode!=="micro";micro.hidden=mode!=="micro";pause.hidden=mode!=="micro";status.textContent="";
@@ -251,10 +274,10 @@ function init(){
  }
  function openMicro(part,grade=Number(slider.value)){
   if(!ctx||!TISSUES[part])return;
-  const switching=mode==="micro"&&activePart===part;
+  const switching=mode==="micro"&&activePart===part;if(!switching)exploded=false;
   show("micro");activePart=part;stage.dataset.microPart=part;activeGrade=grade;if(!switching)elapsed=0;failed=false;
-  const key=part+"-"+grade;image=cache[key]||null;
-  title.textContent=TISSUES[part].title+" · "+GRADES[grade][0];
+  const key=(exploded?"exploded-":"")+part+"-"+grade;image=cache[key]||null;
+  title.textContent=TISSUES[part].title+" · "+GRADES[grade][0]+(exploded?" · Exploded":"");
   micro.setAttribute("aria-label",TISSUES[part].alt+". "+CHANGES[part][grade]);
   const detail=el("disc-micro-change");if(detail)detail.textContent=CHANGES[part][grade];
   const tieLegend=el("disc-micro-tie2");if(tieLegend)tieLegend.hidden=part!=="np"||grade>=2;
@@ -267,13 +290,14 @@ function init(){
   const img=new Image();
   img.onload=()=>{cache[key]=img;if(token!==generation)return;image=img;status.textContent="";stop();render(performance.now())};
   img.onerror=()=>{if(token!==generation)return;failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
-  img.src=microPath(part,grade)+"?v=20261217nuclei";
+  img.src=microPath(part,grade,exploded)+"?v=20261217exploded";
  }
  function backToAnatomy(){show("");panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus()}
  slider.addEventListener("input",severity);updateGrade(Number(slider.value));
  panel.addEventListener("disc:grade-ready",e=>{if(mode==="micro")return;slider.value=String(e.detail.grade);updateGrade(e.detail.grade)});
  back.addEventListener("click",backToAnatomy);
  pause.addEventListener("click",()=>{playing=!playing;stop();updatePause();render(performance.now())});
+ if(explodeButton)explodeButton.addEventListener("click",()=>{exploded=!exploded;openMicro(activePart,activeGrade)});
  panel.addEventListener("disc:micro",e=>openMicro(e.detail?.part||"np"));
  panel.querySelectorAll("[data-disc-part]").forEach(b=>b.addEventListener("click",()=>{openMicro(b.dataset.discPart)}));
  panel.querySelectorAll("[data-disc-view]").forEach(b=>b.addEventListener("click",()=>{if(mode)show("")}));
@@ -281,6 +305,6 @@ function init(){
  if("IntersectionObserver" in root)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stop();else if(mode==="micro"&&!frame)render(performance.now())}).observe(stage);
  if("ResizeObserver" in root)new ResizeObserver(()=>{if(mode==="micro"&&!frame)render(performance.now())}).observe(stage);
 }
-if(typeof module==="object"&&module.exports)module.exports={GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud,cepExchange};
+if(typeof module==="object"&&module.exports)module.exports={GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud,cepExchange,EXPLODED_GEOMETRY,forceArrows};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);

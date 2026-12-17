@@ -80,3 +80,11 @@ test('each severity selects its own 360 degree atlas; zoom and rotation remain a
  m.panel.dispatchEvent(new m.CustomEvent('disc:grade',{detail:{grade:0}}));await m.flush();m.step(now+=20);await m.flush();m.step(now+=20);
  assert.match(m.ids['#disc-view-label'].textContent,/Cutaway view/);
 });
+
+test('switching exploded mode retains severity, and IDD changes retain exploded mode',async()=>{
+ const m=mock(true);m.near();m.visible();await m.flush();m.step(100);
+ m.panel.dispatchEvent(new m.CustomEvent('disc:grade',{detail:{grade:2}}));await m.flush();m.step(120);
+ m.views[2].listeners.click();await m.flush();m.step(140);assert.ok(m.draws.at(-1).includes('exploded-2-'));
+ m.panel.dispatchEvent(new m.CustomEvent('disc:grade',{detail:{grade:4}}));await m.flush();m.step(160);assert.ok(m.draws.at(-1).includes('exploded-4-'));
+ m.views[0].listeners.click();await m.flush();m.step(180);assert.ok(m.draws.at(-1).includes('turntable-4-'));
+});
