@@ -30,7 +30,7 @@
   const terms=(search?.value||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
   let shown=0;
   cards.forEach(card=>{
-   const searchable=[card.querySelector('h3')?.textContent,card.querySelector('.news-content p')?.textContent,card.dataset.newsYear,card.dataset.newsCategory].join(' ').toLowerCase();
+   const searchable=[card.querySelector('h3')?.textContent,card.querySelector('.news-content p')?.textContent,card.querySelector('.news-expanded-detail')?.textContent,card.dataset.newsYear,card.dataset.newsCategory].join(' ').toLowerCase();
    const keep=(category==='all'||card.dataset.newsCategory===category)&&(!selectedYear||card.dataset.newsYear===selectedYear)&&terms.every(term=>searchable.includes(term));
    card.hidden=!keep;if(keep)shown++;
   });
