@@ -136,6 +136,20 @@ def refresh_youtube(cache, fetch=retrieve):
             continue
         history[record["video_id"]] = {key: record[key] for key in ("channel_id", "video_id", "title", "published")}
     cache["youtube_history"] = sorted(history.values(), key=lambda record: dt.datetime.fromisoformat(record["published"].replace("Z", "+00:00")), reverse=True)
+    # Serve thumbnails locally to avoid contacting YouTube until a visitor follows a link.
+    for record in cache["youtube_history"]:
+        thumb = ROOT / "assets/home/youtube" / (record["video_id"] + ".jpg")
+        if not thumb.exists():
+            try:
+                body = fetch("https://i.ytimg.com/vi/" + record["video_id"] + "/hqdefault.jpg", 1_000_000)
+                if not body.startswith(b"\xff\xd8") or not body.endswith(b"\xff\xd9"):
+                    raise ValueError("Invalid thumbnail JPEG")
+                thumb.parent.mkdir(parents=True, exist_ok=True)
+                thumb.write_bytes(body)
+            except Exception as exc:
+                print("Video thumbnail unavailable:", type(exc).__name__, file=sys.stderr)
+        if thumb.exists():
+            record["thumbnail"] = "assets/home/youtube/" + record["video_id"] + ".jpg"
 
 
 def compact_text(value, limit):
