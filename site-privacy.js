@@ -164,7 +164,7 @@
     };
     analyticsInput = row('Visitor analytics' + (configured ? '' : ' (not connected yet)'),
       'Google Analytics 4: approximate country, referral source, page views, sessions and device type. No advertising tracking.',!configured);
-    externalInput = row('External services','Dimensions and Altmetric badges, live DOI metadata and abstracts, publisher figures, fonts, profile icons and requested Google sign-in for private visitor reports.',false);
+    externalInput = row('External services','Dimensions and Altmetric badges, live DOI metadata and abstracts, publisher figures, fonts, profile icons, embedded YouTube playback and requested Google sign-in for private visitor reports.',false);
     options.append(button('Save preferences','site-privacy-action site-privacy-primary',()=>commit(analyticsInput.checked,externalInput.checked)));
     status = el('p','site-privacy-status'); status.setAttribute('role','status');
     banner.append(headline,description,actions,options,status);

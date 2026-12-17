@@ -186,7 +186,10 @@
    img.src=video.thumbnail===expected?expected:data?.youtube?.video_id===video.video_id&&data.youtube.thumbnail==='assets/home/latest-youtube.jpg'?data.youtube.thumbnail:'news-images/video.svg';
    img.alt='Video preview: '+video.title;img.loading='lazy';img.decoding='async';img.width=880;img.height=520;
    img.addEventListener('error',()=>{if(img.getAttribute('src')!=='news-images/video.svg')img.src='news-images/video.svg'});
-   media.setAttribute('aria-label','Watch on YouTube: '+video.title);
+   media.setAttribute('aria-label','Play video: '+video.title);media.setAttribute('aria-haspopup','dialog');
+   const count=video.view_count??video.views;if(count!==null&&count!==undefined&&/^\d+$/.test(String(count))&&Number.isSafeInteger(Number(count)))article.dataset.newsVideoViews=String(count);
+   if(typeof video.views_at==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(video.views_at))article.dataset.newsVideoViewsAt=video.views_at;
+   if(typeof video.description==='string')article.dataset.newsVideoDescription=video.description.slice(0,4000);
    media.append(img,el('span','news-video-play','▶'));
    const content=el('div','news-content'),meta=el('div','news-meta'),time=el('time',null,displayDate(date));time.dateTime=date;
    meta.append(el('span','news-type','Videos'),time);
