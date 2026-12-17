@@ -17,5 +17,13 @@
     "thumbnail": "assets/home/latest-youtube.jpg"
   },
   "linkedin": null,
-  "youtube_channel_id": "UCe7QXWe4YW8t9gMdBmSy6xQ"
+  "youtube_channel_id": "UCe7QXWe4YW8t9gMdBmSy6xQ",
+  "youtube_history": [
+    {
+      "channel_id": "UCe7QXWe4YW8t9gMdBmSy6xQ",
+      "video_id": "s7bkXzwN7Qg",
+      "title": "Poster 1655 - ORS 2025 | Selecting a Biomaterial Carrier for Disc Cell Therapy",
+      "published": "2026-07-20T12:57:59+00:00"
+    }
+  ]
 }
