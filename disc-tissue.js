@@ -199,6 +199,7 @@ function paint3D(ctx,t,part,image,grade=0,exploded=false){
  drawNuclei(ctx,part,grade,exploded?0:t,nuclei);
  if(part==="np"&&!exploded)drawNPSecretion(ctx,t,grade,secretors||[]);
  for(const [kind,paths] of Object.entries(flows)){
+  if(part==="af"&&["signal","tieSignal","matrix"].includes(kind))continue;
   if(kind==="immune"){
    // Macrophage-like cell moves up an ingrown vessel and exits locally.
    paths.forEach((path,i)=>{
@@ -255,8 +256,8 @@ function init(){
  const cache={};
  function stop(){if(frame)root.cancelAnimationFrame(frame);frame=0;last=0}
  function updatePause(){pause.textContent=playing?"Pause animation":"Play animation";pause.setAttribute("aria-pressed",String(!playing));pause.hidden=exploded; if(explodeButton){explodeButton.textContent=exploded?"Assembled view":"Exploded view";explodeButton.setAttribute("aria-pressed",String(exploded))}}
- function render(ts){frame=0;if(mode!=="micro"||!ctx)return;const d=Math.min(root.devicePixelRatio||1,2),w=Math.max(1,Math.round(micro.clientWidth*d)),h=Math.max(1,Math.round(micro.clientHeight*d));
-  if(micro.width!==w||micro.height!==h){micro.width=w;micro.height=h}
+ function render(ts){frame=0;if(mode!=="micro"||!ctx)return;const d=Math.min(root.devicePixelRatio||1,3),w=Math.max(1,Math.round(micro.clientWidth*d)),h=Math.max(1,Math.round(micro.clientHeight*d));
+  if(micro.width!==w||micro.height!==h){micro.width=w;micro.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}
   if(playing&&!exploded&&last)elapsed+=Math.max(0,Math.min(.05,(ts-last)/1000));
   last=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,activeGrade,exploded);
   if(playing&&!exploded&&visible&&image)frame=root.requestAnimationFrame(render);
