@@ -10,10 +10,10 @@ COLOR_D=min(1,D*1.65)
 HEIGHT=1-.37*D
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 S=bpy.context.scene
-S.render.engine='CYCLES';S.cycles.samples=int(os.environ.get('DISC_RENDER_SAMPLES','20'));S.cycles.use_denoising=False;S.cycles.max_bounces=10;S.cycles.transmission_bounces=7;S.cycles.transparent_max_bounces=12
+S.render.engine='CYCLES';S.cycles.samples=int(os.environ.get('DISC_RENDER_SAMPLES','64'));S.cycles.use_denoising=True;S.cycles.max_bounces=10;S.cycles.transmission_bounces=7;S.cycles.transparent_max_bounces=12
 # Use adaptive sampling to concentrate the ray budget on high-variance translucent tissue.
 S.cycles.use_adaptive_sampling=True;
-S.cycles.adaptive_threshold=float(os.environ.get('DISC_RENDER_NOISE','0.035'));S.cycles.adaptive_min_samples=min(8,S.cycles.samples)
+S.cycles.adaptive_threshold=float(os.environ.get('DISC_RENDER_NOISE','0.02'));S.cycles.adaptive_min_samples=min(8,S.cycles.samples)
 if os.environ.get('DISC_RENDER_DETAIL')=='1':
     S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=3;S.cycles.sample_clamp_indirect=3.0
 S.render.resolution_x=int(os.environ.get('DISC_RENDER_WIDTH','600'));S.render.resolution_y=round(S.render.resolution_x*.75);S.render.resolution_percentage=100
@@ -57,11 +57,11 @@ def material(name,c1,c2,rough=.48,sub=.05,scale=15,kind='tissue'):
         # A clear, forward-scattering gel approximation makes embedded cells visible
         # at the turntable's tissue-scale resolution instead of obscuring them through
         # multiple strongly refracting surfaces. The glossy surface stays wet.
-        clear=n.new('ShaderNodeBsdfTransparent');clear.inputs['Color'].default_value=(.77+.12*D,.97-.60*D,.93-.72*D,1)
+        clear=n.new('ShaderNodeBsdfTransparent');clear.inputs['Color'].default_value=(.94,.98-.12*D,.96-.16*D,1)
         optical=n.new('ShaderNodeMixShader')
         # Fresnel-weighted transparency retains the wet rim and reveals the matrix interior.
         fres=n.new('ShaderNodeFresnel');fres.inputs['IOR'].default_value=1.34
-        edge=n.new('ShaderNodeMath');edge.operation='MULTIPLY_ADD';edge.inputs[1].default_value=-.70;edge.inputs[2].default_value=.91-.86*D
+        edge=n.new('ShaderNodeMath');edge.operation='MULTIPLY_ADD';edge.inputs[1].default_value=-.12;edge.inputs[2].default_value=.66-.44*D;edge.use_clamp=True
         l.new(fres.outputs[0],edge.inputs[0]);l.new(edge.outputs[0],optical.inputs[0])
         l.new(bs.outputs[0],optical.inputs[1]);l.new(clear.outputs[0],optical.inputs[2]);l.new(optical.outputs[0],n.get('Material Output').inputs['Surface'])
     if kind=='cortex':
@@ -72,11 +72,11 @@ AF=[]
 for i in range(11):
     v=i/10; k=(i%2)*.065
     AF.append(material('Collagen lamella %02d'%i,(.15+.09*v+k,.075+.07*v+k,.052+.06*v),(.57+.16*v,.38+.18*v,.28+.14*v),.55,.09,22,'fiber'))
-core_mat=material('Hydrated nucleus pulposus' if not GRADE else 'Fibrotic nucleus pulposus',tuple(a*(1-COLOR_D)+b*COLOR_D for a,b in zip((.56,.77,.74),(.16,.037,.01))),tuple(a*(1-COLOR_D)+b*COLOR_D for a,b in zip((.75,.94,.87),(.50,.17,.038))),.125+.38*D,.025,10+12*D,'gel' if GRADE<2 else 'tissue')
+core_mat=material('Hydrated nucleus pulposus' if not GRADE else 'Fibrotic nucleus pulposus',tuple(a*(1-COLOR_D)+b*COLOR_D for a,b in zip((.56,.77,.74),(.16,.037,.01))),tuple(a*(1-COLOR_D)+b*COLOR_D for a,b in zip((.75,.94,.87),(.50,.17,.038))),.125+.38*D,.025,10+12*D,'gel')
 if GRADE>=2:
     bs=core_mat.node_tree.nodes.get('Principled BSDF')
     bs.inputs['Specular IOR Level'].default_value=.17
-    bs.inputs['Roughness'].default_value=.64
+    bs.inputs['Roughness'].default_value=.18+.24*D
 epmat=material('Hyaline cartilage',(.19,.32,.31),(.49,.64,.58),.52,.12,23)
 boneouter=material('Dense cortical bone shell',(.48,.35,.22),(.87,.78,.59),.40,.04,18,'cortex')
 boneinside=material('Trabecular bone',(.29,.16,.10),(.68,.48,.30),.63,.02,17,'bone')
