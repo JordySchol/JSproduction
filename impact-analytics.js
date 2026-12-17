@@ -731,11 +731,19 @@
 
 
     const concentrationCard=section(panels.publications,'ia-concentration','QUALITY / CITATION CONCENTRATION','Citation concentration',
-      'Share of current indexed citations attributable to the most-cited papers.', ['calculated']);
-    const c5=concentration(works,5),c10=concentration(works,10);
-    stats(concentrationCard,[['Top 5 papers',c5.share===null?'N/A':formatPercent(c5.share),'Of '+fmt(c5.total)+' OpenAlex citations'],
-      ['Top 10 papers',c10.share===null?'N/A':formatPercent(c10.share),c10.measured+'/'+works.length+' papers measured']]);
-    concentrationCard.append(note('Based on current OpenAlex citation counts for indexed publications.'));
+      'Share of current indexed citations by publication age, citation rank, article type and authorship.', ['calculated']);
+    const c10=concentration(works,10), measured=works.filter(w=>valid(w.citations)!==null);
+    const share=predicate=>c10.total?formatPercent(sum(measured.filter(predicate).map(w=>valid(w.citations)))/c10.total*100):'N/A';
+    const recent=w=>{const y=number(w.year)??number(w.openalex_year);return y!==null&&y>=asOfYear-4&&y<=asOfYear;};
+    const review=w=>w.type==='review',first=w=>['first','co_first'].includes(w.author_role);
+    stats(concentrationCard,[
+      ['Papers in last 5 years',share(recent),(asOfYear-4)+'–'+asOfYear+' · '+measured.filter(recent).length+' papers'],
+      ['Top 10 papers',c10.share===null?'N/A':formatPercent(c10.share),c10.measured+'/'+works.length+' papers measured'],
+      ['Review papers',share(review),measured.filter(review).length+' OpenAlex-classified reviews'],
+      ['First / shared-first author',share(first),measured.filter(first).length+' papers with recorded first authorship']
+    ]);
+    concentrationCard.querySelector('.impact-mini-grid').style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,200px),1fr))';
+    concentrationCard.append(note('All shares use '+fmt(c10.total)+' current OpenAlex citations as denominator. Recent papers cover five calendar years including the current year. Review type follows OpenAlex; unknown authorship or type is not counted in the corresponding numerator. Categories can overlap.'));
 
     const longevity=section(panels.publications,'ia-impact-cohorts','QUALITY / LONGEVITY AND MOMENTUM','Paper longevity',
       'Distinguishes continued influence from early citation uptake.', ['calculated','estimated','backfill']);
