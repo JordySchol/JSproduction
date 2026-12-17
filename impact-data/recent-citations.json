@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2026-12-17T04:11:59+00:00",
+  "updated_at": "2026-12-17T09:55:38+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -1191,7 +1191,7 @@
         "Jean‐Christophe Leveque",
         "Vickie Kolios-Morris"
       ],
-      "journal": "Journal of Neurosurgery Spine",
+      "journal": "Journal of Neurosurgery: Spine",
       "doi": "https://doi.org/10.3171/2026.4.spine251431",
       "url": "https://doi.org/10.3171/2026.4.spine251431",
       "cites": [

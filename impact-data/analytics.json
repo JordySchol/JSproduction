@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T04:11:59+00:00",
-  "last_attempt_at": "2026-12-17T04:11:59+00:00",
+  "updated_at": "2026-12-17T09:55:38+00:00",
+  "last_attempt_at": "2026-12-17T09:55:38+00:00",
   "date": "2026-12-17",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-17T04:11:59+00:00",
-    "citing_last_attempt_at": "2026-12-17T04:11:59+00:00"
+    "citing_updated_at": "2026-12-17T09:55:38+00:00",
+    "citing_last_attempt_at": "2026-12-17T09:55:38+00:00"
   },
   "works": [
     {
@@ -565,8 +565,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 2,
-      "fwci": 6.4944,
-      "percentile": 0.93494962,
+      "fwci": 6.4156,
+      "percentile": 0.93417092,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -833,8 +833,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 5,
-      "fwci": 16.236,
-      "percentile": 0.99089796,
+      "fwci": 16.039,
+      "percentile": 0.99069446,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.8204,
-      "percentile": 0.63123899,
+      "fwci": 0.8164,
+      "percentile": 0.6320865,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1459,8 +1459,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 6,
-      "fwci": 4.9222,
-      "percentile": 0.94715208,
+      "fwci": 4.8982,
+      "percentile": 0.9465225,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -2058,8 +2058,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 13,
-      "fwci": 1.7509,
-      "percentile": 0.83609218,
+      "fwci": 1.7303,
+      "percentile": 0.83382019,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3355,8 +3355,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 17,
-      "fwci": 1.1288,
-      "percentile": 0.7167818,
+      "fwci": 1.125,
+      "percentile": 0.71637546,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -4199,8 +4199,8 @@
       "author_role": "first",
       "author_role_source": "openalex_identity",
       "citations": 3,
-      "fwci": 0.8051,
-      "percentile": 0.66496829,
+      "fwci": 0.7984,
+      "percentile": 0.6639088,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -5262,8 +5262,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.9196,
-      "percentile": 0.82941799,
+      "fwci": 1.9001,
+      "percentile": 0.82760328,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -6230,8 +6230,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 69,
-      "fwci": 13.1292,
-      "percentile": 0.99674509,
+      "fwci": 13.1108,
+      "percentile": 0.9967459,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -10305,8 +10305,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 14,
-      "fwci": 1.1936,
-      "percentile": 0.74475829,
+      "fwci": 1.1831,
+      "percentile": 0.74258675,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -10861,8 +10861,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 0.9938,
-      "percentile": 0.70292768,
+      "fwci": 0.9859,
+      "percentile": 0.70058162,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11288,8 +11288,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 26,
-      "fwci": 2.9209,
-      "percentile": 0.88884627,
+      "fwci": 2.915,
+      "percentile": 0.88859037,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -13492,6 +13492,11 @@
             {
               "id": "https://openalex.org/I32389192",
               "name": "University of Alabama at Birmingham",
+              "country_code": "US"
+            },
+            {
+              "id": "https://openalex.org/I4390039250",
+              "name": "UAB Medicine",
               "country_code": "US"
             }
           ],
@@ -20596,7 +20601,7 @@
       "title": "Intrawound antibiotic use and postoperative surgical site infection in instrumented spine surgery: a statewide registry analysis of 24,015 patients from the Spine Care Outcomes Assessment Program",
       "date": "2026-09-30",
       "year": 2026,
-      "journal": "Journal of Neurosurgery Spine",
+      "journal": "Journal of Neurosurgery: Spine",
       "url": "https://doi.org/10.3171/2026.4.spine251431",
       "authors": [
         {
@@ -25990,7 +25995,7 @@
       "title": "Body Mass Index and Herniation Degree based on Magnetic Resonance Imaging in Lumbar Herniated Nucleus Pulposus Patients at Abdoel Wahab Sjahranie Regional Hospital, Samarinda, Indonesia",
       "date": "2026-08-10",
       "year": 2026,
-      "journal": "JUXTA Jurnal Ilmiah Mahasiswa Kedokteran Universitas Airlangga",
+      "journal": "JUXTA: Jurnal Ilmiah Mahasiswa Kedokteran Universitas Airlangga",
       "url": "https://doi.org/10.20473/juxta.v17i22026.139-144",
       "authors": [
         {
@@ -33625,7 +33630,7 @@
       "title": "Utilization of artificial intelligence–based writing assistance in contemporary spine literature",
       "date": "2026-05-27",
       "year": 2026,
-      "journal": "Journal of Neurosurgery Spine",
+      "journal": "Journal of Neurosurgery: Spine",
       "url": "https://doi.org/10.3171/2025.8.spine25389",
       "authors": [
         {
@@ -33780,7 +33785,7 @@
       "title": "Advantages of vertebral coplanar alignment technique for restoring physiological thoracic kyphosis in hypokyphotic adolescent idiopathic scoliosis with < 10° of kyphosis",
       "date": "2026-05-27",
       "year": 2026,
-      "journal": "Journal of Neurosurgery Spine",
+      "journal": "Journal of Neurosurgery: Spine",
       "url": "https://doi.org/10.3171/2026.1.spine251203",
       "authors": [
         {
@@ -46227,7 +46232,7 @@
       "title": "Congenital Cervical Vertebral and Spinal Cord Anomalies",
       "date": "2026-02-06",
       "year": 2026,
-      "journal": "Veterinary Clinics of North America Equine Practice",
+      "journal": "Veterinary Clinics of North America: Equine Practice",
       "url": "https://doi.org/10.1016/j.cveq.2025.12.005",
       "authors": [
         {
@@ -58604,7 +58609,7 @@
       "title": "Unexpected findings on CT scan after use of ABM/P-15 as a bone substitute for anterior lumbar interbody fusion",
       "date": "2025-11-21",
       "year": 2025,
-      "journal": "Orthopaedics & Traumatology Surgery & Research",
+      "journal": "Orthopaedics & Traumatology: Surgery & Research",
       "url": "https://doi.org/10.1016/j.otsr.2025.104553",
       "authors": [
         {
@@ -73735,7 +73740,7 @@
       "title": "Decoding Intervertebral Disc Cell Populations: Challenges in Isolation and Phenotype Definition",
       "date": "2025-05-29",
       "year": 2025,
-      "journal": "Tissue Engineering Part B Reviews",
+      "journal": "Tissue Engineering Part B: Reviews",
       "url": "https://doi.org/10.1089/ten.teb.2024.0350",
       "authors": [
         {
@@ -96481,7 +96486,7 @@
         {
           "id": "https://openalex.org/A5022427749",
           "name": "Qiang Fu",
-          "orcid": "https://orcid.org/0000-0001-9030-366X",
+          "orcid": "https://orcid.org/0009-0000-2589-4811",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -100074,7 +100079,7 @@
       "title": "What's New About the Newest Vital Sign?",
       "date": "2024-04-01",
       "year": 2024,
-      "journal": "HLRP Health Literacy Research and Practice",
+      "journal": "HLRP: Health Literacy Research and Practice",
       "url": "https://doi.org/10.3928/24748307-20240515-01",
       "authors": [
         {
@@ -118743,7 +118748,7 @@
       "title": "Adipose-Derived Stem Cells (ASCs) for Regeneration of Intervertebral Disc Degeneration: Review Article",
       "date": "2022-11-01",
       "year": 2022,
-      "journal": "Stem Cells and Cloning Advances and Applications",
+      "journal": "Stem Cells and Cloning: Advances and Applications",
       "url": "https://doi.org/10.2147/sccaa.s379714",
       "authors": [
         {
@@ -131670,7 +131675,7 @@
       "title": "Letter to the Editor. Correction of thoracic hypokyphosis in the treatment of scoliosis",
       "date": "2021-05-28",
       "year": 2021,
-      "journal": "Journal of Neurosurgery Spine",
+      "journal": "Journal of Neurosurgery: Spine",
       "url": "https://doi.org/10.3171/2021.3.spine21236",
       "authors": [
         {
@@ -139737,7 +139742,7 @@
       "title": "Improving Cell Therapy Survival and Anabolism in Harsh Musculoskeletal Disease Environments",
       "date": "2020-02-19",
       "year": 2020,
-      "journal": "Tissue Engineering Part B Reviews",
+      "journal": "Tissue Engineering Part B: Reviews",
       "url": "https://doi.org/10.1089/ten.teb.2019.0324",
       "authors": [
         {
@@ -141576,7 +141581,7 @@
       "title": "Fluorescence-Activated Cell Sorting Is More Potent to Fish Intervertebral Disk Progenitor Cells Than Magnetic and Beads-Based Methods",
       "date": "2019-10-01",
       "year": 2019,
-      "journal": "Tissue Engineering Part C Methods",
+      "journal": "Tissue Engineering Part C: Methods",
       "url": "https://doi.org/10.1089/ten.tec.2018.0375",
       "authors": [
         {
@@ -147533,5 +147538,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-17T04:11:33+00:00"
+  "collection_started_at": "2026-12-17T09:55:20+00:00"
 }
