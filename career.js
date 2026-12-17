@@ -45,6 +45,7 @@ function infoItem(item,kind){
  if(item.place)card.append(E('p','cv-organization',item.place+(item.location?' · '+item.location:'')));
  if(item.role)card.append(E('p','cv-sub',item.role));
  if(item.description)card.append(E('p','cv-description',item.description));
+ appendEvidenceLinks(card,item);
  if(item.end===null&&item.start&&['position','service'].includes(kind))card.append(E('span','cv-ongoing','Ongoing'));
  if(item.status==='pending')card.append(E('span','cv-pending','Degree pending'));
  // Original award photographs enrich only the dynamic timeline.
@@ -329,6 +330,13 @@ function cvSection(host,title){
  host.append(section);
  return section;
 }
+function appendEvidenceLinks(parent,item){
+ const entries=(item.links||[]).filter(entry=>entry.label&&/^https:\/\//i.test(entry.url||''));
+ if(!entries.length)return;
+ const line=E('p','cv-sub');
+ entries.forEach((entry,index)=>{if(index)line.append(document.createTextNode(' · '));line.append(link(entry.label+' ↗',entry.url));});
+ parent.append(line);
+}
 function cvResumeRow(item,options={}){
  const row=E('div','cv-resume-row'+(options.compact?' cv-resume-row-compact':''));
  const dates=E('div','cv-resume-dates',
@@ -338,6 +346,7 @@ function cvResumeRow(item,options={}){
  const place=[item.place,item.location].filter(Boolean).join(' · ');
  if(place)main.append(E('p','cv-resume-place',place));
  if(options.description&&item.description)main.append(E('p','cv-resume-detail',item.description));
+ appendEvidenceLinks(main,item);
  if(item.status==='pending')main.append(E('p','cv-resume-status','Thesis submitted; doctoral defense scheduled for December 24, 2026. Degree not yet awarded.'));
  row.append(dates,main);return row;
 }
@@ -373,10 +382,10 @@ function renderTraditional(data,pubs,outputs){
     description:'International exchange and developmental-biology research on planarian regeneration.'},{description:false}));
   }else education.append(cvResumeRow(item,{description:false}));
  });
- const grants=cvSection(host,'Selected research grants & fellowships');
- [...(data.grants||[])].filter(item=>item.year>=2023).sort((x,y)=>completionYear(y)-completionYear(x)).forEach(item=>{
+ const grants=cvSection(host,'Research grants, collaborative funding & fellowships');
+ [...(data.grants||[])].sort((x,y)=>completionYear(y)-completionYear(x)).forEach(item=>{
   const title={...item,title:item.title+(item.role?' · '+item.role:'')};
-  grants.append(cvResumeRow(title,{compact:true}));
+  grants.append(cvResumeRow(title,{compact:true,description:true}));
  });
  const awards=cvSection(host,'Selected awards & recognition');
  [...(data.awards||[])].filter(item=>item.year>=2019).sort((x,y)=>completionYear(y)-completionYear(x)).forEach(item=>awards.append(cvResumeRow(item,{compact:true})));
