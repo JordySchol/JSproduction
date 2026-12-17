@@ -334,7 +334,14 @@ def main():
         "profile_manual_recorded_on": manual.get("recorded_on"), "profile_provenance": profile_provenance,
         "coverage": coverage,
     }
-    history = append_snapshot(history, snapshot)
+    # Keep one observation per UTC day; hourly refreshes replace that day only.
+    # Preserve an earlier observation if the new collection loses provider coverage.
+    same_day = [item for item in history.get("snapshots", []) if item.get("date") == day]
+    if any(any(item.get("coverage", {}).get(key, 0) > coverage.get(key, 0) for key in ("dimensions_citations", "openalex_citations")) for item in same_day):
+        print("Preserving earlier daily snapshot with better provider coverage.")
+    else:
+        history["snapshots"] = [item for item in history.get("snapshots", []) if item.get("date") != day]
+        history = append_snapshot(history, snapshot)
     write_json(HISTORY, history)
     print(f"Snapshot saved {day}; coverage: {coverage}; historical observations: {len(history['snapshots'])}")
     print(f"Analytics: {analytics['coverage']['openalex_works']}/{len(papers)} works; "
