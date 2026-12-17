@@ -107,7 +107,7 @@ function init(){
  const parts=[...panel.querySelectorAll("[data-disc-part]")],views=[...panel.querySelectorAll("[data-disc-view]")],spinButton=panel.querySelector("#disc-spin");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const loadButton=panel.querySelector("#disc-load"),loadPhase=panel.querySelector("#disc-load-phase");
- const state={loading:!reduced,loadTime:0,strain:0,view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
+ const state={loading:!reduced,loadTime:0,strain:0,view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:false,selected:false,phase:0};
  let pendingView=null,preferExploded=false,requestedGrade=0;
  let intro=reduced?"done":"waiting",introAssets=false,introVisible=false,introElapsed=0,booting=false;
  const atlases=new Map(),details=new Map();let active=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null;
@@ -118,7 +118,7 @@ function init(){
   // Every caller handles failures (including background prefetch).
   atlases.set(key,item);return item;
  }
- function wantDetail(){return canvas.clientWidth*Math.min(root.devicePixelRatio||1,2)*state.zoom>W}
+ function wantDetail(){return canvas.clientWidth*Math.min(root.devicePixelRatio||1,3)*state.zoom>W}
  function loadDetail(v,index){
   const d=detailFrame(v,index);if(!d)return null;
   const key=v+":"+index;if(details.has(key))return details.get(key);
@@ -174,7 +174,7 @@ function init(){
    panel.dispatchEvent?.(new CustomEvent("disc:grade-ready",{detail:{grade:MODES[v].grade||0}}));
   }).catch(()=>{if(id===requestedView){hint.textContent="Unable to load this view · Try again";panel.dispatchEvent?.(new CustomEvent("disc:grade-ready",{detail:{grade:MODES[state.view].grade||0}}))}});
  }
- function resize(){const r=Math.min(root.devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*r)),h=Math.max(1,Math.round(canvas.clientHeight*r));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}}
+ function resize(){const r=Math.min(root.devicePixelRatio||1,3),w=Math.max(1,Math.round(canvas.clientWidth*r)),h=Math.max(1,Math.round(canvas.clientHeight*r));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}}
  function frameRect(){
   const factor=Math.min(canvas.width/W,canvas.height/H)*state.zoom;
   return{x:(canvas.width-W*factor)/2,y:(canvas.height-H*factor)/2,w:W*factor,h:H*factor}
