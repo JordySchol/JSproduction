@@ -26,7 +26,7 @@
   <p>Explore publication impact, citation trends and the reach of my research over time.</p>
   <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span id="impact-status" role="status">Loading citation history…</span><span id="impact-last-update"></span></div>
  </section>
- <nav class="ia-quicknav" aria-label="Dashboard sections"><a href="#impact-kpis">Overview</a><a href="#impact-benchmarks">Peer benchmarks</a><a href="#ia-concentration" data-impact-tab="publications">Impact</a><a href="#ia-h-goals" data-impact-tab="momentum">H-index goals</a><a href="#paper-table-title">Publications</a><a href="#impact-readership">Readership</a><a href="#ia-geography" data-impact-tab="networks">Geography</a><a href="#paper-trend-title">Citation history</a><a href="visitor-statistics.html">Visitor statistics</a></nav>
+ <nav class="ia-quicknav" aria-label="Dashboard sections"><a href="#impact-kpis">Overview</a><a href="#impact-benchmarks">Peer benchmarks</a><a href="#ia-concentration" data-impact-tab="publications">Impact</a><a href="#ia-h-goals" data-impact-tab="momentum">H-index goals</a><a href="#paper-table-title">Publications</a><a href="#impact-readership">Engagement</a><a href="#ia-geography" data-impact-tab="networks">Geography</a><a href="#paper-trend-title">Citation history</a><a href="visitor-statistics.html">Visitor statistics</a></nav>
  <section aria-label="Impact overview" class="impact-kpis" id="impact-kpis">
   <div class="impact-kpi"><div class="impact-kpi-label">Dimensions citations <span>Collection</span></div><strong id="kpi-dim">N/A</strong><small id="kpi-dim-note">Awaiting verified observations</small></div>
   <div class="impact-kpi"><div class="impact-kpi-label">OpenAlex citations <span>Collection</span></div><strong id="kpi-openalex">N/A</strong><small id="kpi-openalex-note">Awaiting verified observations</small></div>
@@ -109,20 +109,7 @@
   <div class="impact-recent-list" id="impact-recent-list" aria-live="polite"><p class="impact-hint">Loading citing publications…</p></div>
   <p class="impact-hint">Updated weekly. Recent citing publications may not yet be indexed.</p>
  </section>
- <section class="impact-card impact-readership" id="impact-readership" aria-labelledby="impact-readership-title">
-  <div class="impact-card-header"><div><span class="impact-overline">READERSHIP / VERIFIED USAGE</span><h2 id="impact-readership-title">Readership &amp; downloads</h2><p>Explore article usage and research library saves where publishers or services report verified figures.</p></div><span class="ia-badge ia-badge-measured">Source-reported</span></div>
-  <div class="impact-mini-grid">
-   <div class="impact-mini"><span>Article views</span><strong id="readership-views">N/A</strong><small id="readership-views-coverage">No records</small></div>
-   <div class="impact-mini"><span>PDF downloads</span><strong id="readership-downloads">N/A</strong><small id="readership-downloads-coverage">No records</small></div>
-   <div class="impact-mini"><span>Library readers</span><strong id="readership-readers">N/A</strong><small id="readership-readers-coverage">No records</small></div>
-  </div>
-  <p id="readership-status" class="impact-hint" role="status">Checking verified readership data…</p>
-  <div class="ia-controls"><label class="ia-control" for="readership-metric">Explore metric<select id="readership-metric"><option value="views">Article views</option><option value="downloads">PDF downloads</option><option value="readers">Library readers</option></select></label></div>
-  <div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Publication</th><th>Count</th><th>Reporting source</th><th>Observed</th></tr></thead><tbody id="readership-table-body"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
-  <button class="impact-action impact-action-secondary ia-table-more" id="readership-show-more" type="button" hidden>Show all</button>
-  <div id="readership-trend" class="ia-readership-trend" aria-live="polite"></div>
-  <details class="ia-details"><summary>What do these numbers mean?</summary><p class="impact-hint">Views indicate article page requests, PDF downloads indicate file requests, and library readers indicate users saving a paper to a research library. None proves a unique person read the full paper. Data sources differ in methodology and coverage, so source totals are not a unique audience estimate. Missing counts display N/A, never zero.</p></details>
- </section>
+ <section class="impact-card" id="impact-readership" aria-labelledby="impact-readership-title"><div class="impact-card-header"><div><span class="impact-overline">WEBSITE / PUBLICATION ENGAGEMENT</span><h2 id="impact-readership-title">Publication engagement</h2><p>Explore outbound publication link clicks and website activity through the private visitor analytics dashboard. These measure website engagement, not publisher readership or full-text downloads.</p></div><a class="impact-action impact-action-secondary" href="visitor-statistics.html">Visitor statistics ↗</a></div><p class="impact-hint">Analytics covers consenting visitors only. For outbound link reports, open Google Analytics and explore the click event by link URL. Historical counts depend on the property's enhanced measurement settings.</p><a class="impact-action impact-action-secondary" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Open Google Analytics ↗</a></section>
  <div id="impact-extended" aria-label="Extended research bibliometrics"><p class="impact-hint">Loading additional bibliometric analyses…</p></div>
 
 </main>
@@ -132,7 +119,7 @@
 <script src="impact-analytics.js?v=20261216kpis" defer></script>
 <script src="impact-dashboard.js?v=20261216kpis" defer></script>
 <script src="impact-benchmarks.js?v=20261216neutralguide" defer></script>
-<script src="impact-readership.js?v=20261216reveal" defer></script>
+
 </body>
 </html>
 
