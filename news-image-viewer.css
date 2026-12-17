@@ -37,3 +37,7 @@
  .news-image-dialog .site-pdf-publisher{margin-top:9px}
 }
 @media(max-width:700px){.news-image-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}}
+
+.news-image-dialog .site-pdf-meta[data-category="Career"]{--story-accent:#91baf0}
+.news-image-dialog .site-pdf-meta[data-category="Education"]{--story-accent:#edb2dd}
+.news-image-dialog .site-pdf-meta[data-category="Milestones"]{--story-accent:#eaa28e}
