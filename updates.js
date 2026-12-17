@@ -140,7 +140,10 @@
   const content=el('div','news-content'),dateInfo=el('div','news-meta'),time=el('time',null,displayDate(date));time.setAttribute('datetime',date);dateInfo.append(el('span','news-type','Publications'),time);
   const heading=el('h3',null,record.title);
   const topics=Array.isArray(record.tags)?record.tags.filter(x=>typeof x==='string'&&!/^(?:first|co-first) author$/i.test(x)).slice(0,3):[];
-  const summary=typeof record.summary==='string'&&record.summary.trim()?record.summary.trim():(journal?'Published in '+journal+'.':'Added to the publication archive.')+(topics.length?' Research topics: '+topics.join(', ')+'.':'');
+  const supplied=typeof record.summary==='string'?record.summary.trim():'';
+  const firstPerson=/(?:^|\b)(?:I|my|we|our)\b/i.test(supplied)&&!/\bSchol\b/i.test(supplied);
+  const safeSummary=supplied&&!/\bSchol\b/i.test(supplied)?supplied:'';
+  const summary=firstPerson?supplied:(journal?'Our paper was published in '+journal+'.':'Our paper has been added to my publication archive.')+(safeSummary?' '+safeSummary:topics.length?' Research topics: '+topics.join(', ')+'.':'');
   const links=el('div','news-paper-links');links.append(anchor('news-link',urlFor(record.doi),journal?'Read in '+journal+' ↗':'Read on publisher website ↗'));
   if(paper){
    const read=anchor('news-link news-pdf-direct',paper,'Read PDF ↗');read.dataset.pdfPreview='';read.dataset.pdfTitle=record.title;read.setAttribute('aria-haspopup','dialog');links.append(read);
