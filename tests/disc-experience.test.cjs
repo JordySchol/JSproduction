@@ -26,3 +26,27 @@ test('assembly sequence starts exploded, advances smoothly and ends at the exact
   assert.equal(f.a.group,Math.floor(f.a.index/6));
  }
 });
+
+
+const {calloutProjection,leaderGeometry}=require('../disc-experience.js');
+test('persistent callouts track every rendered angle and remain finite at every zoom',()=>{
+ for(const view of ['cutaway','exploded'])for(let i=0;i<MODES[view].count;i++)for(const part of Object.keys(PARTS)){
+  const p=calloutProjection(view,i/MODES[view].count*2*Math.PI,part);
+  assert.ok(p.x>0&&p.x<1&&p.y>0&&p.y<1);
+  for(const w of [280,600,1100])for(const z of [.72,1,1.55]){
+   const h=w*.75,r={x:w*(1-z)/2,y:h*(1-z)/2,w:w*z,h:h*z};
+   const g=leaderGeometry(p,r,w,h,part);assert.ok(g.x>=8&&g.x<=w-8&&g.y>=8&&g.y<=h-8);assert.ok(Number.isFinite(g.angle)&&Number.isFinite(g.length));
+   assert.ok(Math.abs(g.x+Math.cos(g.angle)*g.length-g.lx)<1e-7);
+   assert.ok(Math.abs(g.y+Math.sin(g.angle)*g.length-g.ly)<1e-7);
+  }
+ }
+ assert.ok(calloutProjection('cutaway',Math.PI,'np').occluded);
+ assert.notEqual(calloutProjection('cutaway',0,'af').x,calloutProjection('cutaway',Math.PI/2,'af').x);
+});
+test('assembly anchors track separated endplates and degeneration compression',()=>{
+ for(const part of Object.keys(PARTS)){
+  assert.deepEqual(calloutProjection('exploded',0,part,{assembly:0}),calloutProjection('exploded',0,part));
+  assert.ok(Math.abs(calloutProjection('exploded',0,part,{assembly:1}).y-calloutProjection('cutaway',0,part).y)<1e-9);
+ }
+ assert.ok(calloutProjection('cutaway',0,'ep',{grade:4}).y<calloutProjection('cutaway',0,'ep').y);
+});

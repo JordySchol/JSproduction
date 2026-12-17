@@ -73,7 +73,7 @@ function drawMicro(ctx,t){
 function init(){
  const panel=document.querySelector(".disc-experience"),el=id=>document.getElementById(id);
  if(!panel||!el("disc-tissue-layer"))return;
- const stage=el("disc-stage"),layer=el("disc-tissue-layer"),image=el("disc-idd-image"),micro=el("disc-micro-canvas"),ctx=micro.getContext("2d"),slider=el("disc-idd-slider"),modeBtn=el("disc-idd-mode"),back=el("disc-tissue-back"),pause=el("disc-micro-pause"),status=el("disc-tissue-status"),title=el("disc-tissue-title"),controls=el("disc-idd-controls"),legend=el("disc-micro-legend");
+ const stage=el("disc-stage"),layer=el("disc-tissue-layer"),image=el("disc-idd-image"),micro=el("disc-micro-canvas"),ctx=micro.getContext("2d"),slider=el("disc-idd-slider"),back=el("disc-tissue-back"),pause=el("disc-micro-pause"),status=el("disc-tissue-status"),title=el("disc-tissue-title"),legend=el("disc-micro-legend");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const cache=new Map();let mode="",visible=true,playing=!reduced,frame=0,elapsed=0,last=0,request=0;
  function stop(){if(frame)root.cancelAnimationFrame(frame);frame=0;last=0}
@@ -85,26 +85,30 @@ function init(){
   if(playing&&visible)frame=root.requestAnimationFrame(render);
  }
  function show(next){stop();mode=next;request++;layer.hidden=!mode;stage.classList.toggle("disc-tissue-open",!!mode);
-  controls.hidden=mode!=="idd";legend.hidden=mode!=="micro";micro.hidden=mode!=="micro";image.hidden=mode!=="idd";pause.hidden=mode!=="micro";status.textContent="";
-  modeBtn.setAttribute("aria-pressed",String(mode==="idd"));
+  stage.dataset.discMode=mode;stage.dataset.discGrade="";legend.hidden=mode!=="micro";micro.hidden=mode!=="micro";image.hidden=mode!=="idd";pause.hidden=mode!=="micro";status.textContent="";
   if(mode){panel.dispatchEvent(new CustomEvent("disc:pause"));panel.querySelectorAll("[data-disc-view]").forEach(b=>b.setAttribute("aria-pressed","false"))}
  }
  function load(n){if(cache.has(n))return cache.get(n);let p=new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>{cache.delete(n);reject(Error("Render unavailable"))};im.src=gradePath(n)});cache.set(n,p);return p}
- function severity(){
-  const n=Number(slider.value),[name,desc]=GRADES[n];let token=++request;
-  el("disc-idd-grade").textContent=name;slider.setAttribute("aria-valuetext",name);el("disc-idd-description").textContent=desc;title.textContent="IDD · "+name;image.hidden=true;status.textContent="Loading rendered cutaway…";
-  load(n).then(im=>{if(mode!=="idd"||request!==token)return;image.src=im.src;image.alt=name+" conceptual intervertebral disc cutaway. "+desc;image.hidden=false;status.textContent="";}).catch(()=>{if(mode==="idd"&&request===token)status.textContent="Render unavailable. Choose another severity or return to anatomy."});
+ function updateGrade(n){
+  const [name,desc]=GRADES[n];el("disc-idd-grade").textContent=name;slider.setAttribute("aria-valuetext",name);el("disc-idd-description").textContent=desc;
  }
- function openIDD(){show("idd");severity()}
+ function severity(){
+  const n=Number(slider.value);updateGrade(n);
+  if(n===0){if(mode)close();return}
+  show("idd");const token=++request,[name,desc]=GRADES[n];
+  title.textContent="IDD · "+name;image.hidden=true;stage.dataset.discMode="loading";status.textContent="Loading rendered cutaway…";
+  load(n).then(im=>{if(mode!=="idd"||request!==token)return;image.src=im.src;image.alt=name+" conceptual intervertebral disc cutaway. "+desc;image.hidden=false;stage.dataset.discGrade=String(n);stage.dataset.discMode="idd";status.textContent="";panel.dispatchEvent(new CustomEvent("disc:labels"));}).catch(()=>{if(mode==="idd"&&request===token)status.textContent="Render unavailable. Choose another severity or return to anatomy."});
+ }
  function openMicro(){if(!ctx)return;show("micro");title.textContent="Healthy NP · microenvironment";updatePause();render(performance.now());}
- function close(){show("");panel.querySelector('[data-disc-view="cutaway"]').click()}
- modeBtn.addEventListener("click",openIDD);slider.addEventListener("input",severity);
- back.addEventListener("click",()=>{close();panel.querySelector('[data-disc-view="cutaway"]').focus()});
+ function close(){show("");slider.value="0";updateGrade(0);panel.querySelector('[data-disc-view="cutaway"]').click()}
+ function backToAnatomy(){if(mode==="micro"&&Number(slider.value)>0){severity();panel.querySelector('[data-disc-part="np"]').focus()}else{close();panel.querySelector('[data-disc-view="cutaway"]').focus()}}
+ slider.addEventListener("input",severity);updateGrade(Number(slider.value));
+ back.addEventListener("click",backToAnatomy);
  pause.addEventListener("click",()=>{playing=!playing;stop();updatePause();render(performance.now())});
  panel.addEventListener("disc:micro",openMicro);
- panel.querySelectorAll("[data-disc-part]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.discPart==="np")openMicro();else if(mode)close()}));
- panel.querySelectorAll("[data-disc-view]").forEach(b=>b.addEventListener("click",()=>{if(mode)show("")}));
- panel.addEventListener("keydown",e=>{if(e.key==="Escape"&&mode){close();panel.querySelector('[data-disc-view="cutaway"]').focus()}});
+ panel.querySelectorAll("[data-disc-part]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.discPart==="np")openMicro()}));
+ panel.querySelectorAll("[data-disc-view]").forEach(b=>b.addEventListener("click",()=>{if(mode){show("");slider.value="0";updateGrade(0)}}));
+ panel.addEventListener("keydown",e=>{if(e.key==="Escape"&&mode)backToAnatomy()});
  if("IntersectionObserver" in root)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stop();else if(mode==="micro"&&!frame)render(performance.now())}).observe(stage);
  if("ResizeObserver" in root)new ResizeObserver(()=>{if(mode==="micro"&&!frame)render(performance.now())}).observe(stage);
 }

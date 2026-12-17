@@ -30,9 +30,26 @@ function projection(view,angle,part){
  const az=wrap(angle+Math.PI,TAU)-Math.PI;if(Math.abs(az)>.65)return null;
  return {x:.5+dot(p,right)/m.scale,y:.5-dot(p,up)/(m.scale*H/W)};
 }
+// Project the same anatomical landmarks used to render the Blender camera.
+ // In rear-facing frames the NP is internal; a dashed leader signals occlusion.
+ function calloutProjection(view,angle,part,{assembly=null,grade=0}={}){
+  const m=MODES[view],theta=angle+Math.PI*.10,p=PARTS[part].point.slice();
+  const f=assembly===null?(view==="exploded"?0:1):clamp(assembly,0,1);
+  if(part==="ep")p[2]-=.26*(1-f);
+  if(grade){const h=1-.37*grade/4;p[2]=part==="ep"?p[2]+.27*(1-h):p[2]*h}
+  const scale=assembly===null?m.scale:5.10-1.20*f,elevation=assembly===null?m.elevation:2.48+.02*f;
+  const el=Math.atan2(elevation,6),right=[Math.cos(theta),Math.sin(theta),0],up=[-Math.sin(el)*Math.sin(theta),Math.sin(el)*Math.cos(theta),Math.cos(el)],dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
+  const az=wrap(angle+Math.PI,TAU)-Math.PI;
+  return {x:.5+dot(p,right)/scale,y:.5-dot(p,up)/(scale*H/W),occluded:Math.abs(az)>.65||(view==="intact"&&part==="np")};
+ }
+ const LABELS={np:[.22,.17],af:[.78,.24],ep:[.73,.78]};
+ function leaderGeometry(p,rect,width,height,part){
+  const a=LABELS[part],x=clamp((rect.x+p.x*rect.w),8,width-8),y=clamp((rect.y+p.y*rect.h),8,height-8),lx=a[0]*width,ly=a[1]*height;
+  return {x,y,lx,ly,length:Math.hypot(lx-x,ly-y),angle:Math.atan2(ly-y,lx-x)};
+ }
 function init(){
  const panel=document.querySelector(".disc-experience");if(!panel)return;
- const stage=panel.querySelector("#disc-stage"),canvas=panel.querySelector("#disc-canvas"),ctx=canvas.getContext("2d"),hint=panel.querySelector("#disc-hint"),viewLabel=panel.querySelector("#disc-view-label"),hotspot=panel.querySelector("#disc-hotspot");
+ const stage=panel.querySelector("#disc-stage"),canvas=panel.querySelector("#disc-canvas"),ctx=canvas.getContext("2d"),hint=panel.querySelector("#disc-hint"),viewLabel=panel.querySelector("#disc-view-label");
  const parts=[...panel.querySelectorAll("[data-disc-part]")],views=[...panel.querySelectorAll("[data-disc-view]")],spinButton=panel.querySelector("#disc-spin");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const state={view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
@@ -85,7 +102,7 @@ function init(){
   parts.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discPart===p)));
   panel.querySelector("#disc-part-title").textContent=d.title;panel.querySelector("#disc-part-description").textContent=d.desc;
   const link=panel.querySelector("#disc-part-link");link.href=d.href;link.textContent=d.link+" ↗";
-  if(focus){state.selected=true;stop();state.angle=0;if(state.view==="intact")changeView("cutaway",true);request()}
+  if(focus){state.selected=true;if(state.view==="intact")changeView("cutaway",true);request()}
  }
  function changeView(v,focus=false){
   if(!MODES[v])return;finishIntro();if(!ready)return;const id=++requestedView;stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
@@ -105,20 +122,29 @@ function init(){
  function drawAssembly(progress){
   resize();canvas.dataset.quality="base";const d=assemblyFrame(progress),rect=frameRect(),a=load("assemble",d.a.group),b=load("assemble",d.b.group);
   if(!a.image||!b.image){a.promise.catch(()=>{});b.promise.catch(()=>{});return}
-  hotspot.hidden=true;ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
   drawFrame({...d.a,image:a.image},1-d.mix,rect);
   if(d.mix>0){ctx.globalCompositeOperation="lighter";drawFrame({...d.b,image:b.image},d.mix,rect);ctx.globalCompositeOperation="source-over"}
+  positionCallouts(rect,0,(d.a.index+d.mix)/ (ASSEMBLY_COUNT-1));
  }
- function positionHotspot(rect,actualAngle){
-  const p=state.selected?projection(state.view,actualAngle,state.part):null;
-  hotspot.hidden=!p;if(!p)return;
-  hotspot.style.left=((rect.x+p.x*rect.w)/canvas.width*100)+"%";hotspot.style.top=((rect.y+p.y*rect.h)/canvas.height*100)+"%";
-  hotspot.querySelector(".disc-hotspot-text").textContent=PARTS[state.part].title
+ function positionCallouts(rect,actualAngle,assembly=null){
+  const grade=Number(stage.dataset.discGrade||0),w=canvas.clientWidth||canvas.width,h=canvas.clientHeight||canvas.height;
+  if(!w||!h)return;
+  const r=grade?{x:0,y:0,w,h}:{x:rect.x*w/canvas.width,y:rect.y*h/canvas.height,w:rect.w*w/canvas.width,h:rect.h*h/canvas.height};
+  for(const button of parts){
+   const host=button.parentElement;if(!host)continue;
+   const part=button.dataset.discPart,p=calloutProjection(grade?"cutaway":state.view,grade?0:actualAngle,part,{assembly:grade?null:assembly,grade});
+   const g=leaderGeometry(p,r,w,h,part);
+   host.style.setProperty("--anchor-x",g.x+"px");host.style.setProperty("--anchor-y",g.y+"px");
+   host.style.setProperty("--label-x",g.lx+"px");host.style.setProperty("--label-y",g.ly+"px");
+   host.style.setProperty("--leader-length",g.length+"px");host.style.setProperty("--leader-angle",g.angle+"rad");
+   host.classList.toggle("disc-occluded",p.occluded);
+  }
  }
  function draw(ts){
   resize();const d=atlasFrame(state.view,state.angle),item=load(state.view,d.group),detail=wantDetail()?loadDetail(state.view,d.index):null,rect=frameRect();
   const hd=Boolean(detail&&detail.image),key=state.view+":"+d.index+(hd?":hd":":base");
-  if(!item.image&&!hd){hotspot.hidden=true;item.promise.catch(()=>{});if(lastDraw){ctx.clearRect(0,0,canvas.width,canvas.height);drawFrame(lastDraw,1,rect)}return}
+  if(!item.image&&!hd){item.promise.catch(()=>{});if(lastDraw){ctx.clearRect(0,0,canvas.width,canvas.height);drawFrame(lastDraw,1,rect);positionCallouts(rect,lastDraw.index/MODES[lastDraw.view].count*TAU)}return}
   // Always match the exact camera angle: replace the preview only after its detail frame loads.
   const desc=hd?{...detail,view:state.view}:{...d,image:item.image,view:state.view};
   if(key!==currentFrameKey){fadeFrom=lastDraw&&lastDraw.index!==desc.index?lastDraw:null;fadeStart=ts;currentFrameKey=key;lastDraw=desc}
@@ -127,7 +153,7 @@ function init(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   // Crossfade camera views for a short transition; manual dragging stays immediate.
   if(fadeFrom&&t<1){drawFrame(fadeFrom,1-t,rect);ctx.globalCompositeOperation="lighter";drawFrame(desc,t,rect);ctx.globalCompositeOperation="source-over"}else{drawFrame(desc,1,rect);fadeFrom=null}
-  positionHotspot(rect,d.index/MODES[state.view].count*TAU);
+  positionCallouts(rect,d.index/MODES[state.view].count*TAU);
  }
  function tick(ts){
   frame=0;if(!active||!ready)return;const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;
@@ -167,6 +193,7 @@ function init(){
  parts.forEach(b=>b.addEventListener("click",()=>selection(b.dataset.discPart)));
  // The extension owns the severity/micro views. Stop the original turntable underneath.
  panel.addEventListener?.("disc:pause",()=>{finishIntro();stop();request()});
+ panel.addEventListener?.("disc:labels",()=>{if(ready){resize();positionCallouts(frameRect(),state.angle)}request()});
  views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView)));
  spinButton.addEventListener("click",()=>{finishIntro();state.spin=!state.spin;state.phase=0;state.selected=false;updateSpin();request()});updateSpin();
  panel.querySelector("#disc-zoom-in").addEventListener("click",()=>zoom(1.14));panel.querySelector("#disc-zoom-out").addEventListener("click",()=>zoom(1/1.14));panel.querySelector("#disc-reset").addEventListener("click",reset);
@@ -191,9 +218,9 @@ function init(){
   // Animation starts only once the model itself, not merely its preloading margin, is visible.
   new IntersectionObserver(entries=>{introVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.24;if(introVisible){start();request()}},{threshold:[0,.24]}).observe(stage);
  }else {active=true;introVisible=true;start()}
- if("ResizeObserver" in root)new ResizeObserver(request).observe(stage);else root.addEventListener("resize",request)
+ if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready){resize();positionCallouts(frameRect(),state.angle)}}).observe(stage);else root.addEventListener("resize",request)
 }
-if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES};
+if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
 

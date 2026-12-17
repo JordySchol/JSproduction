@@ -44,23 +44,30 @@ node --test tests/*.cjs
 
 ## Interactive degeneration and NP microenvironment
 
-The former Intact button is replaced by Degeneration. The five stages are
-illustrative, not Pfirrmann grades or any validated grading system. Each slider
-position loads a local, fixed-angle Blender render using the same original
-anatomical geometry. Disc height, NP cellularity and optical material,
+The always-visible degeneration slider replaces the former Degeneration button.
+The five stages are illustrative, not Pfirrmann grades or any validated grading
+system. Healthy restores the rotatable anatomy; the other four positions load
+local, fixed-angle Blender renders using the same original anatomical geometry.
+Cutaway and Exploded return the slider to Healthy. Disc height, NP cellularity and optical material,
 annular irregularity, focal endplate disruption, and illustrative late
 vascular ingrowth vary with severity. Ingrowth is a possible feature, not
 a universal finding. Existing cutaway, exploded, assembly and HD assets
 are unchanged.
 
 Click the visible NP in a frontal cutaway, or choose the Nucleus pulposus
-anatomy button, to enter a Canvas 2D conceptual tissue magnification. The
+floating callout, to enter a Canvas 2D conceptual tissue magnification. The
 animated cells have surrounding pericellular matrix and membrane attachment
 points, within type II collagen fibrils and aggrecan-like proteoglycan units.
 Moving particles illustrate molecular secretion, diffusion and matrix
 production; they are not measured trajectories or true spatial scales.
-Close with Back to anatomy or Escape. Pause/resume and reduced-motion are
+Close with Back to anatomy or Escape. If entered from a degeneration stage,
+the previous severity is restored. Pause/resume and reduced-motion are
 supported, and animation stops outside the viewport.
+
+The three selectable anatomical callouts use the same camera projection as the
+rendered frame. Leader endpoints follow the landmarks through rotation, zoom,
+assembly, and severity-related disc compression. Dashed leaders identify
+landmarks that may be hidden behind tissue. Labels are hidden in microscopy.
 
 Regenerate the comparison sequence (requires Blender, FFmpeg and Pillow):
 
