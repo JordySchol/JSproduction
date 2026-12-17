@@ -8,6 +8,8 @@
   if(!rows.length&&!cited.length)return;
   /* Keep authors and journal together, OA links alongside research tags,
      and abstract/citation toggles next to one another for every journal card. */
+  const localPdfs={"10.1002/jsp2.1018":"2018-np-progenitor-fishing","10.1016/j.jot.2017.02.002":"2017-cell-therapy-clinical-perspective","10.1016/j.jot.2017.02.001":"2017-regulatory-framework","10.1002/jsp2.1013":"2018-cryopreserved-discogenic-cells","10.1007/s00586-026-10373-w":"2026-issls-vertebra","10.14245/ns.26420332.0166":"2026-oxidative-stress","10.1177/21925682261447888":"2026-osteobiologics-meta-analysis","10.1002/jsp2.70187":"2026-lost-in-translation"};
+  const restrictedPdfs=new Set(['10.2217/rme-2016-0168','10.1007/s00264-018-4223-1']);
   rows.forEach(row=>{
     const content=row.querySelector('.pub-title-row')?.parentElement || row.querySelector('.pub-title')?.parentElement;
     if(!content)return;
@@ -56,6 +58,18 @@
       const abstractButton=makeToggle(abstract,'abstract','Read abstract');
       const citeButton=makeToggle(cite,'citation','Cite this paper');
       controls.append(abstractButton,citeButton);
+      const doi=String(row.dataset.doi||'').trim().toLowerCase();
+      const local=localPdfs[doi], restricted=restrictedPdfs.has(doi);
+      if(local||restricted){
+        const link=document.createElement('a');
+        link.className='pub-disclosure-button pub-disclosure-button-abstract';
+        link.href=local?'assets/papers/'+local+'.pdf':'https://doi.org/'+doi;
+        link.target='_blank';link.rel='noopener noreferrer';
+        link.style.textDecoration='none';
+        link.textContent=local?'Read PDF ↗':'Restricted PDF ↗';
+        link.title=local?'Open PDF in a new tab':'Not open access. Please refer to the publisher website.';
+        controls.insertBefore(link,citeButton);
+      }
       abstract.id=recordId+'-abstract-panel';
       cite.id=recordId+'-citation-panel';
       row.insertBefore(expanders,abstract);
@@ -309,6 +323,7 @@
   function fillOA(row,item){
     const holder=row.querySelector('.pub-open-access');
     if(!holder)return;
+    if(localPdfs[doiNorm(row.dataset.doi)]||restrictedPdfs.has(doiNorm(row.dataset.doi))){holder.hidden=true;row.dataset.oaChecked='1';return;}
     const url=oaLocation(item,row.dataset.doi);
     if(!url){
       holder.hidden=true;
