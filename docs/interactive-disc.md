@@ -24,3 +24,19 @@ node --test tests/disc-experience.test.cjs
 ```
 
 The intermediate PNGs are written to `disc-render-frames/`, or the directory in `DISC_RENDER_DIR`. Do not commit the intermediate frames. The generated WebP atlases belong in `assets/home/disc-model-vascular/`.
+
+## High-detail interior views
+
+The visible frontal cutaway angles (0 through +50 and -50 degrees) and frontal exploded angles (0 through +30 and -30 degrees) have independent 1200 x 900 WebP images. They contain four times as many source pixels as the standard frames. Canvas backs its CSS size at up to 2x device pixel ratio. The original lower-resolution atlases remain the immediate preview for all angles and the one-time assembly. On larger displays the corresponding high-detail image replaces the preview when decoded; on smaller displays it loads on demand when the displayed frame needs it. Zoom pauses automatic rotation for closer inspection. No different-angle image is substituted, and the original image remains available if a detailed image fails to load.
+
+The detailed Cycles renders use additional samples, a bounded indirect-light contribution, and spatial non-local-means denoising in full-resolution chroma. Alpha is preserved. These settings reduce stochastic noise in the gel while retaining the trabecular and cellular structures.
+
+Regenerate the high-detail frames independently with Blender, FFmpeg and Pillow:
+
+```sh
+export DISC_RENDER_DIR=disc-detail-frames DISC_RENDER_WIDTH=1200 DISC_RENDER_SAMPLES=28 DISC_RENDER_DETAIL=1 DISC_RENDER_NOISE=.05
+blender -b -t 8 --python scripts/render_disc_model.py -- cutaway 36 0 36 '0,1,35,2,34,3,33,4,32,5,31'
+blender -b -t 8 --python scripts/render_disc_model.py -- exploded 24 0 24 '0,1,23,2,22'
+python scripts/pack_disc_detail.py disc-detail-frames assets/home/disc-model-detail
+node --test tests/*.cjs
+```

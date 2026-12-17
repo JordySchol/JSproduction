@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync(require('path').join(__dirname,'../disc-experience.js'),'utf8');
-function mock(reduced){
+function mock(reduced, dpr=1, failDetail=false){
  const observers=[],frames=new Map(),images=[],draws=[];let id=0;
  function el(dataset={}){return {dataset,style:{},attrs:{},textContent:'',hidden:false,classList:{add(){}},firstElementChild:{textContent:''},listeners:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.listeners[k]=f},querySelector(){return el()}}}
  const ids={};for(const key of ['disc-stage','disc-canvas','disc-hint','disc-view-label','disc-hotspot','disc-spin','disc-part-title','disc-part-description','disc-part-link','disc-zoom-in','disc-zoom-out','disc-reset'])ids['#'+key]=el();
@@ -10,8 +10,8 @@ function mock(reduced){
  const document={querySelector:()=>panel};
  class IntersectionObserver{constructor(cb,options){this.cb=cb;this.options=options;observers.push(this)}observe(){}}
  class ResizeObserver{observe(){}}
- class Image{set src(v){this._src=v;images.push(v);Promise.resolve().then(()=>this.onload?.())}get src(){return this._src}}
- const window={matchMedia:()=>({matches:reduced}),devicePixelRatio:1,IntersectionObserver,ResizeObserver,requestAnimationFrame(fn){frames.set(++id,fn);return id},cancelAnimationFrame(i){frames.delete(i)},addEventListener(){}};
+ class Image{set src(v){this._src=v;images.push(v);Promise.resolve().then(()=>failDetail&&v.includes("disc-model-detail")?this.onerror?.():this.onload?.())}get src(){return this._src}}
+ const window={matchMedia:()=>({matches:reduced}),devicePixelRatio:dpr,IntersectionObserver,ResizeObserver,requestAnimationFrame(fn){frames.set(++id,fn);return id},cancelAnimationFrame(i){frames.delete(i)},addEventListener(){}};
  vm.runInNewContext(source,{window,document,Image,IntersectionObserver,ResizeObserver});
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  function step(ts){const work=[...frames.values()];frames.clear();work.forEach(fn=>fn(ts))}
@@ -42,4 +42,23 @@ test('reduced motion skips assembly assets and defaults to the cutaway view',asy
  const m=mock(true);m.near();m.visible();await m.flush();m.step(100);
  assert.equal(m.ids['#disc-view-label'].textContent,'Cutaway view');
  assert.ok(!m.images.some(src=>src.includes('assemble-')));
+});
+
+test('high-density and zoomed views load an exact matching HD image',async()=>{
+ const m=mock(true,2);m.near();m.visible();await m.flush();m.step(100);await m.flush();m.step(116);
+ assert.equal(m.ids['#disc-canvas'].width,1200);
+ assert.equal(m.ids['#disc-canvas'].dataset.quality,'detail');
+ assert.ok(m.draws.at(-1).includes('cutaway-00.webp'));
+ m.ids['#disc-canvas'].listeners.keydown({key:'ArrowRight',preventDefault(){}});
+ await m.flush();m.step(132);await m.flush();m.step(148);
+ assert.ok(m.draws.at(-1).includes('cutaway-01.webp'));
+ m.views[2].listeners.click();await m.flush();m.step(164);await m.flush();m.step(180);
+ assert.ok(m.draws.at(-1).includes('exploded-00.webp'));
+});
+test('failed HD downloads retain the base atlas and zoom pauses rotation',async()=>{
+ const m=mock(false,2,true);m.near();m.visible();await m.flush();m.step(100);
+ m.ids['#disc-zoom-in'].listeners.click();await m.flush();m.step(116);await m.flush();m.step(132);
+ assert.equal(m.ids['#disc-canvas'].dataset.quality,'base');
+ assert.ok(m.draws.at(-1).includes('disc-model-vascular/cutaway-0'));
+ assert.equal(m.ids['#disc-spin'].attrs['aria-pressed'],'false');
 });

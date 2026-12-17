@@ -4,10 +4,14 @@ from math import sin,cos,pi,sqrt
 random.seed(721)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 S=bpy.context.scene
-S.render.engine='CYCLES';S.cycles.samples=20;S.cycles.use_denoising=False;S.cycles.max_bounces=10;S.cycles.transmission_bounces=7;S.cycles.transparent_max_bounces=12
-S.render.resolution_x=600;S.render.resolution_y=450;S.render.resolution_percentage=100
+S.render.engine='CYCLES';S.cycles.samples=int(os.environ.get('DISC_RENDER_SAMPLES','20'));S.cycles.use_denoising=False;S.cycles.max_bounces=10;S.cycles.transmission_bounces=7;S.cycles.transparent_max_bounces=12
+# Use adaptive sampling to concentrate the ray budget on high-variance translucent tissue.
+S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=float(os.environ.get('DISC_RENDER_NOISE','0.035'));S.cycles.adaptive_min_samples=min(8,S.cycles.samples)
+if os.environ.get('DISC_RENDER_DETAIL')=='1':
+    S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=3;S.cycles.sample_clamp_indirect=3.0
+S.render.resolution_x=int(os.environ.get('DISC_RENDER_WIDTH','600'));S.render.resolution_y=round(S.render.resolution_x*.75);S.render.resolution_percentage=100
 S.render.film_transparent=True;S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA'
-S.render.threads_mode='FIXED';S.render.threads=8
+S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('DISC_RENDER_THREADS','8'))
 S.view_settings.view_transform='AgX'
 S.world.color=(.055,.071,.084)
 def material(name,c1,c2,rough=.48,sub=.05,scale=15,kind='tissue'):
@@ -362,5 +366,5 @@ else:
             cam.location.z=2.48+.02*t;cam.rotation_euler=(-cam.location).to_track_quat('-Z','Y').to_euler()
             S.render.filepath=os.path.join(dest,f'{view}-{i:02d}.png');bpy.ops.render.render(write_still=True)
     else:
-        for i in range(start,end):
+        for i in ([int(v) for v in args[4].split(',')] if len(args)>4 else range(start,end)):
             position(2*pi*i/n,view);S.render.filepath=os.path.join(dest,f'{view}-{i:02d}.png');bpy.ops.render.render(write_still=True)
