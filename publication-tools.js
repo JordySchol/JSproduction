@@ -60,14 +60,14 @@
       controls.append(abstractButton,citeButton);
       const doi=String(row.dataset.doi||'').trim().toLowerCase();
       const local=localPdfs[doi], restricted=restrictedPdfs.has(doi);
-      if(local||restricted){
+      if(local&&!row.querySelector('.pub-local-pdf')){
         const link=document.createElement('a');
         link.className='pub-disclosure-button pub-disclosure-button-abstract';
         link.href=local?'assets/papers/'+local+'.pdf':'https://doi.org/'+doi;
         link.target='_blank';link.rel='noopener noreferrer';
         link.style.textDecoration='none';
-        link.textContent=local?'Read PDF ↗':'Restricted PDF ↗';
-        link.title=local?'Open PDF in a new tab':'Not open access. Please refer to the publisher website.';
+        link.textContent='Read PDF ↗';
+        link.title='Open PDF in a new tab';
         controls.insertBefore(link,citeButton);
       }
       abstract.id=recordId+'-abstract-panel';
