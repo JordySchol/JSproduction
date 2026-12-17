@@ -93,7 +93,7 @@ test('career page includes responsive controls and accessible dialog; full mode 
 test('all three documented academic service appointments are included in the timeline and career filters',()=>{
  const roles=[
   ['Spine Section Membership Committee','Orthopaedic Research Society',2024,4],
-  ['Social Media Committee','International Society for the Study of the Lumbar Spine',2023,9],
+  ['Founder, Social Media Committee','International Society for the Study of the Lumbar Spine',2023,9],
   ['Scientific Advisory Board','JOR Spine',2021,6]
  ];
  for(const mode of ['overview','highlights','full']){
