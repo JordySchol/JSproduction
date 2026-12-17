@@ -54,7 +54,7 @@ def normalize_channel(value):
     return value if CHANNEL_ID.fullmatch(value) else None
 
 
-def latest_video(xml, channel):
+def videos_from_feed(xml, channel):
     root = ET.fromstring(xml)
     declared = normalize_channel(root.findtext("yt:channelId", namespaces=NS)) or normalize_channel(root.findtext("a:id", namespaces=NS))
     if declared and declared != channel:
@@ -73,7 +73,12 @@ def latest_video(xml, channel):
         except ValueError:
             continue
         videos.append((stamp, {"channel_id": channel, "video_id": video, "title": title, "published": published}))
-    return max(videos, key=lambda x: x[0])[1] if videos else None
+    return [item for _, item in sorted(videos, key=lambda x: x[0], reverse=True)]
+
+
+def latest_video(xml, channel):
+    videos = videos_from_feed(xml, channel)
+    return videos[0] if videos else None
 
 
 def get_stats(publications, outputs, career, history, prior):
@@ -97,9 +102,10 @@ def refresh_youtube(cache, fetch=retrieve):
         channel = channel_from_page(fetch(HANDLE).decode("utf-8", "replace"))
     if not CHANNEL_ID.fullmatch(channel):
         raise ValueError("Invalid YouTube channel ID")
-    video = latest_video(fetch("https://www.youtube.com/feeds/videos.xml?channel_id="+channel), channel)
-    if not video:
+    videos = videos_from_feed(fetch("https://www.youtube.com/feeds/videos.xml?channel_id="+channel), channel)
+    if not videos:
         raise ValueError("No valid videos returned")
+    video = videos[0].copy()
     prior = cache.get("youtube") or {}
     if prior.get("video_id") == video["video_id"] and THUMB.exists() and prior.get("thumbnail"):
         video["thumbnail"] = prior["thumbnail"]
@@ -115,6 +121,21 @@ def refresh_youtube(cache, fetch=retrieve):
             print("Thumbnail unavailable:", exc, file=sys.stderr)
     cache["youtube_channel_id"] = channel
     cache["youtube"] = video
+    # Keep a durable, deduplicated upload history across the limited RSS window.
+    history = {}
+    for record in [*(cache.get("youtube_history") or []), prior, *videos]:
+        if record.get("channel_id") != channel or not VIDEO_ID.fullmatch(record.get("video_id", "")):
+            continue
+        try:
+            stamp = dt.datetime.fromisoformat(record.get("published", "").replace("Z", "+00:00"))
+            if stamp.tzinfo is None or stamp > dt.datetime.now(dt.timezone.utc):
+                continue
+        except (ValueError, TypeError):
+            continue
+        if not record.get("title"):
+            continue
+        history[record["video_id"]] = {key: record[key] for key in ("channel_id", "video_id", "title", "published")}
+    cache["youtube_history"] = sorted(history.values(), key=lambda record: dt.datetime.fromisoformat(record["published"].replace("Z", "+00:00")), reverse=True)
 
 
 def compact_text(value, limit):
