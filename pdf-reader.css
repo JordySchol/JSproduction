@@ -1,5 +1,5 @@
 /* Shared publication PDF viewer. Only the selected paper is loaded. */
-.site-pdf-dialog{position:fixed;inset:0;margin:auto;width:min(1120px,94vw);max-width:94vw;height:min(900px,91dvh);max-height:91dvh;padding:0;background:#101e2c;color:#edf5fc;border:1px solid #3a5364;border-radius:16px;box-shadow:0 24px 90px rgba(0,0,0,.55);overflow:hidden}
+.site-pdf-dialog{position:fixed;inset:0;margin:auto;width:min(1510px,94vw);max-width:94vw;height:min(900px,91dvh);max-height:91dvh;padding:0;background:#101e2c;color:#edf5fc;border:1px solid #3a5364;border-radius:16px;box-shadow:0 24px 90px rgba(0,0,0,.55);overflow:hidden}
 .site-pdf-dialog[open]{display:flex;flex-direction:column}
 .site-pdf-dialog::backdrop{background:rgba(3,10,19,.78);backdrop-filter:blur(6px)}
 body.site-pdf-modal-open{overflow:hidden}
@@ -23,3 +23,43 @@ body.site-pdf-modal-open{overflow:hidden}
 }
 .site-pdf-dialog :focus-visible{outline:2px solid #a6e8ed;outline-offset:3px}
 @media(max-width:380px){.site-pdf-controls{flex-wrap:wrap}.site-pdf-controls a{font-size:.68rem;padding:7px 8px}}
+
+/* Two-pane reader, with an unobtrusive publication details rail. */
+.site-pdf-title{font-size:clamp(.88rem,1.08vw,1.04rem);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.site-pdf-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(235px,19vw,285px);flex:1;min-height:0;overflow:hidden}
+.site-pdf-body .site-pdf-framewrap{min-width:0;min-height:0;height:100%}
+.site-pdf-body .site-pdf-frame{width:100%;height:100%}
+.site-pdf-meta{background:linear-gradient(160deg,#182d3d,#112030 62%);border-left:1px solid #354d5c;padding:25px 21px;overflow:auto;min-width:0;scrollbar-width:thin;scrollbar-color:#436071 transparent}
+.site-pdf-meta-heading,.site-pdf-metrics-heading{font-size:.72rem;line-height:1.5;color:#a9c1d0;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.site-pdf-meta-toggle{display:none}
+.site-pdf-meta-content{margin-top:21px}
+.site-pdf-facts{display:flex;flex-direction:column;gap:17px;margin:0 0 21px}
+.site-pdf-facts>div{min-width:0}
+.site-pdf-facts dt{color:#99b1c1;font-size:.71rem;font-weight:650;margin-bottom:4px;line-height:1.35}
+.site-pdf-facts dd{font-size:.93rem;font-weight:700;color:#eff6fa;line-height:1.45;overflow-wrap:anywhere;margin:0}
+.site-pdf-publisher{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border:1px solid #50757e;border-radius:9px;background:#1c3846;font-size:.79rem;font-weight:750;color:#e1f7f8;text-decoration:none}
+.site-pdf-publisher:hover{background:#285465;border-color:#8fdfdc;color:#fff}
+.site-pdf-doi{font-size:.67rem;color:#a5b9c8;overflow-wrap:anywhere;line-height:1.45;margin:9px 0 0}
+.site-pdf-metrics{margin-top:23px;padding-top:18px;border-top:1px solid #375061}
+.site-pdf-badge-wrap{margin:10px 0 0}
+.site-pdf-badge-frame{height:81px;width:100%;border:0;display:block;background:transparent}
+.site-pdf-metric-links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0 0;text-align:center}
+.site-pdf-metric-links a{padding:7px 2px;white-space:nowrap;color:#d4e6ef;font-size:.69rem;font-weight:700;text-decoration:none;background:#1a3243;border:1px solid #3b5363;border-radius:7px}
+.site-pdf-metric-links a:hover{background:#31586a;color:white}
+.site-pdf-metrics-note{font-size:.67rem;margin:8px 0 0;color:#9eb3c1;line-height:1.45}
+.site-pdf-meta [hidden]{display:none!important}
+@media(max-width:900px){
+ .site-pdf-body{display:flex;flex-direction:column}
+ .site-pdf-body .site-pdf-framewrap{flex:1;min-height:0;height:auto}
+ .site-pdf-meta{border-left:0;border-top:1px solid #354d5c;max-height:36dvh;padding:10px 15px;flex:0 0 auto}
+ .site-pdf-meta-heading{display:none}
+ .site-pdf-meta-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;background:transparent;border:0;color:#d5e5ed;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+ .site-pdf-meta[data-collapsed="true"] .site-pdf-meta-content{display:none}
+ .site-pdf-meta-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
+ .site-pdf-meta-content{margin-top:12px}
+ .site-pdf-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px 12px;margin-bottom:12px}
+ .site-pdf-facts dd{font-size:.83rem}
+ .site-pdf-metrics{margin-top:12px;padding-top:10px}
+ .site-pdf-badge-wrap,.site-pdf-metric-links{max-width:250px}
+}
+@media(max-width:380px){.site-pdf-title{font-size:.81rem}.site-pdf-meta{padding:9px 12px}}
