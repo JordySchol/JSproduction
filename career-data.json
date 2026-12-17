@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "profile": {
     "name": "Jordy Schol",
     "role": "Biomedical researcher · Translational spine regeneration",
@@ -358,28 +358,103 @@
   "grants": [
     {
       "year": 2026,
+      "month": 3,
+      "title": "Research Service Voucher (disc proteomics)",
+      "place": "EULAR",
+      "role": "Research collaborator; awardee Luca Ambrosio",
+      "description": "Collaborative canine disc regeneration program at Tokai University; proteomic analysis.",
+      "links": [
+        {
+          "label": "Funding program",
+          "url": "https://www.eular.org/eular-research-funding"
+        }
+      ]
+    },
+    {
+      "year": 2026,
       "title": "KAKENHI Grant-in-Aid for Scientific Research (C)",
       "place": "JSPS",
       "role": "Principal Investigator",
       "description": "CRISPR/AAVS1-based nucleus pulposus cell induction technology.",
       "month": 2,
-      "dateNote": "Award selection announced in February 2026; funding period began in April."
+      "dateNote": "Award selection announced in February 2026; funding period began in April.",
+      "links": [
+        {
+          "label": "Funder",
+          "url": "https://www.jsps.go.jp/english/"
+        },
+        {
+          "label": "KAKEN project database",
+          "url": "https://kaken.nii.ac.jp/en/"
+        }
+      ]
     },
     {
       "year": 2024,
       "title": "Clinical Science Research Grant",
       "place": "ISSLS",
-      "role": "Principal Investigator",
+      "role": "Joint award recipient",
       "description": "Forgotten Spine Score, a patient-centered outcome measure after lumbar fusion.",
-      "month": 5
+      "month": 5,
+      "links": [
+        {
+          "label": "Funder",
+          "url": "https://www.issls.org/"
+        },
+        {
+          "label": "Official recipient record",
+          "url": "https://www.issls.org/issls-clinical-science-research-grant"
+        }
+      ]
     },
     {
       "year": 2024,
       "title": "Basic Science Research Grant",
       "place": "ISSLS",
-      "role": "Principal Investigator",
+      "role": "Joint award recipient",
       "description": "Adipose dysfunction and inflammatory mechanisms of disc degeneration.",
-      "month": 5
+      "month": 5,
+      "links": [
+        {
+          "label": "Funder",
+          "url": "https://www.issls.org/"
+        },
+        {
+          "label": "Official recipient record",
+          "url": "https://issls.squarespace.com/issls-basic-science-research-grant"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 1,
+      "title": "Research voucher (EV characterization)",
+      "place": "EULAR",
+      "role": "Research collaborator; awardee Luca Ambrosio",
+      "description": "Genomic and proteomic characterization of extracellular vesicles.",
+      "links": [
+        {
+          "label": "Funding program",
+          "url": "https://www.eular.org/eular-research-funding"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "title": "Young Investigator Basic Research Grant (2024–2025)",
+      "place": "NASS",
+      "role": "Research collaborator; PI Luca Ambrosio",
+      "description": "Extracellular vesicles derived from Tie2-enhanced nucleus pulposus progenitor cells. USD 20,000 initial award; second-year funding in 2025 is a continuation, not a separate grant.",
+      "links": [
+        {
+          "label": "Funding program",
+          "url": "https://www.spine.org/funding"
+        },
+        {
+          "label": "Official 2024 recipient announcement",
+          "url": "https://www.spine.org/Portals/0/assets/downloads/PressReleases/2024/Research-Funding-AM24.pdf"
+        }
+      ]
     },
     {
       "year": 2023,
@@ -388,7 +463,13 @@
       "role": "Co-investigator",
       "description": "Evidence synthesis for osteobiologics in lumbar fusion.",
       "month": 12,
-      "dateNote": "Selection notification received in December 2023."
+      "dateNote": "Selection notification received in December 2023.",
+      "links": [
+        {
+          "label": "Funder",
+          "url": "https://www.on-foundation.org/innovation"
+        }
+      ]
     },
     {
       "year": 2023,
@@ -397,7 +478,31 @@
       "role": "Co-investigator",
       "description": "FOXQ1 and PITX1 in nucleus pulposus cell and tissue homeostasis.",
       "month": 10,
-      "dateNote": "Award notification documented in October 2023."
+      "dateNote": "Award notification documented in October 2023.",
+      "links": [
+        {
+          "label": "Funder",
+          "url": "https://www.aofoundation.org/spine/research/research-funding"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "month": 3,
+      "title": "Swiss–Asia Bridging Grant (HomeDisc)",
+      "place": "Leading House Asia, ETH Zürich",
+      "role": "Research collaborator; project lead Sibylle Grad",
+      "description": "Cell homing toward degenerating discs; Tokai University research partner.",
+      "links": [
+        {
+          "label": "Funding program",
+          "url": "https://ethz.ch/de/news-und-veranstaltungen/meet-eth/meet-eth-news/2019/10/call-for-bridging-grants-with-asian-partner-countries.html"
+        },
+        {
+          "label": "Related publication",
+          "url": "https://doi.org/10.1002/jsp2.1228"
+        }
+      ]
     },
     {
       "year": 2019,
@@ -407,7 +512,13 @@
       "description": "Transcription-factor-driven reprogramming of nucleus pulposus-like cells.",
       "month": 4,
       "datePrecision": "estimated",
-      "dateNote": "Estimated from the Japanese fiscal-year start; exact selection date is unverified."
+      "dateNote": "Estimated from the Japanese fiscal-year start; exact selection date is unverified.",
+      "links": [
+        {
+          "label": "Funder",
+          "url": "https://www.u-tokai.ac.jp/"
+        }
+      ]
     },
     {
       "year": 2018,
@@ -417,7 +528,13 @@
       "description": "Transcription-factor-driven reprogramming of nucleus pulposus-like cells.",
       "month": 4,
       "datePrecision": "estimated",
-      "dateNote": "Estimated from the Japanese fiscal-year start; exact selection date is unverified."
+      "dateNote": "Estimated from the Japanese fiscal-year start; exact selection date is unverified.",
+      "links": [
+        {
+          "label": "Funder",
+          "url": "https://www.u-tokai.ac.jp/"
+        }
+      ]
     }
   ],
   "memberships": [
