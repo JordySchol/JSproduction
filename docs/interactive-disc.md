@@ -46,9 +46,10 @@ node --test tests/*.cjs
 
 The always-visible degeneration slider replaces the former Degeneration button.
 The five stages are illustrative, not Pfirrmann grades or any validated grading
-system. Healthy restores the rotatable anatomy; the other four positions load
-local, fixed-angle Blender renders using the same original anatomical geometry.
-Cutaway and Exploded return the slider to Healthy. Disc height, NP cellularity and optical material,
+system. Healthy uses the original 36-frame cutaway; each of the four degeneration
+levels has a 24-frame, full 360-degree cutaway turntable using matched Blender
+geometry. The current angle and zoom are preserved on severity changes. The
+cutaway remains at the selected severity; Exploded switches to Healthy. Disc height, NP cellularity and optical material,
 annular irregularity, focal endplate disruption, and illustrative late
 vascular ingrowth vary with severity. Ingrowth is a possible feature, not
 a universal finding. Existing cutaway, exploded, assembly and HD assets
@@ -61,13 +62,17 @@ points, within type II collagen fibrils and aggrecan-like proteoglycan units.
 Moving particles illustrate molecular secretion, diffusion and matrix
 production; they are not measured trajectories or true spatial scales.
 Close with Back to anatomy or Escape. If entered from a degeneration stage,
-the previous severity is restored. Pause/resume and reduced-motion are
+the previous severity is preserved. Pause/resume and reduced-motion are
 supported, and animation stops outside the viewport.
 
 The three selectable anatomical callouts use the same camera projection as the
 rendered frame. Leader endpoints follow the landmarks through rotation, zoom,
 assembly, and severity-related disc compression. Dashed leaders identify
-landmarks that may be hidden behind tissue. Labels are hidden in microscopy.
+landmarks that may be hidden behind tissue. Labels are hidden in microscopy. Hover or focus a label, or hover over the
+visible tissue itself, for basic anatomical information. Tissue hover uses an
+approximate orthographic ray hit test of the cutaway geometry, accounting for
+compression and occluding bone; the precise border of irregular tissue may
+differ from the estimated hit region.
 
 Regenerate the comparison sequence (requires Blender, FFmpeg and Pillow):
 
@@ -77,5 +82,10 @@ for grade in 0 1 2 3 4; do
   DISC_IDD_GRADE=$grade DISC_RENDER_DIR=disc-idd-frames DISC_RENDER_WIDTH=960 DISC_RENDER_THREADS=8 DISC_RENDER_SAMPLES=16 DISC_RENDER_DETAIL=1 blender -b -t 8 --python scripts/render_disc_model.py -- cutaway 1
   python scripts/pack_disc_idd.py disc-idd-frames/cutaway-00.png assets/home/disc-model-idd/grade-$grade.webp
 done
+# Render non-front angles for each severity, then pack 4 six-frame atlases per level.
+for grade in 1 2 3 4; do
+  DISC_IDD_GRADE=$grade DISC_RENDER_DIR=disc-idd-turntable/$grade DISC_RENDER_WIDTH=600 DISC_RENDER_SAMPLES=10 DISC_RENDER_DETAIL=1 blender -b -t 8 --python scripts/render_disc_model.py -- cutaway 24 1 24
+done
+python scripts/pack_disc_idd_turntable.py disc-idd-turntable assets/home/disc-model-idd
 node --test tests/disc-experience.test.cjs tests/assembly-runtime.test.cjs tests/disc-tissue.test.cjs
 ```

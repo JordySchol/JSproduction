@@ -4,10 +4,14 @@
 (function(root){
 "use strict";
 const MODES={cutaway:{count:36,scale:3.90,elevation:2.5,label:"Cutaway view"},intact:{count:24,scale:3.90,elevation:2.5,label:"Intact view"},exploded:{count:24,scale:5.10,elevation:2.48,label:"Exploded view"}};
+const GRADE_NAMES=["Healthy","Mild","Moderate","Marked","Advanced"];
+for(let g=1;g<=4;g++)MODES["idd"+g]={count:24,scale:3.90,elevation:2.5,label:GRADE_NAMES[g]+" degeneration",grade:g};
 const TAU=Math.PI*2,W=600,H=450,PER=6,ASSEMBLY_COUNT=18,ASSEMBLY_DURATION=1450;
 // High-resolution cutaway and exploded frames, covering the exposed anatomy.
 const HD_W=1200,HD_H=900,DETAIL_FRAMES={cutaway:[0,1,35,2,34,3,33,4,32,5,31],exploded:[0,1,23,2,22]};
 function detailFrame(view,index){
+ const grade=MODES[view]?.grade;
+ if(grade)return index===0?{index,x:0,y:0,w:960,h:720,path:"assets/home/disc-model-idd/grade-"+grade+".webp"}:null;
  return (DETAIL_FRAMES[view]||[]).includes(index)?{index,x:0,y:0,w:HD_W,h:HD_H,path:"assets/home/disc-model-detail/"+view+"-"+String(index).padStart(2,"0")+".webp"}:null;
 }
 const wrap=(n,max)=>((n%max)+max)%max,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
@@ -32,7 +36,7 @@ function projection(view,angle,part){
 }
 // Project the same anatomical landmarks used to render the Blender camera.
  // In rear-facing frames the NP is internal; a dashed leader signals occlusion.
- function calloutProjection(view,angle,part,{assembly=null,grade=0}={}){
+ function calloutProjection(view,angle,part,{assembly=null,grade=MODES[view]?.grade||0}={}){
   const m=MODES[view],theta=angle+Math.PI*.10,p=PARTS[part].point.slice();
   const f=assembly===null?(view==="exploded"?0:1):clamp(assembly,0,1);
   if(part==="ep")p[2]-=.26*(1-f);
@@ -41,6 +45,23 @@ function projection(view,angle,part){
   const el=Math.atan2(elevation,6),right=[Math.cos(theta),Math.sin(theta),0],up=[-Math.sin(el)*Math.sin(theta),Math.sin(el)*Math.cos(theta),Math.cos(el)],dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
   const az=wrap(angle+Math.PI,TAU)-Math.PI;
   return {x:.5+dot(p,right)/scale,y:.5-dot(p,up)/(scale*H/W),occluded:Math.abs(az)>.65||(view==="intact"&&part==="np")};
+ }
+ // Approximate the visible anatomical surfaces using the same orthographic camera,
+ // elliptical anatomy, cutaway wedge, disc compression and exploded layer offsets.
+ function tissueAt(view,angle,sx,sy){
+  const m=MODES[view],theta=angle+Math.PI*.10,el=Math.atan2(m.elevation,6),grade=m.grade||0,h=1-.37*grade/4;
+  const r=[Math.cos(theta),Math.sin(theta),0],u=[-Math.sin(el)*Math.sin(theta),Math.sin(el)*Math.cos(theta),Math.cos(el)],n=[Math.cos(el)*Math.sin(theta),-Math.cos(el)*Math.cos(theta),Math.sin(el)];
+  const px=(sx-.5)*m.scale,py=(.5-sy)*m.scale*H/W,base=r.map((v,i)=>v*px+u[i]*py);
+  const exploded=view==="exploded",cut=view!=="intact",shift=.27*(1-h),ez=.304-shift+(exploded?.26:0),bz=.533-shift+(exploded?.56:0);
+  for(let depth=2;depth>=-2;depth-=.012){
+   const [x,y,z]=base.map((v,i)=>v+n[i]*depth),a=Math.atan2(x/1.42,-y/1.04),shape=(1+.035*Math.cos(3*a)+.016*Math.sin(5*a)+.012*Math.cos(8*a)),notch=1-.14*Math.exp(-Math.pow(Math.sin((a-Math.PI)/2)/.25,2)),rad=Math.hypot(x/1.42,y/(1.04*notch))/shape;
+   const wedge=cut&&Math.abs(a)<Math.PI*.32,az=Math.abs(z-.023*Math.cos(a)*rad-.009*Math.sin(4*a)*rad);
+   if(!wedge&&rad<=1.08&&Math.abs(az-bz)<.19)return null;
+   if(!wedge&&rad<1.025&&Math.abs(az-ez)<.041)return "ep";
+   if(az<=.275*h&&rad<=.55)return "np";
+   if(!wedge&&az<=.27*h&&rad<=1.055&&rad>=.53)return "af";
+  }
+  return null;
  }
  const LABELS={np:[.22,.17],af:[.78,.24],ep:[.73,.78]};
  function leaderGeometry(p,rect,width,height,part){
@@ -53,9 +74,10 @@ function init(){
  const parts=[...panel.querySelectorAll("[data-disc-part]")],views=[...panel.querySelectorAll("[data-disc-view]")],spinButton=panel.querySelector("#disc-spin");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const state={view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
+ let pendingView=null;
  let intro=reduced?"done":"waiting",introAssets=false,introVisible=false,introElapsed=0,booting=false;
  const atlases=new Map(),details=new Map();let active=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null;
- function path(v,g){return "assets/home/disc-model-vascular/"+v+"-"+g+".webp"}
+ function path(v,g){return MODES[v]?.grade?"assets/home/disc-model-idd/turntable-"+MODES[v].grade+"-"+g+".webp":"assets/home/disc-model-vascular/"+v+"-"+g+".webp"}
  function load(v,g){
   const key=v+":"+g;if(atlases.has(key))return atlases.get(key);
   const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=path(v,g)});
@@ -86,7 +108,7 @@ function init(){
  function stop(){state.spin=false;updateSpin()}
  function request(){dirty=true;if(active&&ready&&!frame)frame=root.requestAnimationFrame(tick)}
  function displayState(view){
-  views.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discView===view)));viewLabel.textContent=MODES[view].label
+  views.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discView===(MODES[view].grade?"cutaway":view))));viewLabel.textContent=MODES[view].label
  }
  function finishIntro(){
   if(intro==="done")return;
@@ -101,17 +123,22 @@ function init(){
   if(!PARTS[p])return;state.part=p;const d=PARTS[p];
   parts.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.discPart===p)));
   panel.querySelector("#disc-part-title").textContent=d.title;panel.querySelector("#disc-part-description").textContent=d.desc;
-  const link=panel.querySelector("#disc-part-link");link.href=d.href;link.textContent=d.link+" ↗";
   if(focus){state.selected=true;if(state.view==="intact")changeView("cutaway",true);request()}
  }
- function changeView(v,focus=false){
-  if(!MODES[v])return;finishIntro();if(!ready)return;const id=++requestedView;stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
-  load(v,0).promise.then(()=>{
+ function changeView(v,focus=false,preserve=false){
+  if(!MODES[v])return;finishIntro();if(!ready){pendingView={v,focus,preserve};return}const id=++requestedView;if(!preserve)stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
+  const angle=preserve?state.angle:0;
+  // Commit the new severity only once its current view is decoded.
+  load(v,atlasFrame(v,angle).group).promise.then(()=>{
    if(id!==requestedView)return;
-   state.view=v;state.angle=0;state.phase=0;
+   state.view=v;state.angle=angle;if(!preserve)state.phase=0;
    if(v==="intact"&&state.part==="np")selection("af",false);
-   displayState(v);hint.textContent="Drag to rotate · Click the nucleus to zoom in";for(const key of atlases.keys())if(!key.startsWith(v+":")&&key!=="cutaway:0")atlases.delete(key);for(const key of details.keys())if(!key.startsWith(v+":"))details.delete(key);detailPrefetchView=null;request();prefetch(v);prefetchDetail(v);
-  }).catch(()=>{if(id===requestedView)hint.textContent="Unable to load this view · Try again"});
+   displayState(v);hint.textContent="Drag to rotate · Hover over a tissue · Click the nucleus to zoom in";
+   stage.dataset.discGrade=String(MODES[v].grade||0);
+   for(const key of atlases.keys())if(!key.startsWith(v+":")&&key!=="cutaway:0")atlases.delete(key);
+   for(const key of details.keys())if(!key.startsWith(v+":"))details.delete(key);detailPrefetchView=null;request();prefetch(v);prefetchDetail(v);
+   panel.dispatchEvent?.(new CustomEvent("disc:grade-ready",{detail:{grade:MODES[v].grade||0}}));
+  }).catch(()=>{if(id===requestedView){hint.textContent="Unable to load this view · Try again";panel.dispatchEvent?.(new CustomEvent("disc:grade-ready",{detail:{grade:MODES[state.view].grade||0}}))}});
  }
  function resize(){const r=Math.min(root.devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*r)),h=Math.max(1,Math.round(canvas.clientHeight*r));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}}
  function frameRect(){
@@ -127,13 +154,13 @@ function init(){
   if(d.mix>0){ctx.globalCompositeOperation="lighter";drawFrame({...d.b,image:b.image},d.mix,rect);ctx.globalCompositeOperation="source-over"}
   positionCallouts(rect,0,(d.a.index+d.mix)/ (ASSEMBLY_COUNT-1));
  }
- function positionCallouts(rect,actualAngle,assembly=null){
-  const grade=Number(stage.dataset.discGrade||0),w=canvas.clientWidth||canvas.width,h=canvas.clientHeight||canvas.height;
+ function positionCallouts(rect,actualAngle,assembly=null,view=state.view){
+  const w=canvas.clientWidth||canvas.width,h=canvas.clientHeight||canvas.height;
   if(!w||!h)return;
-  const r=grade?{x:0,y:0,w,h}:{x:rect.x*w/canvas.width,y:rect.y*h/canvas.height,w:rect.w*w/canvas.width,h:rect.h*h/canvas.height};
+  const r={x:rect.x*w/canvas.width,y:rect.y*h/canvas.height,w:rect.w*w/canvas.width,h:rect.h*h/canvas.height};
   for(const button of parts){
    const host=button.parentElement;if(!host)continue;
-   const part=button.dataset.discPart,p=calloutProjection(grade?"cutaway":state.view,grade?0:actualAngle,part,{assembly:grade?null:assembly,grade});
+   const part=button.dataset.discPart,p=calloutProjection(view,actualAngle,part,{assembly});
    const g=leaderGeometry(p,r,w,h,part);
    host.style.setProperty("--anchor-x",g.x+"px");host.style.setProperty("--anchor-y",g.y+"px");
    host.style.setProperty("--label-x",g.lx+"px");host.style.setProperty("--label-y",g.ly+"px");
@@ -144,16 +171,16 @@ function init(){
  function draw(ts){
   resize();const d=atlasFrame(state.view,state.angle),item=load(state.view,d.group),detail=wantDetail()?loadDetail(state.view,d.index):null,rect=frameRect();
   const hd=Boolean(detail&&detail.image),key=state.view+":"+d.index+(hd?":hd":":base");
-  if(!item.image&&!hd){item.promise.catch(()=>{});if(lastDraw){ctx.clearRect(0,0,canvas.width,canvas.height);drawFrame(lastDraw,1,rect);positionCallouts(rect,lastDraw.index/MODES[lastDraw.view].count*TAU)}return}
+  if(!item.image&&!hd){item.promise.catch(()=>{});if(lastDraw){ctx.clearRect(0,0,canvas.width,canvas.height);drawFrame(lastDraw,1,rect);positionCallouts(rect,lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view)}return}
   // Always match the exact camera angle: replace the preview only after its detail frame loads.
   const desc=hd?{...detail,view:state.view}:{...d,image:item.image,view:state.view};
-  if(key!==currentFrameKey){fadeFrom=lastDraw&&lastDraw.index!==desc.index?lastDraw:null;fadeStart=ts;currentFrameKey=key;lastDraw=desc}
+  if(key!==currentFrameKey){fadeFrom=lastDraw&&lastDraw.view===desc.view&&lastDraw.index!==desc.index?lastDraw:null;fadeStart=ts;currentFrameKey=key;lastDraw=desc}
   const t=reduced||drag||!state.spin?1:clamp((ts-fadeStart)/55,0,1);
   canvas.dataset.quality=hd?"detail":"base";
   ctx.clearRect(0,0,canvas.width,canvas.height);
   // Crossfade camera views for a short transition; manual dragging stays immediate.
   if(fadeFrom&&t<1){drawFrame(fadeFrom,1-t,rect);ctx.globalCompositeOperation="lighter";drawFrame(desc,t,rect);ctx.globalCompositeOperation="source-over"}else{drawFrame(desc,1,rect);fadeFrom=null}
-  positionCallouts(rect,d.index/MODES[state.view].count*TAU);
+  positionCallouts(rect,d.index/MODES[state.view].count*TAU);if(hoverEvent)hoverCanvas(hoverEvent);
  }
  function tick(ts){
   frame=0;if(!active||!ready)return;const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;
@@ -176,7 +203,7 @@ function init(){
   if(ready||failed||booting)return;booting=true;
   if(!ctx){failed=true;hint.textContent="Static anatomical illustration";views.forEach(b=>b.disabled=true);return}
   function markReady(){
-   ready=true;stage.classList.add("disc-ready");displayState(state.view);request();
+   ready=true;stage.classList.add("disc-ready");displayState(state.view);request();if(pendingView){const {v,focus,preserve}=pendingView;pendingView=null;changeView(v,focus,preserve)}
    if(intro==="done"){prefetch(state.view);prefetchDetail(state.view)}
   }
   function fallback(){
@@ -190,22 +217,46 @@ function init(){
   Promise.all([first.promise,cutaway.promise,...Array.from({length:ASSEMBLY_COUNT/PER-1},(_,i)=>load("assemble",i+1).promise)])
    .then(()=>{introAssets=true;request()}).catch(()=>{finishIntro();if(!ready)fallback()});
  }
- parts.forEach(b=>b.addEventListener("click",()=>selection(b.dataset.discPart)));
  // The extension owns the severity/micro views. Stop the original turntable underneath.
- panel.addEventListener?.("disc:pause",()=>{finishIntro();stop();request()});
- panel.addEventListener?.("disc:labels",()=>{if(ready){resize();positionCallouts(frameRect(),state.angle)}request()});
- views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView)));
+ panel.addEventListener?.("disc:pause",()=>{hideTooltip();finishIntro();stop();request()});
+ panel.addEventListener?.("disc:grade",e=>changeView(e.detail.grade?"idd"+e.detail.grade:"cutaway",false,true));
+ views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView==="cutaway"&&MODES[state.view].grade?state.view:b.dataset.discView)));
  spinButton.addEventListener("click",()=>{finishIntro();state.spin=!state.spin;state.phase=0;state.selected=false;updateSpin();request()});updateSpin();
  panel.querySelector("#disc-zoom-in").addEventListener("click",()=>zoom(1.14));panel.querySelector("#disc-zoom-out").addEventListener("click",()=>zoom(1/1.14));panel.querySelector("#disc-reset").addEventListener("click",reset);
- canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;finishIntro();drag={id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY};stop();state.selected=false;canvas.setPointerCapture(e.pointerId);request()});
- canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;state.angle+=(e.clientX-drag.x)*.011;drag.x=e.clientX;request()});
+ const tooltip=panel.querySelector("#disc-tissue-tooltip");
+ let hoverEvent=null;
+ function hideTooltip(){hoverEvent=null;if(tooltip)tooltip.hidden=true}
+ function showTooltip(part,x,y){
+  if(!tooltip||!PARTS[part])return;
+  const d=PARTS[part];panel.querySelector("#disc-part-title").textContent=d.title;panel.querySelector("#disc-part-description").textContent=d.desc;
+  tooltip.hidden=false;const w=stage.clientWidth||canvas.clientWidth,h=stage.clientHeight||canvas.clientHeight;
+  const tw=tooltip.offsetWidth||240,th=tooltip.offsetHeight||110;
+  tooltip.style.left=clamp(x+14,8,Math.max(8,w-tw-8))+"px";tooltip.style.top=clamp(y+14,8,Math.max(8,h-th-8))+"px";
+ }
+ function hitAt(e){
+  if(!ready||intro!=="done"||!lastDraw)return null;
+  const b=canvas.getBoundingClientRect(),r=frameRect(),x=((e.clientX-b.left)/b.width*canvas.width-r.x)/r.w,y=((e.clientY-b.top)/b.height*canvas.height-r.y)/r.h;
+  if(x<0||x>1||y<0||y>1)return null;
+  return tissueAt(lastDraw.view,lastDraw.index/MODES[lastDraw.view].count*TAU,x,y);
+ }
+ function hoverCanvas(e){hoverEvent=e;const part=hitAt(e);if(!part){if(tooltip)tooltip.hidden=true;return}const b=stage.getBoundingClientRect();showTooltip(part,e.clientX-b.left,e.clientY-b.top)}
+ canvas.addEventListener("pointerleave",hideTooltip);
+ for(const b of parts){
+  const show=()=>{hoverEvent=null;if(!tooltip)return;const a=b.getBoundingClientRect(),r=stage.getBoundingClientRect();showTooltip(b.dataset.discPart,a.left-r.left,a.bottom-r.top)};
+  b.addEventListener("pointerenter",show);b.addEventListener("pointerleave",hideTooltip);b.addEventListener("focus",show);b.addEventListener("blur",hideTooltip);
+  b.addEventListener("click",()=>{selection(b.dataset.discPart);if(b.dataset.discPart==="np")hideTooltip();else show()});
+ }
+ function turn(sign){finishIntro();hideTooltip();stop();state.angle+=sign*TAU/MODES[state.view].count;request()}
+ panel.querySelector("#disc-turn-left")?.addEventListener("click",()=>turn(-1));
+ panel.querySelector("#disc-turn-right")?.addEventListener("click",()=>turn(1));
+ canvas.addEventListener("pointerdown",e=>{hideTooltip();if(e.button!==0)return;finishIntro();drag={id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY};stop();state.selected=false;canvas.setPointerCapture(e.pointerId);request()});
+ canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId){if(e.pointerType!=="touch")hoverCanvas(e);return;}state.angle+=(e.clientX-drag.x)*.011;drag.x=e.clientX;request()});
  function end(e){
   if(!drag||drag.id!==e.pointerId)return;
   const click=e.type==="pointerup"&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7;
   drag=null;
   if(click&&ready&&state.view!=="intact"){
-   const b=canvas.getBoundingClientRect(),r=frameRect(),p=projection(state.view,state.angle,"np");
-   if(p&&Math.hypot((e.clientX-b.left)/b.width*canvas.width-(r.x+p.x*r.w),(e.clientY-b.top)/b.height*canvas.height-(r.y+p.y*r.h))<r.w*.145){
+   if(hitAt(e)==="np"){
     selection("np");panel.dispatchEvent(new CustomEvent("disc:micro"));
    }
   }
@@ -218,9 +269,9 @@ function init(){
   // Animation starts only once the model itself, not merely its preloading margin, is visible.
   new IntersectionObserver(entries=>{introVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.24;if(introVisible){start();request()}},{threshold:[0,.24]}).observe(stage);
  }else {active=true;introVisible=true;start()}
- if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready){resize();positionCallouts(frameRect(),state.angle)}}).observe(stage);else root.addEventListener("resize",request)
+ if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready&&lastDraw){resize();positionCallouts(frameRect(),lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view)}}).observe(stage);else root.addEventListener("resize",request)
 }
-if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry};
+if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
 

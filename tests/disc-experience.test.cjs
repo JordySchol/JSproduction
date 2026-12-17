@@ -50,3 +50,15 @@ test('assembly anchors track separated endplates and degeneration compression',(
  }
  assert.ok(calloutProjection('cutaway',0,'ep',{grade:4}).y<calloutProjection('cutaway',0,'ep').y);
 });
+
+test('all four degeneration levels use distinct 24-frame models with tissue-aware hover targets',()=>{
+ const {tissueAt,detailFrame}=require('../disc-experience.js');
+ for(let grade=1;grade<=4;grade++){
+  const v='idd'+grade;assert.equal(MODES[v].count,24);assert.equal(detailFrame(v,0).path,'assets/home/disc-model-idd/grade-'+grade+'.webp');
+  for(const part of Object.keys(PARTS)){
+   const p=calloutProjection(v,0,part);assert.equal(tissueAt(v,0,p.x,p.y),part);
+   assert.notEqual(calloutProjection(v,Math.PI/2,part).x,p.x);
+  }
+  assert.equal(tissueAt(v,0,.01,.01),null);
+ }
+});

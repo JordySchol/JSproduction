@@ -12,25 +12,29 @@ test('micro scene is deterministic and contains distinct cells, collagen, proteo
 test('homepage has one accessible IDD slider and microenvironment affordances',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
  for(const id of ['disc-idd-slider','disc-callouts','disc-micro-canvas','disc-tissue-back','disc-micro-pause'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
- assert.match(html,/label for="disc-idd-slider"/);assert.doesNotMatch(html,/id="disc-idd-controls"[^>]*hidden/);assert.doesNotMatch(html,/id="disc-idd-mode"|class="disc-parts"/);assert.equal((html.match(/data-disc-part="/g)||[]).length,3);assert.match(html,/not a clinical grading system/);assert.match(html,/disc-tissue.js/);assert.doesNotMatch(html,/data-disc-view="intact"/);
+ assert.match(html,/label for="disc-idd-slider"/);assert.match(html,/class="disc-controls"/);assert.doesNotMatch(html,/class="disc-annotation"/);assert.match(html,/role="tooltip"/);assert.doesNotMatch(html,/id="disc-idd-controls"[^>]*hidden/);assert.doesNotMatch(html,/id="disc-idd-mode"|class="disc-parts"/);assert.equal((html.match(/data-disc-part="/g)||[]).length,3);assert.match(html,/not a clinical grading system/);assert.match(html,/disc-tissue.js/);assert.doesNotMatch(html,/data-disc-view="intact"/);
 });
-test('interactive severity loads latest selection, micro view pauses and exits',async()=>{
+test('interactive severity updates turntable and micro view pauses and exits',async()=>{
  const vm=require('node:vm'),source=fs.readFileSync(path.join(__dirname,'../disc-tissue.js'),'utf8'),ids={},frames=new Map();let frame=0;
  function el(dataset={}){return {dataset,hidden:false,textContent:'',value:'0',attrs:{},events:{},classList:{toggle(){}},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.events[k]=f},click(){this.events.click?.()},focus(){}}}
  for(const k of ['disc-stage','disc-tissue-layer','disc-idd-image','disc-micro-canvas','disc-idd-slider','disc-tissue-back','disc-micro-pause','disc-tissue-status','disc-tissue-title','disc-idd-controls','disc-micro-legend','disc-idd-grade','disc-idd-description'])ids[k]=el();
  const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return ()=>{}},set(){return true}});
  Object.assign(ids['disc-micro-canvas'],{clientWidth:600,clientHeight:450,getContext:()=>ctx});
- const views=[el({discView:'cutaway'}),el({discView:'exploded'})],parts=[el({discPart:'np'}),el({discPart:'af'})],panel=el();
- panel.querySelectorAll=s=>s==='[data-disc-part]'?parts:views;panel.querySelector=()=>views[0];panel.dispatchEvent=e=>panel.events[e.type]?.(e);
+ const views=[el({discView:'cutaway'}),el({discView:'exploded'})],parts=[el({discPart:'np'}),el({discPart:'af'})],panel=el(),grades=[];
+ panel.querySelectorAll=s=>s==='[data-disc-part]'?parts:s==='[data-disc-view]'?views:[];panel.querySelector=()=>parts[0];panel.dispatchEvent=e=>{if(e.type==='disc:grade')grades.push(e.detail.grade);panel.events[e.type]?.(e)};
  class Image{set src(v){this.url=v;queueMicrotask(()=>this.onload())}get src(){return this.url}}
- class CustomEvent{constructor(type){this.type=type}}
+ class CustomEvent{constructor(type,opts={}){this.type=type;this.detail=opts.detail}}
  const window={devicePixelRatio:1,matchMedia:()=>({matches:false}),requestAnimationFrame(f){frames.set(++frame,f);return frame},cancelAnimationFrame(i){frames.delete(i)}};
  vm.runInNewContext(source,{document:{getElementById:id=>ids[id],querySelector:()=>panel},window,Image,CustomEvent,performance:{now:()=>100}});
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  ids['disc-idd-slider'].value='2';ids['disc-idd-slider'].events.input();ids['disc-idd-slider'].value='4';ids['disc-idd-slider'].events.input();await flush();
- assert.equal(ids['disc-idd-image'].src,gradePath(4));assert.equal(ids['disc-idd-grade'].textContent,'Advanced');assert.equal(ids['disc-idd-controls'].hidden,false);
+ assert.deepEqual(grades,[2,4]);assert.equal(ids['disc-idd-grade'].textContent,'Advanced');assert.equal(ids['disc-idd-controls'].hidden,false);
  parts[0].click();assert.equal(ids['disc-micro-canvas'].hidden,false);assert.equal(ids['disc-idd-controls'].hidden,false);assert.equal(frames.size,1);
  ids['disc-micro-pause'].click();assert.equal(frames.size,0);assert.equal(ids['disc-micro-pause'].attrs['aria-pressed'],'true');
- panel.events.keydown({key:'Escape'});await flush();assert.equal(ids['disc-idd-image'].src,gradePath(4));assert.equal(ids['disc-tissue-layer'].hidden,false);assert.equal(ids['disc-micro-legend'].hidden,true);
- ids['disc-idd-slider'].value='0';ids['disc-idd-slider'].events.input();assert.equal(ids['disc-tissue-layer'].hidden,true);assert.equal(ids['disc-idd-grade'].textContent,'Healthy');assert.equal(ids['disc-idd-controls'].hidden,false);
+ panel.events.keydown({key:'Escape'});await flush();assert.equal(ids['disc-idd-slider'].value,'4');assert.equal(ids['disc-tissue-layer'].hidden,true);assert.equal(ids['disc-micro-legend'].hidden,true);
+ ids['disc-idd-slider'].value='0';ids['disc-idd-slider'].events.input();assert.equal(ids['disc-tissue-layer'].hidden,true);assert.equal(ids['disc-idd-grade'].textContent,'Healthy');assert.equal(ids['disc-idd-controls'].hidden,false);assert.deepEqual(grades,[2,4,0]);
+});
+
+test('all 16 degeneration turntable atlases are present and are WebP images',()=>{
+ for(let g=1;g<=4;g++)for(let a=0;a<4;a++){const file=path.join(__dirname,'..','assets/home/disc-model-idd/turntable-'+g+'-'+a+'.webp'),b=fs.readFileSync(file);assert.ok(b.length>50000);assert.equal(b.subarray(8,12).toString(),'WEBP')}
 });

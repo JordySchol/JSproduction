@@ -90,3 +90,27 @@
 .disc-stage[data-disc-mode="idd"] .disc-callout button{background:#0c1c28f5}
 .disc-idd-controls{margin-top:12px}
 @media(max-width:480px){.disc-callout button{font-size:9px;padding:5px 6px;gap:3px}.disc-callout button::before{width:4px;height:4px}.disc-callout button span{font-size:9px}.disc-anchor{width:6px;height:6px}}
+
+/* Full-width viewer, with one title row and grouped anatomy controls. */
+.disc-panel{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.disc-copy{order:0;text-align:center;align-items:center;padding:0}
+.disc-copy h2{margin:6px 0 0;font-size:clamp(30px,4vw,54px);text-wrap:balance}
+.disc-visual{order:1;max-width:none;width:100%;margin:0 auto}
+.disc-stage{aspect-ratio: 4 / 2.55;max-height:720px}
+.disc-stage[data-disc-mode="micro"]{aspect-ratio:4/3;max-height:680px}
+.disc-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(14px,3vw,46px);align-items:start;border-top:1px solid #29414a;padding:16px 0 0}
+.disc-idd-controls{border:0;padding:0;margin:0}
+.disc-viewbar{padding:0;flex-direction:column;align-items:flex-end;gap:6px}
+.disc-view-tools{position:static;display:flex;gap:6px;padding:0}
+.disc-view-tools button{width:36px;height:36px}
+.disc-view-switch{flex-wrap:wrap;justify-content:flex-end}
+.disc-view-hint{max-width:80%;bottom:4px;right:8px}
+.disc-model-note{font-size:10px;color:#819ba7;text-align:right;margin:8px 0 0}
+.disc-tissue-tooltip{position:absolute;z-index:8;pointer-events:none;width:min(255px,calc(100% - 20px));padding:12px 14px;border:1px solid #48717a;border-radius:9px;background:#0b1c28f5;box-shadow:0 8px 24px #02091480;color:#eaf7f6;font-size:12px;line-height:1.5}
+.disc-tissue-tooltip strong{display:block;font-size:13px;color:#9be7da}
+.disc-tissue-tooltip p{margin:5px 0 0;color:#d1e0e6}
+.disc-stage.disc-tissue-open .disc-tissue-tooltip{display:none}
+.disc-callout button{font-size:clamp(10px,1.1vw,13px)}
+@media(max-width:700px){.disc-stage{aspect-ratio:4/3;max-height:none}.disc-controls{grid-template-columns:1fr;gap:12px}.disc-viewbar{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.disc-view-tools button{width:32px;height:32px}.disc-view-switch{justify-content:flex-start}.disc-model-note{text-align:left}.disc-view-hint{font-size:9px}.disc-callout button{font-size:9px}.disc-tissue-tooltip{font-size:11px;padding:8px 10px}.disc-tissue-tooltip strong{font-size:12px}}
+.disc-stage[data-disc-mode="micro"]{max-width:906px;margin-inline:auto;max-height:none}
+.disc-view-tools button:disabled{opacity:.35;cursor:default}
