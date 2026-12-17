@@ -60,15 +60,16 @@
       controls.append(abstractButton,citeButton);
       const doi=String(row.dataset.doi||'').trim().toLowerCase();
       const local=localPdfs[doi], restricted=restrictedPdfs.has(doi);
-      if(local&&!row.querySelector('.pub-local-pdf')){
+      if(local){
         const link=document.createElement('a');
         link.className='pub-disclosure-button pub-disclosure-button-abstract';
         link.href=local?'assets/papers/'+local+'.pdf':'https://doi.org/'+doi;
         link.target='_blank';link.rel='noopener noreferrer';
         link.style.textDecoration='none';
-        link.textContent='Read PDF ↗';
+        link.innerHTML='<span class="pub-disclosure-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8M9 8h7v7"/></svg></span><span>Read PDF</span>';
         link.title='Open PDF in a new tab';
         controls.insertBefore(link,citeButton);
+        row.querySelectorAll('a.pub-local-pdf').forEach(old=>old.remove());
       }
       abstract.id=recordId+'-abstract-panel';
       cite.id=recordId+'-citation-panel';
