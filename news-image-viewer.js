@@ -34,7 +34,7 @@
   let imageUrl;
   try{imageUrl=new URL(link.href,document.baseURI)}catch(_){return}
   if(imageUrl.origin!==new URL(document.baseURI).origin||!/[.](?:jpe?g|png|webp|gif|svg|avif)$/i.test(imageUrl.pathname))return;
-  const source=card.querySelector('a.news-story-content-link[href],.news-paper-links a[href]');
+  const source=card.querySelector('a.news-story-content-link[href],.news-content a.news-link[href],.news-paper-links a[href]');
   const heading=card.querySelector('h3')?.textContent?.trim()||'News image';
   build();if(dialog.open)return;
   text('news-image-title',heading);text('news-image-date',card.querySelector('time')?.textContent?.trim()||'');

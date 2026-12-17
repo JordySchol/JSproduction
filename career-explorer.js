@@ -101,7 +101,7 @@
   if(!years.length)return null;
   return years.reduce((a,b)=>Math.abs(b-year)<Math.abs(a-year)||(Math.abs(b-year)===Math.abs(a-year)&&b>a)?b:a,years[0]);
  }
- function safePhoto(photo){return photo&&/^assets\/awards\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/i.test(photo.src||'');}
+ function safePhoto(photo){return photo&&/^assets\/(?:awards|NewsImages)\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/i.test(photo.src||'');}
  function photosFor(entries){
   const seen=new Set(),result=[];
   for(const {item} of entries)if(safePhoto(item.photo)&&!seen.has(item.photo.src)){

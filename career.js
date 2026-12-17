@@ -50,7 +50,7 @@ function infoItem(item,kind){
  if(item.status==='pending')card.append(E('span','cv-pending','Degree pending'));
  // Original award photographs enrich only the dynamic timeline.
  const photo=item.photo;
- if(photo&&/^assets\/awards\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/i.test(photo.src||'')){
+ if(photo&&/^assets\/(?:awards|NewsImages)\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/i.test(photo.src||'')){
   const figure=E('figure','cv-award-photo');
   const preview=E('a','cv-award-photo-preview');
   preview.href=photo.src;preview.target='_blank';preview.rel='noopener noreferrer';

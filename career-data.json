@@ -602,7 +602,12 @@
       "dateLabel": "December 1989",
       "description": "The beginning of the story.",
       "kind": "milestone",
-      "month": 12
+      "month": 12,
+      "photo": {
+        "src": "assets/NewsImages/1989-born.jpg",
+        "alt": "Jordy as a child",
+        "caption": "The beginning of the story."
+      }
     }
   ],
   "timelinePublicationDates": {
