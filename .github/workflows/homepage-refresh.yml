@@ -2,7 +2,7 @@ name: Homepage data refresh
 
 on:
   schedule:
-    - cron: '37 4 * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -48,6 +48,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add home-data.json
+          if test -d assets/home/youtube; then git add assets/home/youtube; fi
           if test -f assets/home/latest-youtube.jpg; then git add assets/home/latest-youtube.jpg; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh homepage research and video data'
