@@ -146,3 +146,14 @@
 @media(max-width:849px){.disc-stage[data-disc-mode="micro"]{max-width:700px}.disc-stage{max-height:510px}}
 
 .disc-stage.disc-tissue-open~.disc-controls .disc-viewbar{display:none}
+
+/* Wider, compact NP micro-view with less unused vertical space. */
+@media(min-width:850px){
+ .disc-stage[data-disc-mode="micro"][data-micro-part="np"]{height:clamp(325px,57vh,510px);max-width:none}
+ .disc-visual:has(.disc-stage[data-micro-part="np"]){grid-template-columns:minmax(0,1fr) minmax(242px,285px)}
+ .disc-visual:has(.disc-stage[data-micro-part="np"]) .disc-micro-legend{max-height:clamp(150px,30vh,286px)}
+ .disc-experience+.home-evidence{padding-top:clamp(42px,5vw,72px)}
+}
+@media(max-width:849px){
+ .disc-stage[data-disc-mode="micro"][data-micro-part="np"]{aspect-ratio:800/515;max-height:460px}
+}

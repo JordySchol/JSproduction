@@ -81,7 +81,7 @@ def cellbody(p,sc=(.4,.34,.35),ang=0,progenitor=False,halo=True):
    a=2*pi*j/14; q=p+Vector((rx*cos(a),ry*sin(a),rz*.16));end=q+Vector((.10*cos(a),.10*sin(a),.045));stems.append([q,end]);sphere('Tie2 receptor head',end,(.036,.036,.040),tie,noise=0)
   paths('Tie2 receptor stems',stems,.016,tie)
  return p
-labels={};flows={}
+labels={};flows={};secretors=[]
 def lab(id,p):labels[id]=tuple(p)
 def flow(id,points):flows.setdefault(id,[]).append([tuple(p) for p in points])
 def pg_mesh(points,seed=0):
@@ -97,37 +97,79 @@ def pg_mesh(points,seed=0):
    q=p+d*((k/6-.5)*length);ang=k*2.4;v=cos(ang)*n+sin(ang)*m
    for sign in (-1,1):branches.append([q,q+v*sign*.012,q+v*sign*.020+d*.004])
  paths('Hyaluronan aggregate axis',cores,.003,pgcore,1);paths('Aggrecan aggregate branches',branches,.0018,pg,1)
+def np_pg_mesh(points,seed=0):
+ # Two levels of bottlebrush: curved HA filament, many aggrecan core proteins
+ # bound along it, each carrying sulfated GAG side chains. 1 unit ~20 um.
+ # Fine molecular widths / some branches enlarged to remain visible in a tissue view.
+ r=random.Random(seed);ha=[];core=[];gag=[]
+ for p in points:
+  p=Vector(p);d=Vector((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-1,1))).normalized()
+  n=d.cross(Vector((0,0,1)))
+  if n.length<.1:n=d.cross(Vector((0,1,0)))
+  n.normalize();m=d.cross(n);length=r.uniform(.13,.29)
+  phase=r.random()*2*pi;count=r.randint(10,16)
+  def axis(u):return p+d*((u-.5)*length)+n*(.012*sin(u*pi*2+phase))
+  ha.append([axis(k/16) for k in range(17)])
+  for k in range(count):
+   q=axis((k+.5)/count);angle=k*2.399+phase;v=cos(angle)*n+sin(angle)*m
+   # Aggrecan core approx 0.4–0.5 um; GAG bristles ~tens of nm.
+   l=r.uniform(.019,.030);end=q+v*l+d*.004
+   core.append([q,q+v*l*.55,end])
+   side=v.cross(d).normalized()
+   for j in range(1,5):
+    w=q+(end-q)*(j/5);a=j*2.4
+    for sign in (-1,1):
+     vside=(side*cos(a)+d*sin(a))*sign
+     gag.append([w,w+vside*.004+v*.002,w+vside*.007+v*.003])
+ # Warm golden aggregates are distinct from the cool collagen network.
+ ha_mat=mat('HA aggregate filament',(.88,.56,.13),.43,.04)
+ core_mat=mat('Aggrecan core protein',(.78,.46,.13),.43,.04)
+ gag_mat=mat('Sulfated GAG bristles',(.88,.68,.30),.46,.05)
+ paths('Hyaluronan filaments',ha,.0030,ha_mat,1)
+ paths('Aggrecan protein cores',core,.0025,core_mat,1)
+ paths('Aggrecan GAG bottlebrush bristles',gag,.0014,gag_mat,0)
+
 def np_scene():
  centers=[(-1.68,-.55,.12),(.03,.35,.35),(1.50,-.35,-.02),(-.65,1.0,-.70),(1.52,1.03,-.75),(-1.2,-.5,-.93)]
- # Lower hydration with progressing fibrosis; retain an illustrative small subset at early grades.
  centers=centers[:[6,6,5,4,3][grade]]
  if grade>=2:centers[1]=(.46,.03,.30)
  sphere('Hydrated translucent extracellular matrix',(0,.18,-.21),(2.85,1.36,1.23-.28*deg),gel,noise=.045+.06*deg)
  for i,p in enumerate(centers):
-  size=(.48 if i in (0,2) else .34)*(1-.06*deg);is_tie=i==0 and grade<4
+  size=(.48 if i in (0,2) else .34)*(1-.06*deg);is_tie=i==0 and grade<2
   cellbody(p,(size,size*.83,size*(.9-.13*deg)),progenitor=is_tie)
+  if is_tie:lab('tie2',Vector(p)+Vector((0,-size*.42,size*.26)))
+  if i==2:lab('cell',Vector(p)+Vector((0,-size*.43,size*.18)))
   if i<3:
+   secretors.append({'center':p,'edgeX':tuple(Vector(p)+Vector((size,0,0))),'edgeZ':tuple(Vector(p)+Vector((0,0,size*(.9-.13*deg)))),'tie':is_tie})
    for k in range(8):
-    a=2*pi*k/8;p0=Vector(p)+Vector((cos(a)*size,sin(a)*size*.84,.12));p1=p0+Vector((cos(a)*.30,sin(a)*.25,.07*sin(a*2)));p2=p1+Vector((cos(a)*.24,sin(a)*.22,.04))
+    a=2*pi*k/8;p0=Vector(p)+Vector((cos(a)*size,sin(a)*size*.84,.12));p1=p0+Vector((cos(a)*.20,sin(a)*.19,.05*sin(a*2)))
     paths('Cell matrix attachment',[wave(p0,p1,.009)],.004,elastic)
-    if k%2==0:flow('matrix',[p0,p1,p2])
-   for k in range(8 if is_tie else 3):
-    a=k*2*pi/(8 if is_tie else 3);v=Vector((cos(a),sin(a),.20));flow('tieSignal' if is_tie else 'signal',[Vector(p)+v*size,Vector(p)+v*(size+.28),Vector(p)+v*(size+.62)])
  fibers=[];scar=[]
- for i in range(230+grade*38):
-  a=Vector((random.uniform(-2.7,2.7),random.uniform(-1.2,1.45),random.uniform(-1.12,.95)))
-  b=a+Vector((random.uniform(-.65,.65)*(1+.42*deg),random.uniform(-.50,.50),random.uniform(-.42,.42)))
+ for i in range(235+grade*42):
+  a=Vector((random.uniform(-2.65,2.65),random.uniform(-1.12,1.31),random.uniform(-1.10,.92)))
+  b=a+Vector((random.uniform(-.60,.60)*(1+.42*deg),random.uniform(-.46,.46),random.uniform(-.38,.38)))
   if all((a-Vector(c)).length>.55 and (b-Vector(c)).length>.5 for c in centers):
-   (scar if i%8 < 1+grade else fibers).append(wave(a,b,.025+.035*deg,random.random()*6,20))
+   (scar if i%8 < grade else fibers).append(wave(a,b,.025+.035*deg,random.random()*6,20))
+ # One visible, accurately anchored collagen bundle in the foreground.
+ anchor_fiber=wave((-2.30,-.91,-.39),(-1.73,-.98,-.70),.034,1.5,28)
+ (scar if grade>=2 else fibers).append(anchor_fiber)
+ lab('collagen',anchor_fiber[len(anchor_fiber)//2])
  paths('Fine collagen II bundle network',fibers,.004,coll2,1);paths('Fibrotic type I bundles',scar,.007+.005*deg,fibrotic,1)
  points=[]
- for i in range(int(1150*(1-.76*deg))):
+ # Much denser HA–aggrecan aggregates, most in the matrix volume;
+ # reduce abundance and hydration along the degeneration continuum.
+ for i in range([1100,830,505,265,110][grade]):
   p=Vector((random.uniform(-2.65,2.65),random.uniform(-1.14,1.23),random.uniform(-1.1,.92)))
-  if all((p-Vector(c)).length>.57 for c in centers):points.append(p)
- pg_mesh(points,109)
- for i in range(12):
-  a=i*2*pi/12;v=Vector((cos(a)*2.15,sin(a)*.9,-.15));flow('water',[v*.62,v*.92,v*1.28])
- lab('tie2',(-1.68,-.66,.46));lab('pcm',(1.72,-.68,.36));lab('collagen',(-2.24,.5,-.58));lab('aggrecan',(.67,-1.05,-.89))
+  if all((p-Vector(c)).length>.57 for c in centers) and (p.x/2.9)**2+((p.y-.10)/1.45)**2+((p.z+.18)/1.35)**2<1.30:points.append(p)
+ # Place a visible real HA aggregate close to the front surface for the label,
+ # using its actual 3D center rather than an arbitrary anatomical coordinate.
+ pg_anchor=(.74,-1.00,-.69)
+ points.append(Vector(pg_anchor));np_pg_mesh(points,109);lab('aggrecan',pg_anchor)
+ # Many independently phased fluid trajectories; reduced recruitment with IDD.
+ for i in range([48,37,25,14,6][grade]):
+  a=i*2*pi/[48,37,25,14,6][grade]+random.uniform(-.065,.065)
+  v=Vector((cos(a)*2.22,sin(a)*1.04,random.uniform(-.64,.48)))
+  flow('water',[v*.66,v*.91,v*1.26])
 def af_scene():
  # Unwrapped outer AF: lamellae stacked radially (y), fiber orientations alternate
  # in circumferential/axial x-z plane. Exposed cut edges reveal neighboring layers.
@@ -225,5 +267,8 @@ target=Vector((0,.05,-.04));cam.rotation_euler=(target-cam.location).to_track_qu
 bpy.context.view_layer.update()
 def project(p):
  q=world_to_camera_view(S,cam,Vector(p));return [round(q.x*800,2),round((1-q.y)*600,2)]
-with open(os.path.join(out,mode+'-'+str(grade)+'.json'),'w') as f:json.dump({'labels':{k:project(p) for k,p in labels.items()},'flows':{k:[[project(p) for p in line] for line in v] for k,v in flows.items()}},f,separators=(',',':'))
+metadata={'labels':{k:project(p) for k,p in labels.items()},'flows':{k:[[project(p) for p in line] for line in v] for k,v in flows.items()}}
+if mode=='np':
+ metadata['secretors']=[{'center':project(v['center']),'edgeX':project(v['edgeX']),'edgeZ':project(v['edgeZ']),'tie':v['tie']} for v in secretors]
+with open(os.path.join(out,mode+'-'+str(grade)+'.json'),'w') as f:json.dump(metadata,f,separators=(',',':'))
 S.render.filepath=os.path.join(out,mode+'-'+str(grade)+'.png');bpy.ops.render.render(write_still=True)

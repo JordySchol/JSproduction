@@ -4,7 +4,7 @@
 (function(root){
 "use strict";
 const MODES={cutaway:{count:36,scale:3.90,elevation:2.5,label:"Cutaway view"},intact:{count:24,scale:3.90,elevation:2.5,label:"Intact view"},exploded:{count:24,scale:5.10,elevation:2.48,label:"Exploded view"}};
-const GRADE_NAMES=["Healthy","Mild","Moderate","Marked","Advanced"];
+const GRADE_NAMES=["Healthy","Mild","Moderate","Severe","Advanced"];
 for(let g=1;g<=4;g++)MODES["idd"+g]={count:24,scale:3.90,elevation:2.5,label:GRADE_NAMES[g]+" degeneration",grade:g};
 const TAU=Math.PI*2,W=600,H=450,PER=6,ASSEMBLY_COUNT=18,ASSEMBLY_DURATION=1450;
 // High-resolution cutaway and exploded frames, covering the exposed anatomy.
