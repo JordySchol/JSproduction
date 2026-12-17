@@ -166,5 +166,35 @@
   archive.append(...list().sort((a,b)=>sortKey(b).localeCompare(sortKey(a))));
   refreshYears();apply();
  }
+ async function addYouTubeVideos(){
+  const data=await getJson('home-data.json');
+  const channel='UCe7QXWe4YW8t9gMdBmSy6xQ';
+  const records=[...(Array.isArray(data?.youtube_history)?data.youtube_history:[]),data?.youtube];
+  const seen=new Set(list().map(card=>card.dataset.newsVideoId).filter(Boolean));
+  for(const card of list())for(const a of card.querySelectorAll('a[href]')){
+   try{const u=new URL(a.href);if(u.hostname==='www.youtube.com'||u.hostname==='youtube.com')seen.add(u.searchParams.get('v'));if(u.hostname==='youtu.be')seen.add(u.pathname.slice(1))}catch(_){}
+  }
+  let changed=false;
+  for(const video of records){
+   if(!video||video.channel_id!==channel||!/^[A-Za-z0-9_-]{11}$/.test(video.video_id||'')||seen.has(video.video_id)||typeof video.title!=='string'||!video.title.trim())continue;
+   const stamp=new Date(video.published);
+   if(!Number.isFinite(stamp.getTime())||stamp.getTime()>Date.now())continue;
+   const date=stamp.toISOString().slice(0,10),url='https://www.youtube.com/watch?v='+video.video_id;
+   const article=el('article','news-card news-auto-video');article.dataset.newsCategory='Videos';article.dataset.newsYear=date.slice(0,4);article.dataset.newsVideoId=video.video_id;article.id='news-video-'+video.video_id;
+   const layout=el('div','news-card-link'),media=anchor('news-media news-video-media',url);
+   const img=el('img');const expected='assets/home/youtube/'+video.video_id+'.jpg';
+   img.src=video.thumbnail===expected?expected:data?.youtube?.video_id===video.video_id&&data.youtube.thumbnail==='assets/home/latest-youtube.jpg'?data.youtube.thumbnail:'news-images/video.svg';
+   img.alt='Video preview: '+video.title;img.loading='lazy';img.decoding='async';img.width=880;img.height=520;
+   img.addEventListener('error',()=>{if(img.getAttribute('src')!=='news-images/video.svg')img.src='news-images/video.svg'});
+   media.setAttribute('aria-label','Watch on YouTube: '+video.title);
+   media.append(img,el('span','news-video-play','▶'));
+   const content=el('div','news-content'),meta=el('div','news-meta'),time=el('time',null,displayDate(date));time.dateTime=date;
+   meta.append(el('span','news-type','Videos'),time);
+   content.append(meta,el('h3',null,video.title),el('p',null,'I shared this video on The Basic DISC Research YouTube channel.'),anchor('news-link',url,'Watch on YouTube ↗'));
+   layout.append(media,content);article.append(layout);archive.append(article);seen.add(video.video_id);changed=true;
+  }
+  if(changed){archive.append(...list().sort((a,b)=>sortKey(b).localeCompare(sortKey(a))));refreshYears();apply();}
+ }
+ addYouTubeVideos().catch(()=>{});
  addNewPublications().catch(()=>{}); // A temporary data failure never removes the curated archive.
 })();
