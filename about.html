@@ -2,9 +2,13 @@
 /* Decorative, transparent portrait vignettes. */
 .about-hero{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(18px,3vw,42px)}
 .about-hero h1{font-size:clamp(3.25rem,5.3vw,6rem)}
-.about-portrait-scene{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr) minmax(0,1.08fr);align-items:center;gap:clamp(3px,.8vw,12px);min-width:0;position:relative}
-.about-portrait-scene img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;position:relative;z-index:1;border-radius:18px}
-.about-portrait-scene svg{width:100%;height:auto;overflow:visible;display:block;pointer-events:none;align-self:center;filter:drop-shadow(0 0 7px #68e0d322)}
+.about-portrait-scene{--portrait-w:min(48%,275px);display:grid;place-items:center;min-width:0;position:relative;isolation:isolate;width:100%;max-width:100%;margin-inline:auto}
+.about-page .about-portrait-scene img{display:block;width:var(--portrait-w);height:auto;max-height:none;aspect-ratio:518/640;object-fit:cover;position:relative;z-index:2;border-radius:18px}
+.about-portrait-scene svg{position:absolute;bottom:-10%;height:auto;overflow:visible;display:block;pointer-events:none;z-index:1;filter:drop-shadow(0 0 7px #68e0d322)}
+/* Align the mill hub and the pagoda's central axis with the portrait edges.
+   The opaque photo naturally masks their inner halves while the blades and petals keep moving. */
+.about-portrait-scene .portrait-dutch{width:43%;left:calc((100% - var(--portrait-w))/2);transform:translateX(-49.54%)}
+.about-portrait-scene .portrait-japanese{width:41%;left:calc((100% + var(--portrait-w))/2);transform:translateX(-32%)}
 .portrait-landmark{color:#68e0d3}
 .portrait-landmark .landmark-line{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .portrait-landmark .landmark-fine{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.46;stroke-linecap:round;stroke-linejoin:round}
@@ -20,8 +24,8 @@
 @keyframes about-mill-turn{to{transform:rotate(360deg)}}
 .portrait-sakura-petal{fill:#efabc0;opacity:0;transform-box:fill-box;transform-origin:center;animation:about-petal-fall var(--duration,10s) linear infinite;animation-delay:var(--delay,0s)}
 @keyframes about-petal-fall{0%{opacity:0;transform:translate(0,0) rotate(-15deg)}12%{opacity:.85}38%{transform:translate(-13px,46px) rotate(105deg)}67%{opacity:.72;transform:translate(13px,96px) rotate(225deg)}100%{opacity:0;transform:translate(3px,160px) rotate(340deg)}}
-@media(max-width:980px){.about-hero{grid-template-columns:1fr;gap:24px}.about-hero h1{font-size:clamp(3.25rem,8vw,6rem)}.about-portrait-scene{width:min(100%,650px);margin-inline:auto}.about-portrait-scene img{max-height:340px}}
-@media(max-width:650px){.about-portrait-scene{grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr) minmax(0,1fr);gap:2px}.about-portrait-scene img{max-height:280px;border-radius:12px}}
+@media(max-width:980px){.about-hero{grid-template-columns:1fr;gap:24px}.about-hero h1{font-size:clamp(3.25rem,8vw,6rem)}.about-portrait-scene{width:min(100%,650px);margin-inline:auto}}
+@media(max-width:650px){.about-portrait-scene{--portrait-w:min(48%,245px)}.about-portrait-scene .portrait-japanese{width:38%}.about-page .about-portrait-scene img{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.portrait-mill-blades{animation:none}.portrait-sakura-petal{animation:none;opacity:.64}}
 </style></head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage">Jordy<span>.</span>Schol</a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" class="active" aria-current="page">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><main id="content" class="about-page"><section class="shell page-intro about-hero"><div><div class="kicker">The scientist behind the work</div><h1>Curiosity.<br><span class="text-accent">With purpose.</span></h1><p class="lede">I am a biomedical researcher working to understand how tissues lose their ability to repair themselves, and how we might restore it.</p><p>My journey from the Netherlands to Japan has shaped how I approach science: stay curious, question assumptions and work together across disciplines and borders.</p><a class="btn" href="research.html">My research ↗</a></div><div class="about-portrait-scene"><svg class="portrait-landmark portrait-dutch" viewBox="0 0 218 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <defs>
