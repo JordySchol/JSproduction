@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {GRADES,gradePath,scene,drawMicro}=require('../disc-tissue.js');
+const {GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D}=require('../disc-tissue.js');
 test('five severity stages have unique local rendered assets and descriptions',()=>{
  assert.equal(GRADES.length,5);assert.equal(GRADES[0][0],'Healthy');assert.equal(GRADES[4][0],'Advanced');
  for(let i=0;i<GRADES.length;i++){const p=path.join(__dirname,'..',gradePath(i));assert.ok(fs.statSync(p).size>10000);assert.equal(fs.readFileSync(p).subarray(8,12).toString(),'WEBP');assert.ok(GRADES[i][1].length>30)}
@@ -20,7 +20,7 @@ test('interactive severity updates turntable and micro view pauses and exits',as
  for(const k of ['disc-stage','disc-tissue-layer','disc-idd-image','disc-micro-canvas','disc-idd-slider','disc-tissue-back','disc-micro-pause','disc-tissue-status','disc-tissue-title','disc-idd-controls','disc-micro-legend','disc-idd-grade','disc-idd-description'])ids[k]=el();
  const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return ()=>{}},set(){return true}});
  Object.assign(ids['disc-micro-canvas'],{clientWidth:600,clientHeight:450,getContext:()=>ctx});
- const views=[el({discView:'cutaway'}),el({discView:'exploded'})],parts=[el({discPart:'np'}),el({discPart:'af'})],panel=el(),grades=[];
+ const views=[el({discView:'cutaway'}),el({discView:'exploded'})],parts=[el({discPart:'np'}),el({discPart:'af'}),el({discPart:'ep'})],panel=el(),grades=[];
  panel.querySelectorAll=s=>s==='[data-disc-part]'?parts:s==='[data-disc-view]'?views:[];panel.querySelector=()=>parts[0];panel.dispatchEvent=e=>{if(e.type==='disc:grade')grades.push(e.detail.grade);panel.events[e.type]?.(e)};
  class Image{set src(v){this.url=v;queueMicrotask(()=>this.onload())}get src(){return this.url}}
  class CustomEvent{constructor(type,opts={}){this.type=type;this.detail=opts.detail}}
@@ -29,12 +29,28 @@ test('interactive severity updates turntable and micro view pauses and exits',as
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  ids['disc-idd-slider'].value='2';ids['disc-idd-slider'].events.input();ids['disc-idd-slider'].value='4';ids['disc-idd-slider'].events.input();await flush();
  assert.deepEqual(grades,[2,4]);assert.equal(ids['disc-idd-grade'].textContent,'Advanced');assert.equal(ids['disc-idd-controls'].hidden,false);
- parts[0].click();assert.equal(ids['disc-micro-canvas'].hidden,false);assert.equal(ids['disc-idd-controls'].hidden,false);assert.equal(frames.size,1);
+ parts[0].click();await flush();assert.equal(ids['disc-micro-canvas'].hidden,false);assert.equal(ids['disc-idd-controls'].hidden,false);assert.equal(frames.size,1);
  ids['disc-micro-pause'].click();assert.equal(frames.size,0);assert.equal(ids['disc-micro-pause'].attrs['aria-pressed'],'true');
  panel.events.keydown({key:'Escape'});await flush();assert.equal(ids['disc-idd-slider'].value,'4');assert.equal(ids['disc-tissue-layer'].hidden,true);assert.equal(ids['disc-micro-legend'].hidden,true);
+ parts[1].click();await flush();assert.match(ids['disc-tissue-title'].textContent,/Annulus fibrosus/);assert.match(ids['disc-micro-canvas'].attrs['aria-label'],/angle-ply/);
+ panel.events['disc:micro']({detail:{part:'ep'}});await flush();assert.match(ids['disc-tissue-title'].textContent,/Cartilaginous endplate/);assert.equal(ids['disc-idd-slider'].value,'4');ids['disc-tissue-back'].click();assert.equal(ids['disc-tissue-layer'].hidden,true);
  ids['disc-idd-slider'].value='0';ids['disc-idd-slider'].events.input();assert.equal(ids['disc-tissue-layer'].hidden,true);assert.equal(ids['disc-idd-grade'].textContent,'Healthy');assert.equal(ids['disc-idd-controls'].hidden,false);assert.deepEqual(grades,[2,4,0]);
 });
 
 test('all 16 degeneration turntable atlases are present and are WebP images',()=>{
  for(let g=1;g<=4;g++)for(let a=0;a<4;a++){const file=path.join(__dirname,'..','assets/home/disc-model-idd/turntable-'+g+'-'+a+'.webp'),b=fs.readFileSync(file);assert.ok(b.length>50000);assert.equal(b.subarray(8,12).toString(),'WEBP')}
+});
+
+test('all three original 3D anatomy renders and projected callouts are present',()=>{
+ for(const part of ['np','af','ep']){
+  const b=fs.readFileSync(path.join(__dirname,'..',microPath(part)));assert.ok(b.length>50000);assert.equal(b.subarray(8,12).toString(),'WEBP');
+  assert.equal(Object.keys(MICRO_GEOMETRY[part].labels).length,4);
+  assert.deepEqual(Object.keys(TISSUES[part].labels),Object.keys(MICRO_GEOMETRY[part].labels));
+  const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(){return true}});
+  paint3D(ctx,0,part,{});assert.ok(calls.some(c=>c[0]==='drawImage'));const before=JSON.stringify(calls);calls.length=0;paint3D(ctx,2,part,{});assert.notEqual(JSON.stringify(calls),before);
+ }
+ assert.match(TISSUES.np.labels.tie2[0],/Tie2/);
+ assert.deepEqual(Object.keys(MICRO_GEOMETRY.ep.flows),['blood','nutrient','waste']);
+ // Blood flow never extends into the upper NP portion of the CEP scene.
+ assert.ok(MICRO_GEOMETRY.ep.flows.blood.flat().every(p=>p[1]>300));
 });

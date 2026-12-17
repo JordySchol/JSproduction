@@ -114,3 +114,11 @@
 @media(max-width:700px){.disc-stage{aspect-ratio:4/3;max-height:none}.disc-controls{grid-template-columns:1fr;gap:12px}.disc-viewbar{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.disc-view-tools button{width:32px;height:32px}.disc-view-switch{justify-content:flex-start}.disc-model-note{text-align:left}.disc-view-hint{font-size:9px}.disc-callout button{font-size:9px}.disc-tissue-tooltip{font-size:11px;padding:8px 10px}.disc-tissue-tooltip strong{font-size:12px}}
 .disc-stage[data-disc-mode="micro"]{max-width:906px;margin-inline:auto;max-height:none}
 .disc-view-tools button:disabled{opacity:.35;cursor:default}
+
+/* Shared microscopy legend, with accessible tissue-specific descriptions. */
+.disc-micro-legend{display:block}
+.disc-micro-legend-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin-bottom:10px}
+.disc-micro-legend-panel p{grid-column:1/-1;margin:6px 0 1px;color:#c9dce3;line-height:1.65}
+.disc-micro-legend-panel a{color:#8eebdb;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.disc-micro-legend-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}}
+@media(prefers-reduced-motion:reduce){.disc-tissue-layer:not([hidden]) #disc-micro-canvas:not([hidden]){animation:none}}

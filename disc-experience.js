@@ -114,7 +114,7 @@ function init(){
   if(intro==="done")return;
   intro="done";state.view="cutaway";state.angle=0;state.phase=0;state.selected=false;
   currentFrameKey="";lastDraw=null;fadeFrom=null;
-  displayState("cutaway");hint.textContent="Drag to rotate · Click the nucleus to zoom in";
+  displayState("cutaway");hint.textContent="Drag to rotate · Click a tissue to zoom in";
   for(const key of atlases.keys())if(key.startsWith("assemble:"))atlases.delete(key);
   if(ready){request();prefetch("cutaway");prefetchDetail("cutaway")}
  }
@@ -133,7 +133,7 @@ function init(){
    if(id!==requestedView)return;
    state.view=v;state.angle=angle;if(!preserve)state.phase=0;
    if(v==="intact"&&state.part==="np")selection("af",false);
-   displayState(v);hint.textContent="Drag to rotate · Hover over a tissue · Click the nucleus to zoom in";
+   displayState(v);hint.textContent="Drag to rotate · Hover over a tissue · Click a tissue to zoom in";
    stage.dataset.discGrade=String(MODES[v].grade||0);
    for(const key of atlases.keys())if(!key.startsWith(v+":")&&key!=="cutaway:0")atlases.delete(key);
    for(const key of details.keys())if(!key.startsWith(v+":"))details.delete(key);detailPrefetchView=null;request();prefetch(v);prefetchDetail(v);
@@ -244,7 +244,7 @@ function init(){
  for(const b of parts){
   const show=()=>{hoverEvent=null;if(!tooltip)return;const a=b.getBoundingClientRect(),r=stage.getBoundingClientRect();showTooltip(b.dataset.discPart,a.left-r.left,a.bottom-r.top)};
   b.addEventListener("pointerenter",show);b.addEventListener("pointerleave",hideTooltip);b.addEventListener("focus",show);b.addEventListener("blur",hideTooltip);
-  b.addEventListener("click",()=>{selection(b.dataset.discPart);if(b.dataset.discPart==="np")hideTooltip();else show()});
+  b.addEventListener("click",()=>{selection(b.dataset.discPart);hideTooltip()});
  }
  function turn(sign){finishIntro();hideTooltip();stop();state.angle+=sign*TAU/MODES[state.view].count;request()}
  panel.querySelector("#disc-turn-left")?.addEventListener("click",()=>turn(-1));
@@ -256,8 +256,8 @@ function init(){
   const click=e.type==="pointerup"&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7;
   drag=null;
   if(click&&ready&&state.view!=="intact"){
-   if(hitAt(e)==="np"){
-    selection("np");panel.dispatchEvent(new CustomEvent("disc:micro"));
+   const part=hitAt(e);if(part){
+    selection(part);panel.dispatchEvent(new CustomEvent("disc:micro",{detail:{part}}));
    }
   }
  }

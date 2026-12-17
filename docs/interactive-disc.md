@@ -89,3 +89,10 @@ done
 python scripts/pack_disc_idd_turntable.py disc-idd-turntable assets/home/disc-model-idd
 node --test tests/disc-experience.test.cjs tests/assembly-runtime.test.cjs tests/disc-tissue.test.cjs
 ```
+
+### Tissue-level microscopy (NP, AF, CEP)
+Click any tissue label or visible tissue to magnify a healthy conceptual reference. The prior IDD stage is retained when returning. Each 1200 × 900 transparent render is original Blender geometry, with projected labels and moving particles sharing camera coordinates. Matrix renewal/signaling and nutrient/waste gradients are illustrative, not quantitative or a molecular dynamics simulation. The NP includes a Tie2-positive progenitor subset; the unwrapped outer AF has alternating approximately ±30° collagen lamellae, flattened cells and interlamellar bridges; the CEP has NP on top, avascular cartilage, and capillaries ending below it in vertebral bone.
+
+Sources: [Sakai et al., Tie2 progenitors](https://www.nature.com/articles/ncomms2226); [NP progenitor review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12952123/); [NP ECM](https://pmc.ncbi.nlm.nih.gov/articles/PMC4023659/); [AF organization](https://pmc.ncbi.nlm.nih.gov/articles/PMC6417974/); [AF cellular morphology](https://pmc.ncbi.nlm.nih.gov/articles/PMC1571197/); [CEP review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10751983/).
+
+Regenerate: \`MICRO_RENDER_DIR=/tmp/disc-micro blender -b --python scripts/render_disc_micro.py -- np\` (repeat for af and ep), convert resulting PNGs to WebP with alpha (quality 87), replace assets/home/disc-micro-3d/{np,af,ep}.webp and update MICRO_GEOMETRY in disc-tissue.js with generated JSON. Assets load on demand, pause off-screen, and honor reduced motion.
