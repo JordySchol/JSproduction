@@ -62,3 +62,15 @@ test('all four degeneration levels use distinct 24-frame models with tissue-awar
   assert.equal(tissueAt(v,0,.01,.01),null);
  }
 });
+
+test('whole-disc loading expands the annulus, compresses axial distance and preserves hit coordinates',()=>{
+ const {anatomyStrain,anatomyDeform,anatomyUndeform}=require('../disc-experience.js');
+ assert.equal(anatomyStrain(0),0);assert.ok(anatomyStrain(6)>.999);assert.ok(anatomyStrain(11)<1e-10);
+ for(const view of ['cutaway','idd1','idd2','idd3','idd4']){
+  const top=anatomyDeform(view,1,.5,.22),bottom=anatomyDeform(view,1,.5,.80),annulus=anatomyDeform(view,1,.8,.52);
+  assert.ok(top.y>.22&&bottom.y<.80);assert.ok(annulus.x>.8);
+  for(const [x,y] of [[.23,.41],[.8,.52],[.46,.72]]){const p=anatomyDeform(view,.8,x,y),r=anatomyUndeform(view,.8,p.x,p.y);assert.ok(Math.abs(r.x-x)<1e-6&&Math.abs(r.y-y)<1e-6)}
+ }
+ assert.deepEqual(anatomyDeform('exploded',1,.8,.52),{x:.8,y:.52});
+ assert.ok(anatomyDeform('idd4',1,.8,.52).x<anatomyDeform('cutaway',1,.8,.52).x);
+});

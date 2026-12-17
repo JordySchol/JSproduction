@@ -157,3 +157,5 @@
 @media(max-width:849px){
  .disc-stage[data-disc-mode="micro"][data-micro-part="np"]{aspect-ratio:800/515;max-height:460px}
 }
+
+.disc-load-phase{color:#a9e6df;margin-right:12px;font-size:10px;letter-spacing:.02em;text-transform:none}.disc-load-phase:empty{display:none}

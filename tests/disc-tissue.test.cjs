@@ -92,3 +92,23 @@ test('CEP exchange is synchronized with loading and recovery, and reduced at lat
  const stats=MICRO_GEOMETRY.ep.map(g=>g.cepStats);
  assert.ok(stats.every((g,i)=>!i||g.radius<stats[i-1].radius));assert.equal(stats[2].immuneCells,0);assert.ok(stats[3].immuneCells>0&&stats[4].immuneCells>stats[3].immuneCells);
 });
+
+test('silver secretion markers increase in healthy tissue and retain Tie2-specific accents',()=>{
+ const [tie,np]=MICRO_GEOMETRY.np[0].secretors;
+ const healthy=secretionCloud(np,1,0,1),advanced=secretionCloud(np,1,4,1),progen=secretionCloud(tie,0,0,1);
+ assert.ok(healthy.length>advanced.length*3);
+ assert.ok(progen.length>healthy.length);
+ assert.ok(healthy.every(p=>['#b9ccdf','#dce5ef'].includes(p.color)));
+ assert.ok(progen.some(p=>p.color==='#80ffad'));
+ assert.ok(progen.some(p=>p.color==='#dce5ef'));
+ assert.equal(TISSUES.np.labels.aggrecan[3],'#ff79b5');
+ assert.match(TISSUES.af.labels.cells[0],/Fibroblast-like/);
+ const point=healthy[0];assert.notDeepEqual(deform('np',0,5,point.x,point.y),deform('np',0,0,point.x,point.y));
+});
+
+test('every tissue grade projects all intracellular nuclei from its actual 3D scene',()=>{
+ for(const [part,counts] of Object.entries({np:[6,6,5,4,3],af:[15,15,15,10,10],ep:[21,18,13,12,12]})){
+  assert.deepEqual(MICRO_GEOMETRY[part].map(g=>g.nuclei.length),counts);
+  for(const g of MICRO_GEOMETRY[part])assert.ok(g.nuclei.every(([x,y,rx,ry,a])=>x>0&&x<800&&y>0&&y<600&&rx>0&&ry>0&&Number.isFinite(a)));
+ }
+});

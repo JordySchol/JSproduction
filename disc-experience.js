@@ -68,12 +68,29 @@ function projection(view,angle,part){
   const a=LABELS[part],x=clamp((rect.x+p.x*rect.w),8,width-8),y=clamp((rect.y+p.y*rect.h),8,height-8),lx=a[0]*width,ly=a[1]*height;
   return {x,y,lx,ly,length:Math.hypot(lx-x,ly-y),angle:Math.atan2(ly-y,lx-x)};
  }
+// Gentle projected deformation of the rendered anatomy, not a finite-element model.
+// Translate the vertebral blocks toward one another, concentrate axial strain
+// across the disc band and expand the annulus radially during loading.
+function anatomyStrain(t){const u=clamp(((t%12)-1)/10,0,1);return Math.sin(Math.PI*u)**2}
+function anatomyDeform(view,strain,x,y){
+ if(view==="exploded"||!strain)return {x,y};
+ const grade=MODES[view]?.grade||0,a=strain*(1-.42*grade/4),center=.52,band=.145-.035*grade/4;
+ const z=(y-center)/band,bulge=Math.exp(-z*z*1.85);
+ return {x:.5+(x-.5)*(1+.085*a*bulge),y:y-.021*a*Math.tanh(z*1.65)};
+}
+function anatomyUndeform(view,strain,x,y){
+ let low=-.1,high=1.1;
+ for(let i=0;i<24;i++){const mid=(low+high)/2;if(anatomyDeform(view,strain,.5,mid).y<y)low=mid;else high=mid}
+ const sy=(low+high)/2,scale=(anatomyDeform(view,strain,1,sy).x-.5)*2;
+ return {x:.5+(x-.5)/scale,y:sy};
+}
 function init(){
  const panel=document.querySelector(".disc-experience");if(!panel)return;
  const stage=panel.querySelector("#disc-stage"),canvas=panel.querySelector("#disc-canvas"),ctx=canvas.getContext("2d"),hint=panel.querySelector("#disc-hint"),viewLabel=panel.querySelector("#disc-view-label");
  const parts=[...panel.querySelectorAll("[data-disc-part]")],views=[...panel.querySelectorAll("[data-disc-view]")],spinButton=panel.querySelector("#disc-spin");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const state={view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
+ const loadButton=panel.querySelector("#disc-load"),loadPhase=panel.querySelector("#disc-load-phase");
+ const state={loading:!reduced,loadTime:0,strain:0,view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:!reduced,selected:false,phase:0};
  let pendingView=null;
  let intro=reduced?"done":"waiting",introAssets=false,introVisible=false,introElapsed=0,booting=false;
  const atlases=new Map(),details=new Map();let active=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null;
@@ -145,7 +162,23 @@ function init(){
   const factor=Math.min(canvas.width/W,canvas.height/H)*state.zoom;
   return{x:(canvas.width-W*factor)/2,y:(canvas.height-H*factor)/2,w:W*factor,h:H*factor}
  }
- function drawFrame(desc,alpha,rect){if(!desc)return;ctx.globalAlpha=alpha;ctx.drawImage(desc.image,desc.x,desc.y,desc.w||W,desc.h||H,rect.x,rect.y,rect.w,rect.h);ctx.globalAlpha=1}
+ function drawFrame(desc,alpha,rect){
+  if(!desc)return;ctx.globalAlpha=alpha;
+  const sw=desc.w||W,sh=desc.h||H,strain=desc.view?state.strain:0;
+  if(!strain||desc.view==="exploded")ctx.drawImage(desc.image,desc.x,desc.y,sw,sh,rect.x,rect.y,rect.w,rect.h);
+  else{
+   // Thin horizontal strips share a smooth strain field; tissue interiors,
+   // including the rendered NP cells and AF lamellae, move with that field.
+   const strips=72;
+   for(let i=0;i<strips;i++){
+    const y=i/strips,next=(i+1)/strips;
+    const top=anatomyDeform(desc.view,strain,0,y),bottom=anatomyDeform(desc.view,strain,1,next);
+    const left=anatomyDeform(desc.view,strain,0,(y+next)/2),right=anatomyDeform(desc.view,strain,1,(y+next)/2);
+    ctx.drawImage(desc.image,desc.x,desc.y+sh*y,sw,sh/strips,rect.x+left.x*rect.w,rect.y+top.y*rect.h,(right.x-left.x)*rect.w,(bottom.y-top.y)*rect.h+.25);
+   }
+  }
+  ctx.globalAlpha=1;
+ }
  function drawAssembly(progress){
   resize();canvas.dataset.quality="base";const d=assemblyFrame(progress),rect=frameRect(),a=load("assemble",d.a.group),b=load("assemble",d.b.group);
   if(!a.image||!b.image){a.promise.catch(()=>{});b.promise.catch(()=>{});return}
@@ -161,7 +194,8 @@ function init(){
   for(const button of parts){
    const host=button.parentElement;if(!host)continue;
    const part=button.dataset.discPart,p=calloutProjection(view,actualAngle,part,{assembly});
-   const g=leaderGeometry(p,r,w,h,part);
+   const point=assembly===null?{...p,...anatomyDeform(view,state.strain,p.x,p.y)}:p;
+   const g=leaderGeometry(point,r,w,h,part);
    host.style.setProperty("--anchor-x",g.x+"px");host.style.setProperty("--anchor-y",g.y+"px");
    host.style.setProperty("--label-x",g.lx+"px");host.style.setProperty("--label-y",g.ly+"px");
    host.style.setProperty("--leader-length",g.length+"px");host.style.setProperty("--leader-angle",g.angle+"rad");
@@ -193,12 +227,15 @@ function init(){
    }else {drawAssembly(0);last=0}
    return;
   }
+  const loadActive=state.loading&&state.view!=="exploded"&&!stage.classList.contains?.("disc-tissue-open");
+  if(loadActive){state.loadTime=(state.loadTime+dt)%12;state.strain=anatomyStrain(state.loadTime);dirty=true}
+  if(loadPhase)loadPhase.textContent=state.view==="exploded"?"":!state.loading?"Loading paused":state.loadTime<1||state.loadTime>=11?"Resting":state.loadTime<6?"Gentle compression · AF tension":"Relaxation · NP rehydration";
   if(state.spin&&!drag){state.phase+=dt*.56;state.angle=.62*Math.sin(state.phase);state.selected=false;dirty=true}
   if(dirty||fadeFrom){draw(ts);dirty=false}
-  if(state.spin||fadeFrom)frame=root.requestAnimationFrame(tick);else last=0;
+  if(state.spin||fadeFrom||loadActive)frame=root.requestAnimationFrame(tick);else last=0;
  }
  function zoom(n){finishIntro();stop();state.zoom=clamp(state.zoom*n,.72,1.55);request();prefetchDetail(state.view)}
- function reset(){finishIntro();state.angle=0;state.phase=0;state.zoom=1;state.selected=false;request()}
+ function reset(){finishIntro();state.loadTime=0;state.strain=0;state.angle=0;state.phase=0;state.zoom=1;state.selected=false;request()}
  function start(){
   if(ready||failed||booting)return;booting=true;
   if(!ctx){failed=true;hint.textContent="Static anatomical illustration";views.forEach(b=>b.disabled=true);return}
@@ -237,9 +274,13 @@ function init(){
   if(!ready||intro!=="done"||!lastDraw)return null;
   const b=canvas.getBoundingClientRect(),r=frameRect(),x=((e.clientX-b.left)/b.width*canvas.width-r.x)/r.w,y=((e.clientY-b.top)/b.height*canvas.height-r.y)/r.h;
   if(x<0||x>1||y<0||y>1)return null;
-  return tissueAt(lastDraw.view,lastDraw.index/MODES[lastDraw.view].count*TAU,x,y);
+  const p=anatomyUndeform(lastDraw.view,state.strain,x,y);return tissueAt(lastDraw.view,lastDraw.index/MODES[lastDraw.view].count*TAU,p.x,p.y);
  }
  function hoverCanvas(e){hoverEvent=e;const part=hitAt(e);if(!part){if(tooltip)tooltip.hidden=true;return}const b=stage.getBoundingClientRect();showTooltip(part,e.clientX-b.left,e.clientY-b.top)}
+ if(loadButton){
+  function loadStatus(){loadButton.setAttribute("aria-pressed",String(state.loading));loadButton.setAttribute("aria-label",state.loading?"Pause disc loading":"Resume disc loading");loadButton.title=state.loading?"Pause disc loading":"Resume disc loading"}
+  loadStatus();loadButton.addEventListener("click",()=>{state.loading=!state.loading;loadStatus();request()});
+ }
  canvas.addEventListener("pointerleave",hideTooltip);
  for(const b of parts){
   const show=()=>{hoverEvent=null;if(!tooltip)return;const a=b.getBoundingClientRect(),r=stage.getBoundingClientRect();showTooltip(b.dataset.discPart,a.left-r.left,a.bottom-r.top)};
@@ -271,7 +312,7 @@ function init(){
  }else {active=true;introVisible=true;start()}
  if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready&&lastDraw){resize();positionCallouts(frameRect(),lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view)}}).observe(stage);else root.addEventListener("resize",request)
 }
-if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt};
+if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
 

@@ -26,14 +26,14 @@ def mat(name,c,rough=.4,sub=0,trans=0,noise=0,metal=0):
  if trans:
   t=n.new('ShaderNodeBsdfTransparent');mix=n.new('ShaderNodeMixShader');mix.inputs[0].default_value=trans;l.new(b.outputs[0],mix.inputs[1]);l.new(t.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],n.get('Material Output').inputs['Surface'])
  return m
-cell=mat('Violet cytoplasm',(.48,.13,.35),.36,.12,.40 if mode=="af" else .22,.12)
-progen=mat('Emerald Tie2+ cytoplasm',(.04,.62,.31),.30,.14,.13,.08)
-nuc=mat('Deep violet nucleus',(.17,.045,.25),.35,.08,0,.16)
+cell=mat('Violet cytoplasm',(.48,.19,.43),.32,.08,.67 if mode=="af" else .66,.07)
+progen=mat('Emerald Tie2+ cytoplasm',(.04,.62,.31),.30,.08,.64,.07)
+nuc=mat('Deep violet nucleus',(.105,.024,.22),.38,.04,0,.08)
 pcm=mat('Hydrated pericellular matrix',(.13,.66,.53),.21,.03,.82,.10)
 tie=mat('Illustrative Tie2 surface receptors',(.10,.86,.54),.28,.02,0,0,.08)
 coll2=mat('Collagen II fibrils',(.24,.58,.71),.49,.05,0,.14)
-pg=mat('Proteoglycan GAG chains',(.40,.72,.65),.47,.02)
-pgcore=mat('Proteoglycan core protein',(.83,.57,.19),.38,.02)
+pg=mat('Proteoglycan GAG chains',(.91,.035,.32),.40,.02)
+pgcore=mat('Proteoglycan core protein',(.73,.025,.25),.38,.02)
 col1=[mat('Type I collagen bundle '+str(j),c,.38,.05,0,.13) for j,c in enumerate([(.66,.43,.23),(.82,.61,.34),(.59,.36,.22),(.73,.48,.26)])]
 elastic=mat('Interlamellar elastic fibers',(.43,.69,.51),.45,.03)
 plate=mat('Hyaline cartilage',(.16+.28*deg,.42+.08*deg,.41-.17*deg),.37+.15*deg,.12,.22,.28+.1*deg)
@@ -72,8 +72,19 @@ def wave(a,b,amp=.035,phase=0,n=25):
 def cellbody(p,sc=(.4,.34,.35),ang=0,progenitor=False,halo=True):
  p=Vector(p);rx,ry,rz=sc
  if halo:sphere('Pericellular matrix sheath',p,(rx*1.22,ry*1.23,rz*1.22),pcm,rot=(0,0,ang))
- sphere('Cell membrane and cytoplasm',p,sc,progen if progenitor else cell,rot=(0,-ang,0) if mode=="af" else (0,0,ang),noise=.07)
- sphere('Nucleus',p+Vector((.04,-ry*.20,rz*.14)),(rx*.52,ry*.48,rz*.56),nuc,rot=(0,-ang,0) if mode=="af" else (0,0,ang),noise=.02)
+ rot=(0,-ang,0) if mode=="af" else (0,0,ang)
+ body=sphere('Cell membrane and translucent cytoplasm',p,sc,progen if progenitor else cell,rot=rot,noise=.065)
+ if mode=="af":
+  # Tapered bipolar fibroblast-like outline, aligned with the collagen lamella.
+  for v in body.data.vertices:
+   x=v.co.x; taper=max(.16,1-.65*abs(x)**.85)
+   v.co.y*=taper;v.co.z*=taper
+  d=Vector((cos(ang),0,sin(ang)));n=Vector((-sin(ang),0,cos(ang)))
+  for sign in (-1,1):
+   tip=p+d*rx*sign
+   paths('Fine fibroblastic cell process',[[tip-d*.025*sign,tip+d*.045*sign+n*.016,tip+d*.105*sign+n*.028]],.009,cell,1)
+ # Nucleus fully enclosed by cytoplasm at all cell sizes, including CEP.
+ sphere('Intracellular nucleus',p+Vector((0,-ry*.16,0)),(rx*(.43 if mode=="af" else .49),ry*.53,rz*.55),nuc,rot=rot,noise=.025)
  if progenitor:
   # A subset only, receptor symbols intentionally enlarged for teaching.
   stems=[]
@@ -121,10 +132,10 @@ def np_pg_mesh(points,seed=0):
     for sign in (-1,1):
      vside=(side*cos(a)+d*sin(a))*sign
      gag.append([w,w+vside*.004+v*.002,w+vside*.007+v*.003])
- # Warm golden aggregates are distinct from the cool collagen network.
- ha_mat=mat('HA aggregate filament',(.88,.56,.13),.43,.04)
- core_mat=mat('Aggrecan core protein',(.78,.46,.13),.43,.04)
- gag_mat=mat('Sulfated GAG bristles',(.88,.68,.30),.46,.05)
+ # Vivid pink-magenta aggregates contrast with warm type I and cool type II collagen.
+ ha_mat=mat('HA aggregate filament',(.90,.028,.36),.43,.04)
+ core_mat=mat('Aggrecan core protein',(.73,.018,.27),.43,.04)
+ gag_mat=mat('Sulfated GAG bristles',(.98,.075,.48),.46,.05)
  paths('Hyaluronan filaments',ha,.0030,ha_mat,1)
  paths('Aggrecan protein cores',core,.0025,core_mat,1)
  paths('Aggrecan GAG bottlebrush bristles',gag,.0014,gag_mat,0)
@@ -198,14 +209,15 @@ def af_scene():
   paths('Aligned crimped collagen bundles '+str(i),bundles,.010+.004*deg,col1[i%4],1)
   for j in range(3 if grade<3 else 2):
    p=(cx-ww*.43+(j*ww*.28 if i==4 else 0),cy-.16,-hh*.31+j*hh*.29)
-   cellbody(p,(.24,.045,.065),angle,halo=False)
+   cellbody(p,(.31,.064,.082),angle,halo=False)
+   if i==4 and j==1:lab('cells',p)
    a=Vector(p);flow('matrix',[a,a+d*.33,a+d*.62]);flow('signal',[a,a+n*.20,a+n*.38])
   if i<4:
    bridges=[]
    for j in range(14-grade*2):
     x=cx-ww*.40+j*ww*.75/max(1,14-grade*2);p=Vector((x,cy-.17,-hh*.40));q=p+Vector((.12,-.37,.04));bridges.append(wave(p,q,.018+.02*deg,j,10))
    paths('Elastic interlamellar bridges',bridges,.006,elastic,1)
- lab('fibers',(-.40,-.72,.62));lab('cells',(-.75,-.82,-.62));lab('lamella',(-2.40,.5,.42));lab('bridges',(-1.4,-.35,-.90))
+ lab('fibers',(-.40,-.72,.62));lab('lamella',(-2.40,.5,.42));lab('bridges',(-1.4,-.35,-.90))
 def irregular_cep(holes):
  # Continuous plate at early grades, jagged fibrotic segments separated by
  # focal full-thickness fissures at late grades. Vascular loops pass only through defects.
@@ -309,7 +321,7 @@ def ep_scene():
    flow('water',[(xx+.18,y-.12,1.15-.12*deg),(xx+.12,y-.11,.76),(xx+.08,y-.09,.49),(xx+.06,y-.05,.10)])
  paths('Marrow vessels',[wave((-2.6,-1.05,-1.37),(2.6,-1.05,-1.37),.12,0,40)],.10-.045*deg,vein)
  if grade>=3:
-  immat=mat('Macrophage-like immune cell',(.91,.39,.09),.35,.15,0,.18)
+  immat=mat('Macrophage-like immune cell',(.91,.39,.09),.35,.08,.55,.12)
   imnuc=mat('Immune cell nucleus',(.29,.13,.38),.40,.10)
   for j,(x,w) in enumerate(holes):
    y=-1.16
@@ -326,7 +338,7 @@ def ep_scene():
    for k in range(2 if grade==3 else 3):
     pp=Vector((x+(-.23 if k%2==0 else .37)+.07*k,y-.02,top+.04-.12*(k%2)))
     sphere('Infiltrating macrophage-like cell',pp,(.115,.083,.10),immat,noise=.22)
-    sphere('Macrophage nucleus',pp+Vector((-.018,-.065,.012)),(.052,.03,.045),imnuc,noise=.12)
+    sphere('Macrophage nucleus',pp+Vector((-.008,-.013,.006)),(.052,.046,.045),imnuc,noise=.12)
     if j==0 and k==0:lab('immune',pp)
    flow('immune',[inpath[-3],inpath[-1],(x-.12,y-.04,top+.04),(x-.43,y-.05,top+.10)])
  lab('np',(1.6,-.62,1.20-.13*deg));lab('cep',(1.95,-.99,.43-.035*grade))
@@ -344,8 +356,20 @@ bpy.context.view_layer.update()
 def project(p):
  q=world_to_camera_view(S,cam,Vector(p));return [round(q.x*800,2),round((1-q.y)*600,2)]
 metadata={'labels':{k:project(p) for k,p in labels.items()},'flows':{k:[[project(p) for p in line] for line in v] for k,v in flows.items()}}
+# Project the actual intracelluar ellipsoid axes for a subtle nucleus
+# contrast pass in the canvas (the 3D nuclei are also in the render).
+metadata['nuclei']=[]
+for o in S.objects:
+ if not (o.name.startswith('Intracellular nucleus') or o.name.startswith('Macrophage nucleus')):continue
+ center=Vector(o.matrix_world.translation);c=project(center);axes=[]
+ for i in range(3):
+  v=Vector((0,0,0));v[i]=1;q=project(o.matrix_world@v);axes.append((q[0]-c[0],q[1]-c[1]))
+ xx=sum(x*x for x,y in axes);yy=sum(y*y for x,y in axes);xy=sum(x*y for x,y in axes)
+ delta=math.sqrt((xx-yy)**2+4*xy*xy)
+ metadata['nuclei'].append([*c,round(math.sqrt((xx+yy+delta)/2),2),round(math.sqrt(max(.01,(xx+yy-delta)/2)),2),round(.5*math.atan2(2*xy,xx-yy),4)])
 if mode=='ep':metadata['cepStats']=cep_stats
 if mode=='np':
  metadata['secretors']=[{'center':project(v['center']),'edgeX':project(v['edgeX']),'edgeZ':project(v['edgeZ']),'tie':v['tie']} for v in secretors]
 with open(os.path.join(out,mode+'-'+str(grade)+'.json'),'w') as f:json.dump(metadata,f,separators=(',',':'))
-S.render.filepath=os.path.join(out,mode+'-'+str(grade)+'.png');bpy.ops.render.render(write_still=True)
+if not os.environ.get('MICRO_METADATA_ONLY'):
+ S.render.filepath=os.path.join(out,mode+'-'+str(grade)+'.png');bpy.ops.render.render(write_still=True)
