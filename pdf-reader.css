@@ -1,0 +1,25 @@
+/* Shared publication PDF viewer. Only the selected paper is loaded. */
+.site-pdf-dialog{position:fixed;inset:0;margin:auto;width:min(1120px,94vw);max-width:94vw;height:min(900px,91dvh);max-height:91dvh;padding:0;background:#101e2c;color:#edf5fc;border:1px solid #3a5364;border-radius:16px;box-shadow:0 24px 90px rgba(0,0,0,.55);overflow:hidden}
+.site-pdf-dialog[open]{display:flex;flex-direction:column}
+.site-pdf-dialog::backdrop{background:rgba(3,10,19,.78);backdrop-filter:blur(6px)}
+body.site-pdf-modal-open{overflow:hidden}
+.site-pdf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;flex:0 0 auto;border-bottom:1px solid #334957;background:#112232}
+.site-pdf-title{margin:0;font-size:.94rem;font-weight:700;line-height:1.35;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.site-pdf-controls{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.site-pdf-controls a,.site-pdf-controls button{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#e9f5fb;background:#1b3344;border:1px solid #416072;border-radius:8px;font-size:.75rem;font-weight:700;text-decoration:none;white-space:nowrap;padding:7px 10px;cursor:pointer;font-family:inherit}
+.site-pdf-controls a:hover,.site-pdf-controls button:hover{background:#2e5364;border-color:#8ab5c3;color:#fff}
+.site-pdf-controls button{font-size:1.25rem;line-height:1;padding:5px 10px}
+.site-pdf-framewrap{position:relative;flex:1;min-height:0;display:flex;background:#273340}
+.site-pdf-frame{display:block;width:100%;height:100%;border:0;flex:1;background:#273340}
+.site-pdf-footer{margin:0;padding:7px 15px;text-align:center;font-size:.71rem;color:#bdcfdb;flex:0 0 auto;background:#112232;border-top:1px solid #334957}
+.site-pdf-footer a{color:#e4f5ff;text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:700px){
+ .site-pdf-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ .site-pdf-bar{flex-wrap:wrap;gap:9px;padding:12px}
+ .site-pdf-title{flex:1 1 100%;font-size:.83rem}
+ .site-pdf-controls{width:100%;justify-content:flex-end}
+ .site-pdf-controls button{margin-left:auto}
+}
+.site-pdf-dialog :focus-visible{outline:2px solid #a6e8ed;outline-offset:3px}
+@media(max-width:380px){.site-pdf-controls{flex-wrap:wrap}.site-pdf-controls a{font-size:.68rem;padding:7px 8px}}

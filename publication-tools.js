@@ -67,7 +67,10 @@
         link.target='_blank';link.rel='noopener noreferrer';
         link.style.textDecoration='none';
         link.innerHTML='<span class="pub-disclosure-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8M9 8h7v7"/></svg></span><span>Read PDF</span>';
-        link.title='Open PDF in a new tab';
+        link.title='Read the PDF in the website reader';
+        link.dataset.pdfPreview='';
+        link.dataset.pdfTitle=(row.querySelector('.pub-title')?.textContent||'Publication PDF').trim();
+        link.setAttribute('aria-haspopup','dialog');
         controls.insertBefore(link,citeButton);
         row.querySelectorAll('a.pub-local-pdf').forEach(old=>old.remove());
       }
