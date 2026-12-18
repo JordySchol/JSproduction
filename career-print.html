@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#080e19">
-<title>Printable academic CV | Jordy Schol</title>
-<meta name="description" content="Print-friendly academic curriculum vitae of Jordy Schol, including career appointments, education, grants, recognition and selected scholarly output.">
+<title>Printable CV | Jordy Schol</title>
+<meta name="description" content="Print-friendly professional curriculum vitae of Jordy Schol, including career appointments, education, grants, recognition and selected scholarly output.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=20261218clean">
 <link rel="stylesheet" href="career.css?v=20261218clean">
@@ -32,18 +32,22 @@
  .cv-print-page .cv-scholarly-entry{break-inside:avoid!important;page-break-inside:avoid!important}
 }
 </style>
-<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="site-privacy.css?v=20261216dashboard"><script src="site-privacy.js?v=20261216dashboard"></script></head>
+<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="site-privacy.css?v=20261216dashboard"><script src="site-privacy.js?v=20261216dashboard"></script><style>
+.cv-print-page .cv-recruiter-metrics{display:flex;gap:20px;margin:10px 0}.cv-recruiter-metrics>div{flex:1}.cv-recruiter-metrics strong{display:block;font-size:1.25rem;color:#217d8b}.cv-recruiter-metrics span{font-size:.8rem}.cv-recruiter-bullets{padding-left:20px;line-height:1.5}.cv-recruiter-skill{margin:5px 0}.cv-recruiter-skill strong{margin-right:10px}.cv-recruiter-paper{color:#217d8b;font-weight:600}
+@page{size:A4;margin:13mm 15mm}
+@media print{body{background:white!important;color:#172b38!important}.cv-print-intro,.cv-print-actions,.visitor-print-footer{display:none!important}.cv-print-page{width:100%!important;max-width:none!important;padding:0!important}.cv-print-page .cv-traditional-layout{display:block!important;columns:1!important}.cv-print-head{padding-bottom:9px;margin-bottom:10px}.cv-print-head h1{font-size:23pt}.cv-print-head p{font-size:9pt}.cv-print-page .cv-resume-section{padding:8px 0!important;border-top:1px solid #b7cbd0!important}.cv-print-page .cv-resume-heading{font-size:11pt!important;margin:0 0 6px!important;color:#175b65!important;break-after:avoid}.cv-print-page .cv-resume-row{display:grid!important;grid-template-columns:26mm 1fr!important;gap:4mm!important;margin-bottom:5px!important;break-inside:avoid}.cv-print-page .cv-resume-entry h3{font-size:10pt!important;margin:0!important}.cv-print-page .cv-resume-dates,.cv-print-page .cv-resume-place,.cv-print-page .cv-resume-detail,.cv-print-page .cv-resume-status,.cv-print-page .cv-resume-summary,.cv-print-page .cv-recruiter-bullets,.cv-print-page .cv-recruiter-skill,.cv-print-page .cv-resume-languages,.cv-print-page .cv-resume-research-links,.cv-print-page .cv-recruiter-paper{font-size:9pt!important;line-height:1.35!important;color:#243b46!important}.cv-print-page .cv-recruiter-bullets{margin:4px 0 7px}.cv-print-page .cv-recruiter-metrics{break-inside:avoid}.cv-print-page .cv-recruiter-metrics span{font-size:8pt}.cv-print-page a{color:#175b65!important;text-decoration:none!important}.cv-print-page a:after{content:none!important}}
+</style></head>
 <body class="cv-page">
 <main>
 <div class="shell cv-print-intro">
  <h1 style="font-size:clamp(2.6rem,5vw,4.3rem);margin:15px 0">Printable <span class="text-accent">CV.</span></h1>
  
- <div class="cv-print-actions"><button class="btn" type="button" onclick="window.print()">Print / Save as PDF ↗</button><a class="btn outline" href="career.html?view=traditional">Back to Career ↗</a></div>
+ <div class="cv-print-actions"><button class="btn" type="button" onclick="window.print()">Print / Save as PDF ↗</button><a class="btn outline" href="career.html?view=traditional">Back to Career ↗</a><a class="btn outline" id="cv-format-toggle" href="?format=academic">Full academic CV</a></div>
 </div>
 <div class="shell cv-print-page">
  <header class="cv-print-head">
   <h1>Jordy Schol</h1>
-  <p>Biomedical researcher | Regenerative medicine &amp; translational spine science</p>
+  <p>Biomedical researcher | Regenerative medicine &amp; translational R&amp;D</p>
   <p>Tokyo metropolitan area, Japan | <a href="mailto:Schol.Jordy@gmail.com">Schol.Jordy@gmail.com</a> | <a href="https://orcid.org/0000-0001-5489-2591">ORCID 0000-0001-5489-2591</a></p>
   <p>Full publications: jordyschol.github.io/JSproduction/publications.html</p>
  </header>
@@ -53,7 +57,7 @@
 </div>
 </main>
 <footer class="shell cv-print-actions visitor-print-footer"><a class="text-link" href="visitor-statistics.html">Visitor statistics</a> · <a class="text-link" href="privacy.html">Privacy</a></footer>
-<script src="career.js?v=20261216portraitclean" defer></script>
+<script src="career.js?v=20261218printrecruiter" defer></script>
 
-</body>
+<script>if(new URLSearchParams(location.search).get('format')==='academic'){const a=document.getElementById('cv-format-toggle');a.href='career-print.html';a.textContent='Concise recruiter CV';}</script></body>
 </html>
