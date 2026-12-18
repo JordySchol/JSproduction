@@ -1,0 +1,35 @@
+name: Website health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 2 * * 1'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public pages and local references
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          from urllib.request import urlopen
+          pages = ['index.html','about.html','research.html','publications.html','news.html','career.html','contact.html','impact-history.html','career-print.html']
+          errors = []
+          class Links(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key not in ('href','src') or not value: continue
+                      u = urlsplit(value)
+                      if u.scheme or u.netloc or not u.path or u.path.startswith('/'): continue
+                      if not Path(unquote(u.path)).exists(): errors.append(f'{page}: {value}')
+          for page in pages:
+              Links().feed(Path(page).read_text())
+              try:
+                  with urlopen('https://jordyschol.github.io/JSproduction/'+page, timeout=20) as r:
+                      if r.status != 200: errors.append(f'{page}: HTTP {r.status}')
+              except Exception as e: errors.append(f'{page}: {e}')
+          print('\n'.join(errors) or 'All checked pages and local references passed.')
+          raise SystemExit(bool(errors))
+          PY
