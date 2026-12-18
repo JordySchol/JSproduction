@@ -1074,3 +1074,20 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
   .footer .footer-bottom{margin-top:18px;gap:6px}
  }
 }
+
+
+/* Turquoise glass wordmark: shared navigation, footer and About title. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+.brand,#about-title{
+ background-image:linear-gradient(115deg,#78d8cb 0%,#b8fff0 18%,#e7fff9 25%,#70d8c7 34%,#36a99b 52%,#8cebd6 72%,#d7fff3 82%,#78d8cb 100%);
+ background-size:220% 100%;background-position:35% 50%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 5px rgba(72,218,190,.19));
+ animation:wordmark-glass-shine 12s ease-in-out infinite;
+}
+.brand span,#about-title .text-accent{-webkit-text-fill-color:#a5ffdf;color:#a5ffdf}
+@keyframes wordmark-glass-shine{0%,65%,100%{background-position:35% 50%}82%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.brand,#about-title{animation:none}}
+@media(forced-colors:active){.brand,#about-title,.brand span,#about-title .text-accent{background:none;color:LinkText;-webkit-text-fill-color:currentColor;filter:none;animation:none}}
+}
