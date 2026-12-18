@@ -14,6 +14,7 @@
     streamId:'16559280189'
   });
   const SCOPE='https://www.googleapis.com/auth/analytics.readonly';
+  const SEARCH_SCOPE='https://www.googleapis.com/auth/webmasters.readonly';
   const API='https://analyticsdata.googleapis.com/v1beta/properties/';
   const GIS='https://accounts.google.com/gsi/client';
   const DATE_OPTIONS=[7,30,90,365];
@@ -171,7 +172,7 @@
     const summaryIds=['vd-total-users','vd-sessions','vd-views','vd-new-users','vd-engagement','vd-engagement-rate'];
     const renderIds=['vd-trend-table','vd-country-table','vd-source-table','vd-page-table','vd-landing-table','vd-device-table','vd-returning-table','vd-map','vd-trend-chart'];
     function clearRendered(){
-      summaryIds.forEach(id=>set(id,'N/A'));
+      summaryIds.forEach(id=>set(id,'N/A')); $('vd-search-results')?.replaceChildren();
       renderIds.forEach(id=>$(id).replaceChildren());
       set('vd-country-count','');set('vd-trend-period','');set('vd-updated','');
       set('vd-map-selection','Select a highlighted country to see its visitor count.');
@@ -306,6 +307,33 @@
       const timezone=data.find(x=>x.timezone)?.timezone;
       set('vd-period-note','Last '+$('vd-period').value+' complete calendar days ending yesterday'+(timezone?' · Property time zone: '+timezone:'')+'. Recent data may still be processing. Reports refresh every five minutes while this tab is open and visible.');
     }
+    async function searchReport(days,signal,sequence){
+      const host=$('vd-search-results');if(!host)return;
+      const end=new Date(Date.now()-3*86400000),start=new Date(end.getTime()-(days-1)*86400000);
+      const date=d=>d.toISOString().slice(0,10);
+      const request=async dimensions=>{
+        const response=await fetcher('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent('sc-domain:jordyschol.com')+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+state.token,'Content-Type':'application/json'},body:JSON.stringify({startDate:date(start),endDate:date(end),dimensions,type:'web',dataState:'final',rowLimit:dimensions[0]==='date'?400:20}),cache:'no-store',credentials:'omit',signal});
+        if(!response.ok)throw Error('Search Console API: '+response.status);return response.json();
+      };
+      host.textContent='Loading Google Search Console reports…';
+      try{
+        const results=await Promise.all([[],['date'],['query'],['page'],['country'],['device']].map(request));
+        if(!active()||sequence!==state.sequence||signal.aborted)return;
+        host.replaceChildren();
+        host.append(el('p','impact-hint',date(start)+' to '+date(end)+' · Finalized Google web search data; recent days excluded.'));
+        const row=results[0].rows?.[0];
+        const grid=el('div','vd-kpis');
+        const pct=v=>Number.isFinite(v)?(v*100).toFixed(2)+'%':'N/A';
+        const pos=v=>Number.isFinite(v)?v.toFixed(1):'N/A';
+        [['Search clicks',fmt(row?.clicks)],['Search impressions',fmt(row?.impressions)],['Click-through rate',pct(row?.ctr)],['Average position',pos(row?.position)]].forEach(([label,value])=>{const card=el('div','impact-kpi');card.append(el('div','impact-kpi-label',label),el('strong','',value));grid.append(card);});host.append(grid);
+        ['Search history','Top search queries','Top search pages','Search countries','Search devices'].forEach((label,i)=>{
+          const details=el('details','ia-details');details.open=i===0;details.append(el('summary','',label));const body=el('div','vd-report-body');body.id='vd-sc-table-'+i;details.append(body);host.append(details);
+          const rows=results[i+1].rows||[];
+          addTable(body.id,[label,'Clicks','Impressions','CTR','Position'],rows,[r=>r.keys?.[0]||'',r=>fmt(r.clicks),r=>fmt(r.impressions),r=>pct(r.ctr),r=>pos(r.position)]);
+        });
+        host.append(el('p','impact-hint','Search Console excludes some anonymized queries. Top rows do not necessarily sum to property totals. Average position is not a fixed ranking.'));
+      }catch(e){if(active()&&sequence===state.sequence&&!signal.aborted)host.textContent='Search Console unavailable. Enable the Google Search Console API in your Google Cloud project, reconnect and grant read-only Search Console access. '+e.message;}
+    }
     async function refresh(){
       if(!active()){disconnect('Authorization expired or external services are disabled. Connect again.');return;}
       const days=Number($('vd-period').value),grain=$('vd-grain').value,sequence=++state.sequence;
@@ -329,6 +357,7 @@
           reports.hidden=false;render();
           set('vd-updated','Updated '+new Date().toLocaleString());
           status('Private reports connected');
+          searchReport(days,controller.signal,sequence);
         }else{
           const notice=$('vd-report-notice');notice.textContent=reportError(next)+(keepPrior?' The previous report remains displayed.':'');notice.hidden=false;status(keepPrior?'Reports could not refresh':'Reports unavailable');
         }
@@ -352,7 +381,7 @@
     function oauthError(){connect.disabled=false;status('Google sign-in did not complete');msg('If a popup was blocked, allow Google sign-in popups and try again.');}
     function initClient(){
       try{
-        state.client=window.google.accounts.oauth2.initTokenClient({client_id:config.clientId,scope:SCOPE,include_granted_scopes:false,callback:authorized,error_callback:oauthError});
+        state.client=window.google.accounts.oauth2.initTokenClient({client_id:config.clientId,scope:SCOPE+' '+SEARCH_SCOPE,include_granted_scopes:false,callback:authorized,error_callback:oauthError});
         connect.textContent='Connect Google Analytics';connect.disabled=false;status('Google sign-in ready');msg('Click Connect Google Analytics and select the account that owns or has access to the property.');
       }catch(_){connect.disabled=false;status('Google sign-in unavailable');msg('Check your OAuth client ID and authorized JavaScript origin.');}
     }
