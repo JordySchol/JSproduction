@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jordyschol.github.io/JSproduction/sitemap.xml
+Sitemap: https://jordyschol.com/sitemap.xml
