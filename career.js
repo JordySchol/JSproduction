@@ -350,8 +350,26 @@ function cvResumeRow(item,options={}){
  if(item.status==='pending')main.append(E('p','cv-resume-status','Thesis submitted; doctoral defense scheduled for December 24, 2026. Degree not yet awarded.'));
  row.append(dates,main);return row;
 }
+function renderRecruiter(data,pubs,outputs,host){
+ host.replaceChildren();
+ const section=t=>cvSection(host,t);
+ host.append(E('h2','cv-resume-name',data.profile.name),E('p','cv-resume-subtitle','Biomedical researcher | Regenerative medicine & translational R&D'));
+ const contact=E('p','cv-resume-contact');contact.append(document.createTextNode('Japan · '));const mail=E('a','',data.profile.email);mail.href='mailto:'+data.profile.email;contact.append(mail,document.createTextNode(' · '),link('LinkedIn','https://www.linkedin.com/in/jordyschol/'));host.append(contact);
+ const summary=section('Professional summary');summary.append(E('p','cv-resume-summary','Biomedical researcher with experience across academic and biotechnology environments in Japan and Europe. Develops cell and extracellular vesicle therapies, designs preclinical studies and connects mechanistic research with quantitative and patient-centered outcomes. Principal investigator on JSPS-funded research and contributor to international scientific collaborations.'));
+ const metrics=E('div','cv-recruiter-metrics');[[pubs.length,'Journal articles'],[(outputs.patents||[]).length,'Patent families'],['2024','ISSLS Basic Science Prize']].forEach(([n,label])=>{const b=E('div','');b.append(E('strong','',String(n)),E('span','',label));metrics.append(b)});summary.append(metrics);
+ const work=section('Professional experience');
+ const current=(data.experience||[]).find(x=>x.title==='Research Fellow');if(current){work.append(cvResumeRow(current,{description:false}));const list=E('ul','cv-recruiter-bullets');['Develop and evaluate nucleus pulposus cell and extracellular vesicle therapies for disc degeneration, integrating cell biology, biomaterials and preclinical models.','Design and conduct canine studies using MRI, histology and functional outcomes to evaluate therapeutic performance.','Lead JSPS-funded research on nucleus pulposus cell induction and collaborate across academic and industry teams.','Co-develop the Forgotten Spine Score and VERTEBRA reporting initiative to improve clinical outcome assessment and evidence quality.'].forEach(t=>list.append(E('li','',t)));work.append(list)}
+ (data.experience||[]).filter(x=>/Novumcella|Regience|Medical English/.test(x.place+' '+x.title)).forEach(x=>work.append(cvResumeRow(x,{description:true,compact:true})));
+ const skills=section('Core expertise');[['Therapeutic R&D','Cell therapies · extracellular vesicles · biomaterials · progenitor biology'],['Preclinical & analytical','In vivo study design · cell culture · flow cytometry · histology · MRI · statistical interpretation'],['Research leadership','Grant development · international collaboration · scientific writing · clinical outcome measures']].forEach(([a,b])=>{const p=E('p','cv-recruiter-skill');p.append(E('strong','',a),E('span','',b));skills.append(p)});
+ const education=section('Education');(data.education||[]).filter(x=>/Doctoral|MSc|BSc|KUINEP/.test(x.title)).sort((a,b)=>b.year-a.year).forEach(x=>education.append(cvResumeRow(x,{description:/Doctoral/.test(x.title),compact:true})));
+ const recognition=section('Selected funding & recognition');(data.grants||[]).filter(x=>/KAKENHI|Clinical Science Research Grant|Basic Science Research Grant/.test(x.title)).forEach(x=>recognition.append(cvResumeRow({...x,title:x.title+' · '+x.role},{description:false,compact:true})));(data.awards||[]).filter(x=>/ISSLS Prize|ISSLS Best Poster|Outstanding Mini-Oral|Best Oral Presentation/.test(x.title)).forEach(x=>recognition.append(cvResumeRow(x,{description:false,compact:true})));
+ const leadership=section('Scientific leadership & service');(data.service||[]).forEach(x=>leadership.append(cvResumeRow(x,{description:false,compact:true})));
+ const languages=section('Languages');const lang=(data.skills||[]).find(x=>x.title==='Languages');if(lang)languages.append(E('p','cv-resume-languages',lang.items.join(' · ')));
+ const more=section('Full academic record');const p=E('p','cv-resume-research-links');p.append(link('Publications & patents','publications.html'),document.createTextNode(' · '),link('Complete career timeline','career.html?view=dynamic'),document.createTextNode(' · '),link('Research impact','impact-history.html'));more.append(p);
+}
 function renderTraditional(data,pubs,outputs){
  const host=$('cv-traditional-sections');if(!host)return;
+ if(!host.closest('.cv-print-page')&&!document.body.classList.contains('cv-print-page')){renderRecruiter(data,pubs,outputs,host);return;}
  host.replaceChildren();
  host.append(E('h2','cv-resume-name',data.profile.name));
  host.append(E('p','cv-resume-subtitle','Biomedical researcher | Translational regenerative medicine'));
@@ -421,7 +439,7 @@ function renderTraditional(data,pubs,outputs){
  output.append(connections);
 }
 function switchView(view){
- const mode=view==='traditional'?'traditional':'dynamic';
+ const mode=view==='traditional'?'traditional':'dynamic';document.body.classList.toggle('cv-recruiter-view',mode==='traditional');
  ['dynamic','traditional'].forEach(key=>{
   const pane=$('cv-'+key),btn=$('cv-tab-'+key);
   if(pane)pane.hidden=key!==mode;
