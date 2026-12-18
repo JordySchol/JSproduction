@@ -15,7 +15,7 @@ def probe(page):
         with urlopen(Request(base+page,headers={'User-Agent':'JSproduction health monitor'}),timeout=20) as r:
             return {'page':page,'ok':r.status==200,'status':r.status,'ms':round((time.monotonic()-start)*1000)}
     except Exception as e:
-        return {'page':page,'ok':False,'error':str(e)[:200]}
+        return {'page':page,'ok':False,'status':'Request failed'}
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     results=list(pool.map(probe,pages))
 data['history']=[x for x in data['history'] if datetime.fromisoformat(x['time'])>=now-timedelta(days=90)]
@@ -31,12 +31,19 @@ if not data.get('links') or datetime.fromisoformat(data['links']['time'])<now-ti
                 if not Path(unquote(u.path)).exists(): errors.append({'page':page,'reference':value})
     for page in pages:
         Links().feed(Path(page).read_text())
-    data['links']={'time':now.isoformat(),'errors':errors}
+    print('Local reference diagnostics:', json.dumps(errors))
+    data['links']={'time':now.isoformat(),'count':len(errors)}
     try:
         with socket.create_connection(('jordyschol.github.io',443),timeout=15) as sock:
             with ssl.create_default_context().wrap_socket(sock,server_hostname='jordyschol.github.io') as tls:
                 expiry=ssl.cert_time_to_seconds(tls.getpeercert()['notAfter'])
         data['tls']={'time':now.isoformat(),'days':int((expiry-now.timestamp())/86400)}
-    except Exception as e: data['tls']={'time':now.isoformat(),'error':str(e)}
+    except Exception as e: print('TLS check failed:', str(e)); data['tls']={'time':now.isoformat()}
+for observation in data['history']:
+    for page in observation['pages']:
+        page.pop('error',None)
+if 'links' in data and 'errors' in data['links']:
+    data['links']['count']=len(data['links'].pop('errors'))
+if 'tls' in data: data['tls'].pop('error',None)
 path.write_text(json.dumps(data,separators=(',',':')))
 print(json.dumps(results))
