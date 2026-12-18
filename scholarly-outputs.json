@@ -435,6 +435,37 @@
     },
     {
       "year": 2026,
+      "month": 4,
+      "title": "The Forgotten Spine Score: Validation of a Novel Patient-Centered Outcome Measure for Lumbar Spine Fusion in Italian and Japanese Patients",
+      "country": "Japan",
+      "conference": "JSSR",
+      "tags": [
+        "Forgotten Spine Score",
+        "Patient-Reported Outcomes",
+        "Spinal Fusion"
+      ],
+      "presenter": "Luca Ambrosio",
+      "authorsKnown": [
+        "Luca Ambrosio"
+      ],
+      "authorListComplete": false,
+      "abstractNumber": "1-7-EPA9-6",
+      "presentationType": "Oral",
+      "sourceUrl": "https://site2.convention.co.jp/jssr2026/en/program/program_en.pdf#page=21",
+      "sourceLabel": "Official conference program",
+      "conferenceStart": "2026-04-16",
+      "conferenceEnd": "2026-04-18",
+      "datePrecision": "meeting",
+      "awards": [
+        "English Presentation Award, Gold Prize (reported by Luca Ambrosio; exact abstract association pending confirmation)"
+      ],
+      "awardSources": [
+        "https://it.linkedin.com/in/lucambrosio/en",
+        "https://site2.convention.co.jp/jssr2026/en/program/program_en.pdf#page=21"
+      ]
+    },
+    {
+      "year": 2026,
       "title": "The Forgotten Spine Score – towards the validation of a patient-centered outcome measure following lumbar spine fusion.",
       "country": "USA",
       "conference": "ORS",
@@ -449,7 +480,8 @@
       ],
       "awardSources": [
         "https://www.ors.org/spine-awards/",
-        "https://www.ors.org/2026guestnation/"
+        "https://www.ors.org/2026guestnation/",
+        "https://www.linkedin.com/posts/lucambrosio_orthopaedics-spine-proms-activity-7446180609548414976-Jgdh"
       ],
       "presentationType": "Poster",
       "abstractNumber": "957",
@@ -475,7 +507,8 @@
       "conferenceEnd": "2026-03-31",
       "month": 3,
       "conferenceDateSource": "https://www.ors.org/2026annualmeeting/",
-      "datePrecision": "meeting"
+      "datePrecision": "meeting",
+      "presenter": "Luca Ambrosio"
     },
     {
       "year": 2025,
