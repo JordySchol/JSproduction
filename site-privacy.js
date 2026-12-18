@@ -41,6 +41,7 @@
         if (!/^jsproduction_+ga(?:_|$)/i.test(name)) continue;
         for (const path of ['/JSproduction','/JSproduction/','/']) {
           document.cookie = name + '=; Max-Age=0; Path=' + path + '; SameSite=Lax; Secure';
+          if (location.hostname === 'jordyschol.com' || location.hostname === 'www.jordyschol.com') document.cookie = name + '=; Max-Age=0; Path=' + path + '; Domain=jordyschol.com; SameSite=Lax; Secure';
         }
       }
     } catch (_) {}
@@ -84,7 +85,7 @@
     gtag('config',MEASUREMENT_ID,{
       ...campaigns,
       allow_google_signals:false,allow_ad_personalization_signals:false,
-      cookie_prefix:'jsproduction',cookie_path:'/JSproduction',cookie_domain:'none',
+      cookie_prefix:'jsproduction',cookie_path:location.pathname.startsWith('/JSproduction/') ? '/JSproduction' : '/',cookie_domain:'none',
       cookie_expires:15552000,cookie_flags:'SameSite=Lax;Secure',
       page_location:location.origin + location.pathname,
       page_referrer:referringSite,page_title:document.title
