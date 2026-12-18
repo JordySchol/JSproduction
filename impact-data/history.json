@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T13:34:21+00:00",
+  "updated_at": "2026-12-18T13:57:10+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -10119,8 +10119,8 @@
     },
     {
       "date": "2026-12-18",
-      "collected_at": "2026-12-18T13:34:21+00:00",
-      "collection_started_at": "2026-12-18T13:33:57+00:00",
+      "collected_at": "2026-12-18T13:57:10+00:00",
+      "collection_started_at": "2026-12-18T13:56:44+00:00",
       "papers": {
         "10.1007/s00586-026-10373-w": {
           "title": "The ISSLS VERTEBRA initiative: establishing reporting standards for regenerative medicine trials in disc degeneration and low back pain",
