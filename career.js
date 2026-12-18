@@ -17,7 +17,7 @@ function monthYearLabel(item){
  const m=Number(item.month);
  const base=m>=1&&m<=12?MONTH_NAMES[m-1]+' '+item.year:String(item.year||'')+' · month unverified';
  const prefix=item.milestonePhase==='start'?'Start · ':item.milestonePhase==='finish'?'Finish · ':'';
- const suffix=item.datePrecision==='estimated'?' (estimated)':item.datePrecision==='documented'?' (documented)':item.datePrecision==='scheduled'?' (scheduled)':item.datePrecision==='meeting'?' (meeting date)':'';
+ const suffix=item.datePrecision==='estimated'?' (estimated)':item.datePrecision==='documented'?' (documented)':item.datePrecision==='scheduled'?' (scheduled)':'';
  return prefix+base+suffix;
 }
 function timelineDateElement(tag,cls,item,text){
