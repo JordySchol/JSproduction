@@ -22,7 +22,7 @@ jobs:
             for mode in mobile desktop; do
               flags=""
               if [ "$mode" = desktop ]; then flags="--preset=desktop"; fi
-              lighthouse "https://jordyschol.github.io/JSproduction/$page.html" $flags --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/site-audit/$page-$mode.json" --quiet || true
+              lighthouse "https://jordyschol.com/$page.html" $flags --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/site-audit/$page-$mode.json" --quiet || true
             done
           done
           python3 - <<'PY'
