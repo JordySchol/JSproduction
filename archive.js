@@ -45,14 +45,16 @@
  });
 
  const sections=[...document.querySelectorAll('.archive-section')];
- const rows=[...document.querySelectorAll('.archive-record')];
+ const currentRows=()=>[...document.querySelectorAll('.archive-record')];
+ let rows=currentRows();
  const featured=document.querySelector('.featured-publications');
  if(!search||!year||!topicSelect||!count||!rows.length)return;
  const collator=new Intl.Collator('en',{sensitivity:'base'});
- const tagsOf=row=>(row.dataset.tags||'').split('|').filter(Boolean);
+ const tagsOf=row=>[...new Set([...(row.dataset.tags||'').split('|').map(t=>t.trim()).filter(Boolean),...(row.querySelector('.pub-award-indicator,.pub-tag-award,[data-award]')?['Award-winning']:[])])];
  const OA_TOPIC='Open-access PDF';
  /* Tag counts are derived from the current archive records, never manually maintained. */
  const getTallies=()=>{
+  rows=currentRows();
   const counts=new Map();
   rows.forEach(row=>new Set(tagsOf(row)).forEach(tag=>counts.set(tag,(counts.get(tag)||0)+1)));
   return counts;
@@ -90,6 +92,7 @@
  }
  document.addEventListener('archive:oa-updated',()=>{refreshTagCounts();render()});
  function render(){
+  rows=currentRows();
   const q=normalize(search.value);
   const tokens=q.split(/\s+/).filter(Boolean);
   const selectedYear=year.value;
@@ -157,4 +160,8 @@
  document.addEventListener('archive:authors-updated',render);
  refreshTagCounts();
  render();
+ const observer=new MutationObserver(records=>{
+  if(records.some(record=>record.type==='attributes'||[...record.addedNodes,...record.removedNodes].some(node=>node.nodeType===1&&(node.matches('.archive-record,.pub-award-indicator,.pub-tag-award')||node.querySelector('.archive-record,.pub-award-indicator,.pub-tag-award'))))){refreshTagCounts();render();}
+ });
+ sections.forEach(section=>observer.observe(section,{subtree:true,childList:true,attributes:true,attributeFilter:['data-tags','data-award']}));
 })();
