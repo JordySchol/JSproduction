@@ -54,12 +54,12 @@ function projection(view,angle,part){
  }
  // Approximate the visible anatomical surfaces using the same orthographic camera,
  // elliptical anatomy, cutaway wedge, disc compression and exploded layer offsets.
- function tissueAt(view,angle,sx,sy){
+ function tissueAt(view,angle,sx,sy,increment=.012){
   const m=MODES[view],theta=angle+Math.PI*.10,el=Math.atan2(m.elevation,6),grade=m.grade||0,h=1-.37*grade/4;
   const r=[Math.cos(theta),Math.sin(theta),0],u=[-Math.sin(el)*Math.sin(theta),Math.sin(el)*Math.cos(theta),Math.cos(el)],n=[Math.cos(el)*Math.sin(theta),-Math.cos(el)*Math.cos(theta),Math.sin(el)];
   const px=(sx-.5)*m.scale,py=(.5-sy)*m.scale*H/W,base=r.map((v,i)=>v*px+u[i]*py);
   const exploded=isExploded(view),cut=view!=="intact",shift=.27*(1-h),ez=.304-shift+(exploded?.26:0),bz=.533-shift+(exploded?.56:0);
-  for(let depth=2;depth>=-2;depth-=.012){
+  for(let depth=2;depth>=-2;depth-=increment){
    const [x,y,z]=base.map((v,i)=>v+n[i]*depth),a=Math.atan2(x/1.42,-y/1.04),shape=(1+.035*Math.cos(3*a)+.016*Math.sin(5*a)+.012*Math.cos(8*a)),notch=1-.14*Math.exp(-Math.pow(Math.sin((a-Math.PI)/2)/.25,2)),rad=Math.hypot(x/1.42,y/(1.04*notch))/shape;
    const wedge=cut&&Math.abs(a)<Math.PI*.32,az=Math.abs(z-.023*Math.cos(a)*rad-.009*Math.sin(4*a)*rad);
    if(!wedge&&rad<=1.08&&Math.abs(az-bz)<.19)return null;
@@ -69,7 +69,76 @@ function projection(view,angle,part){
   }
   return null;
  }
- const LABELS={np:[.22,.17],af:[.78,.24],ep:[.73,.78]};
+ // Composite the exposed gel against a shaded inner wall before applying strain.
+// Sample the same anatomical occlusion field as the tissue picker.
+const gelCache=new Map();
+function gelFrame(d){
+ const view=d.view||"cutaway",m=MODES[view],g=m.grade||0;
+ const angle=d.view?wrap(d.index/m.count*TAU+Math.PI,TAU)-Math.PI:0;
+ if(!d.image||view==="intact"||Math.abs(angle+.314)>1.75)return d;
+ const w=d.w||W,h=d.h||H,key=[d.view||"assembly",d.index,w].join("/");
+ if(gelCache.has(key))return gelCache.get(key);
+ const sheet=document.createElement("canvas");sheet.width=w;sheet.height=h;
+ const c=sheet.getContext("2d"),s=w/W;
+ c.drawImage(d.image,d.x,d.y,w,h,0,0,w,h);
+ const f=d.view?(m.exploded?0:1):d.index/(ASSEMBLY_COUNT-1);
+ const scale=5.1-1.2*f,k=w/scale,theta=angle+.1*Math.PI;
+ const x0=Math.floor(w*.27),y0=Math.floor(h*.32);
+ const im=c.getImageData(x0,y0,w-2*x0,h-2*y0),p=im.data;
+ const mask=document.createElement("canvas");mask.width=im.width;mask.height=im.height;
+ const mc=mask.getContext("2d"),step=7*s;
+ for(let y=0;y<im.height;y+=step)for(let x=0;x<im.width;x+=step){
+  const u=(x+x0+step/2)/w-.5,v=(y+y0+step/2)/h-.5;
+  if(tissueAt(view,angle,.5+u*scale/m.scale,.5+v*scale/m.scale,.045)==="np")mc.fillRect(x,y,step,step);
+ }
+ mc.filter="blur("+3*s+"px)";mc.globalCompositeOperation="copy";mc.drawImage(mask,0,0);
+ const a=mc.getImageData(0,0,im.width,im.height).data;
+ const opacity=[.18,.26,.35,.45,.56][g];
+ const original=g===4?p.slice():null;
+ for(let i=0;i<p.length;i+=4){
+  const x=i/4%im.width,y=Math.floor(i/4/im.width);
+  let coverage=a[i+3]/255;
+  if(g>=3&&coverage>.1&&p[i]-p[i+1]>45&&p[i+1]-p[i+2]>19&&Math.abs(x+x0-w/2)<k*.8&&Math.abs(y+y0-h/2)<k*.44)coverage=1;
+  if(!coverage)continue;
+  const depth=(y+y0-h/2)/k,light=1+.26*Math.tanh((depth-.13)*12);
+  const wall=[119+g*10,164-g*2,164-g*6];
+  // Remove small pre-rendered cell bodies from the final fibrotic stage.
+  if(original&&coverage>.06&&(p[i+1]-p[i+2]<32||p[i]-p[i+1]<59)){
+   let r=0,b=0,t=0,n=0;
+   for(let j=-10;j<=10;j+=4)for(let l=-10;l<=10;l+=4){
+    const q=i+4*(Math.round(j*s)*im.width+Math.round(l*s));
+    if(original[q]-original[q+1]>36&&original[q+1]-original[q+2]>12){
+     r+=original[q];t+=original[q+1];b+=original[q+2];n++;
+    }
+   }
+   if(n>5){const mix=clamp(Math.max(32-p[i+1]+p[i+2],59-p[i]+p[i+1])/15,0,1);p[i]+=mix*(r/n-p[i]);p[i+1]+=mix*(t/n-p[i+1]);p[i+2]+=mix*(b/n-p[i+2]);coverage=Math.max(coverage,mix*clamp((n-6)/12,0,1))}
+  }
+  for(let j=0;j<3;j++){
+   const inner=g<2?128+(p[i+j]-110)*1.42+[0,13,16][j]:wall[j]*light+.34*(p[i+j]-[162,116,85][j]);
+   p[i+j]+=coverage*(1-opacity)*(inner-p[i+j]);
+  }
+ }
+ c.putImageData(im,x0,y0);
+ // Fixed 3D locations keep the surviving cells registered during rotation.
+ const cells=[[-.35,-.29,.10],[.15,-.4,-.08],[.37,-.23,.09],[-.12,-.45,-.11],[.01,-.21,.14],[-.46,-.16,-.09]];
+ const others=[[-.39,-.22,-.11],[.31,-.27,-.1],[-.17,-.3,.03],[.02,-.24,-.12],[.34,-.22,.1],[-.06,-.4,.14],[.15,-.25,.11],[-.18,-.45,-.08],[.49,-.16,.01],[-.47,-.21,.02]];
+ const greenCount=[6,2,0,0,0][g];
+ const visible=cells.slice(0,greenCount).concat(g===1?others:[]);
+ for(const [index,[x,y,z]] of visible.entries()){
+  const green=index<greenCount;
+  const X=w/2+k*(x*Math.cos(theta)+y*Math.sin(theta)),Y=h/2+k*(.384*(x*Math.sin(theta)-y*Math.cos(theta))-.923*z);
+  const i=4*((Math.round(Y)-y0)*im.width+Math.round(X)-x0);
+  if(!(a[i+3]>160)||p[i]>p[i+1]+19)continue;
+  const r=k*(green?.031:.025),fill=c.createRadialGradient(X-r*.33,Y-r*.4,0,X,Y,r);
+  if(!green){fill.addColorStop(0,"#c8b7de");fill.addColorStop(.65,"#826e9cba");fill.addColorStop(1,"#49446744")}else{
+  fill.addColorStop(0,"#d4ffc1");fill.addColorStop(.45,"#50db78");fill.addColorStop(.84,"#109652");fill.addColorStop(1,"#13604666");}
+  c.fillStyle=fill;c.beginPath();c.arc(X,Y,r,0,TAU);c.fill();
+ }
+ const result={...d,image:sheet,x:0,y:0};
+ if(gelCache.size>=6)gelCache.delete(gelCache.keys().next().value);
+ gelCache.set(key,result);return result;
+}
+const LABELS={np:[.22,.17],af:[.78,.24],ep:[.73,.78]};
  function leaderGeometry(p,rect,width,height,part){
   const a=LABELS[part],x=clamp((rect.x+p.x*rect.w),8,width-8),y=clamp((rect.y+p.y*rect.h),8,height-8),lx=a[0]*width,ly=a[1]*height;
   return {x,y,lx,ly,length:Math.hypot(lx-x,ly-y),angle:Math.atan2(ly-y,lx-x)};
@@ -180,7 +249,7 @@ function init(){
   return{x:(canvas.width-W*factor)/2,y:(canvas.height-H*factor)/2,w:W*factor,h:H*factor}
  }
  function drawFrame(desc,alpha,rect){
-  if(!desc)return;ctx.globalAlpha=alpha;
+  if(!desc)return;desc=gelFrame(desc);ctx.globalAlpha=alpha;
   const sw=desc.w||W,sh=desc.h||H,strain=desc.view?state.strain:0;
   if(!strain||isExploded(desc.view))ctx.drawImage(desc.image,desc.x,desc.y,sw,sh,rect.x,rect.y,rect.w,rect.h);
   else{
