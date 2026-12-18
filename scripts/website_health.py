@@ -4,6 +4,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 from urllib.request import urlopen, Request
+from urllib.error import HTTPError
+import subprocess
 base='https://jordyschol.github.io/JSproduction/'
 pages=['index.html','about.html','research.html','publications.html','news.html','career.html','contact.html','impact-history.html','career-print.html','visitor-statistics.html']
 now=datetime.now(timezone.utc)
@@ -39,6 +41,28 @@ if not data.get('links') or datetime.fromisoformat(data['links']['time'])<now-ti
                 expiry=ssl.cert_time_to_seconds(tls.getpeercert()['notAfter'])
         data['tls']={'time':now.isoformat(),'days':int((expiry-now.timestamp())/86400)}
     except Exception as e: print('TLS check failed:', str(e)); data['tls']={'time':now.isoformat()}
+if not data.get('external') or datetime.fromisoformat(data['external']['time'])<now-timedelta(days=7):
+    urls=set()
+    class External(HTMLParser):
+        def handle_starttag(self,tag,attrs):
+            if tag!='a': return
+            for key,value in attrs:
+                if key=='href' and value and value.startswith(('https://','http://')) and not value.startswith(base):
+                    urls.add(value.split('#')[0])
+    for page in pages: External().feed(Path(page).read_text())
+    def external(url):
+        try:
+            with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0'},method='HEAD'),timeout=10) as r: return 'ok'
+        except HTTPError as e:
+            if e.code in (404,410):
+                try:
+                    with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=10): return 'ok'
+                except HTTPError as confirm: return 'broken' if confirm.code in (404,410) else 'unverified'
+                except Exception: return 'unverified'
+            return 'unverified'
+        except Exception: return 'unverified'
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool: outcomes=list(pool.map(external,sorted(urls)))
+    data['external']={'time':now.isoformat(),'checked':len(outcomes),'broken':outcomes.count('broken'),'unverified':outcomes.count('unverified')}
 for observation in data['history']:
     for page in observation['pages']:
         page.pop('error',None)
