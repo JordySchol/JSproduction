@@ -637,3 +637,10 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
  @media(max-width:900px){.cv-month-row{padding-top:36px;padding-bottom:12px;min-height:85px}}
  @media(max-width:600px){.cv-intro{padding-top:24px;padding-bottom:20px}.cv-bio{padding:16px;gap:12px}.cv-stage{padding:24px 0 32px}.cv-section-heading{margin-bottom:16px}}
 }
+
+/* Match paired photo cards to the event category. */
+.cv-award-pair:has(>.cv-event-card:not(.cv-award):not(.cv-grant))>.cv-award-photo{border-color:rgba(125,209,213,.19);background:linear-gradient(140deg,rgba(19,48,67,.8),rgba(14,30,49,.83))}
+.cv-award-pair:has(>.cv-event-card:not(.cv-award):not(.cv-grant)) .cv-award-photo-link{color:var(--accent,#68e0d3)}
+.cv-award-pair:has(>.cv-event-card.cv-award)>.cv-award-photo{border-color:rgba(237,195,138,.53);background:linear-gradient(135deg,rgba(90,65,31,.45),rgba(24,34,49,.88))}
+.cv-award-pair:has(>.cv-event-card.cv-grant)>.cv-award-photo{border-color:rgba(178,148,249,.52);background:linear-gradient(140deg,rgba(67,44,109,.48),rgba(20,29,53,.89))}
+.cv-award-pair:has(>.cv-event-card.cv-grant) .cv-award-photo-link{color:#c6afff}
