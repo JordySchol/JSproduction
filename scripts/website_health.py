@@ -6,7 +6,7 @@ from urllib.parse import urlsplit, unquote
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 import subprocess
-base='https://jordyschol.github.io/JSproduction/'
+base='https://jordyschol.com/'
 pages=['index.html','about.html','research.html','publications.html','news.html','career.html','contact.html','impact-history.html','career-print.html','visitor-statistics.html']
 now=datetime.now(timezone.utc)
 path=Path('website-health.json')
@@ -36,8 +36,8 @@ if not data.get('links') or datetime.fromisoformat(data['links']['time'])<now-ti
     print('Local reference diagnostics:', json.dumps(errors))
     data['links']={'time':now.isoformat(),'count':len(errors)}
     try:
-        with socket.create_connection(('jordyschol.github.io',443),timeout=15) as sock:
-            with ssl.create_default_context().wrap_socket(sock,server_hostname='jordyschol.github.io') as tls:
+        with socket.create_connection(('jordyschol.com',443),timeout=15) as sock:
+            with ssl.create_default_context().wrap_socket(sock,server_hostname='jordyschol.com') as tls:
                 expiry=ssl.cert_time_to_seconds(tls.getpeercert()['notAfter'])
         data['tls']={'time':now.isoformat(),'days':int((expiry-now.timestamp())/86400)}
     except Exception as e: print('TLS check failed:', str(e)); data['tls']={'time':now.isoformat()}
