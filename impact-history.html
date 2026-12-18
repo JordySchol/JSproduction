@@ -8,8 +8,8 @@
 <title>Research impact history | Jordy Schol</title>
 <meta name="description" content="Unlisted, historical bibliography impact monitoring dashboard.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261216privacy">
-<link rel="stylesheet" href="impact-dashboard.css?v=20261216kpis">
+<link rel="stylesheet" href="style.css?v=20261218clean">
+<link rel="stylesheet" href="impact-dashboard.css?v=20261218clean">
 <link rel="stylesheet" href="impact-benchmarks.css?v=20261216guide">
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="site-privacy.css?v=20261216dashboard"><script src="site-privacy.js?v=20261216dashboard"></script></head>
 <body class="impact-page">
@@ -21,9 +21,9 @@
 </header>
 <main class="shell impact-main" id="content">
  <section class="impact-intro">
-  <div class="kicker">Historical publication intelligence</div>
+  
   <h1>Research impact<span class="impact-accent">, over time.</span></h1>
-  <p>Explore publication impact, citation trends and the reach of my research over time.</p>
+  <p>Citation history, bibliometrics and peer benchmarks.</p>
   <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span id="impact-status" role="status">Loading citation history…</span><span id="impact-last-update"></span></div>
  </section>
  <nav class="ia-quicknav" aria-label="Dashboard sections"><a href="#impact-kpis">Overview</a><a href="#impact-benchmarks">Peer benchmarks</a><a href="#ia-concentration" data-impact-tab="publications">Impact</a><a href="#ia-h-goals" data-impact-tab="momentum">H-index goals</a><a href="#paper-table-title">Publications</a><a href="#ia-geography" data-impact-tab="networks">Geography</a><a href="#paper-trend-title">Citation history</a><a href="visitor-statistics.html">Visitor statistics</a></nav>
@@ -34,7 +34,7 @@
   <div class="impact-kpi impact-kpi-change"><div class="impact-kpi-label">Citations last month <span id="kpi-month-source">Dimensions</span></div><strong id="kpi-month">N/A</strong><small id="kpi-month-note">Awaiting 30-day baseline</small></div>
  </section>
  <section class="impact-card" aria-labelledby="paper-trend-title">
-  <div class="impact-card-header"><div><span class="impact-overline">01 / CITATION HISTORY</span><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency"><option value="weekly">All observations</option><option value="monthly">Monthly (last automated observation)</option></select></label></div>
+  <div class="impact-card-header"><div><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency"><option value="weekly">All observations</option><option value="monthly">Monthly (last automated observation)</option></select></label></div>
   <label class="impact-paper-picker">Publication<select id="impact-paper"><option value="all">Entire collection (all tracked DOI papers)</option></select></label>
   <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose citation series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="dimensions_history" checked> <span class="impact-dot" style="background:#bba6f6"></span>Dimensions (historical)</label></div>
   <div id="impact-collection-notice" class="impact-hint"></div>
@@ -45,7 +45,7 @@
   <details class="ia-details" id="impact-observation-details" hidden><summary>View citation history table</summary><div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Recorded date</th><th>Source</th><th>Citations</th><th>Papers measured</th><th>Value status</th></tr></thead><tbody id="impact-observation-rows"></tbody></table></div></details>
  </section>
  <section class="impact-card bench-section" id="impact-benchmarks" aria-labelledby="bench-title">
-  <div class="impact-card-header"><div><span class="impact-overline">RESEARCHER BENCHMARKS</span><h2 id="bench-title">Researcher benchmarks</h2><p>Compare research indicators across OpenAlex author cohorts. Select a comparison group and metric to explore relative standing.</p></div></div>
+  <div class="impact-card-header"><div><h2 id="bench-title">Researcher benchmarks</h2><p>Compare research indicators across OpenAlex author cohorts. Select a comparison group and metric to explore relative standing.</p></div></div>
   <div class="ia-controls">
    <label class="ia-control" for="bench-cohort">Comparison group<select id="bench-cohort" disabled><option value="global">All indexed authors</option><option value="debut2017">2017 debut cohort</option><option value="field">Research topic cohort</option><option value="field2017" selected>2017 debut + research topics</option><option value="coauthors">Co-author network</option><option value="citers">Citing-author network</option></select></label>
    <label class="ia-control" for="bench-metric">Metric<select id="bench-metric" disabled><option value="citations">Total citations</option><option value="annual_citations">Citations in last complete year</option><option value="h_index">H-index</option><option value="i10_index">i10-index</option><option value="works">Indexed works</option><option value="citations_per_work">Citations per indexed work</option></select></label>
@@ -99,13 +99,13 @@
  </section>
 
  <section class="impact-card" aria-labelledby="paper-table-title">
-  <div class="impact-card-header"><div><span class="impact-overline">02 / PUBLICATION RECORD</span><h2 id="paper-table-title">Paper citations</h2><p>Current citation counts alongside a selectable historical Dimensions month.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
+  <div class="impact-card-header"><div><h2 id="paper-table-title">Paper citations</h2><p>Current citation counts alongside a selectable historical Dimensions month.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
   <div class="ia-controls"><label class="ia-control" for="impact-history-month">Historical Dimensions month<select id="impact-history-month" disabled><option value="">Historical data loading…</option></select></label></div>
   <div class="ia-table-toggle"><button class="impact-action impact-action-secondary" type="button" id="impact-expand-papers" aria-expanded="false">Show all papers</button><span id="impact-paper-visible-count"></span></div>
   <div class="impact-table-scroll impact-bibliography-scroll"><table class="impact-table"><thead><tr><th>Publication</th><th>Year</th><th>Dimensions (latest)</th><th>OpenAlex (latest)</th><th>Dimensions (historical)</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="5">Loading bibliography…</td></tr></tbody></table></div>
  </section>
  <section class="impact-card" aria-labelledby="recent-citations-title">
-  <div class="impact-card-header"><div><span class="impact-overline">03 / RECENT CITING PUBLICATIONS</span><h2 id="recent-citations-title">Recent citations</h2><p>Latest 10 citing papers by publication date. Expand to view up to 50.</p></div><span class="impact-recent-source" id="impact-recent-date">OpenAlex · loading</span></div>
+  <div class="impact-card-header"><div><h2 id="recent-citations-title">Recent citations</h2><p>Latest 10 citing papers by publication date. Expand to view up to 50.</p></div><span class="impact-recent-source" id="impact-recent-date">OpenAlex · loading</span></div>
   <div class="impact-recent-list" id="impact-recent-list" aria-live="polite"><p class="impact-hint">Loading citing publications…</p></div>
   <p class="impact-hint">Updated weekly. Recent citing publications may not yet be indexed.</p>
  </section>

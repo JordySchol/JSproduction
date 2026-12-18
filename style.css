@@ -1016,3 +1016,61 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
  .news-grid.news-archive .news-card-photo .news-content{padding:15px}
  .news-grid.news-archive .news-card-photo p{display:block;-webkit-line-clamp:unset}
 }
+
+/* Compact editorial spacing across the portfolio. Preserve content, controls and figure ratios. */
+@media screen {
+ .section{padding:clamp(34px,5vw,66px) 0}
+ .section-tight{padding:clamp(28px,4vw,52px) 0}
+ .section-heading{gap:20px 28px;margin-bottom:24px}
+ .section-heading h2{margin-top:6px}
+ .section-kicker{margin-bottom:10px}
+ .page-intro{padding:clamp(30px,4.5vw,58px) 0 clamp(20px,2.5vw,32px)}
+ .page-intro h1{font-size:clamp(3rem,5.4vw,5.1rem);margin:8px 0 15px;line-height:1.08}
+ .page-intro>p{font-size:1.02rem;margin:0}
+ .page-intro>.kicker{margin-bottom:6px}
+ .archive-intro{padding-bottom:24px}
+ .archive-intro h1{font-size:clamp(2.65rem,5.15vw,4.8rem);text-wrap:balance}
+ .archive-summary{margin:20px 0 16px}
+ .archive-stat{padding:15px 18px;gap:4px}
+ .archive-stat strong{font-size:clamp(1.65rem,2.4vw,2.3rem)}
+ .archive-resource-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:10px 0 12px}
+ .archive-controls{padding:17px 20px}
+ .archive-topic-controls{margin-top:12px;padding-top:12px;gap:12px}
+ .archive-result-count{padding-top:8px}
+ .archive-section{padding-top:clamp(32px,4.3vw,55px)}
+ .featured-publications{padding:clamp(28px,4vw,46px) 0}
+ .featured-publications .section-heading{margin-bottom:18px}
+ .featured-publications .featured-carousel-controls{margin-bottom:10px}
+ .featured-carousel-counter{margin-left:0}
+ .featured-carousel .featured-slide .featured-paper{min-height:0;padding:clamp(18px,2.8vw,30px)}
+ .featured-carousel .featured-paper h3{margin-top:7px}
+ .featured-carousel-dots{margin-top:8px}
+ .pub-list{margin-bottom:0}
+ .contact-page .page-intro h1{font-size:clamp(3rem,5.4vw,5.1rem)}
+ .contact-page .contact-layout{margin:0 auto clamp(28px,3.5vw,48px);gap:16px;align-items:start}
+ .contact-page .contact-card{min-height:0;padding:clamp(22px,3vw,34px)}
+ .contact-page .contact-card h2{font-size:clamp(1.5rem,2.4vw,2.2rem);margin-bottom:12px}
+ .contact-page .contact-card p{margin:0 0 16px}
+ .contact-page .links-list{margin-top:12px}
+ .research-resource-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:18px 0 12px;border-top:1px solid var(--line);margin-top:18px}
+ .footer{padding:clamp(24px,3.6vw,42px) 0 18px;margin-top:clamp(20px,3vw,38px)}
+ .footer .footer-inner{grid-template-columns:minmax(120px,.75fr) minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,3vw,42px)}
+ .footer .footer-link-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-content:start}
+ .footer .footer-link-group h2{grid-column:1/-1;margin:0 0 3px}
+ .footer .footer-link-group a{font-size:.82rem;line-height:1.5}
+ .footer .footer-bottom{margin-top:24px;padding-top:14px;gap:8px}
+ .footer .footer-legal{gap:10px}
+ @media(max-width:750px){
+  .section{padding:30px 0}
+  .page-intro{padding:28px 0 20px}
+  .page-intro h1{font-size:clamp(2.6rem,8vw,3.6rem)}
+  .archive-intro h1{font-size:clamp(2.25rem,7vw,3.5rem)}
+  .archive-stat{padding:12px 14px}
+  .archive-controls{padding:14px}
+  .contact-page .contact-layout{grid-template-columns:1fr}
+  .footer .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .footer .footer-identity{grid-column:1/-1}
+  .footer .footer-link-group{display:flex;flex-direction:column;gap:7px}
+  .footer .footer-bottom{margin-top:18px;gap:6px}
+ }
+}

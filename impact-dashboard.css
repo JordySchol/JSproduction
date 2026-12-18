@@ -250,3 +250,23 @@
 @media(max-width:950px){.impact-page #impact-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#impact-kpis .impact-kpi{min-height:116px;padding:12px}#impact-kpis .impact-kpi-label{font-size:.75rem}#impact-kpis .impact-kpi-label span{font-size:.63rem}#impact-kpis .impact-kpi strong{margin:11px 0 4px;font-size:1.65rem}#impact-kpis .impact-kpi small{font-size:.65rem}}
 @media(max-width:340px){.impact-page #impact-kpis{grid-template-columns:1fr}}
+
+/* Less chrome around the data; retain plot sizes, table usability and methodology. */
+.impact-main{padding-top:clamp(25px,3.6vw,48px);padding-bottom:24px}
+.impact-intro{margin-bottom:24px}
+.impact-intro h1{font-size:clamp(2.3rem,4.4vw,4.2rem);margin:8px 0 12px}
+.impact-intro>p{margin-bottom:12px}
+.impact-kpis{gap:10px;margin-bottom:18px}
+.impact-card{padding:clamp(16px,2.2vw,26px);margin-bottom:16px}
+.impact-card-header{gap:12px 16px;margin-bottom:15px}
+.impact-card h2{margin:6px 0}
+.ia-intro{margin:28px 0 18px}
+.ia-controls{margin-bottom:13px;gap:9px}
+.ia-quicknav{gap:6px;margin-bottom:16px}
+.ia-tabs{margin-bottom:16px;padding:5px;gap:5px}
+.ia-tab{padding:10px 12px}
+.ia-details{margin:12px 0;padding:10px 0}
+.ia-root .ia-table-scroll{margin:9px 0}
+.ia-two{gap:16px;margin-top:18px}
+.ia-endnote{padding-bottom:12px}
+@media(max-width:600px){.impact-main{padding-top:24px;padding-bottom:15px}.impact-intro{margin-bottom:18px}.impact-card{padding:14px;margin-bottom:12px}.impact-card-header{margin-bottom:12px}.ia-quicknav{margin-bottom:12px}.ia-tabs{margin-bottom:12px}.ia-tab{padding:9px}}

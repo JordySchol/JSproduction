@@ -620,3 +620,20 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
  .cv-explorer-filters{position:absolute;top:calc(100% + 6px);left:0;right:0;width:auto;max-width:none;max-height:calc(100dvh - 185px)}
  .cv-explorer-filter-button.is-filtered #cv-explorer-filter-count{max-width:31px}
 }
+
+/* Career screen density; leave A4 print rules unchanged. */
+@media screen {
+ .cv-intro{padding-top:clamp(30px,4.2vw,58px);padding-bottom:24px}
+ .cv-intro h1{font-size:clamp(2.8rem,5vw,4.7rem);margin:8px 0 12px}
+ .cv-utilities{margin:16px 0 12px;gap:10px}
+ .cv-bio{padding:clamp(20px,2.6vw,32px);margin:16px 0 6px;gap:clamp(18px,3vw,38px)}
+ .cv-bio-role{margin-bottom:10px}
+ .cv-bio-copy p:not(.cv-bio-role){margin-bottom:10px}
+ .cv-stage{padding:clamp(26px,3.5vw,44px) 0 clamp(28px,4vw,52px)}
+ .cv-section-heading,#cv-traditional .cv-section-heading{margin-bottom:20px;gap:12px 22px}
+ .cv-track>.cv-year-monthly{padding-top:65px;padding-bottom:12px}
+ .cv-month-row{min-height:108px;padding-top:26px;padding-bottom:10px}
+ .cv-print-intro{padding-top:24px;padding-bottom:14px}
+ @media(max-width:900px){.cv-month-row{padding-top:36px;padding-bottom:12px;min-height:85px}}
+ @media(max-width:600px){.cv-intro{padding-top:24px;padding-bottom:20px}.cv-bio{padding:16px;gap:12px}.cv-stage{padding:24px 0 32px}.cv-section-heading{margin-bottom:16px}}
+}

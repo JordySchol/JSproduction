@@ -43,3 +43,9 @@
 .visitor-page .impact-footer a:hover{text-decoration:underline}
 @media(max-width:950px){.vd-auth-actions{justify-content:flex-start}.vd-auth .impact-card-header{align-items:flex-start}.vd-locked-preview{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-two-columns{grid-template-columns:1fr}}
 @media(max-width:620px){.vd-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vd-kpis .impact-kpi{min-height:128px}.vd-kpis strong{font-size:1.6rem}.vd-toolbar{padding:16px}.vd-toolbar-actions,.vd-auth-actions{width:100%;justify-content:flex-start}.vd-locked-preview{gap:8px}.vd-locked-preview>div{padding:12px}.vd-report-body .impact-table{min-width:290px}.vd-two-columns{gap:27px}.vd-map-frame svg{min-height:175px}}
+
+/* Remove excess chrome from the private analytics shell. */
+.vd-auth-actions{gap:8px}
+.vd-kpis{gap:10px;margin-bottom:14px}
+.vd-auth-note{margin-top:8px}
+.vd-privacy{margin-bottom:0}

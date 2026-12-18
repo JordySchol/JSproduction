@@ -161,3 +161,7 @@
 .disc-load-phase{color:#a9e6df;margin-right:12px;font-size:10px;letter-spacing:.02em;text-transform:none}.disc-load-phase:empty{display:none}
 
 .disc-tissue-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.disc-tissue-top button[aria-pressed=true]{background:#204851;border-color:#60b5ae}
+
+/* Maintain the model's dimensions while tightening the section boundary. */
+.home-page .home-section.disc-experience{padding-top:clamp(32px,4.6vw,58px)}
+@media(max-width:600px){.home-page .home-section.disc-experience{padding-top:30px}}

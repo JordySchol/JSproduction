@@ -139,3 +139,10 @@
 }
 @keyframes ru-star-appear{0%{opacity:0;scale:.4}100%{scale:1}}
 @keyframes ru-star-select{0%{scale:.4;opacity:.3}100%{scale:1;opacity:.85}}
+
+/* Keep the constellation full-size and streamline the surrounding controls. */
+.ru-hero{padding:clamp(24px,4vw,44px) 0 16px;gap:20px}
+.ru-hero h1{margin:0 0 8px}
+.ru-hero p{margin-bottom:0}
+.ru-how{margin:12px auto 24px}
+@media(max-width:650px){.ru-hero{padding:22px 0 14px;gap:12px}.ru-how{margin-bottom:18px}}
