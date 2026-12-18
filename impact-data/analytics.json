@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-18T06:39:02+00:00",
-  "last_attempt_at": "2026-12-18T06:39:02+00:00",
+  "updated_at": "2026-12-18T11:44:38+00:00",
+  "last_attempt_at": "2026-12-18T11:44:38+00:00",
   "date": "2026-12-18",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-18T06:39:02+00:00",
-    "citing_last_attempt_at": "2026-12-18T06:39:02+00:00"
+    "citing_updated_at": "2026-12-18T11:44:38+00:00",
+    "citing_last_attempt_at": "2026-12-18T11:44:38+00:00"
   },
   "works": [
     {
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.8164,
-      "percentile": 0.6320865,
+      "fwci": 0.811,
+      "percentile": 0.63085881,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1275,8 +1275,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 5.7426,
-      "percentile": 0.96007046,
+      "fwci": 5.6767,
+      "percentile": 0.95924309,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1766,8 +1766,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 9,
-      "fwci": 6.563,
-      "percentile": 0.96946565,
+      "fwci": 6.4876,
+      "percentile": 0.96855895,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -2458,8 +2458,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 2,
-      "fwci": 1.0506,
-      "percentile": 0.6916028,
+      "fwci": 1.039,
+      "percentile": 0.68931177,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -4006,8 +4006,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 42,
-      "fwci": 2.8028,
-      "percentile": 0.92511193,
+      "fwci": 2.7729,
+      "percentile": 0.92238927,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -4199,8 +4199,8 @@
       "author_role": "first",
       "author_role_source": "openalex_identity",
       "citations": 3,
-      "fwci": 0.7984,
-      "percentile": 0.6639088,
+      "fwci": 0.7965,
+      "percentile": 0.66350357,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -4242,7 +4242,7 @@
         },
         {
           "id": "https://openalex.org/A5038582446",
-          "name": "Y. Yamada",
+          "name": "Yoshiyuki Yamada",
           "orcid": "https://orcid.org/0000-0001-5040-8723",
           "position": "middle",
           "is_corresponding": false,
@@ -6230,8 +6230,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 69,
-      "fwci": 13.1108,
-      "percentile": 0.9967459,
+      "fwci": 13.0987,
+      "percentile": 0.99674762,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -6445,7 +6445,7 @@
         },
         {
           "id": "https://openalex.org/A5058292733",
-          "name": "Stephen J. Ferguson",
+          "name": "Stephen John Ferguson",
           "orcid": "https://orcid.org/0000-0003-0650-5889",
           "position": "middle",
           "is_corresponding": false,
@@ -11288,8 +11288,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 26,
-      "fwci": 2.915,
-      "percentile": 0.88859037,
+      "fwci": 2.9147,
+      "percentile": 0.88855548,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11558,7 +11558,7 @@
         },
         {
           "id": "https://openalex.org/A5077980007",
-          "name": "Lorin M. Benneker",
+          "name": "Lorin Michael Benneker",
           "orcid": "https://orcid.org/0000-0002-5320-5638",
           "position": "middle",
           "is_corresponding": false,
@@ -33450,7 +33450,7 @@
         },
         {
           "id": "https://openalex.org/A5021143022",
-          "name": "Miguel Á. González Ballester",
+          "name": "Miguel Ángel González Ballester",
           "orcid": "https://orcid.org/0000-0002-9227-6826",
           "position": "middle",
           "is_corresponding": false,
@@ -36202,7 +36202,7 @@
         },
         {
           "id": "https://openalex.org/A5089967923",
-          "name": "Christoph M. Sprecher",
+          "name": "Christoph Martin Sprecher",
           "orcid": "https://orcid.org/0000-0002-5043-1066",
           "position": "middle",
           "is_corresponding": false,
@@ -43016,7 +43016,7 @@
       "authors": [
         {
           "id": "https://openalex.org/A5100992056",
-          "name": "C. Liang",
+          "name": "Chuntao Liang",
           "orcid": "https://orcid.org/0000-0001-8537-7998",
           "position": "first",
           "is_corresponding": false,
@@ -43729,7 +43729,7 @@
         },
         {
           "id": "https://openalex.org/A5034283418",
-          "name": "Gemma Spiers",
+          "name": "Gemma Frances Spiers",
           "orcid": "https://orcid.org/0000-0003-2121-4529",
           "position": "middle",
           "is_corresponding": false,
@@ -51087,7 +51087,7 @@
         },
         {
           "id": "https://openalex.org/A5086982953",
-          "name": "Olivier T. Guenat",
+          "name": "Olivier Thierry Guenat",
           "orcid": "https://orcid.org/0000-0003-1103-9712",
           "position": "last",
           "is_corresponding": false,
@@ -60994,7 +60994,7 @@
         {
           "id": "https://openalex.org/A5080252343",
           "name": "Felix Haußner",
-          "orcid": null,
+          "orcid": "https://orcid.org/0009-0002-0132-3146",
           "position": "first",
           "is_corresponding": true,
           "institutions": [
@@ -61061,7 +61061,7 @@
         },
         {
           "id": "https://openalex.org/A5001765166",
-          "name": "R. Zahn",
+          "name": "Robert Karl Zahn",
           "orcid": "https://orcid.org/0000-0001-6362-1507",
           "position": "last",
           "is_corresponding": false,
@@ -64341,7 +64341,7 @@
         },
         {
           "id": "https://openalex.org/A5019677745",
-          "name": "Lin Jin",
+          "name": "Lin Pei Jin",
           "orcid": "https://orcid.org/0000-0001-7969-5308",
           "position": "middle",
           "is_corresponding": true,
@@ -78896,7 +78896,7 @@
         },
         {
           "id": "https://openalex.org/A5019762392",
-          "name": "Devendra K. Agrawal",
+          "name": "Devendra Kumar Agrawal",
           "orcid": "https://orcid.org/0000-0001-5445-0013",
           "position": "last",
           "is_corresponding": true,
@@ -80594,6 +80594,11 @@
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
+            {
+              "id": "https://openalex.org/I4405293503",
+              "name": "Saveetha Engineering College",
+              "country_code": "IN"
+            },
             {
               "id": "https://openalex.org/I85461943",
               "name": "Saveetha University",
@@ -85908,7 +85913,7 @@
         },
         {
           "id": "https://openalex.org/A5055353126",
-          "name": "R. Jayakumar",
+          "name": "Rangasamy Jayakumar",
           "orcid": "https://orcid.org/0000-0002-0066-4208",
           "position": "last",
           "is_corresponding": false,
@@ -88627,7 +88632,7 @@
         },
         {
           "id": "https://openalex.org/A5041568744",
-          "name": "Sonal Patel",
+          "name": "Sonal Jayesh Patel",
           "orcid": "https://orcid.org/0000-0003-4107-0497",
           "position": "middle",
           "is_corresponding": false,
@@ -94165,7 +94170,7 @@
         {
           "id": "https://openalex.org/A5101567146",
           "name": "Zhiheng Chen",
-          "orcid": "https://orcid.org/0000-0002-8053-1340",
+          "orcid": "https://orcid.org/0000-0002-9756-3816",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -99037,7 +99042,7 @@
         },
         {
           "id": "https://openalex.org/A5089283295",
-          "name": "Paul W. Hodges",
+          "name": "Paul William Hodges",
           "orcid": "https://orcid.org/0000-0002-1206-9107",
           "position": "middle",
           "is_corresponding": false,
@@ -115198,7 +115203,7 @@
         },
         {
           "id": "https://openalex.org/A5009690110",
-          "name": "M. Elizabeth Snow",
+          "name": "Mary Elizabeth Snow",
           "orcid": "https://orcid.org/0000-0003-2337-5035",
           "position": "last",
           "is_corresponding": false,
@@ -116666,7 +116671,7 @@
         },
         {
           "id": "https://openalex.org/A5058292733",
-          "name": "Stephen J. Ferguson",
+          "name": "Stephen John Ferguson",
           "orcid": "https://orcid.org/0000-0003-0650-5889",
           "position": "middle",
           "is_corresponding": false,
@@ -117468,7 +117473,7 @@
         },
         {
           "id": "https://openalex.org/A5019762392",
-          "name": "Devendra K. Agrawal",
+          "name": "Devendra Kumar Agrawal",
           "orcid": "https://orcid.org/0000-0001-5445-0013",
           "position": "last",
           "is_corresponding": true,
@@ -118472,7 +118477,7 @@
         },
         {
           "id": "https://openalex.org/A5065397469",
-          "name": "Diego Jacho",
+          "name": "Diego P. Jacho",
           "orcid": "https://orcid.org/0000-0003-0201-3676",
           "position": "middle",
           "is_corresponding": false,
@@ -122684,7 +122689,7 @@
         },
         {
           "id": "https://openalex.org/A5031791772",
-          "name": "Gwendolyn Sowa",
+          "name": "Gwendolyn A. Sowa",
           "orcid": "https://orcid.org/0000-0002-5935-0916",
           "position": "middle",
           "is_corresponding": false,
@@ -123228,7 +123233,7 @@
         },
         {
           "id": "https://openalex.org/A5031791772",
-          "name": "Gwendolyn Sowa",
+          "name": "Gwendolyn A. Sowa",
           "orcid": "https://orcid.org/0000-0002-5935-0916",
           "position": "middle",
           "is_corresponding": false,
@@ -124055,7 +124060,7 @@
         },
         {
           "id": "https://openalex.org/A5054843747",
-          "name": "Alain Pacis",
+          "name": "Alain Sarabia Pacis",
           "orcid": "https://orcid.org/0000-0003-4883-6176",
           "position": "middle",
           "is_corresponding": false,
@@ -128812,7 +128817,7 @@
         },
         {
           "id": "https://openalex.org/A5036645152",
-          "name": "Vadim A. Byvaltsev",
+          "name": "Vadim Anatol'evich Byvaltsev",
           "orcid": "https://orcid.org/0000-0003-4349-7101",
           "position": "middle",
           "is_corresponding": false,
@@ -129456,7 +129461,7 @@
         },
         {
           "id": "https://openalex.org/A5079875502",
-          "name": "Timothy O’Brien",
+          "name": "Timothy D. O'Brien",
           "orcid": "https://orcid.org/0000-0001-9028-5481",
           "position": "last",
           "is_corresponding": true,
@@ -134062,7 +134067,7 @@
         },
         {
           "id": "https://openalex.org/A5077980007",
-          "name": "Lorin M. Benneker",
+          "name": "Lorin Michael Benneker",
           "orcid": "https://orcid.org/0000-0002-5320-5638",
           "position": "middle",
           "is_corresponding": false,
@@ -137439,7 +137444,7 @@
         },
         {
           "id": "https://openalex.org/A5058292733",
-          "name": "Stephen J. Ferguson",
+          "name": "Stephen John Ferguson",
           "orcid": "https://orcid.org/0000-0003-0650-5889",
           "position": "last",
           "is_corresponding": false,
@@ -141811,7 +141816,7 @@
         },
         {
           "id": "https://openalex.org/A5077980007",
-          "name": "Lorin M. Benneker",
+          "name": "Lorin Michael Benneker",
           "orcid": "https://orcid.org/0000-0002-5320-5638",
           "position": "middle",
           "is_corresponding": false,
@@ -142863,7 +142868,7 @@
         },
         {
           "id": "https://openalex.org/A5077980007",
-          "name": "Lorin M. Benneker",
+          "name": "Lorin Michael Benneker",
           "orcid": "https://orcid.org/0000-0002-5320-5638",
           "position": "middle",
           "is_corresponding": false,
@@ -143504,7 +143509,7 @@
         },
         {
           "id": "https://openalex.org/A5077980007",
-          "name": "Lorin M. Benneker",
+          "name": "Lorin Michael Benneker",
           "orcid": "https://orcid.org/0000-0002-5320-5638",
           "position": "middle",
           "is_corresponding": false,
@@ -147538,5 +147543,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-18T06:38:36+00:00"
+  "collection_started_at": "2026-12-18T11:44:20+00:00"
 }
