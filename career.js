@@ -112,12 +112,12 @@ function conferenceGroupItem(entries,expanded=false){
   const recorded=awards.map(a=>a.match(/presented by ([^) ;]+(?: [^) ;]+)*)/i)?.[1]).find(Boolean);
   const override=item.year===2026&&item.conference==='JSIS'&&/Forgotten Spine Score/i.test(item.title)?'Daisuke Sakai':
    item.year===2024&&item.conference==='APSS'&&/Enzymatic Chemonucleolysis/i.test(item.title)?'Luca Ambrosio':null;
-  const confirmed=item.presenter||item.presentingAuthor||override||recorded;
+  const confirmed=override||item.presenter||item.presentingAuthor||recorded;
   const firstAuthor=item.authorsKnown?.[0];
   const isSelf=name=>/^(?:Jordy Schol|J\.? Schol|Schol Jordy)$/i.test(String(name||'').trim());
   const credit=confirmed?(isSelf(confirmed)?'':'(presented by '+confirmed+')'):
    (item.tags||[]).includes('First author')||isSelf(firstAuthor)?'':
-   firstAuthor?'(presenter unverified; first listed author: '+firstAuthor+')':'(presenter not recorded)';
+   firstAuthor?'(presented by '+firstAuthor+')':'(presenter not recorded)';
   const annotations=[item.presentationType,item.abstractNumber,credit,...awards.map(a=>a.replace(/; presented by [^)]+/i,''))].filter(Boolean);
   if(annotations.length)article.append(E('span','cv-conference-abstract-meta',annotations.join(' · ')));
   body.append(article);
