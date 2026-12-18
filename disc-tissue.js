@@ -2,11 +2,11 @@
 (function(root){
 "use strict";
 const GRADES=[
- ["Healthy","Hydrated, proteoglycan-rich nucleus, regular annular lamellae and intact cartilage endplates."],
- ["Mild","Early matrix dehydration and fewer NP cells; mild loss of annular organization."],
- ["Moderate","The nucleus becomes more fibrotic and less hydrated, the disc narrows, and focal endplate disruption can appear."],
+ ["Healthy","Green cells mark Tie2+ progenitors in the hydrated, proteoglycan-rich nucleus."],
+ ["Mild","Fewer green Tie2+ progenitors and other NP cells accompany early matrix dehydration."],
+ ["Moderate","Green Tie2+ cells disappear from the model as the nucleus becomes more fibrotic and the disc narrows."],
  ["Severe","Further loss of cells and disc height, irregular annular layers and focal endplate defects. Vascular ingrowth may occur."],
- ["Advanced","A substantially collapsed, fibrotic disc with sparse NP cells, disorganized lamellae and compromised endplates. Focal vascular ingrowth is illustrated."]
+ ["Advanced","The 3D model shows no remaining NP cells at this illustrative endpoint. The disc is collapsed, with disorganized lamellae and compromised endplates."]
 ];
 const gradePath=n=>"assets/home/disc-model-idd/grade-"+n+".webp";
 const TAU=Math.PI*2;
