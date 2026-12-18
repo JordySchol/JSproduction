@@ -442,13 +442,24 @@
       "tags": [
         "Forgotten Spine Score",
         "Patient-Reported Outcomes",
-        "Spinal Fusion"
+        "Spinal Fusion",
+        "Award-winning"
       ],
       "presenter": "Luca Ambrosio",
       "authorsKnown": [
-        "Luca Ambrosio"
+        "Luca Ambrosio",
+        "Jordy Schol",
+        "Yuto Otani",
+        "Elisabetta de Rinaldis",
+        "Koichi Sato",
+        "Shota Tamagawa",
+        "Fabrizio Russo",
+        "Rocco Papalia",
+        "Daisuke Sakai",
+        "Gianluca Vadalà",
+        "Vincenzo Denaro"
       ],
-      "authorListComplete": false,
+      "authorListComplete": true,
       "abstractNumber": "1-7-EPA9-6",
       "presentationType": "Oral",
       "sourceUrl": "https://site2.convention.co.jp/jssr2026/en/program/program_en.pdf#page=21",
@@ -462,7 +473,14 @@
       "awardSources": [
         "https://it.linkedin.com/in/lucambrosio/en",
         "https://site2.convention.co.jp/jssr2026/en/program/program_en.pdf#page=21"
-      ]
+      ],
+      "authorSource": "https://mol.medicalonline.jp/archive/search?jo=fg7spine&nu=3&vo=17",
+      "authorSourceType": "Published conference proceedings",
+      "journal": "Journal of Spine Research",
+      "volume": "17",
+      "issue": "3",
+      "pages": "185",
+      "location": "Fukuoka, Japan"
     },
     {
       "year": 2026,
