@@ -73,6 +73,14 @@
         link.setAttribute('aria-haspopup','dialog');
         controls.insertBefore(link,citeButton);
         row.querySelectorAll('a.pub-local-pdf').forEach(old=>old.remove());
+      }else if(restricted){
+        const label=row.querySelector('.pub-restricted');
+        if(label){
+          label.className='pub-disclosure-button pub-disclosure-button-citation pub-restricted';
+          label.style.cssText='cursor:help;display:inline-flex;align-items:center';
+          label.innerHTML='<span class="pub-disclosure-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span>Restricted</span>';
+          controls.insertBefore(label,citeButton);
+        }
       }
       abstract.id=recordId+'-abstract-panel';
       cite.id=recordId+'-citation-panel';
