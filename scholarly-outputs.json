@@ -659,6 +659,61 @@
     },
     {
       "year": 2025,
+      "title": "L'utilizzo degli osteobiologici per incrementare il tasso di fusione nell'artrodesi lombare: una network meta-analisi",
+      "country": "Italy",
+      "conference": "SIOT",
+      "tags": [
+        "Osteobiologics",
+        "Spinal Fusion",
+        "Systematic Reviews"
+      ],
+      "authorsKnown": [
+        "Luca Ambrosio",
+        "Gianluca Vadalà",
+        "Jordy Schol",
+        "Vincenzo Denaro"
+      ],
+      "authorListComplete": false,
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2025-11-06",
+      "conferenceEnd": "2025-11-08",
+      "month": 11,
+      "conferenceDateSource": "https://congressosiot.it/2025/en/",
+      "datePrecision": "meeting"
+    },
+    {
+      "year": 2025,
+      "title": "LE VESCICOLE EXTRACELLULARI ISOLATE DAI PROGENITORI TIE2+ DEL NUCLEO POLPOSO AUMENTANO LA PROLIFERAZIONE, RIDUCONO LA SENESCENZA E PRESENTANO CARATTERISTICHE PROTEOMICHE UNICHE RISPETTO ALLE CELLULE MESENCHIMALI STROMALI DEL MIDOLLO OSSEO",
+      "country": "Italy",
+      "conference": "SIOT",
+      "tags": [
+        "Extracellular Vesicles",
+        "Tie2+ Progenitors",
+        "Proteomics",
+        "Cell Biology"
+      ],
+      "conferenceStart": "2025-11-06",
+      "conferenceEnd": "2025-11-08",
+      "month": 11,
+      "conferenceDateSource": "https://congressosiot.it/2025/en/",
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "L. Ambrosio",
+        "G. Vadalà",
+        "Jordy Schol",
+        "D. Sakai",
+        "R. Papalia",
+        "V. Denaro"
+      ],
+      "authorListComplete": true,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://congressosiot.it/wp-content/uploads/2025/09/Programma-SIOT-2025.pdf#page=155",
+      "sourceUrl": "https://congressosiot.it/wp-content/uploads/2025/09/Programma-SIOT-2025.pdf#page=155",
+      "sourceLabel": "Conference author record"
+    },
+    {
+      "year": 2025,
       "title": "椎間板におけるPITX1 とアクチンフィラメントの関係",
       "country": "Japan",
       "conference": "JOA",
@@ -737,53 +792,51 @@
     },
     {
       "year": 2025,
-      "title": "L'utilizzo degli osteobiologici per incrementare il tasso di fusione nell'artrodesi lombare: una network meta-analisi",
-      "country": "Italy",
-      "conference": "SIOT",
-      "tags": [
-        "Osteobiologics",
-        "Spinal Fusion",
-        "Systematic Reviews"
-      ],
+      "month": 10,
+      "title": "ラミニン511 はMYC/p38 シグナルを介して培養ヒト髄核細胞を制御する",
+      "country": "Japan",
+      "conference": "Conference not verified",
       "authorsKnown": [
-        "Luca Ambrosio",
-        "Gianluca Vadalà",
+        "Hazuki Soma",
+        "Daisuke Sakai",
         "Jordy Schol",
-        "Vincenzo Denaro"
+        "Masahiko Watanabe"
       ],
-      "authorListComplete": false,
+      "tags": [
+        "Cell Biology",
+        "Nucleus Pulposus"
+      ],
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
+      "authorListComplete": false,
       "authorSourceType": "ResearchGate visible authors preview",
-      "conferenceStart": "2025-11-06",
-      "conferenceEnd": "2025-11-08",
-      "month": 11,
-      "conferenceDateSource": "https://congressosiot.it/2025/en/",
-      "datePrecision": "meeting"
+      "sourceUrl": "https://www.researchgate.net/profile/Jordy-Schol",
+      "sourceLabel": "ResearchGate profile",
+      "datePrecision": "month"
     },
     {
       "year": 2025,
-      "title": "LE VESCICOLE EXTRACELLULARI ISOLATE DAI PROGENITORI TIE2+ DEL NUCLEO POLPOSO AUMENTANO LA PROLIFERAZIONE, RIDUCONO LA SENESCENZA E PRESENTANO CARATTERISTICHE PROTEOMICHE UNICHE RISPETTO ALLE CELLULE MESENCHIMALI STROMALI DEL MIDOLLO OSSEO",
-      "country": "Italy",
-      "conference": "SIOT",
+      "title": "Risk factors and management strategies for fatigue fractures in adult athletes: a systematic review",
+      "country": "Japan",
+      "conference": "日本運動生理学会",
       "tags": [
-        "Extracellular Vesicles",
-        "Tie2+ Progenitors",
-        "Proteomics",
-        "Cell Biology"
+        "First author",
+        "Sports Medicine",
+        "Systematic Reviews",
+        "Bone Biology"
       ],
       "authorsKnown": [
-        "Luca Ambrosio",
-        "Gianluca Vadalà",
         "Jordy Schol",
-        "Vincenzo Denaro"
+        "Hazuki Soma",
+        "Luca Ambrosio",
+        "Daisuke Sakai"
       ],
       "authorListComplete": false,
       "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
       "authorSourceType": "ResearchGate visible authors preview",
-      "conferenceStart": "2025-11-06",
-      "conferenceEnd": "2025-11-08",
-      "month": 11,
-      "conferenceDateSource": "https://congressosiot.it/2025/en/",
+      "conferenceStart": "2025-07-12",
+      "conferenceEnd": "2025-07-13",
+      "month": 7,
+      "conferenceDateSource": "https://jsesp.jp/meeting.php",
       "datePrecision": "meeting"
     },
     {
@@ -815,59 +868,32 @@
     },
     {
       "year": 2025,
-      "title": "Risk factors and management strategies for fatigue fractures in adult athletes: a systematic review",
-      "country": "Japan",
-      "conference": "日本運動生理学会",
+      "title": "IVD regeneration in a canine nucleus pulposus injury model – using sialylation inhibitor-loaded injectable hydrogels for IVD repair",
+      "country": "Ireland",
+      "conference": "Jenner Glycobiology & Medicine",
       "tags": [
-        "First author",
-        "Sports Medicine",
-        "Systematic Reviews",
-        "Bone Biology"
+        "Glycobiology",
+        "Hydrogels",
+        "Preclinical Models",
+        "Disc Degeneration"
       ],
-      "authorsKnown": [
-        "Jordy Schol",
-        "Hazuki Soma",
-        "Luca Ambrosio",
-        "Daisuke Sakai"
-      ],
-      "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview",
-      "conferenceStart": "2025-07-12",
-      "conferenceEnd": "2025-07-13",
-      "month": 7,
-      "conferenceDateSource": "https://jsesp.jp/meeting.php",
-      "datePrecision": "meeting"
-    },
-    {
-      "year": 2025,
-      "title": "LE VESCICOLE EXTRACELLULARI ISOLATE DAI PROGENITORI TIE2+ DEL NUCLEO POLPOSO AUMENTANO LA PROLIFERAZIONE, RIDUCONO LA SENESCENZA E PRESENTANO CARATTERISTICHE PROTEOMICHE UNICHE RISPETTO ALLE CELLULE MESENCHIMALI STROMALI DEL MIDOLLO OSSEO",
-      "country": "Italy",
-      "conference": "SIOT",
-      "tags": [
-        "Extracellular Vesicles",
-        "Tie2+ Progenitors",
-        "Proteomics",
-        "Cell Biology"
-      ],
-      "conferenceStart": "2025-11-06",
-      "conferenceEnd": "2025-11-08",
-      "month": 11,
-      "conferenceDateSource": "https://congressosiot.it/2025/en/",
+      "conferenceStart": "2025-06-11",
+      "conferenceEnd": "2025-06-13",
+      "month": 6,
+      "conferenceDateSource": "https://www.maynoothuniversity.ie/research/maynoothworks/news-events/upcoming-events/16th-jenner-glycobiology-medicine-symposium",
       "datePrecision": "meeting",
+      "location": "Maynooth, Ireland",
       "authorsKnown": [
-        "L. Ambrosio",
-        "G. Vadalà",
+        "Aert Scheper",
+        "Kieran Joyce",
         "Jordy Schol",
-        "D. Sakai",
-        "R. Papalia",
-        "V. Denaro"
+        "Daisuke Sakai",
+        "Marianna Tryfonidou",
+        "Martina Marchetti-Deschmann",
+        "Abhay Pandit"
       ],
       "authorListComplete": true,
-      "authorSourceType": "Published conference proceedings",
-      "authorSource": "https://congressosiot.it/wp-content/uploads/2025/09/Programma-SIOT-2025.pdf#page=155",
-      "sourceUrl": "https://congressosiot.it/wp-content/uploads/2025/09/Programma-SIOT-2025.pdf#page=155",
-      "sourceLabel": "Conference author record"
+      "authorSourceType": "Submitted conference abstract"
     },
     {
       "year": 2025,
@@ -1038,32 +1064,54 @@
     },
     {
       "year": 2025,
-      "title": "IVD regeneration in a canine nucleus pulposus injury model – using sialylation inhibitor-loaded injectable hydrogels for IVD repair",
-      "country": "Ireland",
-      "conference": "Jenner Glycobiology & Medicine",
-      "tags": [
-        "Glycobiology",
-        "Hydrogels",
-        "Preclinical Models",
-        "Disc Degeneration"
-      ],
-      "conferenceStart": "2025-06-11",
-      "conferenceEnd": "2025-06-13",
-      "month": 6,
-      "conferenceDateSource": "https://www.maynoothuniversity.ie/research/maynoothworks/news-events/upcoming-events/16th-jenner-glycobiology-medicine-symposium",
-      "datePrecision": "meeting",
-      "location": "Maynooth, Ireland",
+      "month": 5,
+      "title": "Assessment of Tie2-Rejuvenated Nucleus Pulposus Cell Transplants: Age-Related Efficacy for Attenuating Disc Degeneration",
+      "conference": "Conference not verified",
       "authorsKnown": [
-        "Aert Scheper",
-        "Kieran Joyce",
+        "Yuto Otani",
         "Jordy Schol",
         "Daisuke Sakai",
-        "Marianna Tryfonidou",
-        "Martina Marchetti-Deschmann",
-        "Abhay Pandit"
+        "Masahiko Watanabe"
       ],
-      "authorListComplete": true,
-      "authorSourceType": "Submitted conference abstract"
+      "tags": [
+        "Tie2+ Progenitors",
+        "Cell Therapy"
+      ],
+      "authorSource": "https://www.researchgate.net/lab/Daisuke-Sakais-lab-Daisuke-Sakai",
+      "authorListComplete": false,
+      "authorSourceType": "ResearchGate visible authors preview",
+      "sourceUrl": "https://www.researchgate.net/lab/Daisuke-Sakais-lab-Daisuke-Sakai",
+      "sourceLabel": "ResearchGate profile",
+      "datePrecision": "month"
+    },
+    {
+      "year": 2025,
+      "title": "Comparative Analysis of Alginate and Hyaluronic Acid as Carriers for Nucleus Pulposus Cell Transplantation in Disc Degeneration",
+      "country": "Japan",
+      "conference": "JSSR",
+      "tags": [
+        "Biomaterials",
+        "Hyaluronic Acid",
+        "Cell Therapy",
+        "Preclinical Models"
+      ],
+      "conferenceStart": "2025-04-17",
+      "conferenceEnd": "2025-04-19",
+      "month": 4,
+      "conferenceDateSource": "https://ssl.jssr.gr.jp/english/meeting/past.html",
+      "datePrecision": "meeting",
+      "authorsKnown": [
+        "大谷優斗",
+        "Jordy Schol",
+        "小笠原頌太",
+        "割田貴之",
+        "中村嘉彦"
+      ],
+      "authorListComplete": false,
+      "authorSourceType": "Published conference proceedings",
+      "authorSource": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502211329475491",
+      "sourceUrl": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502211329475491",
+      "sourceLabel": "Conference author record"
     },
     {
       "year": 2025,
@@ -1142,35 +1190,6 @@
       "month": 2,
       "conferenceDateSource": "https://www.ors.org/2025annualmeeting/",
       "datePrecision": "meeting"
-    },
-    {
-      "year": 2025,
-      "title": "Comparative Analysis of Alginate and Hyaluronic Acid as Carriers for Nucleus Pulposus Cell Transplantation in Disc Degeneration",
-      "country": "Japan",
-      "conference": "JSSR",
-      "tags": [
-        "Biomaterials",
-        "Hyaluronic Acid",
-        "Cell Therapy",
-        "Preclinical Models"
-      ],
-      "conferenceStart": "2025-04-17",
-      "conferenceEnd": "2025-04-19",
-      "month": 4,
-      "conferenceDateSource": "https://ssl.jssr.gr.jp/english/meeting/past.html",
-      "datePrecision": "meeting",
-      "authorsKnown": [
-        "大谷優斗",
-        "Jordy Schol",
-        "小笠原頌太",
-        "割田貴之",
-        "中村嘉彦"
-      ],
-      "authorListComplete": false,
-      "authorSourceType": "Published conference proceedings",
-      "authorSource": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502211329475491",
-      "sourceUrl": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502211329475491",
-      "sourceLabel": "Conference author record"
     },
     {
       "year": 2024,
@@ -1259,32 +1278,6 @@
     },
     {
       "year": 2024,
-      "title": "Tie2-Optimized NP Cell Product Attenuates Across Mild to Severe Disc Degeneration: Unveiling Their Regenerative Potentials in a Canine Disc Degeneration Model",
-      "country": "Japan",
-      "conference": "JSSR",
-      "tags": [
-        "First author",
-        "Tie2+ Progenitors",
-        "Cell Therapy",
-        "Preclinical Models"
-      ],
-      "authorsKnown": [
-        "Jordy Schol",
-        "Takayuki Warita",
-        "Erika Matsushita",
-        "Masahiko Watanabe"
-      ],
-      "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
-      "authorSourceType": "ResearchGate visible authors preview",
-      "conferenceStart": "2024-04-18",
-      "conferenceEnd": "2024-04-20",
-      "month": 4,
-      "conferenceDateSource": "https://ssl.jssr.gr.jp/english/meeting/past.html",
-      "datePrecision": "meeting"
-    },
-    {
-      "year": 2024,
       "title": "SOD2 Modulates Intervertebral Disc Degeneration during Aging",
       "country": "Italy",
       "conference": "ISSLS",
@@ -1341,6 +1334,32 @@
       "conferenceEnd": "2024-05-31",
       "month": 5,
       "conferenceDateSource": "https://www.issls.org/news-2024",
+      "datePrecision": "meeting"
+    },
+    {
+      "year": 2024,
+      "title": "Tie2-Optimized NP Cell Product Attenuates Across Mild to Severe Disc Degeneration: Unveiling Their Regenerative Potentials in a Canine Disc Degeneration Model",
+      "country": "Japan",
+      "conference": "JSSR",
+      "tags": [
+        "First author",
+        "Tie2+ Progenitors",
+        "Cell Therapy",
+        "Preclinical Models"
+      ],
+      "authorsKnown": [
+        "Jordy Schol",
+        "Takayuki Warita",
+        "Erika Matsushita",
+        "Masahiko Watanabe"
+      ],
+      "authorListComplete": false,
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol",
+      "authorSourceType": "ResearchGate visible authors preview",
+      "conferenceStart": "2024-04-18",
+      "conferenceEnd": "2024-04-20",
+      "month": 4,
+      "conferenceDateSource": "https://ssl.jssr.gr.jp/english/meeting/past.html",
       "datePrecision": "meeting"
     },
     {
@@ -1453,6 +1472,22 @@
     },
     {
       "year": 2023,
+      "title": "Vescicole extracellulari estratte da progenitori del nucleo polposo sovraesprimenti il recettore Tie2 per il trattamento della degenerazione del disco intervertebrale: studio in vitro",
+      "country": "Italy",
+      "conference": "SIOT",
+      "tags": [
+        "Extracellular Vesicles",
+        "Tie2+ Progenitors",
+        "Cell Biology"
+      ],
+      "conferenceStart": "2023-11-09",
+      "conferenceEnd": "2023-11-11",
+      "month": 11,
+      "conferenceDateSource": "https://www.congressosiot.it/2023/index.html",
+      "datePrecision": "meeting"
+    },
+    {
+      "year": 2023,
       "title": "髄核細胞表現型における転写因子 PITX1、FOXQ1 の発現と加齢変性との相関解析",
       "country": "Japan",
       "conference": "日本整形外科学会",
@@ -1501,22 +1536,6 @@
       "conferenceEnd": "2023-09-29",
       "month": 9,
       "conferenceDateSource": "https://eors.wildapricot.org/EORS-Past-Annual-Meetings",
-      "datePrecision": "meeting"
-    },
-    {
-      "year": 2023,
-      "title": "Vescicole extracellulari estratte da progenitori del nucleo polposo sovraesprimenti il recettore Tie2 per il trattamento della degenerazione del disco intervertebrale: studio in vitro",
-      "country": "Italy",
-      "conference": "SIOT",
-      "tags": [
-        "Extracellular Vesicles",
-        "Tie2+ Progenitors",
-        "Cell Biology"
-      ],
-      "conferenceStart": "2023-11-09",
-      "conferenceEnd": "2023-11-11",
-      "month": 11,
-      "conferenceDateSource": "https://www.congressosiot.it/2023/index.html",
       "datePrecision": "meeting"
     },
     {
@@ -1651,6 +1670,28 @@
     },
     {
       "year": 2022,
+      "month": 10,
+      "title": "Homing of vertebral-delivered mesenchymal stem cells for degenerative intervertebral disc repair",
+      "conference": "Conference not verified",
+      "authorsKnown": [
+        "Daisuke Sakai",
+        "Jordy Schol",
+        "Shota Tamagawa",
+        "Masahiko Watanabe"
+      ],
+      "tags": [
+        "Cell Therapy",
+        "Disc Degeneration"
+      ],
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "authorListComplete": false,
+      "authorSourceType": "ResearchGate visible authors preview",
+      "sourceUrl": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "sourceLabel": "ResearchGate profile",
+      "datePrecision": "month"
+    },
+    {
+      "year": 2022,
       "title": "Preclinical study design and validation of a model of intervertebral disc degeneration for the evaluation of glyco-functionalised biomaterials",
       "country": "France",
       "conference": "ESB",
@@ -1776,27 +1817,6 @@
       "month": 10,
       "conferenceDateSource": "https://www.joa.or.jp/joa/basic_academic_meeting.html",
       "datePrecision": "meeting"
-    },
-    {
-      "year": 2020,
-      "title": "Growth factor-mediated preconditioning of MSCs for enhancement of cell therapy against intervertebral disc degeneration",
-      "country": "Australia",
-      "conference": "Biospine-AP",
-      "tags": [
-        "First author",
-        "Growth Factors",
-        "Mesenchymal Stromal Cells",
-        "Cell Differentiation"
-      ],
-      "authorsKnown": [
-        "Jordy Schol",
-        "Tibo Volleman",
-        "Kosuke Morita",
-        "Takayuki Warita"
-      ],
-      "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
     },
     {
       "year": 2020,
@@ -1932,6 +1952,27 @@
       "datePrecision": "meeting"
     },
     {
+      "year": 2020,
+      "title": "Growth factor-mediated preconditioning of MSCs for enhancement of cell therapy against intervertebral disc degeneration",
+      "country": "Australia",
+      "conference": "Biospine-AP",
+      "tags": [
+        "First author",
+        "Growth Factors",
+        "Mesenchymal Stromal Cells",
+        "Cell Differentiation"
+      ],
+      "authorsKnown": [
+        "Jordy Schol",
+        "Tibo Volleman",
+        "Kosuke Morita",
+        "Takayuki Warita"
+      ],
+      "authorListComplete": false,
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "authorSourceType": "ResearchGate visible author preview"
+    },
+    {
       "year": 2019,
       "title": "Identification of nucleus pulposus cell master regulator transcription factors by consecutive screening approaches",
       "country": "France",
@@ -1975,26 +2016,6 @@
     },
     {
       "year": 2019,
-      "title": "Different isolation methods for nucleus pulposus progenitor cells",
-      "country": "Italy",
-      "conference": "TERMIS-EU",
-      "tags": [
-        "Tie2+ Progenitors",
-        "Cell Isolation",
-        "Nucleus Pulposus"
-      ],
-      "authorsKnown": [
-        "Daniela A. Frauchiger",
-        "Adel Tekari",
-        "Rahel May",
-        "Benjamin Gantenbein"
-      ],
-      "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
-    },
-    {
-      "year": 2019,
       "title": "Locally Delivered Mesenchymal Stem Cell Homing Enables Intervertebral Disc Repair: A Proof-of-Concept Study",
       "country": "USA",
       "conference": "ORS PSRS",
@@ -2022,79 +2043,6 @@
       "conferenceEnd": "2019-11-07",
       "month": 11,
       "conferenceDateSource": "https://www.ors.org/psrs-2019/",
-      "datePrecision": "meeting"
-    },
-    {
-      "year": 2019,
-      "title": "Search for master transcription factor of nucleus pulposus cell by iPS cell technology",
-      "country": "Japan",
-      "conference": "Biospine Japan",
-      "tags": [
-        "First author",
-        "Cell Reprogramming",
-        "Transcription Factors",
-        "Nucleus Pulposus"
-      ],
-      "authorsKnown": [
-        "Jordy Schol",
-        "Daisuke Sakai",
-        "Shunsuke Hiraishi",
-        "Masahiko Watanabe"
-      ],
-      "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview"
-    },
-    {
-      "year": 2019,
-      "title": "間葉系幹細胞の椎体内移植とホーミングによる椎間板変性抑制に関する検討",
-      "country": "Japan",
-      "conference": "JOA",
-      "tags": [
-        "First author",
-        "Cell Homing",
-        "Mesenchymal Stromal Cells",
-        "Preclinical Models"
-      ],
-      "authorsKnown": [
-        "Jordy Schol",
-        "Daisuke Sakai",
-        "Takayuki Warita",
-        "Masahiko Watanabe"
-      ],
-      "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview",
-      "conferenceStart": "2019-05-09",
-      "conferenceEnd": "2019-05-12",
-      "month": 5,
-      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/171219Annual%20Meetings.pdf",
-      "datePrecision": "meeting"
-    },
-    {
-      "year": 2019,
-      "title": "iPS細胞技術による椎間板再生",
-      "country": "Japan",
-      "conference": "JOA",
-      "tags": [
-        "First author",
-        "Cell Reprogramming",
-        "Nucleus Pulposus",
-        "Regenerative Medicine"
-      ],
-      "authorsKnown": [
-        "Jordy Schol",
-        "Daisuke Sakai",
-        "Shunsuke Hiraishi",
-        "Masahiko Watanabe"
-      ],
-      "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview",
-      "conferenceStart": "2019-05-09",
-      "conferenceEnd": "2019-05-12",
-      "month": 5,
-      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/171219Annual%20Meetings.pdf",
       "datePrecision": "meeting"
     },
     {
@@ -2151,6 +2099,58 @@
     },
     {
       "year": 2019,
+      "title": "間葉系幹細胞の椎体内移植とホーミングによる椎間板変性抑制に関する検討",
+      "country": "Japan",
+      "conference": "JOA",
+      "tags": [
+        "First author",
+        "Cell Homing",
+        "Mesenchymal Stromal Cells",
+        "Preclinical Models"
+      ],
+      "authorsKnown": [
+        "Jordy Schol",
+        "Daisuke Sakai",
+        "Takayuki Warita",
+        "Masahiko Watanabe"
+      ],
+      "authorListComplete": false,
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-05-09",
+      "conferenceEnd": "2019-05-12",
+      "month": 5,
+      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/171219Annual%20Meetings.pdf",
+      "datePrecision": "meeting"
+    },
+    {
+      "year": 2019,
+      "title": "iPS細胞技術による椎間板再生",
+      "country": "Japan",
+      "conference": "JOA",
+      "tags": [
+        "First author",
+        "Cell Reprogramming",
+        "Nucleus Pulposus",
+        "Regenerative Medicine"
+      ],
+      "authorsKnown": [
+        "Jordy Schol",
+        "Daisuke Sakai",
+        "Shunsuke Hiraishi",
+        "Masahiko Watanabe"
+      ],
+      "authorListComplete": false,
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2019-05-09",
+      "conferenceEnd": "2019-05-12",
+      "month": 5,
+      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/171219Annual%20Meetings.pdf",
+      "datePrecision": "meeting"
+    },
+    {
+      "year": 2019,
       "title": "Wnt signaling promotes differentiation of mesenchymal stem cells towards disc nucleus pulposus cells",
       "country": "USA",
       "conference": "ORS",
@@ -2172,6 +2172,72 @@
       "conferenceEnd": "2019-02-05",
       "month": 2,
       "conferenceDateSource": "https://www.ors.org/ors-2019-faq/",
+      "datePrecision": "meeting"
+    },
+    {
+      "year": 2019,
+      "title": "Different isolation methods for nucleus pulposus progenitor cells",
+      "country": "Italy",
+      "conference": "TERMIS-EU",
+      "tags": [
+        "Tie2+ Progenitors",
+        "Cell Isolation",
+        "Nucleus Pulposus"
+      ],
+      "authorsKnown": [
+        "Daniela A. Frauchiger",
+        "Adel Tekari",
+        "Rahel May",
+        "Benjamin Gantenbein"
+      ],
+      "authorListComplete": false,
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "authorSourceType": "ResearchGate visible author preview"
+    },
+    {
+      "year": 2019,
+      "title": "Search for master transcription factor of nucleus pulposus cell by iPS cell technology",
+      "country": "Japan",
+      "conference": "Biospine Japan",
+      "tags": [
+        "First author",
+        "Cell Reprogramming",
+        "Transcription Factors",
+        "Nucleus Pulposus"
+      ],
+      "authorsKnown": [
+        "Jordy Schol",
+        "Daisuke Sakai",
+        "Shunsuke Hiraishi",
+        "Masahiko Watanabe"
+      ],
+      "authorListComplete": false,
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "authorSourceType": "ResearchGate visible author preview"
+    },
+    {
+      "year": 2018,
+      "title": "Wntシグナルは間葉系幹細胞の椎間板髄核細胞方向への分化を促進する",
+      "country": "Japan",
+      "conference": "整形外科学会雑誌",
+      "tags": [
+        "Wnt Signaling",
+        "Mesenchymal Stromal Cells",
+        "Cell Differentiation"
+      ],
+      "authorsKnown": [
+        "Kosuke Morita",
+        "Daisuke Sakai",
+        "Tomoko Nakai",
+        "Masahiko Watanabe"
+      ],
+      "authorListComplete": false,
+      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
+      "authorSourceType": "ResearchGate visible author preview",
+      "conferenceStart": "2018-10-11",
+      "conferenceEnd": "2018-10-12",
+      "month": 10,
+      "conferenceDateSource": "https://www.joa.or.jp/joa/basic_academic_meeting.html",
       "datePrecision": "meeting"
     },
     {
@@ -2225,28 +2291,19 @@
       "datePrecision": "meeting"
     },
     {
-      "year": 2018,
-      "title": "Wntシグナルは間葉系幹細胞の椎間板髄核細胞方向への分化を促進する",
+      "year": 2017,
+      "title": "椎間板変性と再生医療：凍結ヒト髄核前駆細胞（discogenic cells）の大動物椎間板変性モデルにおける前臨床試験",
       "country": "Japan",
       "conference": "整形外科学会雑誌",
       "tags": [
-        "Wnt Signaling",
-        "Mesenchymal Stromal Cells",
-        "Cell Differentiation"
+        "Cryopreservation",
+        "Cell Therapy",
+        "Preclinical Models"
       ],
-      "authorsKnown": [
-        "Kosuke Morita",
-        "Daisuke Sakai",
-        "Tomoko Nakai",
-        "Masahiko Watanabe"
-      ],
-      "authorListComplete": false,
-      "authorSource": "https://www.researchgate.net/profile/Jordy-Schol/2",
-      "authorSourceType": "ResearchGate visible author preview",
-      "conferenceStart": "2018-10-11",
-      "conferenceEnd": "2018-10-12",
+      "conferenceStart": "2017-10-26",
+      "conferenceEnd": "2017-10-27",
       "month": 10,
-      "conferenceDateSource": "https://www.joa.or.jp/joa/basic_academic_meeting.html",
+      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/170526Annual%20Meetings.pdf",
       "datePrecision": "meeting"
     },
     {
@@ -2353,22 +2410,6 @@
       "conferenceEnd": "2017-03-22",
       "month": 3,
       "conferenceDateSource": "https://www.ors.org/wp-content/uploads/2016/11/2016-17-Corporate-Partners-Program.pdf",
-      "datePrecision": "meeting"
-    },
-    {
-      "year": 2017,
-      "title": "椎間板変性と再生医療：凍結ヒト髄核前駆細胞（discogenic cells）の大動物椎間板変性モデルにおける前臨床試験",
-      "country": "Japan",
-      "conference": "整形外科学会雑誌",
-      "tags": [
-        "Cryopreservation",
-        "Cell Therapy",
-        "Preclinical Models"
-      ],
-      "conferenceStart": "2017-10-26",
-      "conferenceEnd": "2017-10-27",
-      "month": 10,
-      "conferenceDateSource": "https://www.joa.or.jp/english/pdf/170526Annual%20Meetings.pdf",
       "datePrecision": "meeting"
     }
   ],
