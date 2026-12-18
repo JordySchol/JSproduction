@@ -1,0 +1,48 @@
+name: Website quality audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 3 * * 1'
+permissions:
+  contents: write
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g lighthouse@12
+      - name: Audit representative pages
+        run: |
+          mkdir -p /tmp/site-audit
+          for page in index research publications career; do
+            for mode in mobile desktop; do
+              flags=""
+              if [ "$mode" = desktop ]; then flags="--preset=desktop"; fi
+              lighthouse "https://jordyschol.github.io/JSproduction/$page.html" $flags --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/site-audit/$page-$mode.json" --quiet || true
+            done
+          done
+          python3 - <<'PY'
+          import json, pathlib, datetime
+          rows=[]
+          for p in pathlib.Path('/tmp/site-audit').glob('*.json'):
+              try:
+                  d=json.loads(p.read_text())
+                  if d.get('runtimeError'): continue
+                  page,mode=p.stem.rsplit('-',1)
+                  rows.append({'page':page,'mode':mode,'scores':{k:round(v['score']*100) for k,v in d['categories'].items() if v.get('score') is not None}})
+              except Exception: continue
+          if not rows: raise SystemExit('No successful audits')
+          pathlib.Path('website-quality.json').write_text(json.dumps({'time':datetime.datetime.now(datetime.timezone.utc).isoformat(),'rows':rows}))
+          PY
+      - name: Publish aggregate scores
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website-quality.json
+          git commit -m "Update website quality scores"
+          git pull --rebase
+          git push
