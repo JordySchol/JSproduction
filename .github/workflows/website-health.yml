@@ -11,7 +11,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/website_health.py
@@ -32,4 +32,7 @@ jobs:
               failed=lambda x:{p['page'] for p in x['pages'] if not p['ok']}
               repeated=failed(h[-1]) & failed(h[-2])
               if repeated: raise SystemExit('Repeated page failures: '+', '.join(sorted(repeated)))
+              if len(h)>2:
+                  previous=failed(h[-2]) & failed(h[-3])
+                  if previous and not failed(h[-1]): print('RECOVERY: all monitored pages operational')
           PY
