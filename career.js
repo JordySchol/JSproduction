@@ -369,7 +369,7 @@ function renderRecruiter(data,pubs,outputs,host){
 }
 function renderTraditional(data,pubs,outputs){
  const host=$('cv-traditional-sections');if(!host)return;
- if(!host.closest('.cv-print-page')&&!document.body.classList.contains('cv-print-page')){renderRecruiter(data,pubs,outputs,host);return;}
+ if(new URLSearchParams(location.search).get('format')!=='academic'||!host.closest('.cv-print-page')){renderRecruiter(data,pubs,outputs,host);if(host.closest('.cv-print-page')){host.querySelectorAll('.cv-resume-name,.cv-resume-subtitle,.cv-resume-contact').forEach(el=>el.remove());}return;}
  host.replaceChildren();
  host.append(E('h2','cv-resume-name',data.profile.name));
  host.append(E('p','cv-resume-subtitle','Biomedical researcher | Translational regenerative medicine'));
