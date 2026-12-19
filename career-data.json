@@ -56,7 +56,7 @@
       "startMonth": 2,
       "dateSource": "Public professional profile",
       "photo": {
-        "src": "assets/NewsImages/Most%20recent%20join%20Sakai%20lab.jpeg",
+        "src": "assets/NewsImages/sakai-lab-research-fellow.jpg",
         "alt": "Research Fellow · Tokai University School of Medicine",
         "caption": "Research Fellow · Tokai University School of Medicine"
       }
@@ -123,7 +123,7 @@
       "endMonth": 12,
       "dateSource": "Public professional profile",
       "photo": {
-        "src": "assets/NewsImages/2015_Utrehct%20U%20NP%20tissue%20culture.JPG",
+        "src": "assets/NewsImages/2015-utrecht-np-tissue-culture.jpg",
         "alt": "Research intern · University Medical Center Utrecht",
         "caption": "Research intern · University Medical Center Utrecht"
       }
@@ -152,7 +152,7 @@
       "endMonth": 12,
       "dateSource": "Public professional profile",
       "photo": {
-        "src": "assets/NewsImages/2013_Starbucks.JPG",
+        "src": "assets/NewsImages/2013-starbucks.jpg",
         "alt": "Shift Supervisor · Starbucks",
         "caption": "Shift Supervisor · Starbucks"
       }
@@ -171,7 +171,7 @@
       "endPrecision": "estimated",
       "dateNote": "Estimated from the Kyoto University exchange-program academic calendar.",
       "photo": {
-        "src": "assets/NewsImages/2012_Kyoyo%20internship.jpg",
+        "src": "assets/NewsImages/2012-kyoto-agata-lab-internship.jpg",
         "alt": "Research intern · Kyoto University",
         "caption": "Research intern · Kyoto University"
       }
@@ -188,7 +188,7 @@
       "dateSource": "Public professional profile",
       "startNote": "Exact starting month is not available.",
       "photo": {
-        "src": "assets/NewsImages/2007_AlbertHeijn.JPG",
+        "src": "assets/NewsImages/2007-albert-heijn.jpg",
         "alt": "Team Leader and Department Manager · Albert Heijn",
         "caption": "Team Leader and Department Manager · Albert Heijn"
       }
@@ -229,12 +229,12 @@
       "endPrecision": "estimated",
       "dateNote": "Estimated from the Kyoto University exchange-program academic calendar.",
       "photo": {
-        "src": "assets/NewsImages/EnterKUINEP.JPG",
+        "src": "assets/NewsImages/2012-kuinep-enrollment.jpg",
         "alt": "Joining KUINEP",
         "caption": "Joining KUINEP"
       },
       "finishPhoto": {
-        "src": "assets/NewsImages/2013_Finish%20Kuinep.JPG",
+        "src": "assets/NewsImages/2013-kuinep-completion.jpg",
         "alt": "Completing KUINEP",
         "caption": "Completing KUINEP"
       }
@@ -374,7 +374,7 @@
       "month": 2,
       "dateSource": "https://www.ors.org/spine-awards-2/",
       "photo": {
-        "src": "assets/NewsImages/2020_ORS%20best%20poster.JPG",
+        "src": "assets/NewsImages/2020-ors-best-poster.jpg",
         "alt": "Spine Section Best Poster Award",
         "caption": "Spine Section Best Poster Award"
       }
@@ -388,7 +388,7 @@
       "datePrecision": "meeting",
       "dateSource": "https://doi.org/10.1002/jsp2.1134",
       "photo": {
-        "src": "assets/NewsImages/ORS_PSRS%20award.JPG",
+        "src": "assets/NewsImages/2019-ors-psrs-poster-award.jpg",
         "alt": "Best Poster Award",
         "caption": "Best Poster Award"
       }
