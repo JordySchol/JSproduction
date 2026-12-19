@@ -50,7 +50,7 @@ function infoItem(item,kind){
  if(item.status==='pending')card.append(E('span','cv-pending','Degree pending'));
  // Original award photographs enrich only the dynamic timeline.
  const photo=item.photo;
- if(photo&&/^assets\/(?:awards|NewsImages)\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/i.test(photo.src||'')){
+ if(photo&&/^assets\/(?:awards|NewsImages)\/(?:[a-z0-9_-]|%20)+\.(?:jpe?g|png|webp)$/i.test(photo.src||'')){
   const figure=E('figure','cv-award-photo');
   const preview=E('a','cv-award-photo-preview');
   preview.href=photo.src;preview.target='_blank';preview.rel='noopener noreferrer';
@@ -243,6 +243,7 @@ function careerMonths(data,pubs,outputs,analytics){
      dateLabel:null,datePrecision:item.endPrecision||item.datePrecision,dateNote:item.endNote||item.dateNote,milestonePhase:'finish',originalTitle:item.title};
    // Full project description is shown at the start; the exit event stays concise.
    finishing.description='';
+   finishing.photo=item.finishPhoto||undefined;
    add(starting,start,'left',type);
    add(finishing,end,'left',type);
   }else add({...item,month:item.month??startMonth??endMonth??(eventDate?Number(eventDate.slice(5,7)):null)},item.year||(hasStart?start:null)||eventDate?.slice(0,4),'left',type);
