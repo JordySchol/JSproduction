@@ -97,7 +97,12 @@
       "description": "Preclinical assessment of discogenic cell transplantation in canine disc degeneration.",
       "startMonth": 1,
       "endMonth": 1,
-      "dateSource": "Public professional profile"
+      "dateSource": "Public professional profile",
+      "photo": {
+        "src": "assets/NewsImages/2016-joining-sakai-lab.jpg",
+        "alt": "Research intern",
+        "caption": "Research intern"
+      }
     },
     {
       "start": 2016,
@@ -384,7 +389,7 @@
       "month": 2,
       "dateSource": "https://www.ors.org/spine-awards-2/",
       "photo": {
-        "src": "assets/NewsImages/2020-ors-best-poster.jpg",
+        "src": "assets/NewsImages/2020-ors-best-poster-award-corrected.jpg",
         "alt": "Spine Section Best Poster Award",
         "caption": "Spine Section Best Poster Award"
       }
@@ -407,7 +412,12 @@
       "year": 2014,
       "title": "Partner of the Quarter",
       "place": "Starbucks",
-      "dateNote": "Award year recorded; exact month is not available."
+      "dateNote": "Award year recorded; exact month is not available.",
+      "photo": {
+        "src": "assets/NewsImages/2014-starbucks-partner-of-the-quarter.jpg",
+        "alt": "Partner of the Quarter",
+        "caption": "Partner of the Quarter"
+      }
     },
     {
       "year": 2026,
