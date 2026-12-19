@@ -20,7 +20,7 @@
  }
  function ensureOutboundTarget(link){
    if(!isOutbound(link))return;
-   if(link.target!=='_blank')link.setAttribute('target','_blank');
+   if(link.getAttribute('target')!=='_blank')link.setAttribute('target','_blank');
    const rel=new Set((link.getAttribute('rel')||'').split(/\s+/).filter(Boolean));
    if(!rel.has('noopener')||!rel.has('noreferrer')){
      rel.add('noopener');rel.add('noreferrer');
