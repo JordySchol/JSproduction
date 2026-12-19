@@ -54,7 +54,12 @@
       "location": "Isehara, Japan",
       "description": "Regenerative medicine and intervertebral disc research, including nucleus pulposus progenitors, cell therapy, extracellular vesicles, preclinical canine models, transcription factors, and translational outcomes.",
       "startMonth": 2,
-      "dateSource": "Public professional profile"
+      "dateSource": "Public professional profile",
+      "photo": {
+        "src": "assets/NewsImages/Most%20recent%20join%20Sakai%20lab.jpeg",
+        "alt": "Research Fellow · Tokai University School of Medicine",
+        "caption": "Research Fellow · Tokai University School of Medicine"
+      }
     },
     {
       "start": 2017,
@@ -116,7 +121,12 @@
       "description": "Bioreactor culture of nucleus pulposus tissue under confined and loaded conditions.",
       "startMonth": 1,
       "endMonth": 12,
-      "dateSource": "Public professional profile"
+      "dateSource": "Public professional profile",
+      "photo": {
+        "src": "assets/NewsImages/2015_Utrehct%20U%20NP%20tissue%20culture.JPG",
+        "alt": "Research intern · University Medical Center Utrecht",
+        "caption": "Research intern · University Medical Center Utrecht"
+      }
     },
     {
       "start": 2014,
@@ -140,7 +150,12 @@
       "description": "Team supervision and day-to-day operations.",
       "startMonth": 6,
       "endMonth": 12,
-      "dateSource": "Public professional profile"
+      "dateSource": "Public professional profile",
+      "photo": {
+        "src": "assets/NewsImages/2013_Starbucks.JPG",
+        "alt": "Shift Supervisor · Starbucks",
+        "caption": "Shift Supervisor · Starbucks"
+      }
     },
     {
       "start": 2012,
@@ -154,7 +169,12 @@
       "endMonth": 9,
       "startPrecision": "estimated",
       "endPrecision": "estimated",
-      "dateNote": "Estimated from the Kyoto University exchange-program academic calendar."
+      "dateNote": "Estimated from the Kyoto University exchange-program academic calendar.",
+      "photo": {
+        "src": "assets/NewsImages/2012_Kyoyo%20internship.jpg",
+        "alt": "Research intern · Kyoto University",
+        "caption": "Research intern · Kyoto University"
+      }
     },
     {
       "start": 2007,
@@ -166,7 +186,12 @@
       "description": "Retail operations and team leadership.",
       "endMonth": 8,
       "dateSource": "Public professional profile",
-      "startNote": "Exact starting month is not available."
+      "startNote": "Exact starting month is not available.",
+      "photo": {
+        "src": "assets/NewsImages/2007_AlbertHeijn.JPG",
+        "alt": "Team Leader and Department Manager · Albert Heijn",
+        "caption": "Team Leader and Department Manager · Albert Heijn"
+      }
     }
   ],
   "education": [
@@ -202,7 +227,17 @@
       "endMonth": 9,
       "startPrecision": "estimated",
       "endPrecision": "estimated",
-      "dateNote": "Estimated from the Kyoto University exchange-program academic calendar."
+      "dateNote": "Estimated from the Kyoto University exchange-program academic calendar.",
+      "photo": {
+        "src": "assets/NewsImages/EnterKUINEP.JPG",
+        "alt": "Joining KUINEP",
+        "caption": "Joining KUINEP"
+      },
+      "finishPhoto": {
+        "src": "assets/NewsImages/2013_Finish%20Kuinep.JPG",
+        "alt": "Completing KUINEP",
+        "caption": "Completing KUINEP"
+      }
     },
     {
       "start": 2010,
@@ -337,7 +372,12 @@
       "title": "Spine Section Best Poster Award",
       "place": "Orthopaedic Research Society",
       "month": 2,
-      "dateSource": "https://www.ors.org/spine-awards-2/"
+      "dateSource": "https://www.ors.org/spine-awards-2/",
+      "photo": {
+        "src": "assets/NewsImages/2020_ORS%20best%20poster.JPG",
+        "alt": "Spine Section Best Poster Award",
+        "caption": "Spine Section Best Poster Award"
+      }
     },
     {
       "year": 2019,
@@ -346,7 +386,12 @@
       "month": 11,
       "dateNote": "November 2019 is the documented meeting date; the professional awards record lists September 2019. The precise award notification date remains unverified.",
       "datePrecision": "meeting",
-      "dateSource": "https://doi.org/10.1002/jsp2.1134"
+      "dateSource": "https://doi.org/10.1002/jsp2.1134",
+      "photo": {
+        "src": "assets/NewsImages/ORS_PSRS%20award.JPG",
+        "alt": "Best Poster Award",
+        "caption": "Best Poster Award"
+      }
     },
     {
       "year": 2014,
