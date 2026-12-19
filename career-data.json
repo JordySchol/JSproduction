@@ -250,7 +250,17 @@
       "endMonth": 8,
       "startPrecision": "estimated",
       "startNote": "Estimated from the Dutch academic-year start.",
-      "endNote": "Qualification month from professional profile."
+      "endNote": "Qualification month from professional profile.",
+      "photo": {
+        "src": "assets/NewsImages/2010-utrecht-bsc-enrollment.jpg",
+        "alt": "Starting BSc at Utrecht University",
+        "caption": "Starting BSc at Utrecht University"
+      },
+      "finishPhoto": {
+        "src": "assets/NewsImages/2014-utrecht-bsc-graduation.jpg",
+        "alt": "Completing BSc at Utrecht University",
+        "caption": "Completing BSc at Utrecht University"
+      }
     },
     {
       "year": 2021,
