@@ -228,12 +228,6 @@ function careerMonths(data,pubs,outputs,analytics){
  }
  // A multi-year appointment or degree is represented by two separate milestones.
  // Explicitly distinguish its entrance from its completion; never infer unknown months.
- const kyotoExchange=(data.education||[]).find(item=>item.title==='KUINEP Exchange Program');
- const kyotoInternship=(data.experience||[]).find(item=>item.place==='Kyoto University'&&item.title==='Research intern');
- const mergedKyoto=kyotoExchange&&kyotoInternship&&kyotoExchange.start===kyotoInternship.start&&kyotoExchange.end===kyotoInternship.end
-  ?{...kyotoExchange,title:'KUINEP Exchange & Research Internship',place:'Kyoto University',
-    location:'Kyoto, Japan',description:'International exchange program with research in planarian neuronal determination and bHLH-related developmental biology.'}
-  :null;
  function addMilestones(item,type){
   const startDate=validDate(item.startDate),endDate=validDate(item.endDate),eventDate=validDate(item.date);
   const start=Number(item.start||startDate?.slice(0,4)),end=Number(item.end||endDate?.slice(0,4)),hasStart=Number.isInteger(start)&&start>0;
@@ -255,10 +249,8 @@ function careerMonths(data,pubs,outputs,analytics){
  }
  [['experience','position'],['education','education'],['service','service'],['awards','award'],['grants','grant']].forEach(([key,type])=>
   (data[key]||[]).forEach(item=>{
-   if(mergedKyoto&&(item===kyotoExchange||item===kyotoInternship))return;
    addMilestones(item,type);
   }));
- if(mergedKyoto)addMilestones(mergedKyoto,'education');
  (data.earlyLife||[]).forEach(item=>add(item,item.year,'left',item.kind||'milestone'));
  (outputs.patents||[]).forEach(item=>{const dated=timelineDates(item,'patent',data,dates);add({...dated,place:dated.family},dated.year,'left','patent');});
  [['paper',pubs],['abstract',outputs.abstracts||[]],['chapter',outputs.chapters||[]],['inpress',outputs.inPress||[]]].forEach(([type,items])=>
@@ -404,11 +396,7 @@ function renderTraditional(data,pubs,outputs){
  experience.forEach((item,i)=>work.append(cvResumeRow(item,{description:i<2||/Novumcella|Regience/.test(item.place),compact:i>=5})));
  const education=cvSection(host,'Education & training');
  [...(data.education||[])].sort((x,y)=>completionYear(y)-completionYear(x)||(Number(y.start||y.year)-Number(x.start||x.year))).forEach(item=>{
-  if(item.title==='KUINEP Exchange Program'){
-   education.append(cvResumeRow({...item,title:'KUINEP Exchange & Research Internship',
-    place:'Kyoto University',location:'Kyoto, Japan',
-    description:'International exchange and developmental-biology research on planarian regeneration.'},{description:false}));
-  }else education.append(cvResumeRow(item,{description:false}));
+  education.append(cvResumeRow(item,{description:false}));
  });
  const grants=cvSection(host,'Research grants, collaborative funding & fellowships');
  [...(data.grants||[])].sort((x,y)=>completionYear(y)-completionYear(x)).forEach(item=>{
