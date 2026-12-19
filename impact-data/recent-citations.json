@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2026-12-19T08:02:06+00:00",
+  "updated_at": "2026-12-19T14:14:31+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -56,12 +56,12 @@
   ],
   "collection_works": 50,
   "coverage": {
-    "citing_works": 845,
+    "citing_works": 849,
     "citing_status": "complete",
-    "citing_expected_matches": 903,
-    "citing_fetched_matches": 903,
+    "citing_expected_matches": 907,
+    "citing_fetched_matches": 907,
     "citing_tracked_works": 49,
-    "missing_country_works": 24,
+    "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
     "citing_requests": 11,
     "citing_batches": [
@@ -73,14 +73,14 @@
       },
       {
         "tracked_works": 20,
-        "expected_matches": 342,
-        "retrieved_matches": 342,
+        "expected_matches": 345,
+        "retrieved_matches": 345,
         "complete": true
       },
       {
         "tracked_works": 9,
-        "expected_matches": 39,
-        "retrieved_matches": 39,
+        "expected_matches": 40,
+        "retrieved_matches": 40,
         "complete": true
       }
     ],
@@ -200,6 +200,30 @@
       ]
     },
     {
+      "openalex_id": "https://openalex.org/W7241998952",
+      "title": "Multiphoton Microfabrication and Micropatterning (MMM) technology – A “programmable” cell niche engineering platform",
+      "date": "2026-12-02",
+      "year": 2026,
+      "authors": [
+        "Chen Abigail Dee",
+        "Huang Nan",
+        "Xinna Wang",
+        "Chan Chun Hin Chris",
+        "Razaghzadeh Bidgoli Mina",
+        "Yip Chi Hung Alex",
+        "Chan Pui Barbara"
+      ],
+      "journal": "Advanced Drug Delivery Reviews",
+      "doi": "https://doi.org/10.1016/j.addr.2026.116006",
+      "url": "https://doi.org/10.1016/j.addr.2026.116006",
+      "cites": [
+        {
+          "doi": "10.3390/app11083673",
+          "title": "Screening for Growth-Factor Combinations Enabling Synergistic Differentiation of Human MSC to Nucleus Pulposus Cell-Like Cells"
+        }
+      ]
+    },
+    {
       "openalex_id": "https://openalex.org/W7249443148",
       "title": "ISO10993 ‐Compliant Injectable Anti‐Inflammatory Hyaluronic Acid/Collagen‐Based Hydrogel for Intervertebral Disc Repair: Preclinical Safety and Efficacy Studies",
       "date": "2026-12-01",
@@ -219,30 +243,6 @@
         {
           "doi": "10.1002/jsp2.1238",
           "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7241998952",
-      "title": "Multiphoton Microfabrication and Micropatterning (MMM) technology – A “programmable” cell niche engineering platform",
-      "date": "2026-12-01",
-      "year": 2026,
-      "authors": [
-        "Chen Abigail Dee",
-        "Huang Nan",
-        "Xinna Wang",
-        "Chan Chun Hin Chris",
-        "Razaghzadeh Bidgoli Mina",
-        "Yip Chi Hung Alex",
-        "Chan Pui Barbara"
-      ],
-      "journal": "Advanced Drug Delivery Reviews",
-      "doi": "https://doi.org/10.1016/j.addr.2026.116006",
-      "url": "https://doi.org/10.1016/j.addr.2026.116006",
-      "cites": [
-        {
-          "doi": "10.3390/app11083673",
-          "title": "Screening for Growth-Factor Combinations Enabling Synergistic Differentiation of Human MSC to Nucleus Pulposus Cell-Like Cells"
         }
       ]
     },
@@ -796,6 +796,24 @@
         {
           "doi": "10.1002/jsp2.1150",
           "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7224774648",
+      "title": "THE GUT–SPINE–DISC AXIS IN INTERVERTEBRAL DISC DEGENERATION: INTEGRATING MICROBIOME, IMMUNE-METABOLIC MECHANISMS, CLINICAL EVIDENCE, AND THERAPEUTIC PERSPECTIVES — A NARRATIVE REVIEW",
+      "date": "2026-11-01",
+      "year": 2026,
+      "authors": [
+        "Yogendra Singh"
+      ],
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "https://doi.org/10.5281/zenodo.23805616",
+      "url": "https://doi.org/10.5281/zenodo.23805616",
+      "cites": [
+        {
+          "doi": "10.14245/ns.2551584.792",
+          "title": "The Gut-Disc Axis: Unraveling the Microbiome’s Role in Lumbar Disc Herniation"
         }
       ]
     },
@@ -1391,29 +1409,6 @@
         {
           "doi": "10.1002/jsp2.1147",
           "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration and regeneration in rabbit models-An initiative of the ORSspine section"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7213922709",
-      "title": "Oxidative stress in intervertebral disc degeneration: from molecular mechanisms to emerging therapeutic strategies",
-      "date": "2026-09-21",
-      "year": 2026,
-      "authors": [
-        "Zichi Li",
-        "Hongwei Li",
-        "Song Wang",
-        "Yu Wang",
-        "Yifan Chen",
-        "Zhengya Zhu"
-      ],
-      "journal": "Advanced Orthopaedics",
-      "doi": "https://doi.org/10.1016/j.advop.2026.09.003",
-      "url": "https://doi.org/10.1016/j.advop.2026.09.003",
-      "cites": [
-        {
-          "doi": "10.1016/j.redox.2024.103091",
-          "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential"
         }
       ]
     }

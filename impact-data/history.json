@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T08:02:06+00:00",
+  "updated_at": "2026-12-19T14:14:31+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -10443,8 +10443,8 @@
     },
     {
       "date": "2026-12-19",
-      "collected_at": "2026-12-19T08:02:06+00:00",
-      "collection_started_at": "2026-12-19T08:01:50+00:00",
+      "collected_at": "2026-12-19T14:14:31+00:00",
+      "collection_started_at": "2026-12-19T14:14:01+00:00",
       "papers": {
         "10.1007/s00586-026-10373-w": {
           "title": "The ISSLS VERTEBRA initiative: establishing reporting standards for regenerative medicine trials in disc degeneration and low back pain",
@@ -10486,7 +10486,7 @@
           "title": "The Gut-Disc Axis: Unraveling the Microbiome’s Role in Lumbar Disc Herniation",
           "year": 2026,
           "dimensions_citations": 8,
-          "openalex_citations": 9
+          "openalex_citations": 10
         },
         "10.2106/jbjs.24.01205": {
           "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis",
@@ -10497,8 +10497,8 @@
         "10.3390/app15126660": {
           "title": "The Vicious Cycle of Obesity and Low Back Pain: A Comprehensive Review",
           "year": 2025,
-          "dimensions_citations": 21,
-          "openalex_citations": 29
+          "dimensions_citations": 22,
+          "openalex_citations": 30
         },
         "10.3389/fsurg.2025.1547829": {
           "title": "The forgotten spine score: study protocol for a novel patient-centered outcome measure in lumbar spine fusion surgery",
@@ -10534,7 +10534,7 @@
           "title": "Enzymatic chemonucleolysis for lumbar disc herniation—an assessment of historical and contemporary efficacy and safety: a systematic review and meta-analysis",
           "year": 2024,
           "dimensions_citations": 24,
-          "openalex_citations": 26
+          "openalex_citations": 27
         },
         "10.1002/jsp2.1348": {
           "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis",
@@ -10564,7 +10564,7 @@
           "title": "Threats and opportunities of using ChatGPT in scientific writing—The risk of getting spineless",
           "year": 2023,
           "dimensions_citations": 14,
-          "openalex_citations": 18
+          "openalex_citations": 20
         },
         "10.3390/ijms242316713": {
           "title": "Recombinant Laminin-511 Fragment (iMatrix-511) Coating Supports Maintenance of Human Nucleus Pulposus Progenitor Cells In Vitro",
@@ -10612,7 +10612,7 @@
           "title": "N-acetylcysteine attenuates oxidative stress-mediated cell viability loss induced by dimethyl sulfoxide in cryopreservation of human nucleus pulposus cells: A potential solution for mass production",
           "year": 2022,
           "dimensions_citations": 18,
-          "openalex_citations": 21
+          "openalex_citations": 22
         },
         "10.3390/medicina58091284": {
           "title": "Multicenter Retrospective Analysis of Intradiscal Condoliase Injection Therapy for Lumbar Disc Herniation",
@@ -10714,7 +10714,7 @@
           "title": "Cell therapy for intervertebral disc herniation and degenerative disc disease: clinical trials",
           "year": 2019,
           "dimensions_citations": 81,
-          "openalex_citations": 86
+          "openalex_citations": 87
         },
         "10.1002/jsp2.1018": {
           "title": "Successful fishing for nucleus pulposus progenitor cells of the intervertebral disc across species",
@@ -10726,7 +10726,7 @@
           "title": "Discogenic cell transplantation directly from a cryopreserved state in an induced intervertebral disc degeneration canine model",
           "year": 2018,
           "dimensions_citations": 39,
-          "openalex_citations": 43
+          "openalex_citations": 44
         },
         "10.2217/rme-2016-0168": {
           "title": "Sciatic Nerve Regeneration by Transplantation of in Vitro Differentiated Nucleus Pulposus Progenitor Cells",
@@ -10751,7 +10751,7 @@
         "google_scholar": null,
         "researchgate": null,
         "scopus": null,
-        "openalex_author": 1268
+        "openalex_author": 1276
       },
       "profile_manual_recorded_on": null,
       "profile_provenance": {

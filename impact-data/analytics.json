@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-19T08:02:06+00:00",
-  "last_attempt_at": "2026-12-19T08:02:06+00:00",
+  "updated_at": "2026-12-19T14:14:31+00:00",
+  "last_attempt_at": "2026-12-19T14:14:31+00:00",
   "date": "2026-12-19",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -14,12 +14,12 @@
     "annual_counts_works": 49,
     "open_access_works": 49,
     "altmetric_works": 0,
-    "citing_works": 845,
+    "citing_works": 849,
     "citing_status": "complete",
-    "citing_expected_matches": 903,
-    "citing_fetched_matches": 903,
+    "citing_expected_matches": 907,
+    "citing_fetched_matches": 907,
     "citing_tracked_works": 49,
-    "missing_country_works": 24,
+    "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
     "citing_requests": 11,
     "citing_batches": [
@@ -31,14 +31,14 @@
       },
       {
         "tracked_works": 20,
-        "expected_matches": 342,
-        "retrieved_matches": 342,
+        "expected_matches": 345,
+        "retrieved_matches": 345,
         "complete": true
       },
       {
         "tracked_works": 9,
-        "expected_matches": 39,
-        "retrieved_matches": 39,
+        "expected_matches": 40,
+        "retrieved_matches": 40,
         "complete": true
       }
     ],
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-19T08:02:06+00:00",
-    "citing_last_attempt_at": "2026-12-19T08:02:06+00:00"
+    "citing_updated_at": "2026-12-19T14:14:31+00:00",
+    "citing_last_attempt_at": "2026-12-19T14:14:31+00:00"
   },
   "works": [
     {
@@ -565,8 +565,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 2,
-      "fwci": 6.4156,
-      "percentile": 0.93417092,
+      "fwci": 6.234,
+      "percentile": 0.93211567,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -833,8 +833,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 5,
-      "fwci": 16.039,
-      "percentile": 0.99069446,
+      "fwci": 15.5851,
+      "percentile": 0.99008708,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.811,
-      "percentile": 0.63085881,
+      "fwci": 0.7803,
+      "percentile": 0.62319677,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1275,8 +1275,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 5.6767,
-      "percentile": 0.95924309,
+      "fwci": 5.4623,
+      "percentile": 0.95701096,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1459,8 +1459,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 6,
-      "fwci": 4.8982,
-      "percentile": 0.9465225,
+      "fwci": 4.682,
+      "percentile": 0.94460473,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1765,15 +1765,15 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 9,
-      "fwci": 6.4876,
-      "percentile": 0.96855895,
+      "citations": 10,
+      "fwci": 7.023,
+      "percentile": 0.97403347,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
         {
           "year": 2026,
-          "cited_by_count": 8
+          "cited_by_count": 9
         }
       ],
       "annual_counts_start": 2012,
@@ -2058,8 +2058,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 13,
-      "fwci": 1.7303,
-      "percentile": 0.83382019,
+      "fwci": 1.6938,
+      "percentile": 0.8309085,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -2303,9 +2303,9 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 29,
-      "fwci": 3.8776,
-      "percentile": 0.95423564,
+      "citations": 30,
+      "fwci": 3.9087,
+      "percentile": 0.9547365,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -2315,7 +2315,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 25
+          "cited_by_count": 26
         }
       ],
       "annual_counts_start": 2012,
@@ -2458,8 +2458,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 2,
-      "fwci": 1.039,
-      "percentile": 0.68931177,
+      "fwci": 1.0221,
+      "percentile": 0.68602943,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -2751,8 +2751,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 4,
-      "fwci": 1.0915,
-      "percentile": 0.71282131,
+      "fwci": 1.0698,
+      "percentile": 0.70917052,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3012,8 +3012,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 9,
-      "fwci": 2.4494,
-      "percentile": 0.87417466,
+      "fwci": 2.4071,
+      "percentile": 0.87211577,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3355,8 +3355,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 17,
-      "fwci": 1.125,
-      "percentile": 0.71637546,
+      "fwci": 1.1056,
+      "percentile": 0.71306818,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3642,8 +3642,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 4,
-      "fwci": 1.0915,
-      "percentile": 0.71282131,
+      "fwci": 1.0698,
+      "percentile": 0.70917052,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3776,9 +3776,9 @@
       "contribution": "First author",
       "author_role": "first",
       "author_role_source": "curated",
-      "citations": 26,
-      "fwci": 1.7264,
-      "percentile": 0.82893133,
+      "citations": 27,
+      "fwci": 1.756,
+      "percentile": 0.83157468,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3792,7 +3792,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 8
+          "cited_by_count": 9
         }
       ],
       "annual_counts_start": 2012,
@@ -4006,8 +4006,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 42,
-      "fwci": 2.7729,
-      "percentile": 0.92238927,
+      "fwci": 2.7316,
+      "percentile": 0.91842532,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -4199,8 +4199,8 @@
       "author_role": "first",
       "author_role_source": "openalex_identity",
       "citations": 3,
-      "fwci": 0.7965,
-      "percentile": 0.66350357,
+      "fwci": 0.7809,
+      "percentile": 0.66011554,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -4324,9 +4324,9 @@
       "author_role": "co_first",
       "author_role_source": "curated",
       "citations": 35,
-      "fwci": 9.5254,
-      "percentile": 0.99015822,
-      "top_1_percent": true,
+      "fwci": 9.361,
+      "percentile": 0.9899382,
+      "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
         {
@@ -4722,8 +4722,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 60,
-      "fwci": 16.3718,
-      "percentile": 0.99738277,
+      "fwci": 16.0475,
+      "percentile": 0.99720506,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -5059,15 +5059,15 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 18,
-      "fwci": 0.5625,
-      "percentile": 0.68178983,
+      "citations": 20,
+      "fwci": 0.6099,
+      "percentile": 0.69716334,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
         {
           "year": 2024,
-          "cited_by_count": 3
+          "cited_by_count": 4
         },
         {
           "year": 2025,
@@ -5075,7 +5075,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 5
+          "cited_by_count": 6
         }
       ],
       "annual_counts_start": 2012,
@@ -5262,8 +5262,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.9001,
-      "percentile": 0.82760328,
+      "fwci": 1.8785,
+      "percentile": 0.82589791,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -5505,8 +5505,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 16,
-      "fwci": 3.0489,
-      "percentile": 0.9101879,
+      "fwci": 3.0056,
+      "percentile": 0.90858314,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -5758,8 +5758,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 13,
-      "fwci": 2.2281,
-      "percentile": 0.8802744,
+      "fwci": 2.1991,
+      "percentile": 0.8780928,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -5977,8 +5977,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 16,
-      "fwci": 2.7423,
-      "percentile": 0.91071827,
+      "fwci": 2.7066,
+      "percentile": 0.90912225,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -7345,8 +7345,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 19,
-      "fwci": 2.9397,
-      "percentile": 0.90706741,
+      "fwci": 2.9061,
+      "percentile": 0.9055216,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -7600,15 +7600,15 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 21,
-      "fwci": 3.3317,
-      "percentile": 0.92358404,
+      "citations": 22,
+      "fwci": 3.4873,
+      "percentile": 0.929612,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
         {
           "year": 2023,
-          "cited_by_count": 5
+          "cited_by_count": 6
         },
         {
           "year": 2024,
@@ -7937,8 +7937,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 19,
-      "fwci": 3.3317,
-      "percentile": 0.92358404,
+      "fwci": 3.2936,
+      "percentile": 0.92243462,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -12045,9 +12045,9 @@
       "contribution": null,
       "author_role": "first",
       "author_role_source": "openalex_identity",
-      "citations": 86,
-      "fwci": 1.8222,
-      "percentile": 0.84381076,
+      "citations": 87,
+      "fwci": 1.86,
+      "percentile": 0.84899546,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -12057,7 +12057,7 @@
         },
         {
           "year": 2020,
-          "cited_by_count": 14
+          "cited_by_count": 15
         },
         {
           "year": 2021,
@@ -12581,9 +12581,9 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 43,
-      "fwci": 4.2548,
-      "percentile": 0.93997785,
+      "citations": 44,
+      "fwci": 4.4654,
+      "percentile": 0.9454881,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -12597,7 +12597,7 @@
         },
         {
           "year": 2020,
-          "cited_by_count": 5
+          "cited_by_count": 6
         },
         {
           "year": 2021,
@@ -14073,139 +14073,10 @@
       "authors_truncated": false
     },
     {
-      "id": "https://openalex.org/W7249443148",
-      "doi": "10.1002/jsp2.70232",
-      "title": "ISO10993 ‐Compliant Injectable Anti‐Inflammatory Hyaluronic Acid/Collagen‐Based Hydrogel for Intervertebral Disc Repair: Preclinical Safety and Efficacy Studies",
-      "date": "2026-12-01",
-      "year": 2026,
-      "journal": "JOR Spine",
-      "url": "https://doi.org/10.1002/jsp2.70232",
-      "authors": [
-        {
-          "id": "https://openalex.org/A5117406721",
-          "name": "Mwafaq Kmail",
-          "orcid": "https://orcid.org/0009-0005-2591-3054",
-          "position": "first",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I885383172",
-              "name": "National University of Malaysia",
-              "country_code": "MY"
-            }
-          ],
-          "countries": [
-            "MY"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5048068546",
-          "name": "Izzat Zulkiflee",
-          "orcid": "https://orcid.org/0000-0001-5493-7876",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I188760350",
-              "name": "Ollscoil na Gaillimhe – University of Galway",
-              "country_code": "IE"
-            }
-          ],
-          "countries": [
-            "IE"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5115863540",
-          "name": "Nurul Fariha Za'aba",
-          "orcid": "https://orcid.org/0009-0005-5661-4559",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I885383172",
-              "name": "National University of Malaysia",
-              "country_code": "MY"
-            }
-          ],
-          "countries": [
-            "MY"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5090283765",
-          "name": "Taty Anna Kamarudin",
-          "orcid": "https://orcid.org/0000-0001-9599-2353",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I885383172",
-              "name": "National University of Malaysia",
-              "country_code": "MY"
-            }
-          ],
-          "countries": [
-            "MY"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5001667773",
-          "name": "Sibylle Grad",
-          "orcid": "https://orcid.org/0000-0001-9552-3653",
-          "position": "middle",
-          "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I24616306",
-              "name": "AO Foundation",
-              "country_code": "CH"
-            }
-          ],
-          "countries": [
-            "CH"
-          ]
-        },
-        {
-          "id": "https://openalex.org/A5002167350",
-          "name": "Isma Liza Mohd Isa",
-          "orcid": "https://orcid.org/0000-0001-5389-9927",
-          "position": "last",
-          "is_corresponding": true,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I188760350",
-              "name": "Ollscoil na Gaillimhe – University of Galway",
-              "country_code": "IE"
-            },
-            {
-              "id": "https://openalex.org/I885383172",
-              "name": "National University of Malaysia",
-              "country_code": "MY"
-            }
-          ],
-          "countries": [
-            "IE",
-            "MY"
-          ]
-        }
-      ],
-      "countries": [
-        "CH",
-        "IE",
-        "MY"
-      ],
-      "cites": [
-        "10.1002/jsp2.1238"
-      ],
-      "is_self_citation": false,
-      "authors_truncated": false
-    },
-    {
       "id": "https://openalex.org/W7241998952",
       "doi": "10.1016/j.addr.2026.116006",
       "title": "Multiphoton Microfabrication and Micropatterning (MMM) technology – A “programmable” cell niche engineering platform",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "year": 2026,
       "journal": "Advanced Drug Delivery Reviews",
       "url": "https://doi.org/10.1016/j.addr.2026.116006",
@@ -14335,6 +14206,135 @@
       ],
       "cites": [
         "10.3390/app11083673"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
+      "id": "https://openalex.org/W7249443148",
+      "doi": "10.1002/jsp2.70232",
+      "title": "ISO10993 ‐Compliant Injectable Anti‐Inflammatory Hyaluronic Acid/Collagen‐Based Hydrogel for Intervertebral Disc Repair: Preclinical Safety and Efficacy Studies",
+      "date": "2026-12-01",
+      "year": 2026,
+      "journal": "JOR Spine",
+      "url": "https://doi.org/10.1002/jsp2.70232",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5117406721",
+          "name": "Mwafaq Kmail",
+          "orcid": "https://orcid.org/0009-0005-2591-3054",
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I885383172",
+              "name": "National University of Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "countries": [
+            "MY"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5048068546",
+          "name": "Izzat Zulkiflee",
+          "orcid": "https://orcid.org/0000-0001-5493-7876",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I188760350",
+              "name": "Ollscoil na Gaillimhe – University of Galway",
+              "country_code": "IE"
+            }
+          ],
+          "countries": [
+            "IE"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5115863540",
+          "name": "Nurul Fariha Za'aba",
+          "orcid": "https://orcid.org/0009-0005-5661-4559",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I885383172",
+              "name": "National University of Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "countries": [
+            "MY"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5090283765",
+          "name": "Taty Anna Kamarudin",
+          "orcid": "https://orcid.org/0000-0001-9599-2353",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I885383172",
+              "name": "National University of Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "countries": [
+            "MY"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5001667773",
+          "name": "Sibylle Grad",
+          "orcid": "https://orcid.org/0000-0001-9552-3653",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I24616306",
+              "name": "AO Foundation",
+              "country_code": "CH"
+            }
+          ],
+          "countries": [
+            "CH"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5002167350",
+          "name": "Isma Liza Mohd Isa",
+          "orcid": "https://orcid.org/0000-0001-5389-9927",
+          "position": "last",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I188760350",
+              "name": "Ollscoil na Gaillimhe – University of Galway",
+              "country_code": "IE"
+            },
+            {
+              "id": "https://openalex.org/I885383172",
+              "name": "National University of Malaysia",
+              "country_code": "MY"
+            }
+          ],
+          "countries": [
+            "IE",
+            "MY"
+          ]
+        }
+      ],
+      "countries": [
+        "CH",
+        "IE",
+        "MY"
+      ],
+      "cites": [
+        "10.1002/jsp2.1238"
       ],
       "is_self_citation": false,
       "authors_truncated": false
@@ -17931,6 +17931,32 @@
       ],
       "cites": [
         "10.1002/jsp2.1150"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
+      "id": "https://openalex.org/W7224774648",
+      "doi": "10.5281/zenodo.23805616",
+      "title": "THE GUT–SPINE–DISC AXIS IN INTERVERTEBRAL DISC DEGENERATION: INTEGRATING MICROBIOME, IMMUNE-METABOLIC MECHANISMS, CLINICAL EVIDENCE, AND THERAPEUTIC PERSPECTIVES — A NARRATIVE REVIEW",
+      "date": "2026-11-01",
+      "year": 2026,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.23805616",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5123599747",
+          "name": "Yogendra Singh",
+          "orcid": null,
+          "position": "first",
+          "is_corresponding": true,
+          "institutions": [],
+          "countries": []
+        }
+      ],
+      "countries": [],
+      "cites": [
+        "10.14245/ns.2551584.792"
       ],
       "is_self_citation": false,
       "authors_truncated": false
@@ -29452,6 +29478,42 @@
       "authors_truncated": false
     },
     {
+      "id": "https://openalex.org/W7167846148",
+      "doi": "10.5281/zenodo.21265038",
+      "title": "Chemonucleolysis versus Discectomy for Lumbar Disc Herniation: A Systematic Review and Meta Analysis",
+      "date": "2026-07-08",
+      "year": 2026,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.21265038",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5140591616",
+          "name": "Gandhi Bhaskar Patrudu Lanka",
+          "orcid": "https://orcid.org/0009-0002-7278-7167",
+          "position": "first",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210162863",
+              "name": "King George Hospital",
+              "country_code": "IN"
+            }
+          ],
+          "countries": [
+            "IN"
+          ]
+        }
+      ],
+      "countries": [
+        "IN"
+      ],
+      "cites": [
+        "10.1038/s41598-024-62792-8"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
       "id": "https://openalex.org/W7167806129",
       "doi": "10.31616/asj.2025.0734",
       "title": "Predictive factors for greater than 15° thoracic kyphosis gain following surgery for adolescent idiopathic scoliosis: a retrospective comparative study in Japan",
@@ -39627,6 +39689,42 @@
       ],
       "cites": [
         "10.1002/jsp2.1150"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
+      "id": "https://openalex.org/W7153555382",
+      "doi": "10.5281/zenodo.19512068",
+      "title": "ChatGPT Supported Academic Writing in Sudanese Higher Education During War: Intercultural Pedagogy, Integrity by Design, and Low Bandwidth Workflows.",
+      "date": "2026-04-11",
+      "year": 2026,
+      "journal": "Theory & Event",
+      "url": "https://doi.org/10.5281/zenodo.19512068",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5050117318",
+          "name": "Khalid Othman",
+          "orcid": "https://orcid.org/0000-0001-6520-6622",
+          "position": "first",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I156216236",
+              "name": "Qassim University",
+              "country_code": "SA"
+            }
+          ],
+          "countries": [
+            "SA"
+          ]
+        }
+      ],
+      "countries": [
+        "SA"
+      ],
+      "cites": [
+        "10.1002/jsp2.1296"
       ],
       "is_self_citation": false,
       "authors_truncated": false
@@ -50064,6 +50162,41 @@
         "10.1016/j.redox.2024.103091"
       ],
       "is_self_citation": null,
+      "authors_truncated": false
+    },
+    {
+      "id": "https://openalex.org/W7121302418",
+      "doi": "10.5281/zenodo.18208350",
+      "title": "РЕАБИЛИТАЦИОННЫЙ ПОТЕНЦИАЛ У БОЛЬНЫХ С ХРОНИЧЕСКИМИ ВЕРТЕБРОГЕННЫМИ ДОРСАЛГИЯМИ НА ФОНЕ МЕТАБОЛИЧЕСКОГО СИНДРОМА: СОВРЕМЕННОЕ СОСТОЯНИЕ ПРОБЛЕМЫ",
+      "date": "2026-01-10",
+      "year": 2026,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.18208350",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5016291058",
+          "name": "Д. Х. Акилов",
+          "orcid": null,
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5122723365",
+          "name": "Нематова М.И",
+          "orcid": null,
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        }
+      ],
+      "countries": [],
+      "cites": [
+        "10.3390/app15126660"
+      ],
+      "is_self_citation": false,
       "authors_truncated": false
     },
     {
@@ -72881,7 +73014,7 @@
     {
       "id": "https://openalex.org/W4411008348",
       "doi": "10.1002/jsp2.70086",
-      "title": "Intradiscal Mesenchymal Stromal Cell Therapy for the Treatment of Low Back Pain Due to Moderate‐to‐Advanced Multilevel Disc Degeneration: A Preliminary Report of a Double‐Blind, Phase IIB Randomized Clinical Trial ( DREAM Study)",
+      "title": "Intradiscal Mesenchymal Stromal Cell Therapy for the Treatment of Low Back Pain Due to Moderate‐to‐Advanced Multilevel Disc Degeneration: A Preliminary Report of a Double‐Blind, Phase IIB Randomized Clinical Trial (DREAM Study)",
       "date": "2025-06-01",
       "year": 2025,
       "journal": "JOR Spine",
@@ -74425,7 +74558,7 @@
     {
       "id": "https://openalex.org/W4410501221",
       "doi": "10.1002/jsp2.70077",
-      "title": "In Vitro Validation of Pulsed Electromagnetic Field ( PEMF ) as an Effective Countermeasure Against Inflammatory‐Mediated Intervertebral Disc Degeneration",
+      "title": "In Vitro Validation of Pulsed Electromagnetic Field (PEMF) as an Effective Countermeasure Against Inflammatory‐Mediated Intervertebral Disc Degeneration",
       "date": "2025-05-19",
       "year": 2025,
       "journal": "JOR Spine",
@@ -75588,9 +75721,9 @@
           ]
         },
         {
-          "id": null,
+          "id": "https://openalex.org/A5056892634",
           "name": "Dan Sun",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-5100-2749",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -82125,7 +82258,7 @@
     {
       "id": "https://openalex.org/W4407374677",
       "doi": "10.1002/jsp2.70048",
-      "title": "Ex Vivo and In Vitro Proteomic Approach to Elucidate the Relevance of IL ‐4 and IL ‐10 in Intervertebral Disc Pathophysiology",
+      "title": "Ex Vivo and In Vitro Proteomic Approach to Elucidate the Relevance of IL‐4 and IL‐10 in Intervertebral Disc Pathophysiology",
       "date": "2025-02-10",
       "year": 2025,
       "journal": "JOR Spine",
@@ -145885,7 +146018,7 @@
     {
       "id": "https://openalex.org/W2892029710",
       "doi": "10.1002/jsp2.1037",
-      "title": "Efficacy of administered mesenchymal stem cells in the initiation and co‐ordination of repair processes by resident disc cells in an ovine ( Ovis aries ) large destabilizing lesion model of experimental disc degeneration",
+      "title": "Efficacy of administered mesenchymal stem cells in the initiation and co‐ordination of repair processes by resident disc cells in an ovine (Ovis aries) large destabilizing lesion model of experimental disc degeneration",
       "date": "2018-10-10",
       "year": 2018,
       "journal": "JOR Spine",
@@ -147438,8 +147571,8 @@
     "orcid": "https://orcid.org/0000-0001-5489-2591",
     "name": "Jordy Schol",
     "h_index": 20,
-    "i10_index": 37,
-    "citations": 1268,
+    "i10_index": 38,
+    "citations": 1276,
     "status": "measured",
     "scope": "OpenAlex author profile, which can differ from the curated DOI collection"
   },
@@ -147543,5 +147676,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-19T08:01:50+00:00"
+  "collection_started_at": "2026-12-19T14:14:01+00:00"
 }
