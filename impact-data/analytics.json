@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-20T06:23:58+00:00",
-  "last_attempt_at": "2026-12-20T06:23:58+00:00",
+  "updated_at": "2026-12-20T13:22:55+00:00",
+  "last_attempt_at": "2026-12-20T13:22:55+00:00",
   "date": "2026-12-20",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-20T06:23:58+00:00",
-    "citing_last_attempt_at": "2026-12-20T06:23:58+00:00"
+    "citing_updated_at": "2026-12-20T13:22:55+00:00",
+    "citing_last_attempt_at": "2026-12-20T13:22:55+00:00"
   },
   "works": [
     {
@@ -5758,8 +5758,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 13,
-      "fwci": 2.1991,
-      "percentile": 0.8780928,
+      "fwci": 2.1944,
+      "percentile": 0.87786709,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -6230,8 +6230,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 69,
-      "fwci": 13.0987,
-      "percentile": 0.99674762,
+      "fwci": 12.9348,
+      "percentile": 0.99663895,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -8381,8 +8381,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.2591,
-      "percentile": 0.76226017,
+      "fwci": 1.2434,
+      "percentile": 0.75914244,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11116,8 +11116,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 20,
-      "fwci": 2.2903,
-      "percentile": 0.85967168,
+      "fwci": 2.2674,
+      "percentile": 0.85823196,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11656,8 +11656,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.1264,
-      "percentile": 0.73172685,
+      "fwci": 1.1118,
+      "percentile": 0.72887126,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11866,8 +11866,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 23,
-      "fwci": 2.7034,
-      "percentile": 0.8773897,
+      "fwci": 2.6683,
+      "percentile": 0.87557911,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -12178,8 +12178,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 66,
-      "fwci": 4.7186,
-      "percentile": 0.95080032,
+      "fwci": 4.6694,
+      "percentile": 0.9502187,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -12840,8 +12840,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 18,
-      "fwci": 0.5764,
-      "percentile": 0.53918495,
+      "fwci": 0.5691,
+      "percentile": 0.53131999,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -13044,8 +13044,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 25,
-      "fwci": 3.7589,
-      "percentile": 0.92206478,
+      "fwci": 3.714,
+      "percentile": 0.92006745,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -22876,11 +22876,56 @@
           "name": "Márcio Hiroaki Kume",
           "orcid": null,
           "position": "first",
-          "is_corresponding": true,
+          "is_corresponding": false,
           "institutions": [],
           "countries": [
             "BR"
           ]
+        },
+        {
+          "id": "https://openalex.org/A5012794176",
+          "name": "Bianca Furlan",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5160113461",
+          "name": "Camila Gobatto Boaventura",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5158574103",
+          "name": "Mônica Andréa Probst",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5160102129",
+          "name": "Edson Peracchi",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5008892802",
+          "name": "Carmen Austrália Paredes Marcondes Ribas",
+          "orcid": "https://orcid.org/0000-0002-6195-046X",
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
         }
       ],
       "countries": [
@@ -33046,8 +33091,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5059171070",
-          "name": "Conor T. Buckley",
+          "id": "https://openalex.org/A5081947117",
+          "name": "Conor Timothy Buckley",
           "orcid": "https://orcid.org/0000-0001-7452-4534",
           "position": "last",
           "is_corresponding": true,
@@ -33409,8 +33454,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5059171070",
-          "name": "Conor T. Buckley",
+          "id": "https://openalex.org/A5081947117",
+          "name": "Conor Timothy Buckley",
           "orcid": "https://orcid.org/0000-0001-7452-4534",
           "position": "last",
           "is_corresponding": true,
@@ -35273,8 +35318,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5059171070",
-          "name": "Conor T. Buckley",
+          "id": "https://openalex.org/A5081947117",
+          "name": "Conor Timothy Buckley",
           "orcid": "https://orcid.org/0000-0001-7452-4534",
           "position": "last",
           "is_corresponding": true,
@@ -49939,8 +49984,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5059171070",
-          "name": "Conor T. Buckley",
+          "id": "https://openalex.org/A5081947117",
+          "name": "Conor Timothy Buckley",
           "orcid": "https://orcid.org/0000-0001-7452-4534",
           "position": "last",
           "is_corresponding": true,
@@ -51808,8 +51853,8 @@
       "url": "https://doi.org/10.1002/jcp.70140",
       "authors": [
         {
-          "id": "https://openalex.org/A5123643815",
-          "name": "Yun‐Ho Cho",
+          "id": "https://openalex.org/A5036794388",
+          "name": "Y. Cho",
           "orcid": "https://orcid.org/0000-0002-6790-0308",
           "position": "first",
           "is_corresponding": false,
@@ -53676,7 +53721,7 @@
           ]
         },
         {
-          "id": null,
+          "id": "https://openalex.org/A5082103755",
           "name": "Kogulavadanan Arumaithurai",
           "orcid": "https://orcid.org/0000-0003-3169-7050",
           "position": "middle",
@@ -69250,8 +69295,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5156282978",
-          "name": "Eduard Nardid",
+          "id": "https://openalex.org/A5047682331",
+          "name": "Eduard O. Nardid",
           "orcid": "https://orcid.org/0000-0002-1047-6665",
           "position": "middle",
           "is_corresponding": false,
@@ -74166,9 +74211,9 @@
           ]
         },
         {
-          "id": null,
-          "name": "KD Allen",
-          "orcid": null,
+          "id": "https://openalex.org/A5086835848",
+          "name": "Kyle D. Allen",
+          "orcid": "https://orcid.org/0000-0002-4470-9148",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -74198,7 +74243,7 @@
       "cites": [
         "10.1002/jsp2.1150"
       ],
-      "is_self_citation": null,
+      "is_self_citation": false,
       "authors_truncated": false
     },
     {
@@ -84266,9 +84311,9 @@
           ]
         },
         {
-          "id": null,
-          "name": "Ying‐Chen Lu",
-          "orcid": null,
+          "id": "https://openalex.org/A5036993170",
+          "name": "Ying-Chen Lu",
+          "orcid": "https://orcid.org/0000-0002-9987-1898",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -147676,5 +147721,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-20T06:23:33+00:00"
+  "collection_started_at": "2026-12-20T13:22:20+00:00"
 }

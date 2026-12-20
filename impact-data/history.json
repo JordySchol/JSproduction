@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T06:23:58+00:00",
+  "updated_at": "2026-12-20T13:22:55+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -10767,8 +10767,8 @@
     },
     {
       "date": "2026-12-20",
-      "collected_at": "2026-12-20T06:23:58+00:00",
-      "collection_started_at": "2026-12-20T06:23:33+00:00",
+      "collected_at": "2026-12-20T13:22:55+00:00",
+      "collection_started_at": "2026-12-20T13:22:20+00:00",
       "new_references": {},
       "papers": {
         "10.1007/s00586-026-10373-w": {
