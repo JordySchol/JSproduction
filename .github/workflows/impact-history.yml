@@ -1,9 +1,9 @@
-name: Research impact history (hourly refresh, daily snapshots)
+name: Research impact history (15-minute refresh, daily snapshots)
 
 on:
   schedule:
-    # Hourly, including the new reporting day at 09:00 JST (00:00 UTC).
-    - cron: "0 * * * *"
+    # Every 15 minutes, including the new reporting day at 09:00 JST (00:00 UTC).
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

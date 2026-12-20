@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily provider observations with hourly research-impact refreshes."""
+"""Daily provider observations with 15-minute research-impact refreshes."""
 
 import csv
 import datetime as dt
@@ -367,7 +367,7 @@ def main():
         "profile_manual_recorded_on": manual.get("recorded_on"), "profile_provenance": profile_provenance,
         "coverage": coverage,
     }
-    # Keep one observation per reporting day starting at 09:00 JST; hourly refreshes replace that day only.
+    # Keep one observation per reporting day starting at 09:00 JST; 15-minute refreshes replace that day only.
     # Preserve an earlier observation if the new collection loses provider coverage.
     same_day = [item for item in history.get("snapshots", []) if item.get("date") == day]
     if any(any(item.get("coverage", {}).get(key, 0) > coverage.get(key, 0) for key in ("dimensions_citations", "openalex_citations")) for item in same_day):
