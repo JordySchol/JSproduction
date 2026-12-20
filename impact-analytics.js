@@ -663,6 +663,127 @@
     }
     const works = data.works || [], coverage = data.coverage || {}, asOf = data.date || latest?.date || new Date().toISOString().slice(0, 10);
     const asOfYear = new Date(dateTime(asOf)).getUTCFullYear();
+    // Archived comparisons before the collector began saving reference changes.
+    const archivedGains = {
+  "2026-12-16": {
+    "10.3390/app15126660": [
+      {
+        "title": "Serum Vitamin D, BMI, and DunedinPACE in Relation to Pain-Related Outcomes: An Exploratory Cross-Sectional Analysis",
+        "url": "https://doi.org/10.3390/nu18244212"
+      }
+    ]
+  },
+  "2026-12-19": {
+    "10.14245/ns.2551584.792": [
+      {
+        "title": "THE GUT–SPINE–DISC AXIS IN INTERVERTEBRAL DISC DEGENERATION: INTEGRATING MICROBIOME, IMMUNE-METABOLIC MECHANISMS, CLINICAL EVIDENCE, AND THERAPEUTIC PERSPECTIVES — A NARRATIVE REVIEW",
+        "url": "https://doi.org/10.5281/zenodo.23805616"
+      }
+    ],
+    "10.1038/s41598-024-62792-8": [
+      {
+        "title": "Chemonucleolysis versus Discectomy for Lumbar Disc Herniation: A Systematic Review and Meta Analysis",
+        "url": "https://doi.org/10.5281/zenodo.21265038"
+      }
+    ],
+    "10.1002/jsp2.1296": [
+      {
+        "title": "ChatGPT Supported Academic Writing in Sudanese Higher Education During War: Intercultural Pedagogy, Integrity by Design, and Low Bandwidth Workflows.",
+        "url": "https://doi.org/10.5281/zenodo.19512068"
+      }
+    ],
+    "10.3390/app15126660": [
+      {
+        "title": "РЕАБИЛИТАЦИОННЫЙ ПОТЕНЦИАЛ У БОЛЬНЫХ С ХРОНИЧЕСКИМИ ВЕРТЕБРОГЕННЫМИ ДОРСАЛГИЯМИ НА ФОНЕ МЕТАБОЛИЧЕСКОГО СИНДРОМА: СОВРЕМЕННОЕ СОСТОЯНИЕ ПРОБЛЕМЫ",
+        "url": "https://doi.org/10.5281/zenodo.18208350"
+      }
+    ]
+  }
+};
+    function gainCell(row, metric, days) {
+      if (!(row.change > 0)) return signed(row.change);
+      const before = days.find(s => s.date === row.from);
+      const after = days.find(s => s.date === row.date);
+      if (!before || !after) return signed(row.change);
+      const button = el('button', '', signed(row.change));
+      button.type = 'button';
+      button.style.cssText = 'background:none;color:#67dfd2;border:0;padding:5px;cursor:pointer;font:inherit;text-decoration:underline dotted;text-underline-offset:4px';
+      button.setAttribute('aria-label', signed(row.change)+' citations, view details for '+row.date);
+      button.setAttribute('aria-expanded','false');
+      let panel, timer, pinned = false;
+      function close() {
+        clearTimeout(timer);
+        panel?.remove();
+        panel = null;
+        pinned = false;
+        button.setAttribute('aria-expanded','false');
+        document.removeEventListener('pointerdown',outside,true);
+        document.removeEventListener('focusin',outside,true);
+        document.removeEventListener('keydown',escape);
+        window.removeEventListener('scroll',scroll,true);
+        window.removeEventListener('resize',close);
+      }
+      function outside(e) { if (!button.contains(e.target) && !panel?.contains(e.target)) close(); }
+      function escape(e) { if (e.key === 'Escape') {button.focus({preventScroll:true}); close();} }
+      function scroll(e) { if (e.target !== panel) close(); }
+      function leave() {if (!pinned && !panel?.contains(document.activeElement)) timer=setTimeout(close,350);}
+      function open() {
+        clearTimeout(timer);
+        if (panel) return;
+        panel = el('section');
+        panel.setAttribute('aria-label','Citation details');
+        panel.style.cssText='position:fixed;z-index:99999;box-sizing:border-box;width:min(450px,94vw);overflow:auto;overscroll-behavior:contain;white-space:normal;overflow-wrap:anywhere;text-align:left;background:#102a3a;color:#e9f6fa;border:1px solid #396271;border-radius:14px;padding:16px;box-shadow:0 12px 38px #0007;font:14px/1.45 system-ui';
+        const dismiss=el('button','','×');
+        dismiss.type='button';
+        dismiss.setAttribute('aria-label','Close citation details');
+        dismiss.style.cssText='float:right;background:none;border:none;font-size:22px;color:inherit;cursor:pointer';
+        dismiss.onclick=close;
+        panel.append(dismiss,el('strong','',signed(row.change)+' net citations · '+dateLabel(row.date)));
+        const oa=metric==='openalex_citations';
+        const refs=oa ? after.new_references || archivedGains[row.date] || {} : {};
+        const hint=el('div','',oa?'Newly indexed references may differ from count changes.':'Dimensions provides counts only for this interval.');
+        hint.style.cssText='font-size:12px;color:#b3cbd5;margin:5px 0';
+        panel.append(hint);
+        for (const [doi,p] of Object.entries(after.papers)) {
+          const old=before.papers[doi]?.[metric], next=p[metric];
+          if (!Number.isFinite(old)||!Number.isFinite(next)||old===next) continue;
+          const title=p.title || bibliography.find(x=>doiKey(x.doi)===doi)?.title || doi;
+          const item=el('div','',signed(next-old)+' · '+title+' ('+old+' → '+next+')');
+          item.style.cssText='border-top:1px solid #315161;padding-top:9px;margin-top:10px;font-weight:600';
+          panel.append(item);
+          const links=refs[doi] || [];
+          for (const ref of links) {
+            const link=el('a','','Cited by '+ref.title);
+            if (/^https:\/\//i.test(ref.url)) link.href=ref.url;
+            link.target='_blank';link.rel='noopener noreferrer';
+            link.style.cssText='display:block;color:#73e1d6;margin-top:5px;text-decoration:underline';
+            panel.append(link);
+          }
+          const missing=next-old-links.length;
+          if (oa && missing>0) panel.append(el('small','',missing+' citation'+(missing===1?'':'s')+' without an identified source'));
+        }
+        panel.onpointerenter=()=>clearTimeout(timer);
+        panel.onpointerleave=leave;
+        panel.onfocusin=()=>clearTimeout(timer);
+        button.after(panel);
+        const box=button.getBoundingClientRect(), below=innerHeight-box.bottom, up=box.top>below;
+        panel.style.maxHeight=Math.max(120,Math.min(480,(up?box.top:below)-16))+'px';
+        panel.style.left=Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,box.left-20))+'px';
+        panel.style.top=(up?box.top-panel.offsetHeight-4:box.bottom+4)+'px';
+        button.setAttribute('aria-expanded','true');
+        document.addEventListener('pointerdown',outside,true);
+        document.addEventListener('focusin',outside,true);
+        document.addEventListener('keydown',escape);
+        window.addEventListener('scroll',scroll,true);
+        window.addEventListener('resize',close);
+      }
+      button.onpointerenter=e=>{if(e.pointerType==='mouse')open();};
+      button.onpointerleave=leave;
+      button.onfocus=open;
+      button.onclick=()=>{if(pinned)close();else{open();pinned=true;}};
+      button.dataset.sortKey=String(row.change);
+      return button;
+    }
     let velocityMetric = workbook.length ? 'dimensions_citations' : 'openalex_citations', indexMetric = workbook.length ? 'dimensions_citations' : 'openalex_citations', rankMetric = 'citations', rankLimit = 10;
     let excludeSelf = true, topicField = 'tags', heatmapLimit = 20;
     const focus = data.author || {orcid: '0000-0001-5489-2591'};
@@ -794,7 +915,7 @@
         lineChart(velocityBody, series, 'Average daily change in cumulative indexed citations');
         const intervals = [...rows.map(row => ({...row, source: 'Automated'})), ...imported].sort((a,b) => b.date.localeCompare(a.date));
         table(velocityBody, ['Interval ending', 'Source', 'Net change', 'Change / day', 'Matched papers', 'Estimate'], intervals.map(row => [
-          row.approximateDays ? monthLabel(row.date) : dateLabel(row.date), row.source, signed(row.change),
+          row.approximateDays ? monthLabel(row.date) : dateLabel(row.date), row.source, gainCell(row, velocityMetric, row.approximateDays ? workbook : snapshots),
           signed(row.perDay), row.count,
           row.estimatedCount ? row.estimatedCount + ' estimated papers' : row.approximateDays ? 'Month precision' : 'Recorded'
         ]), {label: 'Citation velocity intervals'});

@@ -276,6 +276,30 @@ def read_optional(path, default):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def citation_changes(current, previous, history, day):
+    """Compare full OpenAlex crawls against the prior daily endpoint."""
+    prior = max((s for s in history.get("snapshots", []) if s["date"] < day),
+                key=lambda s: s["date"], default=None)
+    if not prior or not previous or current["coverage"].get("citing_status") != "complete":
+        return {}
+    baseline = previous.get("citation_baseline", {})
+    def edges(data):
+        for work in data.get("citing_works", []):
+            for doi in work["cites"]:
+                yield work["id"].split("/")[-1] + "|" + doi, doi, work
+    if previous.get("updated_at") == prior["collected_at"] and previous["coverage"].get("citing_status") == "complete":
+        baseline = {"at": prior["collected_at"], "edges": sorted(k for k, _, _ in edges(previous))}
+    if baseline.get("at") != prior["collected_at"]:
+        return {}
+    current["citation_baseline"] = baseline
+    known = set(baseline["edges"])
+    result = {}
+    for key, doi, work in edges(current):
+        if key not in known:
+            result.setdefault(doi, []).append({"title": work["title"], "url": work.get("url") or work["id"]})
+    return result
+
+
 def main():
     global FETCH_DEADLINE
     FETCH_DEADLINE = time.monotonic() + 13 * 60
@@ -305,6 +329,7 @@ def main():
     analytics = build_analytics(works, papers, outputs, profile, citing, collected_at)
     analytics["coverage"]["warnings"].extend(sorted(FETCH_WARNINGS))
     analytics["collection_started_at"] = started_at
+    new_refs = citation_changes(analytics, previous_analytics, history, collected_at[:10])
     write_json(ANALYTICS, preserve_on_outage(analytics, previous_analytics))
     if coverage["dimensions_citations"] == 0 and coverage["openalex_citations"] == 0:
         # Publish the outage status without manufacturing a new zero-valued sample.
@@ -330,7 +355,7 @@ def main():
         profile_provenance["openalex_author"] = {"source": "OpenAlex author API", "recorded_on": day}
     snapshot = {
         "date": day, "collected_at": collected_at, "collection_started_at": started_at,
-        "papers": latest, "profile_totals": profiles,
+        "new_references": new_refs, "papers": latest, "profile_totals": profiles,
         "profile_manual_recorded_on": manual.get("recorded_on"), "profile_provenance": profile_provenance,
         "coverage": coverage,
     }
