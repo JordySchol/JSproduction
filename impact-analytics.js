@@ -708,7 +708,7 @@
       const button = el('button', '', signed(row.change));
       button.type = 'button';
       button.style.cssText = 'background:none;color:#67dfd2;border:0;padding:5px;cursor:pointer;font:inherit;text-decoration:underline dotted;text-underline-offset:4px';
-      button.setAttribute('aria-label', signed(row.change)+' citations, view details for '+row.date);
+      button.setAttribute('aria-label', signed(row.change)+(row.change===1?' citation':' citations')+', view details for '+(row.month || row.date));
       button.setAttribute('aria-expanded','false');
       let panel, timer, pinned = false;
       function close() {
@@ -738,10 +738,10 @@
         dismiss.setAttribute('aria-label','Close citation details');
         dismiss.style.cssText='float:right;background:none;border:none;font-size:22px;color:inherit;cursor:pointer';
         dismiss.onclick=close;
-        panel.append(dismiss,el('strong','',signed(row.change)+' net citations · '+dateLabel(row.date)));
+        panel.append(dismiss,el('strong','',signed(row.change)+' net citations · '+(row.month ? monthLabel(row.date) : dateLabel(row.date))));
         const oa=metric==='openalex_citations';
-        const refs=oa ? after.new_references || archivedGains[row.date] || {} : {};
-        const hint=el('div','',oa?'Newly indexed references may differ from count changes.':'Dimensions provides counts only for this interval.');
+        const refs=after.new_references || archivedGains[row.date] || {};
+        const hint=el('div','',oa?'Newly indexed references may differ from count changes.':'Dimensions supplies counts only. OpenAlex matches are shown for context and may differ from the Dimensions gains.');
         hint.style.cssText='font-size:12px;color:#b3cbd5;margin:5px 0';
         panel.append(hint);
         for (const [doi,p] of Object.entries(after.papers)) {
@@ -751,9 +751,22 @@
           const item=el('div','',signed(next-old)+' · '+title+' ('+old+' → '+next+')');
           item.style.cssText='border-top:1px solid #315161;padding-top:9px;margin-top:10px;font-weight:600';
           panel.append(item);
-          const links=refs[doi] || [];
+          if (!oa) {
+            const details=el('a','','View citations in Dimensions ↗');
+            details.href='https://badge.dimensions.ai/details/doi/'+doi.split('/').map(encodeURIComponent).join('/');
+            details.target='_blank';
+            details.rel='noopener noreferrer';
+            details.style.cssText='display:block;color:#73e1d6;margin-top:5px;text-decoration:underline';
+            panel.append(details);
+          }
+          const links=next<old ? [] : row.month ?
+            (data?.citing_works || []).filter(w=>w.date?.startsWith(row.month+'-') && w.cites?.includes(doi)) :
+            (refs[doi] || []);
+          if (!oa && links.length) {
+            panel.append(el('small','',row.month ? 'OpenAlex · published in '+monthLabel(row.date) : 'OpenAlex · newly indexed in this interval'));
+          }
           for (const ref of links) {
-            const link=el('a','','Cited by '+ref.title);
+            const link=el('a','',(oa?'Cited by ':'')+ref.title);
             if (/^https:\/\//i.test(ref.url)) link.href=ref.url;
             link.target='_blank';link.rel='noopener noreferrer';
             link.style.cssText='display:block;color:#73e1d6;margin-top:5px;text-decoration:underline';
@@ -784,7 +797,7 @@
       button.dataset.sortKey=String(row.change);
       return button;
     }
-    let velocityMetric = workbook.length ? 'dimensions_citations' : 'openalex_citations', indexMetric = workbook.length ? 'dimensions_citations' : 'openalex_citations', rankMetric = 'citations', rankLimit = 10;
+    let velocityMetric = 'openalex_citations', indexMetric = workbook.length ? 'dimensions_citations' : 'openalex_citations', rankMetric = 'citations', rankLimit = 10;
     let excludeSelf = true, topicField = 'tags', heatmapLimit = 20;
     const focus = data.author || {orcid: '0000-0001-5489-2591'};
     root.replaceChildren();
