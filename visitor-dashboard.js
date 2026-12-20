@@ -171,7 +171,39 @@
     const reportOf=key=>state.data[key]?.data;
     const summaryIds=['vd-total-users','vd-sessions','vd-views','vd-new-users','vd-engagement','vd-engagement-rate'];
     const renderIds=['vd-trend-table','vd-country-table','vd-source-table','vd-page-table','vd-landing-table','vd-device-table','vd-returning-table','vd-map','vd-trend-chart'];
+    const cfOrigin = ''; // Set only after the owner-only Access application is verified
+    let cfRequest;
+    function resetCF(){
+      cfRequest?.abort();
+      $('cf-panel').hidden=true;
+      $('cf-login').hidden=true;
+      set('cf-note','');set('cf-visits','N/A');set('cf-views','N/A');
+    }
+    async function cloudflare(days){
+      resetCF();
+      if(!cfOrigin || !active())return;
+      $('cf-panel').hidden=false;
+      if(![7,30].includes(days)){set('cf-note','Select 7 or 30 days for Cloudflare reporting.');return;}
+      const request=cfRequest=new AbortController();
+      const timeout=setTimeout(()=>request.abort(),15000);
+      set('cf-note','Loading Cloudflare data…');
+      try{
+        const response=await window.fetch(cfOrigin+'/summary?days='+days,{credentials:'include',redirect:'error',cache:'no-store',signal:request.signal});
+        if(!response.ok)throw Error();
+        const data=await response.json();
+        if(!active()||cfRequest!==request||request.signal.aborted)return;
+        if(![data.visits,data.views].every(n=>Number.isFinite(n)&&n>=0))throw Error();
+        set('cf-visits',data.visits.toLocaleString());set('cf-views',data.views.toLocaleString());
+        set('cf-note',data.start+' to '+data.end+' · Japan time · Estimates may be sampled.');
+      }catch{
+        if(active()&&cfRequest===request){
+          set('cf-note','Cloudflare unavailable. Check owner sign-in or retry later.');
+          $('cf-login').href=cfOrigin+'/login';$('cf-login').hidden=false;
+        }
+      }finally{clearTimeout(timeout);}
+    }
     function clearRendered(){
+      resetCF();cfRequest=null;
       summaryIds.forEach(id=>set(id,'N/A')); $('vd-search-results')?.replaceChildren();
       renderIds.forEach(id=>$(id).replaceChildren());
       set('vd-country-count','');set('vd-trend-period','');set('vd-updated','');
@@ -354,7 +386,7 @@
             const response=await fetcher('impact-data/world-map.json',{cache:'force-cache',credentials:'same-origin',signal:controller.signal});if(response.ok)state.world=await response.json();
           }catch(_){}
           if(!active()||sequence!==state.sequence||controller.signal.aborted)return;
-          reports.hidden=false;render();
+          reports.hidden=false;render();void cloudflare(days);
           set('vd-updated','Updated '+new Date().toLocaleString());
           status('Private reports connected');
           searchReport(days,controller.signal,sequence);
