@@ -6,7 +6,7 @@ The dashboard retains the site's navy and turquoise glass design, existing noind
 
 ## Hourly collection and daily snapshots
 
-The impact-history workflow is scheduled hourly at **:15**. A new citation reporting day begins at **08:15 Japan time (23:15 UTC on the preceding UTC date)**; subsequent hourly collections refresh that reporting day's snapshot. Prior archived observations retain their original dates. The scheduler, collection and deployment can introduce delays. [Manual runs](https://github.com/JordySchol/JSproduction/actions/workflows/impact-history.yml) remain available. Relevant collector and bibliography changes also trigger collection. Tests run before collection. Safe rebase/retry preserves concurrent site edits.
+The impact-history workflow is scheduled hourly at **:00**. A new citation reporting day begins at **09:00 Japan time (00:00 UTC)**; subsequent hourly collections refresh that reporting day's snapshot. Prior archived observations retain their original dates. The scheduler, collection and deployment can introduce delays. [Manual runs](https://github.com/JordySchol/JSproduction/actions/workflows/impact-history.yml) remain available. Relevant collector and bibliography changes also trigger collection. Tests run before collection. Safe rebase/retry preserves concurrent site edits.
 
 The DOI bibliography in publications.json remains the scope of citation totals, indices and networks. Separate chapter, patent-family and conference-abstract counts come from scholarly-outputs.json. Adding those categories to publication-volume charts does not silently change the citation population.
 
