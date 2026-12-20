@@ -588,10 +588,10 @@
       globalThis.ImpactReveal?.register(chart, title, 'bars');
       legend(parent, labels.map((label, index) => [label, COLORS[index % COLORS.length]]));
     };
-    const lineChart = (parent, series, title) => {
+    const lineChart = (parent, series, title, bindPoint) => {
       const points = series.flatMap(item => item.points).filter(point => number(point.value) !== null && Number.isFinite(dateTime(point.date)));
       if (!points.length) {empty(parent, 'No dated observations available for this chart.'); return;}
-      const chart = svgNode('svg', {viewBox: '0 0 960 290', role: 'img', 'aria-label': title, class: 'ia-chart'});
+      const chart = svgNode('svg', {viewBox: '0 0 960 290', role: bindPoint ? 'group' : 'img', 'aria-label': title, class: 'ia-chart'});
       chart.append(svgNode('title', {}, title));
       const unit = /percentage|growth/i.test(title)?'Growth (%)':/daily change/i.test(title)?'Citations/day':/index/i.test(title)?'Index (n)':'Citations (n)';
       chart.append(svgNode('text',{x:15,y:128,transform:'rotate(-90 15 128)',class:'impact-axis','text-anchor':'middle'},unit));
@@ -622,6 +622,12 @@
             (point.count !== undefined ? ' · ' + point.count + ' papers' : '') + (point.source ? ' · ' + point.source : '') +
             (point.estimatedCount ? ' · ' + point.estimatedCount + ' papers with estimated values' : '') +
             (point.approximateDays ? ' · calendar-month interval (approximate dates)' : '')));
+          if (bindPoint) {
+            circle.replaceChildren();
+            circle.setAttribute('role','button');
+            circle.style.cssText='cursor:pointer;pointer-events:all;stroke:transparent;stroke-width:10;paint-order:stroke fill';
+            bindPoint(circle,point);
+          }
           chart.append(circle);
         });
         if (path) chart.prepend(svgNode('path', {d: path, stroke: color, class: 'impact-line', ...(item.historical ? {'stroke-dasharray': '6 4'} : {})}));
@@ -700,19 +706,23 @@
     ]
   }
 };
-    function gainCell(row, metric, days) {
-      if (!(row.change > 0)) return signed(row.change);
+    let closeDetails;
+    function gainCell(row, metric, days, dot) {
+      if (!dot && !(row.change > 0)) return signed(row.change);
       const before = days.find(s => s.date === row.from);
       const after = days.find(s => s.date === row.date);
       if (!before || !after) return signed(row.change);
-      const button = el('button', '', signed(row.change));
+      const button = dot || el('button', '', signed(row.change));
+      if (!dot) {
       button.type = 'button';
       button.style.cssText = 'background:none;color:#67dfd2;border:0;padding:5px;cursor:pointer;font:inherit;text-decoration:underline dotted;text-underline-offset:4px';
+      }
       button.setAttribute('aria-label', signed(row.change)+(row.change===1?' citation':' citations')+', view details for '+(row.month || row.date));
       button.setAttribute('aria-expanded','false');
       let panel, timer, pinned = false;
       function close() {
         clearTimeout(timer);
+        if (closeDetails === close) closeDetails=null;
         panel?.remove();
         panel = null;
         pinned = false;
@@ -730,6 +740,7 @@
       function open() {
         clearTimeout(timer);
         if (panel) return;
+        closeDetails?.(); closeDetails=close;
         panel = el('section');
         panel.setAttribute('aria-label','Citation details');
         panel.style.cssText='position:fixed;z-index:99999;box-sizing:border-box;width:min(450px,94vw);overflow:auto;overscroll-behavior:contain;white-space:normal;overflow-wrap:anywhere;text-align:left;background:#102a3a;color:#e9f6fa;border:1px solid #396271;border-radius:14px;padding:16px;box-shadow:0 12px 38px #0007;font:14px/1.45 system-ui';
@@ -740,6 +751,11 @@
         dismiss.onclick=close;
         panel.append(dismiss,el('strong','',signed(row.change)+' net citations · '+(row.month ? monthLabel(row.date) : dateLabel(row.date))));
         const oa=metric==='openalex_citations';
+        if (dot) {
+          const summary = [METRICS[metric], row.source, signed(row.perDay)+' citations/day', row.count+' matched papers',
+            row.estimatedCount ? row.estimatedCount+' estimated papers' : row.approximateDays ? 'Month precision' : 'Recorded'];
+          panel.append(el('div','',summary.join(' · ')));
+        }
         const refs=after.new_references || archivedGains[row.date] || {};
         const hint=el('div','',oa?'Newly indexed references may differ from count changes.':'Dimensions supplies counts only. OpenAlex matches are shown for context and may differ from the Dimensions gains.');
         hint.style.cssText='font-size:12px;color:#b3cbd5;margin:5px 0';
@@ -778,7 +794,8 @@
         panel.onpointerenter=()=>clearTimeout(timer);
         panel.onpointerleave=leave;
         panel.onfocusin=()=>clearTimeout(timer);
-        button.after(panel);
+        if (dot) document.body.append(panel);
+        else button.after(panel);
         const box=button.getBoundingClientRect(), below=innerHeight-box.bottom, up=box.top>below;
         panel.style.maxHeight=Math.max(120,Math.min(480,(up?box.top:below)-16))+'px';
         panel.style.left=Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,box.left-20))+'px';
@@ -794,6 +811,9 @@
       button.onpointerleave=leave;
       button.onfocus=open;
       button.onclick=()=>{if(pinned)close();else{open();pinned=true;}};
+      if (dot) button.onkeydown=e=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();open();pinned=true;panel.querySelector('button').focus({preventScroll:true});}
+      };
       button.dataset.sortKey=String(row.change);
       return button;
     }
@@ -909,6 +929,7 @@
     control(velocityControls, 'Citation source', 'ia-velocity-provider', Object.entries(METRICS), velocityMetric, value => {velocityMetric = value; renderVelocity();});
     const velocityBody = el('div'); velocity.append(velocityBody);
     function renderVelocity() {
+      closeDetails?.();
       velocityBody.replaceChildren();
       const rows = velocityRows(history.snapshots, velocityMetric), last = rows.at(-1);
       const imported = velocityMetric === 'dimensions_citations' ? workbookVelocityRows(workbook) : [];
@@ -922,10 +943,11 @@
           ['Average daily change', signed(latestRow.perDay), 'Calculated over ' + (approximate ? 'approximately ' : '') + fmt(latestRow.days, 1) + ' days'],
           ['Change from baseline', latestRow.percent === null ? 'N/A' : formatPercent(latestRow.percent, true), labelDate(latestRow.from) + ' to ' + labelDate(latestRow.date)]]);
         const series = [];
-        if (rows.length) series.push({name: METRICS[velocityMetric] + ' automated daily change', points: rows.map(row => ({date: row.date, value: row.perDay, count: row.count, source: 'Automated'}))});
+        if (rows.length) series.push({name: METRICS[velocityMetric] + ' automated daily change', points: rows.map(row => ({...row, value: row.perDay, source: 'Automated'}))});
         if (imported.length) series.push({name: 'Dimensions workbook daily average (approx.)', color: '#bba6f6', historical: true,
           points: imported.map(row => ({...row, value: row.perDay}))});
-        lineChart(velocityBody, series, 'Average daily change in cumulative indexed citations');
+        lineChart(velocityBody, series, 'Average daily change in cumulative indexed citations',
+          (dot,row) => gainCell(row,velocityMetric,row.approximateDays ? workbook : snapshots,dot));
         const intervals = [...rows.map(row => ({...row, source: 'Automated'})), ...imported].sort((a,b) => b.date.localeCompare(a.date));
         table(velocityBody, ['Interval ending', 'Source', 'Net change', 'Change / day', 'Matched papers', 'Estimate'], intervals.map(row => [
           row.approximateDays ? monthLabel(row.date) : dateLabel(row.date), row.source, gainCell(row, velocityMetric, row.approximateDays ? workbook : snapshots),
