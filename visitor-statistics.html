@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="site-privacy.css?v=20261216dashboard">
 <link rel="stylesheet" href="visitor-dashboard.css?v=20261218clean">
 <script src="site-privacy.js?v=20261216dashboard"></script>
-<script src="visitor-dashboard.js?v=20261218searchconsole" defer></script>
+<script src="visitor-dashboard.js?v=20261220cf" defer></script>
 <script src="website-health.js?v=20261218quality" defer></script><style>#wh-panel summary{cursor:pointer;font-size:1.2rem;font-weight:700}#wh-panel .wh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}#wh-panel .wh-grid div{padding:12px;border:1px solid #65ded433;border-radius:10px}#wh-panel .wh-grid strong{display:block;font-size:1.5rem;margin:6px 0}#wh-bars{display:flex;gap:2px;margin:12px 0}#wh-bars span{flex:1;height:22px;border-radius:2px}#wh-panel table{width:100%;font-size:.85rem;text-align:left;border-collapse:collapse}#wh-panel td,#wh-panel th{padding:8px;border-bottom:1px solid #65ded422;overflow-wrap:anywhere}#wh-panel .wh-table{overflow:auto}</style></head>
 <body class="impact-page visitor-page">
 <div class="glass-atmosphere" aria-hidden="true"><div class="glass-mist glass-mist--top"></div><div class="glass-mist glass-mist--bottom"></div></div>
@@ -57,6 +57,16 @@
    <div class="impact-kpi"><div class="impact-kpi-label">Engagement rate<span>Engaged sessions</span></div><strong id="vd-engagement-rate">N/A</strong><small>Percentage of sessions</small></div>
   </section>
   <nav class="ia-quicknav" aria-label="Visitor analytics sections"><a href="#vd-history">Traffic history</a><a href="#vd-geography">Geography</a><a href="#vd-acquisition">Referral sources</a><a href="#vd-content">Popular pages</a><a href="#vd-audience">Audience</a><a href="#vd-search">Google Search</a></nav>
+  <section class="impact-card" id="cf-panel" hidden>
+  <h2>Cloudflare Web Analytics</h2>
+  <p id="cf-note" class="impact-hint" role="status"></p>
+  <div class="vd-kpis">
+    <div class="impact-kpi"><div class="impact-kpi-label">Visits</div><strong id="cf-visits">N/A</strong><small>Cloudflare entry visits</small></div>
+    <div class="impact-kpi"><div class="impact-kpi-label">Page views</div><strong id="cf-views">N/A</strong><small>Cloudflare beacon loads</small></div>
+  </div>
+  <p class="impact-hint">Both sources require consent. Visits differ from GA4 sessions and unique users. Counts overlap, so keep them separate.</p>
+  <a id="cf-login" hidden target="_blank" rel="noopener noreferrer">Sign in to Cloudflare Access, then refresh this report</a>
+  </section>
   <section class="impact-card" id="vd-history">
    <div class="impact-card-header"><div><h2>Traffic history.</h2><p>Observed website activity by period.</p></div><span class="vd-count" id="vd-trend-period"></span></div>
    <div class="impact-provider-switches" id="vd-trend-switches" aria-label="Traffic metrics">
