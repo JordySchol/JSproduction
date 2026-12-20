@@ -5,7 +5,7 @@
   const MEASUREMENT_ID = 'G-0GKFVQ17JW';
   const configured = /^G-[A-Z0-9]{4,}$/i.test(MEASUREMENT_ID);
   const KEY = 'jsproduction-privacy-choice';
-  const VERSION = '2026-12-16-v1:' + (configured ? MEASUREMENT_ID : 'no-analytics');
+  const VERSION = '2026-12-20-v2:' + (configured ? MEASUREMENT_ID : 'no-analytics');
   const TTL = 180 * 24 * 60 * 60 * 1000;
   const blank = () => ({decided:false,analytics:false,external:false});
   function decode(raw) {
@@ -164,7 +164,7 @@
       wrapper.append(input,words); options.append(wrapper); return input;
     };
     analyticsInput = row('Visitor analytics' + (configured ? '' : ' (not connected yet)'),
-      'Google Analytics 4: approximate country, referral source, page views, sessions and device type. No advertising tracking.',!configured);
+      'Cloudflare Web Analytics (cookieless traffic and performance) and Google Analytics 4: approximate country, referral source, page views, sessions and device type. No advertising tracking.',!configured);
     externalInput = row('External services','Dimensions and Altmetric badges, live DOI metadata and abstracts, publisher figures, fonts, profile icons, embedded YouTube playback and requested Google sign-in for private visitor reports.',false);
     options.append(button('Save preferences','site-privacy-action site-privacy-primary',()=>commit(analyticsInput.checked,externalInput.checked)));
     status = el('p','site-privacy-status'); status.setAttribute('role','status');
@@ -187,6 +187,15 @@
       choice=next;reflect();if(!allows('analytics'))eraseAnalyticsCookies();location.reload();
     }
   });
-  const ready = () => { installControls(); loadExternal(); loadAnalytics(); };
+  const ready = () => { installControls(); loadExternal();
+    const beaconToken = ''; // Public Web Analytics beacon token only
+    if (allows('analytics') && !statsPage && location.hostname === 'jordyschol.com' && /^[a-f0-9]{32}$/i.test(beaconToken)) {
+      const beacon = document.createElement('script');
+      beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      beacon.dataset.cfBeacon = JSON.stringify({token:beaconToken});
+      beacon.defer = true;
+      document.head.append(beacon);
+    }
+    loadAnalytics(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',ready,{once:true}); else ready();
 })();
