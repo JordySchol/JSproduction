@@ -303,6 +303,14 @@ class PersistenceTests(unittest.TestCase):
             return {"history": json.loads(collector.HISTORY.read_text()), "analytics": json.loads(collector.ANALYTICS.read_text()),
                     "recent": json.loads(collector.RECENT_CITATIONS.read_text()), "previous": previous}
 
+    def test_reporting_day_rolls_over_at_0815_japan_time(self):
+        self.assertEqual(collector.reporting_date("2026-12-20T23:14:59+00:00"), "2026-12-20")
+        self.assertEqual(collector.reporting_date("2026-12-20T23:15:00+00:00"), "2026-12-21")
+        self.assertEqual(collector.reporting_date("2026-12-21T00:15:00+00:00"), "2026-12-21")
+        self.assertEqual(collector.reporting_date("2026-12-21T08:14:59+09:00"), "2026-12-20")
+        self.assertEqual(collector.reporting_date("2026-12-21T08:15:00+09:00"), "2026-12-21")
+        self.assertEqual(collector.reporting_date("2026-12-31T23:15:00+00:00"), "2027-01-01")
+
     def test_collection_integration_keeps_old_manual_values_at_old_dates(self):
         result = self.run_collector_fixture()
         snapshots = result["history"]["snapshots"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weekly provider observations and transparent research-impact enrichment."""
+"""Daily provider observations with hourly research-impact refreshes."""
 
 import csv
 import datetime as dt
@@ -28,7 +28,14 @@ ANALYTICS = ROOT / "impact-data" / "analytics.json"
 RECENT_CITATIONS = ROOT / "impact-data" / "recent-citations.json"
 USER_AGENT = "JordySchol-ResearchImpact/2.0 (noncommercial; https://github.com/JordySchol/JSproduction)"
 KEYS = ("dimensions_citations", "openalex_citations")
-TODAY = dt.datetime.now(dt.timezone.utc).date().isoformat()
+# Reporting days roll over at 08:15 JST, or 23:15 UTC the preceding date.
+# Actual observation timestamps remain in UTC.
+def reporting_date(stamp):
+    instant = dt.datetime.fromisoformat(stamp).astimezone(dt.timezone.utc)
+    return (instant + dt.timedelta(minutes=45)).date().isoformat()
+
+
+TODAY = reporting_date(dt.datetime.now(dt.timezone.utc).isoformat())
 
 # A finite budget and host-specific circuit breakers keep scheduled jobs bounded.
 # Authentication, outage and quota errors are logged without URLs or API secrets.
@@ -307,6 +314,7 @@ def main():
     BLOCKED_HOSTS.clear()
     FETCH_WARNINGS.clear()
     started_at = utc_now()
+    day = reporting_date(started_at)
     bibliography = json.loads(WORKS.read_text(encoding="utf-8"))
     archive = ROOT / "publications.html"
     if archive.exists():
@@ -322,14 +330,15 @@ def main():
     previous_analytics = read_optional(ANALYTICS, None)
     outputs = read_optional(OUTPUTS, {})
     profile = normalize_author_profile(fetch_json(openalex_url("authors/https://orcid.org/" + ORCID)))
-    latest, works = collect(papers, profile, date=started_at[:10])
+    latest, works = collect(papers, profile, date=day)
     coverage = {key: sum(number(paper.get(key)) is not None for paper in latest.values()) for key in KEYS}
     citing = collect_citing_works(works, profile, fetch_json, openalex_url)
     collected_at = utc_now()
     analytics = build_analytics(works, papers, outputs, profile, citing, collected_at)
     analytics["coverage"]["warnings"].extend(sorted(FETCH_WARNINGS))
     analytics["collection_started_at"] = started_at
-    new_refs = citation_changes(analytics, previous_analytics, history, collected_at[:10])
+    analytics["date"] = day
+    new_refs = citation_changes(analytics, previous_analytics, history, day)
     write_json(ANALYTICS, preserve_on_outage(analytics, previous_analytics))
     if coverage["dimensions_citations"] == 0 and coverage["openalex_citations"] == 0:
         # Publish the outage status without manufacturing a new zero-valued sample.
@@ -338,11 +347,10 @@ def main():
     save_recent_citations(citing, works, collected_at)
     profiles = {"google_scholar": None, "researchgate": None, "scopus": None,
                 "openalex_author": profile["citations"]}
-    day = collected_at[:10]
     manual = manual_totals(day)
     profile_provenance = {}
     # Older imports already appear in the CSV graph at their real observation date.
-    # Do not copy the last imported total into every weekly observation.
+    # Do not copy the last imported total into every daily observation.
     if manual.get("recorded_on") == day:
         for key, value in manual.get("totals", {}).items():
             profiles[key] = value
@@ -359,7 +367,7 @@ def main():
         "profile_manual_recorded_on": manual.get("recorded_on"), "profile_provenance": profile_provenance,
         "coverage": coverage,
     }
-    # Keep one observation per UTC day; hourly refreshes replace that day only.
+    # Keep one observation per reporting day starting at 08:15 JST; hourly refreshes replace that day only.
     # Preserve an earlier observation if the new collection loses provider coverage.
     same_day = [item for item in history.get("snapshots", []) if item.get("date") == day]
     if any(any(item.get("coverage", {}).get(key, 0) > coverage.get(key, 0) for key in ("dimensions_citations", "openalex_citations")) for item in same_day):
