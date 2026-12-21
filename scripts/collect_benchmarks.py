@@ -109,10 +109,12 @@ def estimate(value, peers, method, min_n):
     valid = [v for v in peers if v is not None]
     if value is None or len(valid) < min_n:
         return None
+    valid.sort()
     below = sum(v < value for v in valid)
     above = sum(v > value for v in valid)
     result = rank(value, below, len(valid) - below - above, above)
     return {**result, "method": method, "mean": round(statistics.mean(valid), 3),
+            "cutoffs": {str(p): valid[math.ceil(p * len(valid) / 100) - 1] for p in (75, 90, 95, 99)},
             "median": round(statistics.median(valid), 3), "summary_n": len(valid)}
 
 
@@ -245,7 +247,7 @@ def exact_ranks(client, group, profile, annual_year, filters=""):
             sample = group["metrics"].get(key) or {}
             group["metrics"][key] = {**result, "method": "population",
                                      "mean": sample.get("mean"), "median": sample.get("median"),
-                                     "summary_n": sample.get("summary_n")}
+                                     "cutoffs": sample.get("cutoffs"), "summary_n": sample.get("summary_n")}
 
 
 def collect(client, analytics, prior, now):
