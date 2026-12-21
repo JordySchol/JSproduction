@@ -33,6 +33,7 @@
 <a href="#ia-panel-networks" data-view="networks">Network</a>
 <a href="#impact-benchmarks" data-view="peers">Benchmarks</a>
 <a href="#outlook" data-view="forecast">Forecast</a>
+<a href="visitor-statistics.html" class="visitor-link">Visitor statistics</a>
 </nav>
 <style>
 #content .impact-card-header>.impact-action{flex:0 0 auto;min-height:44px;max-width:100%}
@@ -40,7 +41,7 @@
 #content .impact-intro{margin-bottom:18px}
 #content .impact-runline{margin-top:12px}
 #content .impact-kpi-label>span:not([id]){display:none}
-#impact-views{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;scroll-margin-top:12px}
+#impact-views{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(114px,1.35fr);gap:6px;scroll-margin-top:12px}
 #impact-views a{justify-content:center;padding:8px 2px;min-height:44px;border-radius:12px;font-size:clamp(.72rem,1.45vw,.87rem)}
 #impact-views a[aria-current]{color:#092431;background:#88e4d6;border-color:#88e4d6}
 #content.views>[hidden],.views .ia-tabs,.views .impact-analytics-card .impact-overline,.views .ia-intro>:is(h2,.impact-overline,.impact-hint:not(.ia-data-status,.impact-warning)){display:none!important}
@@ -54,7 +55,8 @@
 #outlook .fc-sub{font-size:1rem;margin:19px 0 6px;color:#93e7db}
 #outlook .fc-sub+details{border-top:none}
 #outlook .fc-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}
-@media(max-width:760px){#impact-views{grid-template-columns:repeat(3,minmax(0,1fr))}#impact-views a{font-size:clamp(11px,3.05vw,14px)}}
+#impact-views .visitor-link{border-color:#65bcb5;color:#a1efe1}
+@media(max-width:860px){#impact-views .visitor-link{grid-column:1/-1}#impact-views{grid-template-columns:repeat(3,minmax(0,1fr))}#impact-views a{font-size:clamp(11px,3.05vw,14px)}}
 </style>
  <section aria-label="Impact overview" class="impact-kpis" id="impact-kpis">
   <div class="impact-kpi"><div class="impact-kpi-label">Dimensions citations <span>Collection</span></div><strong id="kpi-dim">N/A</strong><small id="kpi-dim-note">Awaiting verified observations</small></div>
@@ -542,7 +544,7 @@ window.addEventListener('pagehide',()=>closeForecast());
   if(!extended.hidden)document.getElementById('ia-tab-'+view)?.click();
   main.classList.add('views');
   if(scroll){
-   const top=[...nav.children].some(a=>a.hash===location.hash)||!target||id==='content';
+   const top=[...nav.children].some(a=>a.hash&&a.hash===location.hash)||!target||id==='content';
    const dest=top?nav:target;
    dest.scrollIntoView({block:'start',behavior:'instant'});
   }
@@ -568,7 +570,7 @@ window.addEventListener('pagehide',()=>closeForecast());
  route(false);ready();
  window.addEventListener('hashchange',()=>route(true));
  window.addEventListener('load',()=>{if(location.hash)route(true)},{once:true});
- nav.addEventListener('click',e=>{if(e.target.hash===location.hash){e.preventDefault();route(true)}});
+ nav.addEventListener('click',e=>{if(e.target.hash&&e.target.hash===location.hash){e.preventDefault();route(true)}});
 })();
 </script>
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, historical Dimensions records, and OpenAlex. · <a href="visitor-statistics.html">Visitor statistics</a></span></footer>
