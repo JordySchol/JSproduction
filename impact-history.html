@@ -111,61 +111,205 @@
  </section>
  
  <section class="impact-card" id="outlook">
-<style>
-#outlook{min-width:0;overflow-wrap:anywhere}
-#outlook .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px;margin:16px 0}
-#outlook .tiles div{padding:16px;border-radius:14px;background:rgba(28,156,138,.09)}
-#outlook strong{display:block;font-size:1.55rem;margin:6px 0}
-#outlook summary{cursor:pointer;font-weight:650;padding:12px 0}
+<style>#outlook{min-width:0;overflow-wrap:anywhere;scroll-margin-top:24px;--fc:#83edda;--muted:#abc6d3}
+#outlook :is(button,select,input,summary){cursor:pointer;touch-action:manipulation}
+#outlook :is(button,select){background:#102f43;color:#ebfafc;border:1px solid #366073;border-radius:12px;padding:10px 13px;min-height:44px;font:inherit}
+#outlook button[aria-pressed=true],#outlook #fc-open{background:var(--fc);color:#092331;font-weight:bold}
+#outlook button:disabled{opacity:.55}
+#outlook .controls,#outlook .switches{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#outlook .controls{justify-content:space-between;margin:18px 0}
+#outlook label{display:grid;gap:6px;font-size:13px;color:var(--muted);min-width:0;max-width:100%}
+#outlook :is(input,select){accent-color:var(--fc);max-width:100%;min-width:0;font-size:16px}
+#outlook .tiles,#outlook .plots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+#outlook .plots{grid-template-columns:repeat(2,minmax(0,1fr))}
+#outlook .tiles div,#outlook figure{margin:0;min-width:0;padding:16px;background:#071c2cc4;border:1px solid #275063;border-radius:15px}
+#outlook .tiles div{display:flex;flex-direction:column;color:var(--muted);font-size:13px}
+#outlook strong{display:block;font-size:clamp(22px,3vw,31px);line-height:1.3;margin:auto 0 4px;padding-top:8px;color:var(--fc)}
+#outlook small,#outlook p{color:var(--muted);font-size:13px;line-height:1.55}
+#outlook summary{font-weight:650;padding:17px 0}
 #outlook details{border-top:1px solid #899aab44}
-#outlook p{line-height:1.55}
-</style>
-<div class="impact-card-header"><div><h2>Publication outlook</h2><p id="fc-note">OpenAlex monthly outlook · Sign in with an account that can read website analytics.</p></div>
+#outlook figcaption{font-weight:700}
+#outlook svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+#outlook .reading{display:block;color:var(--fc);font-size:13px;line-height:1.6;min-height:42px}
+#outlook .line{display:flex;gap:8px;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid #899aab26;flex-wrap:wrap;font-size:14px}
+#outlook .line span{color:var(--fc)}
+#outlook table{width:100%;font-size:14px;border-collapse:collapse}
+#outlook :is(td,th){text-align:right;padding:10px 6px;border-bottom:1px solid #899aab33;white-space:normal}
+#outlook :is(td,th):first-child{text-align:left}
+#outlook td.hot{color:var(--fc);font-weight:bold}
+@media(max-width:900px){#outlook .plots{grid-template-columns:1fr}#outlook .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+#outlook .tiles{gap:6px}#outlook .tiles div,#outlook figure{padding:10px}
+#outlook .controls{align-items:stretch;flex-direction:column}
+#outlook .switches button{flex:1;padding:7px}
+#outlook input{width:100%}
+#outlook :is(table,tbody,tr,td){display:block;width:100%}
+#outlook thead{display:none}
+#outlook td{border:0;padding:3px 0}
+#outlook td:not(:first-child){display:flex;justify-content:space-between;gap:6px}
+#outlook td:not(:first-child):before{content:attr(data-col);color:var(--muted)}
+#outlook tr{padding:12px 0;border-top:1px solid #899aab44}
+#outlook td:first-child{margin-bottom:6px}
+}</style>
+<div class="impact-card-header"><div><h2>Publication outlook</h2><p id="fc-note">Interactive OpenAlex forecasts · Sign in with an account that can read website analytics.</p></div>
 <button type="button" id="fc-open" class="impact-action">View forecast</button></div>
 <div id="fc-result" aria-live="polite"></div>
 </section>
 <script>
 (()=>{
 const btn=document.getElementById('fc-open'),out=document.getElementById('fc-result'),note=document.getElementById('fc-note'),intro=note.textContent;
+let job,observer,delay;
 function render(data){
- const date=new Date(data.date.slice(0,10)+'T00:00:00Z'),y=date.getUTCFullYear();
- const fraction=(+date+86400000-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1));
- const rows=data.works.filter(w=>Number.isInteger(w.citations)&&w.citations>=0).map(w=>{
-  const bin=t=>w.annual_counts_available && t>=Math.max(w.openalex_year??w.year,w.annual_counts_start??Infinity)&&t<=(w.annual_counts_end??y)?(w.counts_by_year.find(b=>+b.year===t)?.cited_by_count??0):null;
-  const a=bin(y-2),b=bin(y-1),c=bin(y),past=[a,b].filter(v=>v!==null);
-  const rate=c===null?0:(past.reduce((s,n)=>s+n,0)+c)/(past.length+Math.max(fraction,.25));
-  return {w,a,b,c,rate,extra:past.length&&c!==null?c-fraction*(a===null?b:(a+b)/2):0};
- });
- if(!rows.length||!y)throw Error();
- const sum=k=>rows.reduce((s,r)=>s+r[k],0),total=rows.reduce((s,r)=>s+r.w.citations,0),pace=sum('rate');
- const h=t=>rows.map(r=>r.w.citations+Math.floor(r.rate*t)).sort((a,b)=>b-a).filter((n,i)=>n>i).length;
- const now=h(0),goal=now+1,target=100*(Math.floor(total/100)+1);
- const add=(parent,tag,value)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e};
- const range=f=>[.7,1.3].map(f).join(' to ');
- note.textContent='Measured · OpenAlex · '+data.date+' · '+rows.length+' of '+data.works.length+' papers · '+total.toLocaleString()+' citations · h-index '+now;
- const grid=add(out,'div','');grid.className='tiles';
- function tile(label,value,hint){const e=add(grid,'div',label);add(e,'strong',value);add(e,'small',hint)}
- const end=m=>Math.round(total+pace*(1-fraction)*m).toLocaleString();
- tile('Estimated citations · Dec '+y,end(1),range(end)+' citations');
- tile('Estimated h-index · Dec '+y,h(1-fraction),range(m=>h(m*(1-fraction)))+' across scenarios');
- tile('Estimated h-index · 12 months',h(1),range(h)+' across scenarios');
- const months=m=>Math.ceil(12*(target-total)/(pace*m));
- tile('Time to '+target.toLocaleString()+' citations',pace?'~'+months(1)+' months':'Unknown',pace?months(1.3)+' to '+months(.7)+' months from snapshot':'No recent citations');
- function group(title,list,describe){
-  const box=add(out,'details','');add(box,'summary',title+' ('+list.length+')');
-  list.forEach(r=>add(box,'p',describe(r)+' · '+r.w.title));
-  if(!list.length)add(box,'p','No qualifying papers in this snapshot.');
+ const date=new Date(data.date.slice(0,10)+'T00:00:00Z'),year=date.getUTCFullYear(),frac=(+date+86400000-Date.UTC(year,0,1))/(Date.UTC(year+1,0,1)-Date.UTC(year,0,1));
+ const papers=data.works.filter(w=>Number.isInteger(w.citations)&&w.citations>=0).map(w=>({title:w.title,n:w.citations,year:w.openalex_year??w.year,start:w.annual_counts_available?Math.max(w.openalex_year??w.year,w.annual_counts_start??Infinity):Infinity,b:Object.fromEntries((w.counts_by_year||[]).map(r=>[r.year,r.cited_by_count]))}));
+ if(!papers.length||!year)throw Error();
+ const count=data.works.length,pace=data.works.filter(w=>w.year>=year-3&&w.year<year).length/3;
+ const f=n=>n.toLocaleString('en-US'),band=q=>f(q[0])+' to '+f(q[4]);
+ const el=(p,tag,value='',cls='')=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;p.append(e);return e};
+ const select=(p,label,labels)=>{const s=el(el(p,'label',label),'select');labels.forEach(v=>el(s,'option',v));return s};
+ const line=(p,a,b)=>el(el(p,'div',a,'line'),'span',b);
+ const controls=el(out,'div','','controls'),switches=el(controls,'div','','switches');
+ let horizon=5,result,output=pace;
+ const horizons=[1,3,5,10];
+ const buttons=horizons.map(n=>{const b=el(switches,'button',n+'Y');b.onclick=()=>{horizon=n;paint()};return b});
+ const mode=select(controls,'Publication scenario',['Existing papers only','Current pace','Accelerated (+50%)','Custom']);mode.selectedIndex=1;
+ const label=el(controls,'label'),caption=el(label,'span'),slider=el(label,'input');
+ slider.type='range';slider.min=0;slider.max=Math.max(30,Math.ceil(pace*2));slider.step=1;slider.setAttribute('aria-label','New papers per year');
+ const status=el(out,'p'),body=el(out,'div');
+ const history=[];
+ for(let y=Math.min(...papers.map(p=>p.year));y<year;y++){
+  const ns=papers.filter(p=>p.year<=y).map(p=>Object.entries(p.b).reduce((s,[t,n])=>s+(+t<=y?n:0),0)).sort((a,b)=>b-a);
+  const total=ns.reduce((s,n)=>s+n,0);
+  history.push([y,total,ns.filter((n,i)=>n>i).length,papers.reduce((s,p)=>s+(p.b[y]||0),0),total])
  }
- const gap=r=>goal-r.w.citations,need=goal-rows.filter(r=>gap(r)<=0).length;
- group('Toward h = '+goal+' · '+need+' more papers needed at '+goal+' citations · closest candidates',rows.filter(r=>gap(r)>0).sort((a,b)=>gap(a)-gap(b)||b.rate-a.rate).slice(0,5),r=>r.w.citations+' citations, needs '+gap(r));
- group('Above prior pace · '+y,rows.filter(r=>r.extra>=2).sort((a,b)=>b.extra-a.extra),r=>r.c+' so far vs '+(r.c-r.extra).toFixed(1)+' expected');
- group('Renewed attention after a decline',rows.filter(r=>r.a!==null&&r.b!==null&&r.a>r.b&&r.c!==null&&r.c>=r.b*fraction+2),r=>(y-2)+' to '+y+' YTD · '+[r.a,r.b,r.c].join(' → '));
- const info=add(out,'details','');add(info,'summary','How to read these estimates');
- add(info,'p','Calculated on opening from the latest snapshot. Each paper uses citations from up to two prior calendar years plus this year, divided by available years of exposure. The current year counts for at least three months. Missing current histories contribute no growth. The h-index uses whole projected citations per paper. Ranges assume 30% slower or faster citation rates, not statistical confidence intervals. New papers and indexing delays are excluded.');
- add(info,'p','Above pace means at least two citations above the prior annual average prorated to the snapshot date. Renewed attention requires a decline between the previous two years followed by at least two citations above last year’s prorated pace.');
+ function run(){
+  clearTimeout(delay);job?.terminate();observer?.disconnect();body.replaceChildren();result=null;
+  output=[0,pace,pace*1.5,+slider.value][mode.selectedIndex];slider.value=Math.round(output);
+  caption.textContent=Number(output.toFixed(1))+' new papers / year';
+  status.textContent='Simulating 10,000 trajectories…';
+  delay=setTimeout(()=>{
+   job=new Worker('publication-model.js?v=1');
+   job.onerror=()=>status.textContent='Simulation unavailable. Reopen the forecast to retry.';
+   job.onmessage=e=>{result=e.data;job.terminate();paint()};
+   job.postMessage({papers,year,frac,output,count})
+  },150)
+ }
+ slider.oninput=()=>{mode.selectedIndex=3;run()};mode.onchange=run;
+ const shades=['#69e4cd','#77abfc','#f3bd72'];
+ function chart(parent,m,title){
+  const fig=el(parent,'figure');el(fig,'figcaption',title);
+  const canvas=el(fig,'div'),read=el(fig,'div','','reading');
+  const {metrics,total,baseH}=result,base=[total,baseH,0,total][m];
+  const values=metrics[m].slice(0,horizon+1);
+  const past=history.slice(-6).map(r=>[r[0],r[m+1]]);
+  const points=[...past.map(([t,n])=>({t,q:Array(5).fill(n)})),...values.map((q,j)=>({t:year+j,q,j}))];
+  const ticks=[ [2500,5000,10000],[25,30,40,50],[],[] ][m];
+  function draw(){
+   const W=Math.max(210,Math.floor(canvas.clientWidth)),L=43,R=W-12,B=192,T=18;
+   const step=(R-L)/(points.length-1+(m===2?1:0)),x=i=>L+(i+(m===2?.5:0))*step;
+   const start=past.length,now=x(start-1+frac),max=Math.max(1,...points.map(p=>p.q[4])),unit=Math.pow(10,Math.floor(Math.log10(max/4))-1),inc=Math.max(1,Math.ceil(max/4/unit)*unit),top=inc*4;
+   const y=n=>B-(B-T)*n/top;
+   let s='<svg viewBox="0 0 '+W+' 225" tabindex="0" role="slider" aria-label="'+title+' by year" aria-valuemin="'+points[0].t+'" aria-valuemax="'+(year+horizon)+'">';
+   const path=(d,color,width=1,dash='')=>s+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+   const text=(a,b,v,anchor='middle',color='#acc8d6')=>s+='<text x="'+a+'" y="'+b+'" fill="'+color+'" text-anchor="'+anchor+'" font-size="11">'+v+'</text>';
+   for(let k=0;k<=4;k++){const n=k*inc;path('M'+L+' '+y(n)+'H'+R,'#264556');text(L-6,y(n)+4,f(n),'end')}
+   for(const v of ticks)if(v<top&&v>base){path('M'+L+' '+y(v)+'H'+R,'#e6ba71',1,'3 4');text(L+3,y(v)-3,f(v),'start','#e6ba71')}
+   const poly=(a,b,c)=>s+='<polygon fill="'+c+'" points="'+a.concat(b.slice().reverse()).map(v=>v.join(',')).join(' ')+'"/>';
+   const future=k=>[[now,y(base)],...values.map((q,j)=>[x(start+j),y(q[k])])];
+   const curve=a=>'M'+a.map(v=>v.join(' ')).join('L');
+   if(m===3){
+    const stack=k=>[[now,y(base)],...values.map((q,j)=>[x(start+j),y(metrics[k][j][2])])];
+    const old=past.map((p,i)=>[x(i),y(p[1])]).concat(stack(3));
+    poly(old,[[x(0),B],[R,B]],'#348d87');poly(stack(4),stack(3),'#6999dc');poly(stack(0),stack(4),'#e5ad62')
+   }else if(m===2){
+    points.forEach(({q,j},i)=>{path('M'+x(i)+' '+B+'V'+y(q[2]),j==null?shades[0]:'#487aaf',step*.56);
+     if(j!=null){path('M'+x(i)+' '+y(q[0])+'V'+y(q[4]),'#bcd9ff',1.5);path('M'+x(i)+' '+y(q[1])+'V'+y(q[3]),'#bcd9ff',4);path('M'+(x(i)-4)+' '+y(q[2])+'h8','#fff',2)}})
+   }else{
+    poly(future(0),future(4),'#689ff631');poly(future(1),future(3),'#689ff656');
+    path(curve(past.map((p,i)=>[x(i),y(p[1])]).concat([[now,y(base)]])),shades[0],2.5);
+    path(curve(future(2)),'#a8caff',2.5,'5 4')
+   }
+   path('M'+now+' '+T+'V'+B,'#e4eff9',1,'2 4');text(now,11,data.date.slice(0,10));
+   const stride=Math.ceil(50/step);
+   for(let i=points.length-1;i>=0;i-=stride)text(x(i),211,points[i].t,i===points.length-1?'end':'middle');
+   canvas.innerHTML=s+'<line stroke="#e7ffff" opacity=".55" y1="18" y2="192"/></svg>';
+   const svg=canvas.firstChild;let active;
+   function show(i){
+    active=Math.min(points.length-1,Math.max(0,i));const {q,t,j}=points[active];
+    for(const a of ['x1','x2'])svg.lastChild.setAttribute(a,x(active));
+    read.textContent=t+' · '+f(q[2])+(j==null?' historical':m===3?' · '+f(metrics[3][j][2])+' existing / '+f(metrics[4][j][2]-metrics[3][j][2])+' early / '+f(q[2]-metrics[4][j][2])+' later':' median · 80% '+f(q[1])+' to '+f(q[3])+' · 95% '+band(q));
+    svg.setAttribute('aria-valuenow',t);svg.setAttribute('aria-valuetext',read.textContent)
+   }
+   svg.onpointerdown=svg.onpointermove=e=>show(Math.round((e.clientX-svg.getBoundingClientRect().left-x(0))/step));
+   svg.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(active+(e.key==='ArrowRight'?1:-1))}};
+   show(points.length-1)
+  }
+  let width;const resize=()=>{if(width!==canvas.clientWidth){width=canvas.clientWidth;draw()}};
+  canvas.redraw=resize;observer.observe(canvas);resize()
+ }
+ function paint(){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',horizons[i]===horizon));
+  if(!result)return;
+  const {metrics,total,baseH,milestones,validation,individual}=result,end=year+horizon;
+  const open=[...body.querySelectorAll('details')].map(d=>d.open);
+  observer?.disconnect();observer=new ResizeObserver(entries=>entries.forEach(e=>e.target.redraw()));
+  body.replaceChildren();let idx=0;
+  const group=title=>{const d=el(body,'details');el(d,'summary',title);d.open=!!open[idx++];return d};
+  note.textContent='OpenAlex · '+data.date+' · '+f(total)+' citations · h-index '+baseH+' · '+papers.length+' of '+count+' papers measured';
+  status.textContent='December '+end+' · Median estimates with 95% prediction intervals';
+  const cards=el(body,'div','','tiles');
+  ['Citations','H-index','Citations in '+end,'Papers'].forEach((v,i)=>{
+   const q=metrics[[0,1,2,5][i]][horizon],card=el(cards,'div',v);el(card,'strong',f(q[2]));el(card,'small',band(q))
+  });
+  el(body,'p','Teal shows history. Dashed lines show forecast medians. Inner and outer bands or whiskers show 80% and 95% prediction intervals. Tap, hover or use arrow keys to explore.');
+  const plots=el(body,'div','','plots');
+  ['Cumulative citations','H-index','Annual citations','Citation sources'].forEach((v,i)=>chart(plots,i,v));
+  const legend=el(plots.lastChild,'small');['Existing   ','Early (through '+(year+3)+')   ','Later'].forEach((v,i)=>el(legend,'span','● '+v).style.color=shades[i]);
+  const near=group('Year-end outlook & next h-index');
+  for(const i of [0,1]){const q=metrics[i][0];line(near,year+' '+['citations','h-index'][i],f(q[2])+' · 95% '+band(q))}
+  const goal=baseH+1;
+  el(near,'p',(goal-papers.filter(p=>p.n>=goal).length)+' more papers need at least '+goal+' citations.');
+  papers.filter(p=>p.n<goal).sort((a,b)=>b.n-a.n).slice(0,5).forEach(p=>line(near,p.title,p.n+' now · needs '+(goal-p.n)));
+  const ms=group('Milestone timeline');
+  el(ms,'p','Median first year reached and 95% range. Beyond means the threshold was not reached by '+end+' at that percentile.');
+  const when=y=>y>end?'Beyond':y;
+  milestones.slice().sort((a,b)=>a.q[2]-b.q[2]).forEach(({m,v,q})=>line(ms,m===1?'h = '+v:f(v)+(m===5?' papers':' citations'),when(q[2])+' · '+when(q[0])+' to '+when(q[4])));
+  const trends=group('Above pace & renewed attention');
+  ['Above previous pace','Renewed after a decline'].forEach((title,i)=>{
+   el(trends,'h4',title);let found=0;
+   papers.forEach(p=>{const a=p.b[year-2]||0,b=p.b[year-1]||0,c=p.b[year]||0,expected=frac*(i||p.start===year-1?b:(a+b)/2);
+    if(p.start<=year-1&&(!i||p.start<=year-2&&a>b)&&c>=expected+2){
+     line(trends,p.title,c+' YTD vs '+expected.toFixed(1)+' expected');found++
+    }
+   });if(!found)el(trends,'p','No qualifying papers.')
+  });
+  const detail=group('Individual paper forecasts');
+  const years=horizons.filter(n=>n<=horizon),heads=['Paper','Now',...years.map(n=>'Dec '+(year+n)),...['50','100','250'].map(n=>'≥'+n)];
+  el(detail,'p','Median citations and probabilities of reaching each threshold by '+end+'. Teal highlights the highest probability in each column.');
+  const order=select(detail,'Sort descending by',heads.slice(1));order.selectedIndex=years.length;
+  const table=el(detail,'table'),head=el(el(table,'thead'),'tr');heads.forEach(v=>el(head,'th',v));const rows=el(table,'tbody');
+  const entries=papers.map((p,i)=>[p.title,p.n,...years.map(n=>individual[i][n].q[2]),...individual[i][horizon].prob]);
+  const best=[-3,-2,-1].map(i=>Math.max(...entries.map(r=>r.at(i))));
+  order.onchange=()=>{rows.replaceChildren();const k=order.selectedIndex+1;
+   entries.sort((a,b)=>b[k]-a[k]).forEach(row=>{const tr=el(rows,'tr');row.forEach((v,i)=>{const j=i-years.length-2;el(tr,'td',v+(j>=0?'%':''),j>=0&&best[j]>0&&best[j]===v?'hot':'').dataset.col=heads[i]})})
+  };order.onchange();
+  const test=group('Historical accuracy');
+  el(test,'p','One-year forecasts for papers already published at each cutoff. Only earlier citation bins inform the forecast. Current indexing may revise past counts.');
+  validation.forEach(([y,n,q])=>line(test,y+' · '+n+' observed',q[2]+' predicted · 95% '+band(q)));
+  if(validation.length)el(test,'p','Mean absolute error · '+(validation.reduce((s,[,n,q])=>s+Math.abs(n-q[2]),0)/validation.length).toFixed(1)+' citations. '+validation.filter(([,n,q])=>n>=q[0]&&n<=q[4]).length+' of '+validation.length+' observations within the 95% interval.');
+  const method=group('Assumptions & limitations');
+  for(const t of [
+   'History uses OpenAlex citation years for the current bibliography. Unassigned citations enter at the snapshot line. The current calendar year combines observed counts and a simulated remainder. The horizon ends in December of the selected future year.',
+   '10,000 simulations use negative binomial annual counts (shape 2). Each paper’s rate uses the last three calendar years weighted 0.5, 0.8 and 1, adjusted for exposure and pulled toward the portfolio average by 0.35 years. The publication year has 22% of first full-year exposure. Later rates decay 9% annually. Each trajectory scales each paper’s rate uniformly from 50% to 150%.',
+   'Current output averages the last three complete years. Fractional output is randomly rounded each year. New papers sample first full-year citation counts from this portfolio. The h-index is recalculated per trajectory. Source areas show differences between cumulative medians.',
+   'Above pace requires two citations above the prorated prior two-year average, or one year when only one is available. Renewed attention requires a decline followed by two above last year’s prorated pace.',
+   'Intervals are conditional on these assumptions. Ageing and dispersion are fixed assumptions. Future changes in field, indexing and productivity may fall outside the bands. The short historical check cannot establish ten-year coverage.'
+  ])el(method,'p',t)
+ }
+ paint();run()
 }
 let timer,seq=0;
-function closeForecast(message=intro){seq++;clearTimeout(timer);out.replaceChildren();note.textContent=message;btn.textContent='View forecast';btn.disabled=false}
+function closeForecast(message=intro){seq++;job?.terminate();observer?.disconnect();clearTimeout(delay);clearTimeout(timer);out.replaceChildren();note.textContent=message;btn.textContent='View forecast';btn.disabled=false}
 const allowed=()=>window.SitePrivacy?.allows('external')===true;
 btn.onclick=async()=>{
  if(out.childElementCount)return closeForecast();
