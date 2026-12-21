@@ -4,6 +4,7 @@ The only saved output is aggregate measurements. Missing or partial data never
 become zeroes. All APIs use the existing OPENALEX_API_KEY if configured.
 """
 import datetime as dt
+import email.utils
 import json
 import math
 import os
@@ -120,8 +121,8 @@ def estimate(value, peers, method, min_n):
 
 class Client:
     def __init__(self):
-        self.key = os.environ.get("OPENALEX_API_KEY", "")
-        self.deadline = time.monotonic() + 11 * 60
+        self.key = os.environ.get("OPENALEX_API_KEY", "").strip()
+        self.deadline = time.monotonic() + 18 * 60
 
     def get(self, path="authors", **params):
         query = urllib.parse.urlencode(params)
@@ -129,7 +130,8 @@ class Client:
         headers = {"Accept": "application/json", "User-Agent": "JordySchol/JSproduction monthly bibliometrics"}
         if self.key:
             headers["Authorization"] = "Bearer " + self.key
-        for attempt in range(3):
+        attempts = 6
+        for attempt in range(attempts):
             if time.monotonic() > self.deadline:
                 raise RuntimeError("OpenAlex collection reached its time limit")
             try:
@@ -137,14 +139,26 @@ class Client:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as response:
                     return json.load(response)
             except urllib.error.HTTPError as err:
-                if err.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                if err.code not in (429, 500, 502, 503, 504) or attempt == attempts - 1:
                     raise RuntimeError(f"OpenAlex HTTP {err.code}") from None
-                delay = err.headers.get("Retry-After", "2")
-                time.sleep(min(15, int(delay)) if delay.isdigit() else 2)
+                reason = f"HTTP {err.code}"
+                retry = (err.headers or {}).get("Retry-After", "").strip()
             except (OSError, ValueError):
-                if attempt == 2:
+                if attempt == attempts - 1:
                     raise RuntimeError("OpenAlex connection unavailable") from None
-                time.sleep(2)
+                reason, retry = "connection or response error", ""
+            delay = 5 * 2**attempt + random.uniform(0, 1)
+            if retry.isdigit():
+                delay = max(delay, int(retry))
+            elif retry:
+                try:
+                    delay = max(delay, email.utils.parsedate_to_datetime(retry).timestamp() - time.time())
+                except (TypeError, ValueError, OverflowError):
+                    pass
+            if time.monotonic() + delay >= self.deadline:
+                raise RuntimeError(f"OpenAlex {reason}: retry exceeds collection time limit")
+            print(f"OpenAlex {reason}, retry {attempt + 1} in {delay:.1f}s", flush=True)
+            time.sleep(delay)
 
     def total(self, filters):
         p = {"per_page": 1, "select": "id"}
