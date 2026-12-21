@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-21T09:42:50+00:00",
-  "last_attempt_at": "2026-12-21T09:42:50+00:00",
+  "updated_at": "2026-12-21T19:30:12+00:00",
+  "last_attempt_at": "2026-12-21T19:30:12+00:00",
   "date": "2026-12-21",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-21T09:42:50+00:00",
-    "citing_last_attempt_at": "2026-12-21T09:42:50+00:00"
+    "citing_updated_at": "2026-12-21T19:30:12+00:00",
+    "citing_last_attempt_at": "2026-12-21T19:30:12+00:00"
   },
   "works": [
     {
@@ -2458,8 +2458,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 2,
-      "fwci": 1.0221,
-      "percentile": 0.68602943,
+      "fwci": 1.0212,
+      "percentile": 0.68613905,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -2635,9 +2635,9 @@
           ]
         },
         {
-          "id": null,
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -4199,8 +4199,8 @@
       "author_role": "first",
       "author_role_source": "openalex_identity",
       "citations": 3,
-      "fwci": 0.7809,
-      "percentile": 0.66011554,
+      "fwci": 0.7783,
+      "percentile": 0.65983199,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -4250,9 +4250,9 @@
           "countries": []
         },
         {
-          "id": null,
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -7228,8 +7228,8 @@
       "author_role": "first",
       "author_role_source": "openalex_identity",
       "citations": 25,
-      "fwci": 0.8995,
-      "percentile": 0.65434298,
+      "fwci": 0.8911,
+      "percentile": 0.65171035,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -7273,9 +7273,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5045757101",
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0002-9436-7553",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -10683,9 +10683,9 @@
           ]
         },
         {
-          "id": null,
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -12178,8 +12178,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 66,
-      "fwci": 4.6694,
-      "percentile": 0.9502187,
+      "fwci": 4.6815,
+      "percentile": 0.95031974,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -12226,9 +12226,9 @@
       "annual_counts_unallocated": 0,
       "authors": [
         {
-          "id": null,
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0002-9436-7553",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "first",
           "is_corresponding": false,
           "institutions": [
@@ -12582,8 +12582,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 44,
-      "fwci": 4.4654,
-      "percentile": 0.9454881,
+      "fwci": 4.4586,
+      "percentile": 0.94532954,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -12674,9 +12674,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5045757101",
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0002-9436-7553",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -31318,7 +31318,7 @@
       "title": "The Role of Biologics and Bone Graft Substitutes in Spinal Fusion: Current Evidence and Future Directions",
       "date": "2026-06-18",
       "year": 2026,
-      "journal": "INTERNATIONAL JOURNAL OF CLINICAL SCIENCE AND MEDICAL RESEARCH",
+      "journal": "International Journal of Clinical Science and Medical Research",
       "url": "https://doi.org/10.55677/ijcsmr/v6i6-10/2026",
       "authors": [
         {
@@ -56743,8 +56743,8 @@
       "url": "https://doi.org/10.1016/j.mtbio.2025.102618",
       "authors": [
         {
-          "id": null,
-          "name": "Azril",
+          "id": "https://openalex.org/A5018241324",
+          "name": "Azril Azril",
           "orcid": "https://orcid.org/0000-0001-8685-5517",
           "position": "first",
           "is_corresponding": false,
@@ -60920,7 +60920,7 @@
         {
           "id": "https://openalex.org/A5102292881",
           "name": "Jinyi Zhao",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-2034-7576",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -60937,7 +60937,7 @@
         {
           "id": "https://openalex.org/A5077682821",
           "name": "Xingshi Yuan",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-7772-7270",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -67843,7 +67843,7 @@
       "authors": [
         {
           "id": "https://openalex.org/A5111508975",
-          "name": "Charu L. Jain",
+          "name": "Charu Jain",
           "orcid": "https://orcid.org/0009-0001-7868-2561",
           "position": "first",
           "is_corresponding": false,
@@ -74172,9 +74172,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5068212017",
-          "name": "C.J. Cruz",
-          "orcid": "https://orcid.org/0009-0007-1345-0894",
+          "id": "https://openalex.org/A5101677122",
+          "name": "Carlos J. Cruz",
+          "orcid": "https://orcid.org/0000-0002-7424-9867",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -74534,9 +74534,9 @@
           ]
         },
         {
-          "id": null,
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -76895,7 +76895,7 @@
         {
           "id": "https://openalex.org/A5101980941",
           "name": "Chenyang Jin",
-          "orcid": "https://orcid.org/0000-0002-8459-7507",
+          "orcid": "https://orcid.org/0009-0006-9711-8188",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -76939,7 +76939,7 @@
         {
           "id": "https://openalex.org/A5101147512",
           "name": "Wenge Ding",
-          "orcid": "https://orcid.org/0000-0002-7574-4202",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -85899,7 +85899,7 @@
       "url": "https://doi.org/10.62347/sopw3781",
       "authors": [
         {
-          "id": null,
+          "id": "https://openalex.org/A5014621268",
           "name": "Yanshu Jiang",
           "orcid": null,
           "position": "first",
@@ -85956,7 +85956,7 @@
       "cites": [
         "10.1038/s41598-024-62792-8"
       ],
-      "is_self_citation": null,
+      "is_self_citation": false,
       "authors_truncated": false
     },
     {
@@ -88027,16 +88027,6 @@
               "country_code": "FR"
             },
             {
-              "id": "https://openalex.org/I4387152865",
-              "name": "RMeS - Regenerative Medicine and Skeleton",
-              "country_code": "FR"
-            },
-            {
-              "id": "https://openalex.org/I4405260337",
-              "name": "Université de Nantes",
-              "country_code": "FR"
-            },
-            {
               "id": "https://openalex.org/I97188460",
               "name": "Nantes Université",
               "country_code": "FR"
@@ -88052,26 +88042,8 @@
           "orcid": null,
           "position": "middle",
           "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I100445878",
-              "name": "École Centrale de Nantes",
-              "country_code": "FR"
-            },
-            {
-              "id": "https://openalex.org/I4210137520",
-              "name": "Institut de Recherche en Génie Civil et Mécanique",
-              "country_code": "FR"
-            },
-            {
-              "id": "https://openalex.org/I97188460",
-              "name": "Nantes Université",
-              "country_code": "FR"
-            }
-          ],
-          "countries": [
-            "FR"
-          ]
+          "institutions": [],
+          "countries": []
         },
         {
           "id": "https://openalex.org/A5010079502",
@@ -88153,26 +88125,8 @@
           "orcid": null,
           "position": "middle",
           "is_corresponding": false,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I100445878",
-              "name": "École Centrale de Nantes",
-              "country_code": "FR"
-            },
-            {
-              "id": "https://openalex.org/I4210137520",
-              "name": "Institut de Recherche en Génie Civil et Mécanique",
-              "country_code": "FR"
-            },
-            {
-              "id": "https://openalex.org/I97188460",
-              "name": "Nantes Université",
-              "country_code": "FR"
-            }
-          ],
-          "countries": [
-            "FR"
-          ]
+          "institutions": [],
+          "countries": []
         },
         {
           "id": "https://openalex.org/A5039803443",
@@ -88219,11 +88173,6 @@
               "country_code": "FR"
             },
             {
-              "id": "https://openalex.org/I4405260337",
-              "name": "Université de Nantes",
-              "country_code": "FR"
-            },
-            {
               "id": "https://openalex.org/I97188460",
               "name": "Nantes Université",
               "country_code": "FR"
@@ -88243,16 +88192,6 @@
             {
               "id": "https://openalex.org/I3019204325",
               "name": "Centre Hospitalier Universitaire de Nantes",
-              "country_code": "FR"
-            },
-            {
-              "id": "https://openalex.org/I4387152865",
-              "name": "RMeS - Regenerative Medicine and Skeleton",
-              "country_code": "FR"
-            },
-            {
-              "id": "https://openalex.org/I4405260337",
-              "name": "Université de Nantes",
               "country_code": "FR"
             },
             {
@@ -90906,7 +90845,7 @@
         {
           "id": "https://openalex.org/A5101980941",
           "name": "Chenyang Jin",
-          "orcid": "https://orcid.org/0000-0002-8459-7507",
+          "orcid": "https://orcid.org/0009-0006-9711-8188",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -93297,7 +93236,7 @@
         {
           "id": "https://openalex.org/A5102145594",
           "name": "Zhanwang Xu",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0001-7793-3835",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -101845,7 +101784,7 @@
         {
           "id": "https://openalex.org/A5101980941",
           "name": "Chenyang Jin",
-          "orcid": "https://orcid.org/0000-0002-8459-7507",
+          "orcid": "https://orcid.org/0009-0006-9711-8188",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -106155,7 +106094,7 @@
         {
           "id": "https://openalex.org/A5021997281",
           "name": "Jiale Jin",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-2869-6834",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -110892,7 +110831,7 @@
         {
           "id": "https://openalex.org/A5102869463",
           "name": "Yijian Zhang",
-          "orcid": "https://orcid.org/0009-0005-5552-0681",
+          "orcid": "https://orcid.org/0000-0003-2547-1119",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -117756,9 +117695,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5045757101",
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0002-9436-7553",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -127895,7 +127834,7 @@
         {
           "id": "https://openalex.org/A5109759285",
           "name": "Liming Bian",
-          "orcid": "https://orcid.org/0000-0001-6744-2565",
+          "orcid": "https://orcid.org/0000-0003-4739-0918",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -141094,7 +141033,7 @@
         {
           "id": "https://openalex.org/A5101806402",
           "name": "Junlong Wu",
-          "orcid": "https://orcid.org/0000-0001-5491-878X",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -146789,9 +146728,9 @@
       "url": "https://doi.org/10.1002/jsp2.1018",
       "authors": [
         {
-          "id": null,
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0002-9436-7553",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "first",
           "is_corresponding": false,
           "institutions": [
@@ -147157,9 +147096,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5045757101",
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": "https://orcid.org/0000-0002-9436-7553",
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -147721,7 +147660,7 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-21T09:42:33+00:00",
+  "collection_started_at": "2026-12-21T19:29:33+00:00",
   "citation_baseline": {
     "at": "2026-12-20T23:28:36+00:00",
     "edges": [
