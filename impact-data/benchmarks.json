@@ -18,7 +18,7 @@
     {
       "methodology_version": 2,
       "month": "2026-12",
-      "collected_at": "2026-12-21T13:45:57.877638+00:00",
+      "collected_at": "2026-12-21T21:27:59.113613+00:00",
       "annual_year": 2025,
       "topics": [
         {
@@ -596,39 +596,39 @@
             }
           },
           "source_status": "partial",
-          "source_observed_at": "2026-12-21T09:42:50+00:00"
+          "source_observed_at": "2026-12-21T19:30:12+00:00"
         },
         "citers": {
-          "peer_count": 4509,
-          "population": 4509,
-          "requested": 4509,
+          "peer_count": 4511,
+          "population": 4511,
+          "requested": 4511,
           "method": "network",
           "metrics": {
             "citations": {
-              "percentile": 66.511,
-              "below": 2999,
+              "percentile": 66.526,
+              "below": 3001,
               "equal": 0,
               "above": 1510,
-              "n": 4509,
+              "n": 4511,
               "method": "network",
-              "mean": 2648.442,
+              "mean": 2647.359,
               "cutoffs": {
                 "75": 2131,
-                "90": 6289,
+                "90": 6288,
                 "95": 12016,
                 "99": 34157
               },
               "median": 447,
-              "summary_n": 4509
+              "summary_n": 4511
             },
             "h_index": {
-              "percentile": 69.76,
-              "below": 3103,
+              "percentile": 69.774,
+              "below": 3105,
               "equal": 85,
               "above": 1321,
-              "n": 4509,
+              "n": 4511,
               "method": "network",
-              "mean": 16.67,
+              "mean": 16.666,
               "cutoffs": {
                 "75": 24,
                 "90": 40,
@@ -636,33 +636,33 @@
                 "99": 88
               },
               "median": 10,
-              "summary_n": 4509
+              "summary_n": 4511
             },
             "i10_index": {
-              "percentile": 73.497,
-              "below": 3304,
+              "percentile": 73.509,
+              "below": 3306,
               "equal": 20,
               "above": 1185,
-              "n": 4509,
+              "n": 4511,
               "method": "network",
-              "mean": 38.571,
+              "mean": 38.557,
               "cutoffs": {
                 "75": 41,
-                "90": 104,
+                "90": 103,
                 "95": 174,
                 "99": 376
               },
               "median": 11,
-              "summary_n": 4509
+              "summary_n": 4511
             },
             "works": {
-              "percentile": 64.227,
-              "below": 2891,
+              "percentile": 64.243,
+              "below": 2893,
               "equal": 10,
               "above": 1608,
-              "n": 4509,
+              "n": 4511,
               "method": "network",
-              "mean": 87.966,
+              "mean": 87.943,
               "cutoffs": {
                 "75": 94,
                 "90": 225,
@@ -670,49 +670,49 @@
                 "99": 769
               },
               "median": 30,
-              "summary_n": 4509
+              "summary_n": 4511
             },
             "citations_per_work": {
-              "percentile": 67.742,
-              "below": 3052,
+              "percentile": 67.757,
+              "below": 3054,
               "equal": 5,
               "above": 1452,
-              "n": 4509,
+              "n": 4511,
               "method": "network",
-              "mean": 19.529,
+              "mean": 19.524,
               "cutoffs": {
                 "75": 26.15,
-                "90": 41.66004415011037,
+                "90": 41.59322033898305,
                 "95": 55.23809523809524,
                 "99": 94.36363636363636
               },
-              "median": 14.319,
-              "summary_n": 4509
+              "median": 14.302,
+              "summary_n": 4511
             },
             "annual_citations": {
-              "percentile": 73.852,
-              "below": 3327,
+              "percentile": 73.864,
+              "below": 3329,
               "equal": 6,
               "above": 1176,
-              "n": 4509,
+              "n": 4511,
               "method": "network",
-              "mean": 316.279,
+              "mean": 316.161,
               "cutoffs": {
                 "75": 294,
-                "90": 729,
+                "90": 722,
                 "95": 1337,
                 "99": 3481
               },
               "median": 77,
-              "summary_n": 4509
+              "summary_n": 4511
             }
           },
           "source_status": "partial",
-          "source_observed_at": "2026-12-21T09:42:50+00:00"
+          "source_observed_at": "2026-12-21T19:30:12+00:00"
         }
       },
       "source": "OpenAlex author profiles",
-      "analytics_source_at": "2026-12-21T09:42:50+00:00"
+      "analytics_source_at": "2026-12-21T19:30:12+00:00"
     }
   ]
 }
