@@ -23,11 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
       - name: Test benchmark methodology
@@ -37,7 +37,11 @@ jobs:
       - name: Capture author-level comparison
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: python scripts/collect_benchmarks.py
+        run: |
+          if [ -z "$OPENALEX_API_KEY" ]; then
+            echo "::warning::OPENALEX_API_KEY is missing. Anonymous requests have a lower quota."
+          fi
+          python scripts/collect_benchmarks.py
       - name: Save monthly aggregate
         run: |
           git config user.name "github-actions[bot]"
