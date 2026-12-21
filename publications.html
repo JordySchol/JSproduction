@@ -13,7 +13,28 @@
 .publication-impact-summary .citation-summary-stat span{font-size:.8rem;line-height:1.45;margin-top:6px;color:var(--muted);overflow-wrap:anywhere;}
 .publication-impact-summary .citation-summary-tail{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:13px;padding-top:11px;font-size:.75rem;color:var(--muted);}
 .publication-impact-summary .citation-summary-tail .text-link{font-size:.8rem;white-space:normal;}
-@media(max-width:600px){.publication-impact-summary{padding:16px;margin-block:28px 42px;}.publication-impact-summary .citation-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px;}.publication-impact-summary .citation-summary-stat:nth-child(odd){border-left:0;padding-left:0;}.publication-impact-summary .citation-summary-stat:nth-child(n+3){border-top:1px solid var(--line);padding-top:12px;}}
+/* Keep the archive within the iPhone viewport, including Safari's flex/grid intrinsic sizes. */
+@media(max-width:767px),(hover:none) and (pointer:coarse){
+  html{max-width:100%;overflow-x:hidden;}
+  body{max-width:100%;overflow-x:clip;}
+  main#content{min-width:0;max-width:100%;}
+  .publication-impact-summary{box-sizing:border-box;width:auto;min-width:0;max-width:860px;margin:28px 18px 42px;padding:16px;overflow:hidden;}
+  .publication-impact-summary .citation-summary-head,
+  .publication-impact-summary .citation-summary-grid,
+  .publication-impact-summary .citation-summary-tail{min-width:0;max-width:100%;}
+  .publication-impact-summary .citation-summary-head>*,
+  .publication-impact-summary .citation-summary-tail>*{min-width:0;max-width:100%;overflow-wrap:anywhere;}
+  .publication-impact-summary .citation-summary-source{flex-wrap:wrap;}
+  .publication-impact-summary select{min-width:0;width:auto;max-width:100%;}
+  .publication-impact-summary .citation-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px;}
+  .publication-impact-summary .citation-summary-stat{min-width:0;max-width:100%;padding-inline:10px;}
+  .publication-impact-summary .citation-summary-stat:nth-child(odd){border-left:0;padding-left:0;}
+  .publication-impact-summary .citation-summary-stat:nth-child(n+3){border-top:1px solid var(--line);padding-top:12px;}
+  .publication-impact-summary .citation-summary-stat strong{max-width:100%;overflow-wrap:anywhere;}
+  .publication-impact-summary .citation-summary-tail{display:block;}
+  .publication-impact-summary .citation-summary-tail>span{display:block;}
+  .publication-impact-summary .citation-summary-tail .text-link{display:flex;align-items:center;width:fit-content;max-width:100%;margin-top:8px;min-width:0;white-space:normal;overflow-wrap:anywhere;}
+}
 @media(prefers-reduced-motion:reduce){.publication-impact-summary .citation-summary-stat{transition:none;}}
 </style></head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage">Jordy<span>.</span>Schol</a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html" class="active" aria-current="page">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><aside id="site-construction-notice" aria-label="Website status" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem 1rem;font-size:.76rem;line-height:1.4;text-align:center;background:rgba(128,128,128,.07);border-bottom:1px solid rgba(128,128,128,.16);color:inherit"><span aria-hidden="true" style="display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#c99a4b"></span><span>Website under construction · Content and features are still being refined.</span></aside><main id="content"><section class="shell page-intro archive-intro"><h1>Publications &amp; <span class="text-accent">research outputs.</span></h1>
 <div class="archive-summary" aria-label="Browse research output categories"><a href="#journals" class="archive-stat"><strong>50 + 1</strong><span>Published + in press ↗</span></a><a href="#chapters" class="archive-stat"><strong>3</strong><span>Book chapters ↗</span></a><a href="#patents" class="archive-stat"><strong>2</strong><span>Patent families ↗</span></a><a href="#abstracts" class="archive-stat"><strong>83</strong><span>Conference abstracts ↗</span></a></div>
