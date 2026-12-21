@@ -111,7 +111,17 @@
  </section>
  
  <section class="impact-card" id="outlook">
-<style>#outlook{min-width:0;overflow-wrap:anywhere;scroll-margin-top:24px;--fc:#83edda;--muted:#abc6d3}
+<style>#outlook .chance{display:grid;grid-template-columns:1.7fr repeat(4,1fr);gap:3px;align-items:stretch;font-size:clamp(11px,2.7vw,14px);margin:10px 1px 18px}
+#outlook .chance>*{display:grid;align-items:center;text-align:center;border-radius:5px;padding:9px 0;min-width:0;color:white}
+#outlook .chance>*:nth-child(5n+1){text-align:left}
+#outlook .stacked{position:relative;overflow:hidden;height:190px;border-bottom:1px solid #7b9faf;background:repeating-linear-gradient(0deg,transparent 0 46px,#70919730 46px 47px)}
+#outlook .stacked div{position:absolute;inset:0}
+#outlook .stacked:after{content:"";position:absolute;top:0;bottom:0;left:var(--cursor);border-left:2px solid white}
+#outlook details label{margin:10px 0}
+#outlook details input[type=range]{margin:0;display:block;height:44px}
+#outlook details input[type=file]{font-size:13px;padding:8px 0}
+#outlook details details summary{font-size:14px}
+#outlook{min-width:0;overflow-wrap:anywhere;scroll-margin-top:24px;--fc:#83edda;--muted:#abc6d3}
 #outlook :is(button,select,input,summary){cursor:pointer;touch-action:manipulation}
 #outlook :is(button,select){background:#102f43;color:#ebfafc;border:1px solid #366073;border-radius:12px;padding:10px 13px;min-height:44px;font:inherit}
 #outlook button[aria-pressed=true],#outlook #fc-open{background:var(--fc);color:#092331;font-weight:bold}
@@ -151,18 +161,51 @@
 #outlook tr{padding:12px 0;border-top:1px solid #899aab44}
 #outlook td:first-child{margin-bottom:6px}
 }</style>
-<div class="impact-card-header"><div><h2>Publication outlook</h2><p id="fc-note">Interactive OpenAlex forecasts · Sign in with an account that can read website analytics.</p></div>
+<div class="impact-card-header"><div><h2>Publication outlook</h2><p id="fc-note">Interactive forecasts & monthly tracking · Sign in with an account that can read website analytics.</p></div>
 <button type="button" id="fc-open" class="impact-action">View forecast</button></div>
 <div id="fc-result" aria-live="polite"></div>
 </section>
 <script>
 (()=>{
 const btn=document.getElementById('fc-open'),out=document.getElementById('fc-result'),note=document.getElementById('fc-note'),intro=note.textContent;
-let job,observer,delay;
-function render(data){
+let job,observer,delay,replay,viewId=0;
+function themes(w){
+ const labels={'Cell Therapy':'Cell therapy','Extracellular Vesicles':'EVs','Tie2+ Progenitors':'Tie2+ progenitors','Clinical Outcomes':'Clinical outcomes','Forgotten Spine Score':'Clinical outcomes','Patient-Reported Outcomes':'Clinical outcomes','Reporting Standards':'Reporting standards','Disc Degeneration':'Disc degeneration','Oxidative Stress':'Oxidative stress'};
+ const tags=[...new Set((w.tags||[]).map(t=>labels[t]).filter(Boolean))];return tags.length?tags:['Other']
+}
+function render(data,bench,archive){
  const date=new Date(data.date.slice(0,10)+'T00:00:00Z'),year=date.getUTCFullYear(),frac=(+date+86400000-Date.UTC(year,0,1))/(Date.UTC(year+1,0,1)-Date.UTC(year,0,1));
- const papers=data.works.filter(w=>Number.isInteger(w.citations)&&w.citations>=0).map(w=>({title:w.title,n:w.citations,year:w.openalex_year??w.year,start:w.annual_counts_available?Math.max(w.openalex_year??w.year,w.annual_counts_start??Infinity):Infinity,b:Object.fromEntries((w.counts_by_year||[]).map(r=>[r.year,r.cited_by_count]))}));
- if(!papers.length||!year)throw Error();
+ const prepare=source=>source.works.filter(w=>Number.isInteger(w.citations)&&w.citations>=0).map(w=>({topics:themes(w),title:w.title,n:w.citations,year:w.openalex_year??w.year,start:w.annual_counts_available?Math.max(w.openalex_year??w.year,w.annual_counts_start??Infinity):Infinity,b:Object.fromEntries((w.counts_by_year||[]).map(r=>[r.year,r.cited_by_count]))}));
+
+ const papers=prepare(data);if(!papers.length||!year)throw Error();
+ const cache=new Map(),reports=new Map();
+ const sourceFor=async record=>{
+  if(!/^[a-f0-9]{40}$/.test(record.revision))throw Error();
+  if(data.updated_at==='2026-12-21T02:53:31+00:00'&&record.revision==='da67e7613944f065a4248193da34d739d293f8bf')return data;
+  if(cache.has(record.revision))return cache.get(record.revision);
+  const res=await fetch('https://raw.githubusercontent.com/JordySchol/JSproduction/'+record.revision+'/impact-data/analytics.json',{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Error();
+  const source=await res.json();if(source.date!==record.date)throw Error();
+  cache.set(record.revision,source);return source
+ };
+ const measure=source=>{
+  const ns=source.works.map(w=>w.citations).filter(v=>Number.isInteger(v)&&v>=0).sort((a,b)=>b-a);
+  return {citations:ns.reduce((s,n)=>s+n,0),hIndex:ns.filter((n,i)=>n>i).length}
+ };
+ async function restore(record){
+  if(record.report)return record.report;
+  if(reports.has(record.revision))return reports.get(record.revision);
+  const id=viewId,source=await sourceFor(record);
+  if(id!==viewId||record.model!==2)throw Error();
+  const y=+record.date.slice(0,4),output=source.works.filter(w=>w.year>=y-3&&w.year<y).length/3;
+  const inputs={year:y,output,count:source.works.length,frac:(Date.parse(record.date)+86400000-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1)),papers:prepare(source)};
+  const result=await new Promise((resolve,reject)=>{
+   const worker=replay=new Worker('publication-model-v2.js');
+   worker.onmessage=e=>{worker.terminate();resolve(e.data)};worker.onerror=reject;worker.postMessage(inputs)
+  });
+  const r={sourceDate:source.date,papersPerYear:output,yearEnds:result.metrics[0].map((q,j)=>({year:y+j,citations:q,hIndex:result.metrics[1][j]}))};
+  reports.set(record.revision,r);return r
+ }
  const count=data.works.length,pace=data.works.filter(w=>w.year>=year-3&&w.year<year).length/3;
  const f=n=>n.toLocaleString('en-US'),band=q=>f(q[0])+' to '+f(q[4]);
  const el=(p,tag,value='',cls='')=>{const e=document.createElement(tag);e.textContent=value;e.className=cls;p.append(e);return e};
@@ -183,12 +226,12 @@ function render(data){
   history.push([y,total,ns.filter((n,i)=>n>i).length,papers.reduce((s,p)=>s+(p.b[y]||0),0),total])
  }
  function run(){
-  clearTimeout(delay);job?.terminate();observer?.disconnect();body.replaceChildren();result=null;
+  viewId++;replay?.terminate();clearTimeout(delay);job?.terminate();observer?.disconnect();body.replaceChildren();result=null;
   output=[0,pace,pace*1.5,+slider.value][mode.selectedIndex];slider.value=Math.round(output);
   caption.textContent=Number(output.toFixed(1))+' new papers / year';
   status.textContent='Simulating 10,000 trajectories…';
   delay=setTimeout(()=>{
-   job=new Worker('publication-model.js?v=1');
+   job=new Worker('publication-model-v2.js');
    job.onerror=()=>status.textContent='Simulation unavailable. Reopen the forecast to retry.';
    job.onmessage=e=>{result=e.data;job.terminate();paint()};
    job.postMessage({papers,year,frac,output,count})
@@ -252,7 +295,7 @@ function render(data){
   if(!result)return;
   const {metrics,total,baseH,milestones,validation,individual}=result,end=year+horizon;
   const open=[...body.querySelectorAll('details')].map(d=>d.open);
-  observer?.disconnect();observer=new ResizeObserver(entries=>entries.forEach(e=>e.target.redraw()));
+  viewId++;replay?.terminate();observer?.disconnect();observer=new ResizeObserver(entries=>entries.forEach(e=>e.target.redraw()));
   body.replaceChildren();let idx=0;
   const group=title=>{const d=el(body,'details');el(d,'summary',title);d.open=!!open[idx++];return d};
   note.textContent='OpenAlex · '+data.date+' · '+f(total)+' citations · h-index '+baseH+' · '+papers.length+' of '+count+' papers measured';
@@ -293,6 +336,107 @@ function render(data){
   order.onchange=()=>{rows.replaceChildren();const k=order.selectedIndex+1;
    entries.sort((a,b)=>b[k]-a[k]).forEach(row=>{const tr=el(rows,'tr');row.forEach((v,i)=>{const j=i-years.length-2;el(tr,'td',v+(j>=0?'%':''),j>=0&&best[j]>0&&best[j]===v?'hot':'').dataset.col=heads[i]})})
   };order.onchange();
+  const chance=group('Milestone probabilities');
+  el(chance,'p','Share of 10,000 simulations reaching each target by December. Brighter teal means a higher probability.');
+  const grid=el(chance,'div','','chance');
+  ['Target',...horizons.map(n=>'+'+n+'Y')].forEach(v=>el(grid,'b',v));
+  for(const r of milestones){
+   el(grid,'span',r.m===1?'h = '+r.v:f(r.v)+(r.m===5?' papers':' cites'));
+   r.chances.forEach((n,i)=>{
+    const box=el(grid,'span',n>0&&n<100?'<1%':n>9900&&n<10000?'>99%':Math.round(n/100)+'%');
+    box.style.background='rgba(0,126,112,'+(.04+n*.00009)+')';
+    if(horizons[i]===horizon)box.style.outline='1px solid #86ebda';
+    box.title=n+' of 10,000 by December '+(year+horizons[i])
+   })
+  }
+  const sensitivity=group('H-index sensitivity');
+  el(sensitivity,'p','Minimum extra citations if directed to the closest papers. Uses the measured portfolio only. Expand a target to see each shortfall.');
+  const ranked=papers.slice().sort((a,b)=>b.n-a.n);
+  for(let h=baseH+1;h<=Math.min(baseH+10,ranked.length);h++){
+   const short=ranked.slice(0,h).filter(p=>p.n<h),gap=short.reduce((s,p)=>s+h-p.n,0);
+   const d=el(sensitivity,'details');el(d,'summary','h = '+h+' · +'+gap+' citations across '+short.length+' papers');
+   for(const p of short)line(d,p.title,p.n+' now · +'+(h-p.n))
+  }
+  const topics=group('Citation growth by topic');
+  el(topics,'p','Expected cumulative citations for existing papers. Each paper shares its citations equally across matching themes. Future papers have no assigned topic.');
+  const palette=['#64dcca','#78acff','#f3c171','#b99aee','#fb9394','#70c1dc','#bfcf75','#8195a9'];
+  const entriesByTopic=Object.entries(result.topics).sort((a,b)=>b[1].base-a[1].base);
+  const stacked=el(topics,'div','','stacked');
+  const peak=entriesByTopic.reduce((s,[,v])=>s+v.path[horizon],0)||1;
+  const layers=entriesByTopic.map(([,v])=>[v.base,...v.path.slice(0,horizon+1)]);
+  let bottom=layers[0].map(()=>0);
+  const coords=arr=>arr.map((v,j)=>(j*100/(arr.length-1))+ '% '+(100-v*100/peak)+'%');
+  layers.forEach((arr,i)=>{
+   const next=bottom.map((v,j)=>v+arr[j]),area=el(stacked,'div');
+   area.style.background=palette[i];area.style.clipPath='polygon('+coords(next).concat(coords(bottom).reverse()).join(',')+')';bottom=next
+  });
+  line(topics,'Snapshot · '+year,'Dec '+end);const seek=el(topics,'input');seek.type='range';seek.min=0;seek.max=horizon+1;seek.value=horizon+1;seek.style.width='100%';seek.setAttribute('aria-label','Topic forecast year');
+  const topicRows=el(topics,'div');
+  seek.oninput=()=>{
+   const j=+seek.value;topicRows.replaceChildren();el(topicRows,'p','Snapshot → '+(j?'December '+(year+j-1):data.date)+' · '+f(Math.round(layers.reduce((s,v)=>s+v[j],0)))+' citations');
+   stacked.style.setProperty('--cursor',100*j/(horizon+1)+'%');
+   entriesByTopic.forEach(([title,v],i)=>{const row=el(topicRows,'div','','line');el(row,'b','● '+title).style.color=palette[i];el(row,'span',f(Math.round(v.base))+' → '+f(Math.round(layers[i][j])))})
+  };seek.oninput();
+  const peers=group('Career-stage benchmarks');
+  const cohort=select(peers,'Comparison group',['2017 debut + research topics','All 2017 debuts']);
+  const metric=select(peers,'Measure',['Citations','H-index']),peerRows=el(peers,'div');
+  cohort.onchange=metric.onchange=()=>{
+   peerRows.replaceChildren();
+   const key=metric.selectedIndex?'h_index':'citations',c=cohort.selectedIndex?'debut2017':'field2017';
+   const history=(bench?.snapshots||[]).filter(s=>s.cohorts?.[c]?.metrics?.[key]),last=history.at(-1);
+   if(!last){el(peerRows,'p','Peer data unavailable.');return}
+   const r=last.cohorts[c].metrics[key],q=metrics[metric.selectedIndex][horizon];
+   el(peerRows,'p',last.month+' · '+r.n+' peers · '+(+last.month.slice(0,4)-2017)+' years since debut. The OpenAlex author profile includes works outside the curated forecast.');
+   line(peerRows,'Full profile · '+f(last.target[key]),'Percentile '+r.percentile.toFixed(1));
+   line(peerRows,'Curated portfolio now',f(metric.selectedIndex?baseH:total));
+   line(peerRows,'Curated projection · '+end+' (year '+(end-2017)+')',f(q[2])+' · 95% '+band(q));
+   line(peerRows,'Peer median',f(r.median));
+   for(const p of [75,90,95,99])line(peerRows,'Top '+(100-p)+'% threshold',r.cutoffs?.[p]!=null?f(r.cutoffs[p]):'Pending collection');
+   el(peerRows,'p','Peer thresholds use observed samples. Future rankings are unknown. Small samples make extreme percentiles unstable.');
+   history.slice(-12).forEach(s=>line(peerRows,s.month+' · year '+(+s.month.slice(0,4)-2017),'Profile '+f(s.target[key])+' · peer median '+f(s.cohorts[c].metrics[key].median)))
+  };cohort.onchange();
+  const tracking=group('Monthly forecast accuracy');
+  el(tracking,'p','Saved current-pace predictions stay fixed when you adjust the scenario. Actuals use the first January snapshot within 14 days of year-end. Differences include indexing changes.');
+  const saved=(archive||[]).slice().reverse(),picker=select(tracking,'Forecast saved',saved.map(v=>v.saved)),report=el(tracking,'div');
+  const upload=el(el(tracking,'label','Open private JSON reports locally'),'input');upload.type='file';upload.accept='.json';upload.multiple=true;
+  const display=async record=>{
+   const version=++viewId;replay?.terminate();report.replaceChildren();
+   if(!record){el(report,'p','Choose a private report to begin.');return}
+   const wait=el(report,'p','Restoring saved simulation…');
+   try{
+    const r=await restore(record);
+    if(version!==viewId)return;
+    wait.textContent='Source '+r.sourceDate+' · '+r.papersPerYear.toFixed(1)+' papers/year · model v2';
+    const errors=[];
+    for(const {year:y,citations:q,hIndex:h} of r.yearEnds){
+     if(version!==viewId)return;
+     line(report,y+' · '+f(q[2])+' citations · h = '+h[2],'95% '+band(q)+' · h '+band(h));
+     const observation=saved.find(a=>a.date.startsWith((y+1)+'-01-')&&+a.date.slice(8,10)<=14);
+     if(observation){
+      try{
+       const {citations:n,hIndex:actualH}=observation.report?.measured||measure(await sourceFor(observation));
+       errors.push(n-q[2]);line(report,observation.date+' · '+f(n)+' citations · h = '+actualH,'Actual minus forecast · '+(n-q[2])+' citations · h '+(actualH-h[2]))
+      }catch{el(report,'small','Observation unavailable')}
+     }else el(report,'small',year>y?'No matching observation':'Awaiting year-end observation')
+    }
+    if(errors.length)el(report,'p','Mean absolute error · '+(errors.reduce((s,v)=>s+Math.abs(v),0)/errors.length).toFixed(1)+' citations.')
+   }catch{wait.textContent='Could not restore this forecast. Open the private JSON report below.'}
+  };
+  picker.onchange=()=>display(saved[picker.selectedIndex]);
+  upload.onchange=async()=>{
+   try{
+    for(const file of upload.files){
+     const r=JSON.parse(await file.text());
+     if(r.model!==2||!Array.isArray(r.yearEnds)||!r.measured)throw Error();
+     let item=saved.find(v=>v.saved===r.saved);
+     if(!item){item={saved:r.saved,date:r.sourceDate};saved.push(item);el(picker,'option',r.saved)}
+     item.report=r;picker.selectedIndex=saved.indexOf(item)
+    }
+    picker.onchange()
+   }catch{report.textContent='Select a saved publication outlook report.'}
+  };
+  tracking.ontoggle=()=>{if(tracking.open&&!report.childElementCount)picker.onchange()};
+  if(tracking.open)picker.onchange();
   const test=group('Historical accuracy');
   el(test,'p','One-year forecasts for papers already published at each cutoff. Only earlier citation bins inform the forecast. Current indexing may revise past counts.');
   validation.forEach(([y,n,q])=>line(test,y+' · '+n+' observed',q[2]+' predicted · 95% '+band(q)));
@@ -309,7 +453,7 @@ function render(data){
  paint();run()
 }
 let timer,seq=0;
-function closeForecast(message=intro){seq++;job?.terminate();observer?.disconnect();clearTimeout(delay);clearTimeout(timer);out.replaceChildren();note.textContent=message;btn.textContent='View forecast';btn.disabled=false}
+function closeForecast(message=intro){seq++;viewId++;replay?.terminate();job?.terminate();observer?.disconnect();clearTimeout(delay);clearTimeout(timer);out.replaceChildren();note.textContent=message;btn.textContent='View forecast';btn.disabled=false}
 const allowed=()=>window.SitePrivacy?.allows('external')===true;
 btn.onclick=async()=>{
  if(out.childElementCount)return closeForecast();
@@ -331,7 +475,9 @@ btn.onclick=async()=>{
  if(!access.ok)return fail();
  const data=await (await fetch('impact-data/analytics.json',{cache:'no-cache'})).json();
  if(id!==seq||!allowed())return fail();
- render(data);btn.disabled=false;btn.textContent='Hide forecast';clearTimeout(timer);timer=setTimeout(()=>closeForecast(),900000);
+ const [bench,archive]=await Promise.all(['benchmarks','outlook-revisions'].map(p=>fetch('impact-data/'+p+'.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)));
+ if(id!==seq||!allowed())return fail();
+ render(data,bench,archive);btn.disabled=false;btn.textContent='Hide forecast';clearTimeout(timer);timer=setTimeout(()=>closeForecast(),900000);
  }catch{fail()}
  }}).requestAccessToken();
  }catch{fail()}
