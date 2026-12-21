@@ -110,7 +110,92 @@
   <p class="impact-hint">Updated weekly. Recent citing publications may not yet be indexed.</p>
  </section>
  
- <div id="impact-extended" aria-label="Extended research bibliometrics"><p class="impact-hint">Loading additional bibliometric analyses…</p></div>
+ <section class="impact-card" id="outlook">
+<style>
+#outlook{min-width:0;overflow-wrap:anywhere}
+#outlook .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px;margin:16px 0}
+#outlook .tiles div{padding:16px;border-radius:14px;background:rgba(28,156,138,.09)}
+#outlook strong{display:block;font-size:1.55rem;margin:6px 0}
+#outlook summary{cursor:pointer;font-weight:650;padding:12px 0}
+#outlook details{border-top:1px solid #899aab44}
+#outlook p{line-height:1.55}
+</style>
+<div class="impact-card-header"><div><h2>Publication outlook</h2><p id="fc-note">OpenAlex monthly outlook · Sign in with an account that can read website analytics.</p></div>
+<button type="button" id="fc-open" class="impact-action">View forecast</button></div>
+<div id="fc-result" aria-live="polite"></div>
+</section>
+<script>
+(()=>{
+const btn=document.getElementById('fc-open'),out=document.getElementById('fc-result'),note=document.getElementById('fc-note'),intro=note.textContent;
+function render(data){
+ const date=new Date(data.date.slice(0,10)+'T00:00:00Z'),y=date.getUTCFullYear();
+ const fraction=(+date+86400000-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1));
+ const rows=data.works.filter(w=>Number.isInteger(w.citations)&&w.citations>=0).map(w=>{
+  const bin=t=>w.annual_counts_available && t>=Math.max(w.openalex_year??w.year,w.annual_counts_start??Infinity)&&t<=(w.annual_counts_end??y)?(w.counts_by_year.find(b=>+b.year===t)?.cited_by_count??0):null;
+  const a=bin(y-2),b=bin(y-1),c=bin(y),past=[a,b].filter(v=>v!==null);
+  const rate=c===null?0:(past.reduce((s,n)=>s+n,0)+c)/(past.length+Math.max(fraction,.25));
+  return {w,a,b,c,rate,extra:past.length&&c!==null?c-fraction*(a===null?b:(a+b)/2):0};
+ });
+ if(!rows.length||!y)throw Error();
+ const sum=k=>rows.reduce((s,r)=>s+r[k],0),total=rows.reduce((s,r)=>s+r.w.citations,0),pace=sum('rate');
+ const h=t=>rows.map(r=>r.w.citations+Math.floor(r.rate*t)).sort((a,b)=>b-a).filter((n,i)=>n>i).length;
+ const now=h(0),goal=now+1,target=100*(Math.floor(total/100)+1);
+ const add=(parent,tag,value)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e};
+ const range=f=>[.7,1.3].map(f).join(' to ');
+ note.textContent='Measured · OpenAlex · '+data.date+' · '+rows.length+' of '+data.works.length+' papers · '+total.toLocaleString()+' citations · h-index '+now;
+ const grid=add(out,'div','');grid.className='tiles';
+ function tile(label,value,hint){const e=add(grid,'div',label);add(e,'strong',value);add(e,'small',hint)}
+ const end=m=>Math.round(total+pace*(1-fraction)*m).toLocaleString();
+ tile('Estimated citations · Dec '+y,end(1),range(end)+' citations');
+ tile('Estimated h-index · Dec '+y,h(1-fraction),range(m=>h(m*(1-fraction)))+' across scenarios');
+ tile('Estimated h-index · 12 months',h(1),range(h)+' across scenarios');
+ const months=m=>Math.ceil(12*(target-total)/(pace*m));
+ tile('Time to '+target.toLocaleString()+' citations',pace?'~'+months(1)+' months':'Unknown',pace?months(1.3)+' to '+months(.7)+' months from snapshot':'No recent citations');
+ function group(title,list,describe){
+  const box=add(out,'details','');add(box,'summary',title+' ('+list.length+')');
+  list.forEach(r=>add(box,'p',describe(r)+' · '+r.w.title));
+  if(!list.length)add(box,'p','No qualifying papers in this snapshot.');
+ }
+ const gap=r=>goal-r.w.citations,need=goal-rows.filter(r=>gap(r)<=0).length;
+ group('Toward h = '+goal+' · '+need+' more papers needed at '+goal+' citations · closest candidates',rows.filter(r=>gap(r)>0).sort((a,b)=>gap(a)-gap(b)||b.rate-a.rate).slice(0,5),r=>r.w.citations+' citations, needs '+gap(r));
+ group('Above prior pace · '+y,rows.filter(r=>r.extra>=2).sort((a,b)=>b.extra-a.extra),r=>r.c+' so far vs '+(r.c-r.extra).toFixed(1)+' expected');
+ group('Renewed attention after a decline',rows.filter(r=>r.a!==null&&r.b!==null&&r.a>r.b&&r.c!==null&&r.c>=r.b*fraction+2),r=>(y-2)+' to '+y+' YTD · '+[r.a,r.b,r.c].join(' → '));
+ const info=add(out,'details','');add(info,'summary','How to read these estimates');
+ add(info,'p','Calculated on opening from the latest snapshot. Each paper uses citations from up to two prior calendar years plus this year, divided by available years of exposure. The current year counts for at least three months. Missing current histories contribute no growth. The h-index uses whole projected citations per paper. Ranges assume 30% slower or faster citation rates, not statistical confidence intervals. New papers and indexing delays are excluded.');
+ add(info,'p','Above pace means at least two citations above the prior annual average prorated to the snapshot date. Renewed attention requires a decline between the previous two years followed by at least two citations above last year’s prorated pace.');
+}
+let timer,seq=0;
+function closeForecast(message=intro){seq++;clearTimeout(timer);out.replaceChildren();note.textContent=message;btn.textContent='View forecast';btn.disabled=false}
+const allowed=()=>window.SitePrivacy?.allows('external')===true;
+btn.onclick=async()=>{
+ if(out.childElementCount)return closeForecast();
+ if(!allowed()){window.SitePrivacy?.openSettings();return}
+ const id=++seq;
+ btn.disabled=true;note.textContent='Checking access…';
+ const fail=()=>{if(id===seq)closeForecast('Could not open forecast. Check Google Analytics access, pop-ups and connectivity, then retry.')};
+ timer=setTimeout(fail,90000);
+ try{
+ if(!window.google?.accounts?.oauth2){
+ await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=resolve;script.onerror=reject;document.head.append(script)});
+ }
+ if(id!==seq||!allowed())return fail();
+ if(navigator.userActivation && !navigator.userActivation.isActive)return closeForecast("Google is ready. Select View forecast again to sign in.");
+ google.accounts.oauth2.initTokenClient({client_id:'527032456175-shm89otfdlfu6eauvhq3q843c05cfup0.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/analytics.readonly',include_granted_scopes:false,error_callback:fail,callback:async token=>{
+ try{
+ if(!token.access_token||id!==seq||!allowed())return fail();
+ const access=await fetch('https://analyticsdata.googleapis.com/v1beta/properties/570271760:runReport',{method:'POST',headers:{Authorization:'Bearer '+token.access_token,'Content-Type':'application/json'},body:JSON.stringify({dateRanges:[{startDate:'yesterday',endDate:'yesterday'}],metrics:[{name:'activeUsers'}]})});
+ if(!access.ok)return fail();
+ const data=await (await fetch('impact-data/analytics.json',{cache:'no-cache'})).json();
+ if(id!==seq||!allowed())return fail();
+ render(data);btn.disabled=false;btn.textContent='Hide forecast';clearTimeout(timer);timer=setTimeout(()=>closeForecast(),900000);
+ }catch{fail()}
+ }}).requestAccessToken();
+ }catch{fail()}
+};
+window.addEventListener('pagehide',()=>closeForecast());
+})();
+</script>
+<div id="impact-extended" aria-label="Extended research bibliometrics"><p class="impact-hint">Loading additional bibliometric analyses…</p></div>
 
 </main>
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, historical Dimensions records, and OpenAlex. · <a href="visitor-statistics.html">Visitor statistics</a></span></footer>
