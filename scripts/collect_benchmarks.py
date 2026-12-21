@@ -122,6 +122,8 @@ def estimate(value, peers, method, min_n):
 class Client:
     def __init__(self):
         self.key = os.environ.get("OPENALEX_API_KEY", "").strip()
+        if self.key:
+            print("OpenAlex requests will use bearer authentication", flush=True)
         self.deadline = time.monotonic() + 18 * 60
 
     def get(self, path="authors", **params):
