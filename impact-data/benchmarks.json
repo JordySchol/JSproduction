@@ -18,7 +18,7 @@
     {
       "methodology_version": 2,
       "month": "2026-12",
-      "collected_at": "2026-12-21T05:42:35.689029+00:00",
+      "collected_at": "2026-12-21T13:45:57.877638+00:00",
       "annual_year": 2025,
       "topics": [
         {
@@ -46,108 +46,108 @@
       "cohorts": {
         "global": {
           "peer_count": 10000,
-          "population": 101353486,
+          "population": 101738400,
           "requested": 10000,
           "method": "sample",
           "metrics": {
             "citations": {
-              "percentile": 97.843,
-              "below": 99166734,
-              "equal": 1431,
-              "above": 2185321,
-              "n": 101353486,
+              "percentile": 97.851,
+              "below": 99551124,
+              "equal": 1439,
+              "above": 2185837,
+              "n": 101738400,
               "method": "population",
-              "mean": 167.174,
+              "mean": 178.502,
               "median": 1.0,
               "cutoffs": {
                 "75": 14,
-                "90": 125,
-                "95": 428,
-                "99": 2840
+                "90": 121,
+                "95": 415,
+                "99": 2354
               },
               "summary_n": 10000
             },
             "h_index": {
-              "percentile": 98.489,
-              "below": 99757305,
-              "equal": 128690,
-              "above": 1467491,
-              "n": 101353486,
+              "percentile": 98.494,
+              "below": 100141589,
+              "equal": 128702,
+              "above": 1468109,
+              "n": 101738400,
               "method": "population",
-              "mean": 1.885,
+              "mean": 1.832,
               "median": 1.0,
               "cutoffs": {
                 "75": 1,
                 "90": 4,
                 "95": 8,
-                "99": 25
+                "99": 23
               },
               "summary_n": 10000
             },
             "i10_index": {
-              "percentile": 98.862,
-              "below": 100182755,
-              "equal": 35373,
-              "above": 1135358,
-              "n": 101353486,
+              "percentile": 98.866,
+              "below": 100566966,
+              "equal": 35303,
+              "above": 1136131,
+              "n": 101738400,
               "method": "population",
-              "mean": 2.123,
+              "mean": 2.195,
               "median": 0.0,
               "cutoffs": {
                 "75": 1,
                 "90": 3,
-                "95": 8,
-                "99": 43
+                "95": 7,
+                "99": 36
               },
               "summary_n": 10000
             },
             "works": {
-              "percentile": 98.04,
-              "below": 99343260,
-              "equal": 48247,
-              "above": 1961979,
-              "n": 101353486,
+              "percentile": 98.046,
+              "below": 99726268,
+              "equal": 48278,
+              "above": 1963854,
+              "n": 101738400,
               "method": "population",
-              "mean": 8.93,
+              "mean": 9.102,
               "median": 1.0,
               "cutoffs": {
                 "75": 4,
-                "90": 13,
-                "95": 29,
-                "99": 114
+                "90": 12,
+                "95": 28,
+                "99": 106
               },
               "summary_n": 10000
             },
             "citations_per_work": {
-              "percentile": 90.94,
-              "below": 9084,
-              "equal": 20,
-              "above": 896,
+              "percentile": 91.025,
+              "below": 9093,
+              "equal": 19,
+              "above": 888,
               "n": 10000,
               "method": "sample",
-              "mean": 8.65,
+              "mean": 8.462,
               "cutoffs": {
                 "75": 5.0,
-                "90": 20.0,
-                "95": 37.0,
-                "99": 111.71428571428571
+                "90": 19.857142857142858,
+                "95": 36.02127659574468,
+                "99": 109.0
               },
               "median": 0.5,
               "summary_n": 10000
             },
             "annual_citations": {
-              "percentile": 98.955,
-              "below": 9852,
+              "percentile": 99.106,
+              "below": 9867,
               "equal": 0,
-              "above": 104,
+              "above": 89,
               "n": 9956,
               "method": "sample",
-              "mean": 15.885,
+              "mean": 14.75,
               "cutoffs": {
                 "75": 1,
                 "90": 12,
-                "95": 41,
-                "99": 288
+                "95": 39,
+                "99": 261
               },
               "median": 0.0,
               "summary_n": 9956
@@ -161,103 +161,103 @@
           "method": "sample",
           "metrics": {
             "citations": {
-              "percentile": 99.038,
-              "below": 309,
+              "percentile": 99.359,
+              "below": 310,
               "equal": 0,
-              "above": 3,
+              "above": 2,
               "n": 312,
               "method": "sample",
-              "mean": 89.606,
+              "mean": 56.981,
               "cutoffs": {
                 "75": 17,
-                "90": 112,
-                "95": 373,
-                "99": 1084
+                "90": 91,
+                "95": 347,
+                "99": 960
               },
               "median": 1.0,
               "summary_n": 312
             },
             "h_index": {
-              "percentile": 99.359,
-              "below": 310,
+              "percentile": 100.0,
+              "below": 312,
               "equal": 0,
-              "above": 2,
+              "above": 0,
               "n": 312,
               "method": "sample",
-              "mean": 1.705,
+              "mean": 1.423,
               "cutoffs": {
-                "75": 2,
-                "90": 4,
+                "75": 1,
+                "90": 3,
                 "95": 7,
-                "99": 17
+                "99": 14
               },
               "median": 1.0,
               "summary_n": 312
             },
             "i10_index": {
-              "percentile": 99.359,
-              "below": 310,
+              "percentile": 100.0,
+              "below": 312,
               "equal": 0,
-              "above": 2,
+              "above": 0,
               "n": 312,
               "method": "sample",
-              "mean": 1.458,
+              "mean": 0.917,
               "cutoffs": {
                 "75": 1,
                 "90": 2,
                 "95": 5,
-                "99": 24
+                "99": 17
               },
               "median": 0.0,
               "summary_n": 312
             },
             "works": {
+              "percentile": 99.679,
+              "below": 311,
+              "equal": 0,
+              "above": 1,
+              "n": 312,
+              "method": "sample",
+              "mean": 4.131,
+              "cutoffs": {
+                "75": 3,
+                "90": 10,
+                "95": 19,
+                "99": 33
+              },
+              "median": 1.0,
+              "summary_n": 312
+            },
+            "citations_per_work": {
+              "percentile": 92.147,
+              "below": 287,
+              "equal": 1,
+              "above": 24,
+              "n": 312,
+              "method": "sample",
+              "mean": 11.896,
+              "cutoffs": {
+                "75": 5.2,
+                "90": 17.0,
+                "95": 32.84848484848485,
+                "99": 152.9090909090909
+              },
+              "median": 1.0,
+              "summary_n": 312
+            },
+            "annual_citations": {
               "percentile": 99.359,
               "below": 310,
               "equal": 0,
               "above": 2,
               "n": 312,
               "method": "sample",
-              "mean": 5.016,
-              "cutoffs": {
-                "75": 4,
-                "90": 10,
-                "95": 19,
-                "99": 57
-              },
-              "median": 1.0,
-              "summary_n": 312
-            },
-            "citations_per_work": {
-              "percentile": 91.667,
-              "below": 285,
-              "equal": 2,
-              "above": 25,
-              "n": 312,
-              "method": "sample",
-              "mean": 11.761,
-              "cutoffs": {
-                "75": 5.3,
-                "90": 19.91304347826087,
-                "95": 33.0,
-                "99": 69.0
-              },
-              "median": 1.0,
-              "summary_n": 312
-            },
-            "annual_citations": {
-              "percentile": 99.038,
-              "below": 309,
-              "equal": 0,
-              "above": 3,
-              "n": 312,
-              "method": "sample",
-              "mean": 18.096,
+              "mean": 9.615,
               "cutoffs": {
                 "75": 2,
-                "90": 16,
-                "95": 80,
-                "99": 204
+                "90": 15,
+                "95": 67,
+                "99": 170
               },
               "median": 0.0,
               "summary_n": 312
@@ -267,221 +267,221 @@
         },
         "field": {
           "peer_count": 9999,
-          "population": 712932,
+          "population": 715487,
           "requested": 10000,
           "method": "sample",
           "metrics": {
             "citations": {
-              "percentile": 96.67,
-              "below": 689182,
-              "equal": 12,
-              "above": 23738,
-              "n": 712932,
+              "percentile": 96.682,
+              "below": 691743,
+              "equal": 13,
+              "above": 23731,
+              "n": 715487,
               "method": "population",
-              "mean": 243.868,
+              "mean": 223.48,
               "median": 5,
               "cutoffs": {
-                "75": 60,
-                "90": 309,
-                "95": 804,
-                "99": 4204
+                "75": 56,
+                "90": 278,
+                "95": 749,
+                "99": 4096
               },
               "summary_n": 9999
             },
             "h_index": {
-              "percentile": 97.608,
-              "below": 695159,
-              "equal": 1443,
-              "above": 16330,
-              "n": 712932,
+              "percentile": 97.615,
+              "below": 697698,
+              "equal": 1451,
+              "above": 16338,
+              "n": 715487,
               "method": "population",
-              "mean": 2.844,
+              "mean": 2.749,
               "median": 1,
               "cutoffs": {
                 "75": 3,
-                "90": 7,
-                "95": 12,
-                "99": 30
+                "90": 6,
+                "95": 11,
+                "99": 31
               },
               "summary_n": 9999
             },
             "i10_index": {
-              "percentile": 98.255,
-              "below": 700297,
-              "equal": 392,
-              "above": 12243,
-              "n": 712932,
+              "percentile": 98.259,
+              "below": 702834,
+              "equal": 391,
+              "above": 12262,
+              "n": 715487,
               "method": "population",
-              "mean": 3.317,
+              "mean": 3.208,
               "median": 0,
               "cutoffs": {
                 "75": 1,
-                "90": 6,
-                "95": 14,
-                "99": 57
+                "90": 5,
+                "95": 12,
+                "99": 60
               },
               "summary_n": 9999
             },
             "works": {
-              "percentile": 96.678,
-              "below": 689006,
-              "equal": 491,
-              "above": 23435,
-              "n": 712932,
+              "percentile": 96.685,
+              "below": 691526,
+              "equal": 489,
+              "above": 23472,
+              "n": 715487,
               "method": "population",
-              "mean": 10.655,
+              "mean": 10.221,
               "median": 3,
               "cutoffs": {
                 "75": 7,
-                "90": 20,
-                "95": 41,
+                "90": 18,
+                "95": 38,
                 "99": 140
               },
               "summary_n": 9999
             },
             "citations_per_work": {
-              "percentile": 85.969,
-              "below": 8588,
-              "equal": 16,
-              "above": 1395,
+              "percentile": 86.094,
+              "below": 8601,
+              "equal": 15,
+              "above": 1383,
               "n": 9999,
               "method": "sample",
-              "mean": 12.251,
+              "mean": 11.591,
               "cutoffs": {
-                "75": 11.0,
+                "75": 10.818181818181818,
                 "90": 30.0,
-                "95": 51.82093663911846,
+                "95": 50.42857142857143,
                 "99": 134.33333333333334
               },
-              "median": 1.75,
+              "median": 1.667,
               "summary_n": 9999
             },
             "annual_citations": {
-              "percentile": 98.499,
-              "below": 9843,
+              "percentile": 98.629,
+              "below": 9855,
               "equal": 0,
-              "above": 150,
-              "n": 9993,
+              "above": 137,
+              "n": 9992,
               "method": "sample",
-              "mean": 23.986,
+              "mean": 20.78,
               "cutoffs": {
                 "75": 5,
-                "90": 30,
-                "95": 84,
-                "99": 379
+                "90": 27,
+                "95": 74,
+                "99": 384
               },
-              "median": 0,
-              "summary_n": 9993
+              "median": 0.0,
+              "summary_n": 9992
             }
           }
         },
         "field2017": {
-          "peer_count": 320,
+          "peer_count": 322,
           "population": null,
           "requested": 10000,
           "method": "sample",
           "metrics": {
             "citations": {
-              "percentile": 99.062,
-              "below": 317,
+              "percentile": 99.379,
+              "below": 320,
               "equal": 0,
-              "above": 3,
-              "n": 320,
+              "above": 2,
+              "n": 322,
               "method": "sample",
-              "mean": 83.094,
+              "mean": 73.717,
               "cutoffs": {
                 "75": 53,
-                "90": 234,
-                "95": 396,
+                "90": 199,
+                "95": 329,
                 "99": 1048
               },
-              "median": 6.0,
-              "summary_n": 320
+              "median": 6.5,
+              "summary_n": 322
             },
             "h_index": {
-              "percentile": 99.531,
-              "below": 318,
+              "percentile": 99.845,
+              "below": 321,
               "equal": 1,
-              "above": 1,
-              "n": 320,
+              "above": 0,
+              "n": 322,
               "method": "sample",
-              "mean": 2.312,
+              "mean": 2.087,
               "cutoffs": {
                 "75": 2,
                 "90": 6,
-                "95": 10,
-                "99": 19
+                "95": 8,
+                "99": 15
               },
               "median": 1.0,
-              "summary_n": 320
+              "summary_n": 322
             },
             "i10_index": {
-              "percentile": 99.688,
-              "below": 319,
+              "percentile": 100.0,
+              "below": 322,
               "equal": 0,
-              "above": 1,
-              "n": 320,
+              "above": 0,
+              "n": 322,
               "method": "sample",
-              "mean": 1.941,
+              "mean": 1.584,
               "cutoffs": {
                 "75": 1,
-                "90": 5,
-                "95": 10,
-                "99": 28
+                "90": 4,
+                "95": 7,
+                "99": 23
               },
               "median": 0.0,
-              "summary_n": 320
+              "summary_n": 322
             },
             "works": {
-              "percentile": 98.906,
-              "below": 316,
+              "percentile": 98.913,
+              "below": 318,
               "equal": 1,
               "above": 3,
-              "n": 320,
+              "n": 322,
               "method": "sample",
-              "mean": 7,
+              "mean": 6.475,
               "cutoffs": {
                 "75": 7,
-                "90": 15,
-                "95": 24,
+                "90": 14,
+                "95": 23,
                 "99": 58
               },
               "median": 3.0,
-              "summary_n": 320
+              "summary_n": 322
             },
             "citations_per_work": {
-              "percentile": 88.594,
-              "below": 282,
+              "percentile": 87.733,
+              "below": 281,
               "equal": 3,
-              "above": 35,
-              "n": 320,
+              "above": 38,
+              "n": 322,
               "method": "sample",
-              "mean": 9.649,
+              "mean": 10.283,
               "cutoffs": {
-                "75": 11.733333333333333,
-                "90": 24.0,
-                "95": 32.0,
+                "75": 11.5,
+                "90": 25.25,
+                "95": 37.0,
                 "99": 117.0
               },
-              "median": 2.0,
-              "summary_n": 320
+              "median": 2.143,
+              "summary_n": 322
             },
             "annual_citations": {
-              "percentile": 99.375,
-              "below": 318,
+              "percentile": 99.689,
+              "below": 321,
               "equal": 0,
-              "above": 2,
-              "n": 320,
+              "above": 1,
+              "n": 322,
               "method": "sample",
-              "mean": 14.934,
+              "mean": 14.373,
               "cutoffs": {
                 "75": 9,
-                "90": 37,
-                "95": 75,
-                "99": 213
+                "90": 27,
+                "95": 70,
+                "99": 242
               },
               "median": 1.0,
-              "summary_n": 320
+              "summary_n": 322
             }
           },
           "source_status": "verified year bins; conditional sample"
@@ -499,12 +499,12 @@
               "above": 92,
               "n": 194,
               "method": "network",
-              "mean": 3710.691,
+              "mean": 3712.67,
               "cutoffs": {
-                "75": 3973,
-                "90": 10779,
-                "95": 18011,
-                "99": 35313
+                "75": 3974,
+                "90": 10782,
+                "95": 18014,
+                "99": 35488
               },
               "median": 1164.5,
               "summary_n": 194
@@ -516,7 +516,7 @@
               "above": 87,
               "n": 194,
               "method": "network",
-              "mean": 22.938,
+              "mean": 22.928,
               "cutoffs": {
                 "75": 33,
                 "90": 52,
@@ -527,13 +527,13 @@
               "summary_n": 194
             },
             "i10_index": {
-              "percentile": 61.082,
+              "percentile": 60.825,
               "below": 118,
-              "equal": 1,
-              "above": 75,
+              "equal": 0,
+              "above": 76,
               "n": 194,
               "method": "network",
-              "mean": 54.144,
+              "mean": 54.17,
               "cutoffs": {
                 "75": 73,
                 "90": 161,
@@ -550,7 +550,7 @@
               "above": 95,
               "n": 194,
               "method": "network",
-              "mean": 120.588,
+              "mean": 120.758,
               "cutoffs": {
                 "75": 159,
                 "90": 355,
@@ -567,11 +567,11 @@
               "above": 85,
               "n": 194,
               "method": "network",
-              "mean": 23.57,
+              "mean": 23.517,
               "cutoffs": {
                 "75": 30.86842105263158,
                 "90": 44.666666666666664,
-                "95": 63.06349206349206,
+                "95": 63.07936507936508,
                 "99": 113.30434782608695
               },
               "median": 19.8,
@@ -584,11 +584,11 @@
               "above": 67,
               "n": 194,
               "method": "network",
-              "mean": 387.768,
+              "mean": 388.072,
               "cutoffs": {
-                "75": 460,
+                "75": 461,
                 "90": 878,
-                "95": 1243,
+                "95": 1244,
                 "99": 3546
               },
               "median": 134.0,
@@ -596,7 +596,7 @@
             }
           },
           "source_status": "partial",
-          "source_observed_at": "2026-12-21T02:53:31+00:00"
+          "source_observed_at": "2026-12-21T09:42:50+00:00"
         },
         "citers": {
           "peer_count": 4509,
@@ -605,30 +605,30 @@
           "method": "network",
           "metrics": {
             "citations": {
-              "percentile": 66.489,
-              "below": 2998,
+              "percentile": 66.511,
+              "below": 2999,
               "equal": 0,
-              "above": 1511,
+              "above": 1510,
               "n": 4509,
               "method": "network",
-              "mean": 2647.719,
+              "mean": 2648.442,
               "cutoffs": {
-                "75": 2130,
+                "75": 2131,
                 "90": 6289,
-                "95": 12013,
-                "99": 34133
+                "95": 12016,
+                "99": 34157
               },
-              "median": 448,
+              "median": 447,
               "summary_n": 4509
             },
             "h_index": {
-              "percentile": 69.738,
-              "below": 3102,
+              "percentile": 69.76,
+              "below": 3103,
               "equal": 85,
-              "above": 1322,
+              "above": 1321,
               "n": 4509,
               "method": "network",
-              "mean": 16.672,
+              "mean": 16.67,
               "cutoffs": {
                 "75": 24,
                 "90": 40,
@@ -639,13 +639,13 @@
               "summary_n": 4509
             },
             "i10_index": {
-              "percentile": 73.509,
-              "below": 3305,
-              "equal": 19,
+              "percentile": 73.497,
+              "below": 3304,
+              "equal": 20,
               "above": 1185,
               "n": 4509,
               "method": "network",
-              "mean": 38.568,
+              "mean": 38.571,
               "cutoffs": {
                 "75": 41,
                 "90": 104,
@@ -656,37 +656,37 @@
               "summary_n": 4509
             },
             "works": {
-              "percentile": 64.238,
+              "percentile": 64.227,
               "below": 2891,
-              "equal": 11,
-              "above": 1607,
+              "equal": 10,
+              "above": 1608,
               "n": 4509,
               "method": "network",
-              "mean": 87.932,
+              "mean": 87.966,
               "cutoffs": {
                 "75": 94,
                 "90": 225,
-                "95": 350,
+                "95": 351,
                 "99": 769
               },
               "median": 30,
               "summary_n": 4509
             },
             "citations_per_work": {
-              "percentile": 67.654,
-              "below": 3048,
+              "percentile": 67.742,
+              "below": 3052,
               "equal": 5,
-              "above": 1456,
+              "above": 1452,
               "n": 4509,
               "method": "network",
-              "mean": 19.546,
+              "mean": 19.529,
               "cutoffs": {
-                "75": 26.166666666666668,
-                "90": 41.6401766004415,
-                "95": 55.22784810126582,
+                "75": 26.15,
+                "90": 41.66004415011037,
+                "95": 55.23809523809524,
                 "99": 94.36363636363636
               },
-              "median": 14.344,
+              "median": 14.319,
               "summary_n": 4509
             },
             "annual_citations": {
@@ -696,23 +696,23 @@
               "above": 1176,
               "n": 4509,
               "method": "network",
-              "mean": 316.19,
+              "mean": 316.279,
               "cutoffs": {
                 "75": 294,
                 "90": 729,
-                "95": 1334,
-                "99": 3477
+                "95": 1337,
+                "99": 3481
               },
               "median": 77,
               "summary_n": 4509
             }
           },
           "source_status": "partial",
-          "source_observed_at": "2026-12-21T02:53:31+00:00"
+          "source_observed_at": "2026-12-21T09:42:50+00:00"
         }
       },
       "source": "OpenAlex author profiles",
-      "analytics_source_at": "2026-12-21T02:53:31+00:00"
+      "analytics_source_at": "2026-12-21T09:42:50+00:00"
     }
   ]
 }
