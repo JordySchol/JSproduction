@@ -23,10 +23,39 @@
  <section class="impact-intro">
   
   <h1>Research impact<span class="impact-accent">, over time.</span></h1>
-  <p>Citation history, bibliometrics and peer benchmarks.</p>
+  
   <div class="impact-runline"><span class="impact-pulse" aria-hidden="true"></span><span id="impact-status" role="status">Loading citation history…</span><span id="impact-last-update"></span></div>
  </section>
- <nav class="ia-quicknav" aria-label="Dashboard sections"><a href="#impact-kpis">Overview</a><a href="#impact-benchmarks">Peer benchmarks</a><a href="#ia-concentration" data-impact-tab="publications">Impact</a><a href="#ia-h-goals" data-impact-tab="momentum">H-index goals</a><a href="#paper-table-title">Publications</a><a href="#ia-geography" data-impact-tab="networks">Geography</a><a href="#paper-trend-title">Citation history</a><a href="visitor-statistics.html">Visitor statistics</a></nav>
+ <nav class="ia-quicknav" aria-label="Dashboard views" id="impact-views">
+<a href="#impact-kpis" data-view="overview">Overview</a>
+<a href="#ia-panel-momentum" data-view="momentum">Growth</a>
+<a href="#paper-table-title" data-view="publications">Papers</a>
+<a href="#ia-panel-networks" data-view="networks">Network</a>
+<a href="#impact-benchmarks" data-view="peers">Benchmarks</a>
+<a href="#outlook" data-view="forecast">Forecast</a>
+</nav>
+<style>
+#content .impact-card-header>.impact-action{flex:0 0 auto;min-height:44px;max-width:100%}
+#content .impact-intro h1{font-size:clamp(1.8rem,4vw,3.5rem)}
+#content .impact-intro{margin-bottom:18px}
+#content .impact-runline{margin-top:12px}
+#content .impact-kpi-label>span:not([id]){display:none}
+#impact-views{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;scroll-margin-top:12px}
+#impact-views a{justify-content:center;padding:8px 2px;min-height:44px;border-radius:12px;font-size:clamp(.72rem,1.45vw,.87rem)}
+#impact-views a[aria-current]{color:#092431;background:#88e4d6;border-color:#88e4d6}
+#content.views>[hidden],.views .ia-tabs,.views .impact-analytics-card .impact-overline,.views .ia-intro>:is(h2,.impact-overline,.impact-hint:not(.ia-data-status,.impact-warning)){display:none!important}
+.views .ia-intro{margin:0 0 15px}
+.views .ia-intro .ia-data-status{margin:0}
+.views .ia-panel{min-width:0}
+.views .ia-intro details{margin:6px 0}
+.views summary{cursor:pointer}
+.views .view-links{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.84rem;margin:0 0 18px}
+.views .view-links a,#outlook a{color:#90e9db;text-decoration:underline;text-underline-offset:3px}
+#outlook .fc-sub{font-size:1rem;margin:19px 0 6px;color:#93e7db}
+#outlook .fc-sub+details{border-top:none}
+#outlook .fc-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}
+@media(max-width:760px){#impact-views{grid-template-columns:repeat(3,minmax(0,1fr))}#impact-views a{font-size:clamp(11px,3.05vw,14px)}}
+</style>
  <section aria-label="Impact overview" class="impact-kpis" id="impact-kpis">
   <div class="impact-kpi"><div class="impact-kpi-label">Dimensions citations <span>Collection</span></div><strong id="kpi-dim">N/A</strong><small id="kpi-dim-note">Awaiting verified observations</small></div>
   <div class="impact-kpi"><div class="impact-kpi-label">OpenAlex citations <span>Collection</span></div><strong id="kpi-openalex">N/A</strong><small id="kpi-openalex-note">Awaiting verified observations</small></div>
@@ -161,7 +190,7 @@
 #outlook tr{padding:12px 0;border-top:1px solid #899aab44}
 #outlook td:first-child{margin-bottom:6px}
 }</style>
-<div class="impact-card-header"><div><h2>Publication outlook</h2><p id="fc-note">Interactive forecasts & monthly tracking · Sign in with an account that can read website analytics.</p></div>
+<div class="impact-card-header"><div><h2>Publication outlook</h2><p id="fc-note">Sign in with your website analytics account to explore projections and saved forecasts.</p></div>
 <button type="button" id="fc-open" class="impact-action">View forecast</button></div>
 <div id="fc-result" aria-live="polite"></div>
 </section>
@@ -294,10 +323,10 @@ function render(data,bench,archive){
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',horizons[i]===horizon));
   if(!result)return;
   const {metrics,total,baseH,milestones,validation,individual}=result,end=year+horizon;
-  const open=[...body.querySelectorAll('details')].map(d=>d.open);
+  const open=new Set([...body.querySelectorAll('details[open]')].map(d=>d.firstElementChild.textContent));
   viewId++;replay?.terminate();observer?.disconnect();observer=new ResizeObserver(entries=>entries.forEach(e=>e.target.redraw()));
-  body.replaceChildren();let idx=0;
-  const group=title=>{const d=el(body,'details');el(d,'summary',title);d.open=!!open[idx++];return d};
+  body.replaceChildren();
+  const group=title=>{const d=el(body,'details');el(d,'summary',title);d.open=open.has(title);return d};
   note.textContent='OpenAlex · '+data.date+' · '+f(total)+' citations · h-index '+baseH+' · '+papers.length+' of '+count+' papers measured';
   status.textContent='December '+end+' · Median estimates with 95% prediction intervals';
   const cards=el(body,'div','','tiles');
@@ -308,12 +337,9 @@ function render(data,bench,archive){
   const plots=el(body,'div','','plots');
   ['Cumulative citations','H-index','Annual citations','Citation sources'].forEach((v,i)=>chart(plots,i,v));
   const legend=el(plots.lastChild,'small');['Existing   ','Early (through '+(year+3)+')   ','Later'].forEach((v,i)=>el(legend,'span','● '+v).style.color=shades[i]);
-  const near=group('Year-end outlook & next h-index');
-  for(const i of [0,1]){const q=metrics[i][0];line(near,year+' '+['citations','h-index'][i],f(q[2])+' · 95% '+band(q))}
-  const goal=baseH+1;
-  el(near,'p',(goal-papers.filter(p=>p.n>=goal).length)+' more papers need at least '+goal+' citations.');
-  papers.filter(p=>p.n<goal).sort((a,b)=>b.n-a.n).slice(0,5).forEach(p=>line(near,p.title,p.n+' now · needs '+(goal-p.n)));
-  const ms=group('Milestone timeline');
+  const near=el(body,'p');
+  near.textContent='This December · '+[0,1].map(i=>{const q=metrics[i][0];return (i?'h-index ':'')+f(q[2])+(i?'':' citations')+' ('+band(q)+')'}).join(' · ')+' · 95% intervals';
+  const ms=group('Milestones & probabilities');
   el(ms,'p','Median first year reached and 95% range. Beyond means the threshold was not reached by '+end+' at that percentile.');
   const when=y=>y>end?'Beyond':y;
   milestones.slice().sort((a,b)=>a.q[2]-b.q[2]).forEach(({m,v,q})=>line(ms,m===1?'h = '+v:f(v)+(m===5?' papers':' citations'),when(q[2])+' · '+when(q[0])+' to '+when(q[4])));
@@ -336,7 +362,7 @@ function render(data,bench,archive){
   order.onchange=()=>{rows.replaceChildren();const k=order.selectedIndex+1;
    entries.sort((a,b)=>b[k]-a[k]).forEach(row=>{const tr=el(rows,'tr');row.forEach((v,i)=>{const j=i-years.length-2;el(tr,'td',v+(j>=0?'%':''),j>=0&&best[j]>0&&best[j]===v?'hot':'').dataset.col=heads[i]})})
   };order.onchange();
-  const chance=group('Milestone probabilities');
+  const chance=el(ms,'div');
   el(chance,'p','Share of 10,000 simulations reaching each target by December. Brighter teal means a higher probability.');
   const grid=el(chance,'div','','chance');
   ['Target',...horizons.map(n=>'+'+n+'Y')].forEach(v=>el(grid,'b',v));
@@ -377,7 +403,7 @@ function render(data,bench,archive){
    stacked.style.setProperty('--cursor',100*j/(horizon+1)+'%');
    entriesByTopic.forEach(([title,v],i)=>{const row=el(topicRows,'div','','line');el(row,'b','● '+title).style.color=palette[i];el(row,'span',f(Math.round(v.base))+' → '+f(Math.round(layers[i][j])))})
   };seek.oninput();
-  const peers=group('Career-stage benchmarks');
+  const peers=group('Peer thresholds');
   const cohort=select(peers,'Comparison group',['2017 debut + research topics','All 2017 debuts']);
   const metric=select(peers,'Measure',['Citations','H-index']),peerRows=el(peers,'div');
   cohort.onchange=metric.onchange=()=>{
@@ -387,15 +413,14 @@ function render(data,bench,archive){
    if(!last){el(peerRows,'p','Peer data unavailable.');return}
    const r=last.cohorts[c].metrics[key],q=metrics[metric.selectedIndex][horizon];
    el(peerRows,'p',last.month+' · '+r.n+' peers · '+(+last.month.slice(0,4)-2017)+' years since debut. The OpenAlex author profile includes works outside the curated forecast.');
-   line(peerRows,'Full profile · '+f(last.target[key]),'Percentile '+r.percentile.toFixed(1));
    line(peerRows,'Curated portfolio now',f(metric.selectedIndex?baseH:total));
    line(peerRows,'Curated projection · '+end+' (year '+(end-2017)+')',f(q[2])+' · 95% '+band(q));
    line(peerRows,'Peer median',f(r.median));
    for(const p of [75,90,95,99])line(peerRows,'Top '+(100-p)+'% threshold',r.cutoffs?.[p]!=null?f(r.cutoffs[p]):'Pending collection');
    el(peerRows,'p','Peer thresholds use observed samples. Future rankings are unknown. Small samples make extreme percentiles unstable.');
-   history.slice(-12).forEach(s=>line(peerRows,s.month+' · year '+(+s.month.slice(0,4)-2017),'Profile '+f(s.target[key])+' · peer median '+f(s.cohorts[c].metrics[key].median)))
+   el(peerRows,'a','Explore full benchmarks ↗').href='#impact-benchmarks';
   };cohort.onchange();
-  const tracking=group('Monthly forecast accuracy');
+  const tracking=group('Saved forecasts & accuracy');
   el(tracking,'p','Saved current-pace predictions stay fixed when you adjust the scenario. Actuals use the first January snapshot within 14 days of year-end. Differences include indexing changes.');
   const saved=(archive||[]).slice().reverse(),picker=select(tracking,'Forecast saved',saved.map(v=>v.saved)),report=el(tracking,'div');
   const upload=el(el(tracking,'label','Open private JSON reports locally'),'input');upload.type='file';upload.accept='.json';upload.multiple=true;
@@ -437,18 +462,28 @@ function render(data,bench,archive){
   };
   tracking.ontoggle=()=>{if(tracking.open&&!report.childElementCount)picker.onchange()};
   if(tracking.open)picker.onchange();
-  const test=group('Historical accuracy');
+  const test=group('Historical backtest');
   el(test,'p','One-year forecasts for papers already published at each cutoff. Only earlier citation bins inform the forecast. Current indexing may revise past counts.');
   validation.forEach(([y,n,q])=>line(test,y+' · '+n+' observed',q[2]+' predicted · 95% '+band(q)));
   if(validation.length)el(test,'p','Mean absolute error · '+(validation.reduce((s,[,n,q])=>s+Math.abs(n-q[2]),0)/validation.length).toFixed(1)+' citations. '+validation.filter(([,n,q])=>n>=q[0]&&n<=q[4]).length+' of '+validation.length+' observations within the 95% interval.');
-  const method=group('Assumptions & limitations');
+  const method=group('Model assumptions');
   for(const t of [
    'History uses OpenAlex citation years for the current bibliography. Unassigned citations enter at the snapshot line. The current calendar year combines observed counts and a simulated remainder. The horizon ends in December of the selected future year.',
    '10,000 simulations use negative binomial annual counts (shape 2). Each paper’s rate uses the last three calendar years weighted 0.5, 0.8 and 1, adjusted for exposure and pulled toward the portfolio average by 0.35 years. The publication year has 22% of first full-year exposure. Later rates decay 9% annually. Each trajectory scales each paper’s rate uniformly from 50% to 150%.',
    'Current output averages the last three complete years. Fractional output is randomly rounded each year. New papers sample first full-year citation counts from this portfolio. The h-index is recalculated per trajectory. Source areas show differences between cumulative medians.',
    'Above pace requires two citations above the prorated prior two-year average, or one year when only one is available. Renewed attention requires a decline followed by two above last year’s prorated pace.',
    'Intervals are conditional on these assumptions. Ageing and dispersion are fixed assumptions. Future changes in field, indexing and productivity may fall outside the bands. The short historical check cannot establish ten-year coverage.'
-  ])el(method,'p',t)
+  ])el(method,'p',t);
+  const extra=group('Annual citations & citation sources');
+  const secondary=el(extra,'div','','plots');secondary.append(plots.children[2],plots.lastChild);
+  const research=group('Paper & topic forecasts');
+  research.append(detail,topics,trends);
+  const goals=group('H-index & peer thresholds');
+  goals.append(sensitivity,peers);
+  tracking.append(test,method);
+  body.append(extra,ms,goals,research,tracking);
+  el(sensitivity,'a','Compare citation sources and tied papers ↗').href='#ia-h-goals';
+  extra.ontoggle=()=>{if(extra.open)secondary.querySelectorAll('figure > div').forEach(d=>d.redraw?.())};
  }
  paint();run()
 }
@@ -487,7 +522,55 @@ window.addEventListener('pagehide',()=>closeForecast());
 </script>
 <div id="impact-extended" aria-label="Extended research bibliometrics"><p class="impact-hint">Loading additional bibliometric analyses…</p></div>
 
-</main>
+</main><script>
+(()=>{
+ const main=document.getElementById('content'),nav=document.getElementById('impact-views'),extended=document.getElementById('impact-extended');
+ const sections=[...main.querySelectorAll(':scope>section:not(.impact-intro)')];
+ const byView={overview:['impact-kpis','paper-trend-title','recent-citations-title'],publications:['paper-table-title'],peers:['impact-benchmarks'],forecast:['outlook']};
+ const extendedViews=['momentum','publications','networks'];
+ const rootFor=key=>sections.find(s=>(s.id||s.getAttribute('aria-labelledby'))===key);
+ function route(scroll){
+  const id=location.hash.slice(1),target=document.getElementById(id);
+  const section=sections.find(s=>s.contains(target));
+  const active=Object.keys(byView).find(key=>byView[key].some(k=>rootFor(k)===section));
+  const panel=target?.closest('.ia-panel')?.id||id;
+  const view=active||extendedViews.find(v=>panel==='ia-panel-'+v||id==='ia-tab-'+v)||(id.startsWith('ia-')||id==='impact-extended'?'momentum':'overview');
+  const current=nav.querySelector('[data-view="'+view+'"]');
+  for(const link of nav.children)if(link===current)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  sections.forEach(s=>s.hidden=!(byView[view]||[]).some(k=>rootFor(k)===s));
+  extended.hidden=!extendedViews.includes(view);
+  if(!extended.hidden)document.getElementById('ia-tab-'+view)?.click();
+  main.classList.add('views');
+  if(scroll){
+   const top=[...nav.children].some(a=>a.hash===location.hash)||!target||id==='content';
+   const dest=top?nav:target;
+   dest.scrollIntoView({block:'start',behavior:'instant'});
+  }
+ }
+ function ready(){
+  if(!extended.querySelector('.ia-tabs'))return;
+  observer.disconnect();
+  const intro=extended.querySelector('.ia-intro'),legend=intro.querySelector('.impact-analytics-provenance');
+  const info=document.createElement('details'),summary=document.createElement('summary');
+  summary.textContent='How to read the data labels';info.append(summary,legend);intro.append(info);
+  extended.querySelectorAll('.ia-panel').forEach(p=>{
+   const links=document.createElement('div');links.className='view-links';
+   for(const card of p.querySelectorAll('section[id]')){
+    const a=document.createElement('a');a.href='#'+card.id;a.textContent=card.querySelector('h2').textContent;links.append(a)
+   }
+   if(p.id==='ia-panel-publications'){
+    const papers=rootFor('paper-table-title');papers.querySelector('.impact-card-header').after(links);
+   }else p.prepend(links);
+  });
+  route(location.hash.startsWith('#ia-'));
+ }
+ const observer=new MutationObserver(ready);observer.observe(extended,{childList:true});
+ route(false);ready();
+ window.addEventListener('hashchange',()=>route(true));
+ window.addEventListener('load',()=>{if(location.hash)route(true)},{once:true});
+ nav.addEventListener('click',e=>{if(e.target.hash===location.hash){e.preventDefault();route(true)}});
+})();
+</script>
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, historical Dimensions records, and OpenAlex. · <a href="visitor-statistics.html">Visitor statistics</a></span></footer>
 <script src="impact-reveal.js?v=20261216reveal" defer></script>
 <script src="impact-historical.js?v=20261216dimensions" defer></script>
