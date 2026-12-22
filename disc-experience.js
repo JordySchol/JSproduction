@@ -54,13 +54,13 @@ function projection(view,angle,part){
  }
  // Approximate the visible anatomical surfaces using the same orthographic camera,
  // elliptical anatomy, cutaway wedge, disc compression and exploded layer offsets.
- function tissueAt(view,angle,sx,sy,increment=.012){
-  const m=MODES[view],theta=angle+Math.PI*.10,el=Math.atan2(m.elevation,6),grade=m.grade||0,h=1-.37*grade/4;
+ function tissueAt(view,angle,sx,sy,increment=.012,camera=null){
+  const m=MODES[view],theta=camera?.theta??angle+Math.PI*.10,el=camera?.el??Math.atan2(m.elevation,6),grade=m.grade||0,h=1-.37*grade/4;
   const r=[Math.cos(theta),Math.sin(theta),0],u=[-Math.sin(el)*Math.sin(theta),Math.sin(el)*Math.cos(theta),Math.cos(el)],n=[Math.cos(el)*Math.sin(theta),-Math.cos(el)*Math.cos(theta),Math.sin(el)];
-  const px=(sx-.5)*m.scale,py=(.5-sy)*m.scale*H/W,base=r.map((v,i)=>v*px+u[i]*py);
-  const exploded=isExploded(view),cut=view!=="intact",shift=.27*(1-h),ez=.304-shift+(exploded?.26:0),bz=.533-shift+(exploded?.56:0);
+  const scale=camera?.scale??m.scale,px=(sx-.5)*scale,py=(.5-sy)*scale*H/W,base=r.map((v,i)=>v*px+u[i]*py);
+  const gap=camera?1-camera.f:isExploded(view)?1:0,cut=view!=="intact",shift=.27*(1-h),ez=.304-shift+.26*gap,bz=.533-shift+.56*gap;
   for(let depth=2;depth>=-2;depth-=increment){
-   const [x,y,z]=base.map((v,i)=>v+n[i]*depth),a=Math.atan2(x/1.42,-y/1.04),shape=(1+.035*Math.cos(3*a)+.016*Math.sin(5*a)+.012*Math.cos(8*a)),notch=1-.14*Math.exp(-Math.pow(Math.sin((a-Math.PI)/2)/.25,2)),rad=Math.hypot(x/1.42,y/(1.04*notch))/shape;
+   const x=base[0]+n[0]*depth,y=base[1]+n[1]*depth,z=base[2]+n[2]*depth,a=Math.atan2(x/1.42,-y/1.04),shape=(1+.035*Math.cos(3*a)+.016*Math.sin(5*a)+.012*Math.cos(8*a)),notch=1-.14*Math.exp(-Math.pow(Math.sin((a-Math.PI)/2)/.25,2)),rad=Math.hypot(x/1.42,y/(1.04*notch))/shape;
    const wedge=cut&&Math.abs(a)<Math.PI*.32,az=Math.abs(z-.023*Math.cos(a)*rad-.009*Math.sin(4*a)*rad);
    if(!wedge&&rad<=1.08&&Math.abs(az-bz)<.19)return null;
    if(!wedge&&rad<1.025&&Math.abs(az-ez)<.041)return "ep";
@@ -69,75 +69,222 @@ function projection(view,angle,part){
   }
   return null;
  }
- // Composite the exposed gel against a shaded inner wall before applying strain.
-// Sample the same anatomical occlusion field as the tissue picker.
-const gelCache=new Map();
-function gelFrame(d){
- const view=d.view||"cutaway",m=MODES[view],g=m.grade||0;
- const angle=d.view?wrap(d.index/m.count*TAU+Math.PI,TAU)-Math.PI:0;
- if(!d.image||view==="intact"||Math.abs(angle+.314)>1.75)return d;
- const w=d.w||W,h=d.h||H,key=[d.view||"assembly",d.index,w].join("/");
- if(gelCache.has(key))return gelCache.get(key);
- const sheet=document.createElement("canvas");sheet.width=w;sheet.height=h;
- const c=sheet.getContext("2d"),s=w/W;
- c.drawImage(d.image,d.x,d.y,w,h,0,0,w,h);
- const f=d.view?(m.exploded?0:1):d.index/(ASSEMBLY_COUNT-1);
- const scale=5.1-1.2*f,k=w/scale,theta=angle+.1*Math.PI;
- const x0=Math.floor(w*.27),y0=Math.floor(h*.32);
- const im=c.getImageData(x0,y0,w-2*x0,h-2*y0),p=im.data;
- const mask=document.createElement("canvas");mask.width=im.width;mask.height=im.height;
- const mc=mask.getContext("2d"),step=7*s;
- for(let y=0;y<im.height;y+=step)for(let x=0;x<im.width;x+=step){
-  const u=(x+x0+step/2)/w-.5,v=(y+y0+step/2)/h-.5;
-  if(tissueAt(view,angle,.5+u*scale/m.scale,.5+v*scale/m.scale,.045)==="np")mc.fillRect(x,y,step,step);
- }
- mc.filter="blur("+3*s+"px)";mc.globalCompositeOperation="copy";mc.drawImage(mask,0,0);
- const a=mc.getImageData(0,0,im.width,im.height).data;
- const opacity=[.18,.26,.35,.45,.56][g];
- const original=g===4?p.slice():null;
- for(let i=0;i<p.length;i+=4){
-  const x=i/4%im.width,y=Math.floor(i/4/im.width);
-  let coverage=a[i+3]/255;
-  if(g>=3&&coverage>.1&&p[i]-p[i+1]>45&&p[i+1]-p[i+2]>19&&Math.abs(x+x0-w/2)<k*.8&&Math.abs(y+y0-h/2)<k*.44)coverage=1;
-  if(!coverage)continue;
-  const depth=(y+y0-h/2)/k,light=1+.26*Math.tanh((depth-.13)*12);
-  const wall=[119+g*10,164-g*2,164-g*6];
-  // Remove small pre-rendered cell bodies from the final fibrotic stage.
-  if(original&&coverage>.06&&(p[i+1]-p[i+2]<32||p[i]-p[i+1]<59)){
-   let r=0,b=0,t=0,n=0;
-   for(let j=-10;j<=10;j+=4)for(let l=-10;l<=10;l+=4){
-    const q=i+4*(Math.round(j*s)*im.width+Math.round(l*s));
-    if(original[q]-original[q+1]>36&&original[q+1]-original[q+2]>12){
-     r+=original[q];t+=original[q+1];b+=original[q+2];n++;
-    }
+ // The source renders contain baked-in, enlarged cell profiles. Reconstruct their
+ // low-frequency matrix shading, then composite a single consistent population of
+ // nucleated cells. This is a visual optical model, not histomorphometry.
+ const NP_STAGES=[
+  {cells:28,tie2:6,haze:.14,tint:[118,154,147],fibrosis:.04},
+  {cells:19,tie2:2,haze:.27,tint:[130,153,143],fibrosis:.15},
+  {cells:11,tie2:0,haze:.41,tint:[146,151,136],fibrosis:.33},
+  {cells:5,tie2:0,haze:.56,tint:[151,143,126],fibrosis:.56},
+  {cells:0,tie2:0,haze:.70,tint:[156,136,113],fibrosis:.80}
+ ];
+ function npPopulation(){
+  // Stable world-space centres: changing resolution, angle or IDD stage cannot
+  // randomly move a surviving cell. Both types share the same radius distribution.
+  let seed=17813;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  const placed=[],groups={npc:[],tie2:[]};
+  const greenSites=[[-.34,-.32,.09],[.34,-.19,.10],[.18,-.39,-.09],[-.17,-.36,-.11],[.01,.08,.14],[-.43,.04,-.06]];
+  const candidates=Array.from({length:600},()=>{
+   const a=random()*TAU,r=.40*Math.sqrt(random())+.015;
+   return {x:1.42*r*Math.sin(a),y:-1.04*r*Math.cos(a),z:(random()-.5)*.255};
+  });
+  const theta=Math.PI*.1,el=Math.atan2(2.5,6),sx=p=>p.x*Math.cos(theta)+p.y*Math.sin(theta),sy=p=>-Math.sin(el)*p.x*Math.sin(theta)+Math.sin(el)*p.y*Math.cos(theta)+Math.cos(el)*p.z;
+  function append(type,p){
+   const cell={...p,radius:.030+.012*random(),aspect:.74+.24*random(),rotation:random()*TAU,phase:random()*TAU,type};
+   groups[type].push(cell);placed.push(cell);
+  }
+  for(const [x,y,z] of greenSites)append("tie2",{x,y,z});
+  // Farthest-point sampling in world and screen space avoids unnatural
+  // stacking at the default camera angle; every smaller subset remains spread.
+  const survivorSites=[[-.38,-.31,.015],[.02,-.28,.095],[.36,-.23,.02],[-.12,-.39,-.10],[.27,-.13,-.135]];
+  for(const [x,y,z] of survivorSites)append("npc",{x,y,z});
+  for(let i=survivorSites.length;i<NP_STAGES[0].cells;i++){
+   let best=-1,score=-1;
+   for(let j=0;j<candidates.length;j++){
+    const p=candidates[j];let gap=Infinity;
+    for(const q of placed)gap=Math.min(gap,Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z),1.65*Math.hypot(sx(p)-sx(q),sy(p)-sy(q)));
+    const centerBonus=1-.40*Math.max(0,Math.abs(sy(p))-.17);
+    const value=gap*(1.04-.20*p.y)*centerBonus;
+    if(value>score){best=j;score=value;}
    }
-   if(n>5){const mix=clamp(Math.max(32-p[i+1]+p[i+2],59-p[i]+p[i+1])/15,0,1);p[i]+=mix*(r/n-p[i]);p[i+1]+=mix*(t/n-p[i+1]);p[i+2]+=mix*(b/n-p[i+2]);coverage=Math.max(coverage,mix*clamp((n-6)/12,0,1))}
+   append("npc",candidates.splice(best,1)[0]);
   }
-  for(let j=0;j<3;j++){
-   const inner=g<2?128+(p[i+j]-110)*1.42+[0,13,16][j]:wall[j]*light+.34*(p[i+j]-[162,116,85][j]);
-   p[i+j]+=coverage*(1-opacity)*(inner-p[i+j]);
+  return groups;
+ }
+ const NP_POPULATION=npPopulation();
+ function npCellsAt(grade){
+  const stage=NP_STAGES[grade];
+  return NP_POPULATION.npc.slice(0,stage.cells).concat(NP_POPULATION.tie2.slice(0,stage.tie2));
+ }
+ function npCamera(view,angle,assembly=null){
+  const m=MODES[view],f=assembly===null?(isExploded(view)?0:1):clamp(assembly,0,1),theta=angle+Math.PI*.1;
+  const scale=assembly===null?m.scale:5.10-1.20*f,elevation=assembly===null?m.elevation:2.48+.02*f,el=Math.atan2(elevation,6);
+  return {theta,scale,el,f,right:[Math.cos(theta),Math.sin(theta),0],
+   up:[-Math.sin(el)*Math.sin(theta),Math.sin(el)*Math.cos(theta),Math.cos(el)],
+   normal:[Math.cos(el)*Math.sin(theta),-Math.cos(el)*Math.cos(theta),Math.sin(el)]};
+ }
+ function npProject(cell,grade,camera,w,h){
+  const z=cell.z*(1-.37*grade/4),p=[cell.x,cell.y,z],dot=v=>v[0]*p[0]+v[1]*p[1]+v[2]*p[2];
+  return {x:w/2+w/camera.scale*dot(camera.right),y:h/2-w/camera.scale*dot(camera.up),depth:dot(camera.normal),
+   radius:w/camera.scale*cell.radius,aspect:cell.aspect,rotation:cell.rotation+camera.theta*.55,phase:cell.phase,type:cell.type};
+ }
+ // Use the same anatomical occlusion field as the tissue picker, but sample
+ // the actual exploded / assembly camera rather than the assembled camera.
+ function npCoverage(view,angle,w,h,assembly,x0,y0,rw,rh){
+  const cam=npCamera(view,angle,assembly),step=Math.max(2,Math.round(w/160)),cols=Math.ceil(rw/step)+1,rows=Math.ceil(rh/step)+1;
+  const field=new Float32Array(cols*rows),coverage=new Float32Array(rw*rh);
+  const hh=.29*(1-.37*(MODES[view].grade||0)/4),extentX=Math.hypot(.83*cam.right[0],.62*cam.right[1]),extentY=Math.hypot(.83*cam.up[0],.62*cam.up[1])+hh*Math.abs(cam.up[2]);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const sx=(x0+i*step)/w,sy=(y0+j*step)/h;
+   if(Math.abs(sx-.5)*cam.scale>extentX+.04||Math.abs(sy-.5)*cam.scale*H/W>extentY+.04)continue;
+   field[j*cols+i]=tissueAt(view,angle,sx,sy,.035,cam)==="np"?1:0;
+  }
+  for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){
+   const i=Math.floor(x/step),j=Math.floor(y/step),u=x/step-i,v=y/step-j;
+   const k=j*cols+i,b=field[k]*(1-u)+field[k+1]*u,t=field[k+cols]*(1-u)+field[k+cols+1]*u;
+   const a=b*(1-v)+t*v;
+   coverage[y*rw+x]=a*a*(3-2*a);
+  }
+  return coverage;
+ }
+ function npMatrix(p,w,h,view,angle,assembly=null){
+  const grade=MODES[view].grade||0,stage=NP_STAGES[grade],cam=npCamera(view,angle,assembly);
+  const x0=Math.floor(w*.25),y0=Math.floor(h*.30),rw=w-2*x0,rh=h-2*y0;
+  const coverage=npCoverage(view,angle,w,h,assembly,x0,y0,rw,rh),stride=rw+1,size=stride*(rh+1);
+  const R=new Float64Array(size),G=new Float64Array(size),B=new Float64Array(size),N=new Float64Array(size),legacy=new Uint8Array(rw*rh);
+  // Late baked renders have a distinctive orange core. Refine just the nearby
+  // silhouette using its source chroma, without spilling over into AF or bone.
+  if(grade>=3){
+   const src=coverage.slice(),pad=Math.ceil(w*.009);
+   for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){
+    const j=y*rw+x,i=((y+y0)*w+x+x0)*4,r=p[i],g=p[i+1],b=p[i+2];
+    if(src[j]>.99||p[i+3]<160||r-g<29||g-b<20)continue;
+    let nearby=0;for(let v=-pad;v<=pad;v+=pad||1)for(let u=-pad;u<=pad;u+=pad||1){const xx=x+u,yy=y+v;if(xx>=0&&xx<rw&&yy>=0&&yy<rh)nearby=Math.max(nearby,src[yy*rw+xx]);}
+    if(nearby>.5)coverage[j]=Math.max(src[j],clamp((r-g-29)/12,0,1)*clamp((g-b-20)/12,0,1));
+   }
+  }
+  let present=0;
+  const Lg=new Int32Array(size);
+  // Find the original violet cell cores, then remove their surrounding
+  // cytoplasmic halos as well. This prevents ghost cell shapes at grade four.
+  for(let y=0;y<rh;y++){
+   let row=0;
+   for(let x=0;x<rw;x++){
+    const j=y*rw+x,i=((y+y0)*w+x+x0)*4,r=p[i],g=p[i+1],b=p[i+2],a=coverage[j];
+    if(p[i+3]<110||a<.92&&r>g+40&&r>b+40&&g-b<11){coverage[j]=0}
+    if(grade<2&&a<.96&&r-g>18)coverage[j]*=clamp(1-(r-g-18)/25,0,1);
+    const old=coverage[j]>.45&&(grade<2?(b>=g-1&&r>g-18&&b>r+3):(b>g-4&&r-g<42));
+    row+=old?1:0;const k=(y+1)*stride+x+1;Lg[k]=Lg[k-stride]+row;
+   }
+  }
+  const sum=(table,x1,y1,x2,y2)=>table[y2*stride+x2]-table[y1*stride+x2]-table[y2*stride+x1]+table[y1*stride+x1];
+  const halo=Math.max(3,Math.round(w*(grade<2?.0085:.010)));
+  // A masked summed-area table removes old cell profiles without blurring
+  // across annulus or endplate boundaries. Preserve the native matrix shading.
+  for(let y=0;y<rh;y++){
+   let ar=0,ag=0,ab=0,an=0;
+   for(let x=0;x<rw;x++){
+    const j=y*rw+x,i=((y+y0)*w+x+x0)*4,r=p[i],g=p[i+1],b=p[i+2];
+    const oldCell=sum(Lg,Math.max(0,x-halo),Math.max(0,y-halo),Math.min(rw,x+halo+1),Math.min(rh,y+halo+1))>2;
+    legacy[j]=oldCell?1:0;
+    const weight=coverage[j]>.55&&!oldCell?coverage[j]:0;
+    if(weight){ar+=r*weight;ag+=g*weight;ab+=b*weight;an+=weight;present++}
+    const k=(y+1)*stride+x+1,l=k-stride;
+    R[k]=R[l]+ar;G[k]=G[l]+ag;B[k]=B[l]+ab;N[k]=N[l]+an;
+   }
+  }
+  if(present<20)return null;
+  const blur=Math.max(6,Math.round(w*(grade<2?.018:.015))),t=stage.tint;
+  const colorMean=[0,0,0];
+  const total=N[size-1];colorMean[0]=R[size-1]/total;colorMean[1]=G[size-1]/total;colorMean[2]=B[size-1]/total;
+  const lum=rgb=>rgb[0]*.27+rgb[1]*.55+rgb[2]*.18,mean=lum(colorMean),target=lum(t);
+  for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){
+   const j=y*rw+x,i=((y+y0)*w+x+x0)*4,a=coverage[j];if(a<.015)continue;
+   const x1=Math.max(0,x-blur),y1=Math.max(0,y-blur),x2=Math.min(rw,x+blur+1),y2=Math.min(rh,y+blur+1),n=sum(N,x1,y1,x2,y2);
+   const d=blur*2,q1=Math.max(0,x-d),r1=Math.max(0,y-d),q2=Math.min(rw,x+d+1),r2=Math.min(rh,y+d+1),broad=sum(N,q1,r1,q2,r2);
+   if(n<5&&broad<5)continue;
+   const confidence=clamp((n/((x2-x1)*(y2-y1))-.04)*2.8,0,1);
+   const weight=n<5?0:broad<5?1:confidence;
+   const base=[R,G,B].map(T=>(n>0?sum(T,x1,y1,x2,y2)/n:0)*weight+(broad>0?sum(T,q1,r1,q2,r2)/broad:0)*(1-weight));
+   const L=lum(base),rawL=p[i]*.27+p[i+1]*.55+p[i+2]*.18,detail=legacy[j]?0:clamp(rawL-L,-23,23)*clamp((n/((x2-x1)*(y2-y1))-.40)*2.0,0,1),localShade=(L-mean)*(1.24-stage.haze*.35)+detail*(grade<2?.47:.60),u=(x+x0-w*.5)/(w/cam.scale),v=(y+y0-h*.5)/(w/cam.scale);
+   // Fine, low contrast matrix texture becomes slightly more fibrillar with
+   // advancing fibrosis. No artificial glitter or hard posterized boundary.
+   const phase=4.3*Math.sin(u*11+v*9)+2.4*Math.cos(u*31-v*17);
+   const fiber=Math.sin(v*105+u*18+phase)*Math.sin(u*31-v*19);
+   const texture=stage.fibrosis*(2.1*fiber+1.2*Math.sin(v*61+u*44+phase));
+   const wet=.8*Math.sin(u*57+v*42)*Math.cos(v*49-u*13)*(1-stage.haze);
+   // Only a diffuse suggestion of the transmitted interior remains in the
+   // later stages. The healthy and mild renders already contain this light.
+   const transmitted=grade>=2?(1-stage.haze)*(10*Math.tanh((v-.075)*7)-5*Math.exp(-(((u+.22)/.34)**2+((v+.09)/.18)**2))):0;
+   const correction=[.22,.44,.62,.78,.84][grade],shaded=mean*(1-correction)+target*correction+localShade+texture+wet+transmitted;
+   for(let k=0;k<3;k++){
+    const hue=t[k]-target,under=base[k]-L;
+    // Grade zero retains more of the original light transmission, whereas the
+    // late grades retain shape and diffuse back-light but scatter more strongly.
+    const color=shaded+hue*correction+under*(1-correction);
+    p[i+k]+=a*(color-p[i+k]);
+   }
+  }
+  return {coverage,x0,y0,rw,rh,camera:cam};
+ }
+ function rasterNpCell(p,w,h,mask,cell,stage){
+  const {x,y,radius:r,aspect,rotation,phase,type,depth}=cell,green=type==="tie2";
+  const {coverage,x0,y0,rw,rh}=mask,cos=Math.cos(rotation),sin=Math.sin(rotation);
+  const margin=Math.ceil(r*1.23),cx=Math.round(x),cy=Math.round(y);
+  if(cx<x0+margin||cx>=x0+rw-margin||cy<y0+margin||cy>=y0+rh-margin||coverage[(cy-y0)*rw+cx-x0]<.88)return;
+  const check=Math.max(1,Math.round(r*.62));
+  if([[check,0],[-check,0],[0,check],[0,-check]].some(([a,b])=>coverage[(cy+b-y0)*rw+cx+a-x0]<.70))return;
+  // Deeper cells are dimmed by matrix haze; front-facing cells retain clear
+  // nuclear contrast. Cell body and nucleus use the same relative dimensions
+  // for both phenotypes, with color as their only phenotype-specific cue.
+  const front=clamp((depth+.40)/.92,0,1),visibility=(.36+.62*front)*(1-stage.haze*(1-front)*.85);
+  const body=green?[142,204,144]:[178,157,186],rim=green?[84,128,96]:[125,103,144],nucleus=green?[43,83,62]:[86,63,112];
+  for(let py=Math.max(y0,cy-margin);py<=Math.min(y0+rh-1,cy+margin);py++)for(let px=Math.max(x0,cx-margin);px<=Math.min(x0+rw-1,cx+margin);px++){
+   const i=(py*w+px)*4,a=coverage[(py-y0)*rw+px-x0];if(a<.5||p[i+3]<128)continue;
+   const dx=(px+.5-x)/r,dy=(py+.5-y)/r,ux=dx*cos+dy*sin,uy=(-dx*sin+dy*cos)/aspect;
+   const phi=Math.atan2(uy,ux),shape=1+.065*Math.sin(3*phi+phase)+.035*Math.cos(5*phi-phase),d=Math.hypot(ux,uy)/shape;
+   const edge=clamp((1-d)*r+.45,0,1),halo=clamp((1.18-d)*r+.3,0,1)*(1-edge)*.12;
+   if(edge===0&&halo===0)continue;
+   const nx=ux-.17,ny=uy+.11,n=Math.hypot(nx/.46,ny/.53)/(1+.045*Math.sin(3*Math.atan2(ny,nx)+phase)),nEdge=clamp((1-n)*r*.47+.35,0,1);
+   const light=clamp(.96-.26*dx-.31*dy+.15*Math.sqrt(Math.max(0,1-d*d)),.68,1.30),membrane=clamp((d-.82)/.18,0,1)*.38;
+   const chromatin=.9+.15*Math.sin(ux*21+phase)*Math.cos(uy*18-phase);
+   const nucleolus=.12*Math.exp(-((ux-.24)**2+(uy+.18)**2)*48);
+   for(let k=0;k<3;k++){
+    const background=p[i+k],cyto=(body[k]*(1-membrane)+rim[k]*membrane)*light;
+    const core=nucleus[k]*chromatin*light+25*nucleolus;
+    const color=(cyto*(1-nEdge*.92)+core*nEdge*.92);
+    const alpha=a*visibility*edge*(.71+.23*nEdge);
+    p[i+k]=background+(color-background)*alpha+(body[k]-background)*a*halo*visibility;
+   }
   }
  }
- c.putImageData(im,x0,y0);
- // Fixed 3D locations keep the surviving cells registered during rotation.
- const cells=[[-.35,-.29,.10],[.15,-.4,-.08],[.37,-.23,.09],[-.12,-.45,-.11],[.01,-.21,.14],[-.46,-.16,-.09]];
- const others=[[-.39,-.22,-.11],[.31,-.27,-.1],[-.17,-.3,.03],[.02,-.24,-.12],[.34,-.22,.1],[-.06,-.4,.14],[.15,-.25,.11],[-.18,-.45,-.08],[.49,-.16,.01],[-.47,-.21,.02]];
- const greenCount=[6,2,0,0,0][g];
- const visible=cells.slice(0,greenCount).concat(g===1?others:[]);
- for(const [index,[x,y,z]] of visible.entries()){
-  const green=index<greenCount;
-  const X=w/2+k*(x*Math.cos(theta)+y*Math.sin(theta)),Y=h/2+k*(.384*(x*Math.sin(theta)-y*Math.cos(theta))-.923*z);
-  const i=4*((Math.round(Y)-y0)*im.width+Math.round(X)-x0);
-  if(!(a[i+3]>160)||p[i]>p[i+1]+19)continue;
-  const r=k*(green?.031:.025),fill=c.createRadialGradient(X-r*.33,Y-r*.4,0,X,Y,r);
-  if(!green){fill.addColorStop(0,"#c8b7de");fill.addColorStop(.65,"#826e9cba");fill.addColorStop(1,"#49446744")}else{
-  fill.addColorStop(0,"#d4ffc1");fill.addColorStop(.45,"#50db78");fill.addColorStop(.84,"#109652");fill.addColorStop(1,"#13604666");}
-  c.fillStyle=fill;c.beginPath();c.arc(X,Y,r,0,TAU);c.fill();
+ function refineNpFrame(p,w,h,view,angle,assembly=null){
+  if(view==="intact")return p;
+  if(!isExploded(view)&&assembly===null&&Math.abs(wrap(angle+Math.PI+.314,TAU)-Math.PI)>1.75)return p;
+  const mask=npMatrix(p,w,h,view,angle,assembly);if(!mask)return p;
+  const grade=MODES[view].grade||0,stage=NP_STAGES[grade];
+  const cells=npCellsAt(grade).map(cell=>npProject(cell,grade,mask.camera,w,h)).sort((a,b)=>a.depth-b.depth);
+  for(const cell of cells)rasterNpCell(p,w,h,mask,cell,stage);
+  return p;
  }
- const result={...d,image:sheet,x:0,y:0};
- if(gelCache.size>=6)gelCache.delete(gelCache.keys().next().value);
- gelCache.set(key,result);return result;
-}
+ const gelCache=new Map();
+ function gelFrame(d){
+  const view=d.view||"cutaway",m=MODES[view];
+  const angle=d.view?wrap(d.index/m.count*TAU+Math.PI,TAU)-Math.PI:0;
+  if(!d.image||view==="intact")return d;
+  if(d.view&&!isExploded(view)&&Math.abs(angle+.314)>1.75)return d;
+  const w=d.w||W,h=d.h||H,key=[d.view||"assembly",d.index,w].join("/");
+  if(gelCache.has(key))return gelCache.get(key);
+  const sheet=document.createElement("canvas");sheet.width=w;sheet.height=h;
+  const c=sheet.getContext("2d",{willReadFrequently:true});c.drawImage(d.image,d.x,d.y,w,h,0,0,w,h);
+  const im=c.getImageData(0,0,w,h);
+  refineNpFrame(im.data,w,h,view,angle,d.view?null:d.index/(ASSEMBLY_COUNT-1));c.putImageData(im,0,0);
+  const result={...d,image:sheet,x:0,y:0};
+  if(gelCache.size>=9)gelCache.delete(gelCache.keys().next().value);
+  gelCache.set(key,result);return result;
+ }
 const LABELS={np:[.22,.17],af:[.78,.24],ep:[.73,.78]};
  function leaderGeometry(p,rect,width,height,part){
   const a=LABELS[part],x=clamp((rect.x+p.x*rect.w),8,width-8),y=clamp((rect.y+p.y*rect.h),8,height-8),lx=a[0]*width,ly=a[1]*height;
@@ -393,7 +540,7 @@ function init(){
  }else {active=true;introVisible=true;start()}
  if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready&&lastDraw){resize();positionCallouts(frameRect(),lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view)}}).observe(stage);else root.addEventListener("resize",request)
 }
-if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform,isExploded,gradeView,anatomyBands};
+if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform,isExploded,gradeView,anatomyBands,NP_STAGES,npCellsAt,npCamera,npProject,npCoverage,refineNpFrame};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
 

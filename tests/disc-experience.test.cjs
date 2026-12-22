@@ -87,3 +87,50 @@ test('all five stages support exploded rotations and pixel-perfect compression b
   for(let i=0;i<bands.length;i++){const b=bands[i];assert.ok([b.x,b.y,b.w,b.h].every(Number.isInteger));if(i)assert.ok(bands[i-1].y+bands[i-1].h===b.y)}
  }
 });
+
+test('NP populations decline monotonically and both cell types share a consistent illustrative scale',()=>{
+ const {NP_STAGES,npCellsAt,npCamera,npProject,gradeView}=require('../disc-experience.js');
+ assert.deepEqual(NP_STAGES.map(s=>[s.cells,s.tie2]),[[28,6],[19,2],[11,0],[5,0],[0,0]]);
+ for(let g=0;g<5;g++){
+  const cells=npCellsAt(g);
+  assert.equal(cells.length,NP_STAGES[g].cells+NP_STAGES[g].tie2);
+  assert.equal(cells.filter(c=>c.type==='tie2').length,NP_STAGES[g].tie2);
+  if(g){assert.ok(NP_STAGES[g].haze>NP_STAGES[g-1].haze);assert.ok(NP_STAGES[g].fibrosis>NP_STAGES[g-1].fibrosis);assert.ok(cells.every(c=>npCellsAt(g-1).includes(c)))}
+  for(const c of cells){
+   assert.ok(c.radius>=.030&&c.radius<=.042);assert.ok(c.aspect>=.74&&c.aspect<=.98);
+   for(const exploded of [true,false])for(const angle of [0,Math.PI/2,Math.PI,3*Math.PI/2]){
+    const cam=npCamera(gradeView(g,exploded),angle),p=npProject(c,g,cam,600,450),hd=npProject(c,g,cam,1200,900);
+    assert.ok([p.x,p.y,p.radius,p.depth].every(Number.isFinite));
+    assert.ok(Math.abs(hd.x-2*p.x)<1e-8&&Math.abs(hd.y-2*p.y)<1e-8&&Math.abs(hd.radius-2*p.radius)<1e-8);
+   }
+  }
+ }
+});
+test('NP optical composite preserves alpha, excludes outer anatomy and has no cells in advanced endpoint',()=>{
+ const {npCamera,npProject,npCellsAt,refineNpFrame,gradeView}=require('../disc-experience.js'),w=600,h=450;
+ function synthetic(rgb){
+  const p=new Uint8ClampedArray(w*h*4);
+  for(let i=0;i<p.length;i+=4)p.set([...rgb,255],i);
+  return p;
+ }
+ const p=synthetic([90,140,131]),base=p.slice();
+ refineNpFrame(p,w,h,'cutaway',0);
+ assert.ok(p.some((x,i)=>x!==base[i]));
+ for(let i=3;i<p.length;i+=4)assert.equal(p[i],255);
+ for(const [x,y] of [[0,0],[100,225],[500,225],[300,50],[300,400]]){
+  const idx=4*(y*w+x);assert.deepEqual(p.slice(idx,idx+4),base.slice(idx,idx+4));
+ }
+ // Check the rendered body and enclosed dark nucleus in both cell types.
+ const sample=(x,y)=>{const i=4*(Math.round(y)*w+Math.round(x));return [...p.slice(i,i+3)]};
+ const brightness=rgb=>rgb[0]+rgb[1]+rgb[2];
+ for(const type of ['npc','tie2']){
+  const cell=npCellsAt(0).find(c=>c.type===type),pr=npProject(cell,0,npCamera('cutaway',0),w,h);
+  const nucleus=sample(pr.x,pr.y),cytoplasm=sample(pr.x-pr.radius*.65*Math.cos(pr.rotation),pr.y-pr.radius*.65*Math.sin(pr.rotation));
+  assert.ok(brightness(nucleus)<brightness(cytoplasm),'cell nucleus is enclosed in lighter cytoplasm');
+  if(type==='tie2')assert.ok(cytoplasm[1]>cytoplasm[0]&&cytoplasm[1]>cytoplasm[2]);
+ }
+ const advanced=synthetic([165,105,55]);refineNpFrame(advanced,w,h,gradeView(4),0);
+ assert.equal(npCellsAt(4).length,0);
+ assert.ok(advanced[4*(225*w+300)]-advanced[4*(225*w+300)+2]<110,'fibrotic matrix is softened from bright orange');
+ const intact=base.slice();refineNpFrame(intact,w,h,'intact',0);assert.deepEqual(intact,base);
+});
