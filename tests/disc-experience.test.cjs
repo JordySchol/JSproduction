@@ -134,3 +134,30 @@ test('NP optical composite preserves alpha, excludes outer anatomy and has no ce
  assert.ok(advanced[4*(225*w+300)]-advanced[4*(225*w+300)+2]<110,'fibrotic matrix is softened from bright orange');
  const intact=base.slice();refineNpFrame(intact,w,h,'intact',0);assert.deepEqual(intact,base);
 });
+
+test('pathological exploded frontal views have matching high-resolution alpha WebP assets',()=>{
+ const fs=require('node:fs'),path=require('node:path'),{detailFrame,gradeView}=require('../disc-experience.js');
+ for(let g=1;g<=4;g++){
+  const v=gradeView(g,true),f=detailFrame(v,0);
+  assert.equal(f.w,960);assert.equal(f.h,720);assert.equal(detailFrame(v,1),null);
+  const b=fs.readFileSync(path.join(__dirname,'..',f.path));
+  assert.equal(b.subarray(8,12).toString(),'WEBP');assert.ok(b.length>20000);
+  assert.equal(b.subarray(12,16).toString(),'VP8X');assert.ok(b[20]&0x10,'WebP must carry a transparent alpha channel');
+ }
+});
+
+test('whole anatomy finishing preserves transparent silhouette and previously refined NP core',()=>{
+ const {refineNpFrame,finishAnatomyFrame,renderAnatomyFrame}=require('../disc-experience.js'),w=180,h=135,src=new Uint8ClampedArray(w*h*4);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=4*(y*w+x);src[i]=142+x%10;src[i+1]=126+y%8;src[i+2]=111;src[i+3]=(x>23&&x<158&&y>15&&y<120)?255:0;
+ }
+ const p=src.slice(),state={};refineNpFrame(p,w,h,'cutaway',0,null,state);const np=p.slice();
+ finishAnatomyFrame(p,w,h,'cutaway',0,null,state.npMask);
+ for(let i=3;i<src.length;i+=4)assert.equal(p[i],src[i]);
+ assert.notDeepEqual(p,src);
+ const m=state.npMask;
+ if(m)for(let y=0;y<m.rh;y++)for(let x=0;x<m.rw;x++)if(m.coverage[y*m.rw+x]>.97){
+  const i=4*((y+m.y0)*w+x+m.x0);assert.deepEqual(p.slice(i,i+4),np.slice(i,i+4))
+ }
+ const together=src.slice();renderAnatomyFrame(together,w,h,'cutaway',0);assert.deepEqual(together,p);
+});
