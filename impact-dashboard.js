@@ -142,15 +142,33 @@ function renderObservationTable(series,denom){
  if(!body||!details)return;
  const entries=series.flatMap(item=>item.points.map(p=>({...p,source:item.name})))
   .filter(p=>valid(p.value)!==null).sort((a,b)=>dateSort(b,a));
- body.replaceChildren();
+ const rows=new Map();
  for(const p of entries){
+  const label=observationLabel(p);
+  if(!rows.has(label))rows.set(label,new Map());
+  const row=rows.get(label);
+  if(!row.has(p.source))row.set(p.source,p);
+ }
+ const sources=series.map(item=>item.name).filter(name=>entries.some(p=>p.source===name));
+ const header=body.closest('table').tHead.rows[0];
+ header.replaceChildren();
+ for(const title of ['Recorded date',...sources,'Papers measured','Value status']){
+  const th=document.createElement('th');th.textContent=title;th.scope='col';header.append(th);
+ }
+ body.replaceChildren();
+ for(const [label,row] of rows){
+  const summary=get=>{
+   const values=[...row.values()].map(get);
+   return new Set(values).size===1?values[0]:[...row].map(([name,p])=>name+' '+get(p)).join(' · ');
+  };
   const tr=document.createElement('tr');
-  [observationLabel(p),p.source,fmt(p.value),p.coverage+'/'+denom,p.estimatedCount?p.estimatedCount+' estimated':'Recorded'].forEach(value=>{
-   const td=document.createElement('td');td.textContent=value;tr.append(td);
-  });
+  const counts=sources.map(name=>row.has(name)?fmt(row.get(name).value):'–');
+  for(const value of [label,...counts,summary(p=>p.coverage+'/'+denom),summary(p=>p.estimatedCount?p.estimatedCount+' estimated':'Recorded')]){
+   const td=document.createElement('td');td.textContent=value;td.style.whiteSpace='nowrap';tr.append(td);
+  }
   body.append(tr);
  }
- details.hidden=entries.length===0;
+ details.hidden=!rows.size;
 }
 let paperSortColumn='dimensions_citations',paperSortDescending=true,paperExpanded=false;
 function renderTable() {
