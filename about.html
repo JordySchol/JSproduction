@@ -117,7 +117,8 @@
 @media(max-width:650px){.about-portrait-scene{--portrait-w:min(48%,245px)}.about-portrait-scene .portrait-japanese{width:38%}.about-page .about-portrait-scene img{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.portrait-mill-blades{animation:none}.portrait-sakura-petal{animation:none;opacity:.64}}
 
-.portrait-landmark path:not(.portrait-sakura-petal),.portrait-landmark .portrait-interaction{fill:none!important;fill-opacity:0!important}
+/* Keep landmark outlines transparent, but allow both types of falling petals to remain filled. */
+.portrait-landmark path:not(.portrait-sakura-petal):not(.portrait-burst-petal),.portrait-landmark .portrait-interaction{fill:none!important;fill-opacity:0!important}
 .portrait-interaction{pointer-events:all;cursor:default;fill:transparent;stroke:transparent;touch-action:manipulation;outline:none}.portrait-interaction:focus-visible{stroke:#a8f7eb66;stroke-width:1.5;fill:#68e0d309}.portrait-burst-petal{pointer-events:none;fill:#efabc0;transform-box:fill-box;transform-origin:center}
 </style><style>
 .team-chart{max-width:850px;margin:24px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;position:relative;text-align:center}
