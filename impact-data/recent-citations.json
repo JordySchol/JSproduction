@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2026-12-22T08:30:55+00:00",
+  "updated_at": "2026-12-22T16:07:04+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -56,10 +56,10 @@
   ],
   "collection_works": 50,
   "coverage": {
-    "citing_works": 849,
+    "citing_works": 851,
     "citing_status": "complete",
-    "citing_expected_matches": 907,
-    "citing_fetched_matches": 907,
+    "citing_expected_matches": 909,
+    "citing_fetched_matches": 909,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -67,8 +67,8 @@
     "citing_batches": [
       {
         "tracked_works": 20,
-        "expected_matches": 522,
-        "retrieved_matches": 522,
+        "expected_matches": 524,
+        "retrieved_matches": 524,
         "complete": true
       },
       {
@@ -94,6 +94,31 @@
     "bibliography_status": "partial"
   },
   "citations": [
+    {
+      "openalex_id": "https://openalex.org/W7253931045",
+      "title": "Acupotomy Attenuates Cervical Intervertebral Disc Degeneration and Mechanical Hypersensitivity in Rats: Accompanying Changes in Piezo2 Expression and CaMKIIα Phosphorylation",
+      "date": "2026-12-21",
+      "year": 2026,
+      "authors": [
+        "Wenlong Yang",
+        "Muqing Liu",
+        "Lei Liu",
+        "Fangming Liu",
+        "Xueqi Li",
+        "Miaomiao Tang",
+        "Guanxi Jiang",
+        "Linlin Wang"
+      ],
+      "journal": "Dove Medical Press (Taylor and Francis Group)",
+      "doi": "",
+      "url": "https://openalex.org/W7253931045",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
     {
       "openalex_id": "https://openalex.org/W7252487842",
       "title": "Serum Vitamin D, BMI, and DunedinPACE in Relation to Pain-Related Outcomes: An Exploratory Cross-Sectional Analysis",
@@ -220,6 +245,31 @@
         {
           "doi": "10.3390/app11083673",
           "title": "Screening for Growth-Factor Combinations Enabling Synergistic Differentiation of Human MSC to Nucleus Pulposus Cell-Like Cells"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7253817954",
+      "title": "Acupotomy Attenuates Cervical Intervertebral Disc Degeneration and Mechanical Hypersensitivity in Rats: Accompanying Changes in Piezo2 Expression and CaMKIIα Phosphorylation",
+      "date": "2026-12-01",
+      "year": 2026,
+      "authors": [
+        "Wenlong Yang",
+        "Muqing Liu",
+        "Lei Liu",
+        "Fangming Liu",
+        "Xueqi Li",
+        "Miaomiao Tang",
+        "Guanxi Jiang",
+        "Linlin Wang"
+      ],
+      "journal": "Journal of Pain Research",
+      "doi": "https://doi.org/10.2147/jpr.s662082",
+      "url": "https://doi.org/10.2147/jpr.s662082",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
         }
       ]
     },
@@ -1356,59 +1406,6 @@
         {
           "doi": "10.1177/21925682221147867",
           "title": "Low Radiation Protocol for Intraoperative Robotic C-Arm Can Enhance Adolescent Idiopathic Scoliosis Deformity Correction Accuracy and Safety"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7214198466",
-      "title": "Ultrasound-responsive anisotropic scaffold integrates structural guidance and piezoelectric stimulation for annulus fibrosus repair",
-      "date": "2026-09-24",
-      "year": 2026,
-      "authors": [
-        "Weiguo Ding",
-        "Yuqi Wang",
-        "Sheng Mei",
-        "Sijie Xu",
-        "Peipei Su",
-        "Zhang Lin",
-        "Shouhe Zhu",
-        "Chuanzhi Tang",
-        "Yue Li",
-        "Junxia Wen",
-        "Xinwei Xu",
-        "Di Lu",
-        "Wei Wang",
-        "Xu Weixing"
-      ],
-      "journal": "Nano Energy",
-      "doi": "https://doi.org/10.1016/j.nanoen.2026.112436",
-      "url": "https://doi.org/10.1016/j.nanoen.2026.112436",
-      "cites": [
-        {
-          "doi": "10.1002/jsp2.1050",
-          "title": "Annulus fibrosus cell sheets limit disc degeneration in a rat annulus fibrosus injury model"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7214188240",
-      "title": "Development and Histopathological Validation of a Novel Unilateral Three-Level Lumbar Artery Ligation Model of Progressive Intervertebral Disc Degeneration",
-      "date": "2026-09-24",
-      "year": 2026,
-      "authors": [
-        "Fatih Uğur",
-        "Nurtaç Asa Sarıkaş",
-        "İrfan Çınar",
-        "Kayahan Kayıkçı",
-        "Mehmet Albayrak"
-      ],
-      "journal": "Orthopedic Reviews",
-      "doi": "https://doi.org/10.52965/001c.171209",
-      "url": "https://doi.org/10.52965/001c.171209",
-      "cites": [
-        {
-          "doi": "10.1002/jsp2.1147",
-          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration and regeneration in rabbit models-An initiative of the ORSspine section"
         }
       ]
     }

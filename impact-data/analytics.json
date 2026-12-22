@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-22T08:30:55+00:00",
-  "last_attempt_at": "2026-12-22T08:30:55+00:00",
+  "updated_at": "2026-12-22T16:07:04+00:00",
+  "last_attempt_at": "2026-12-22T16:07:04+00:00",
   "date": "2026-12-22",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -14,10 +14,10 @@
     "annual_counts_works": 49,
     "open_access_works": 49,
     "altmetric_works": 0,
-    "citing_works": 849,
+    "citing_works": 851,
     "citing_status": "complete",
-    "citing_expected_matches": 907,
-    "citing_fetched_matches": 907,
+    "citing_expected_matches": 909,
+    "citing_fetched_matches": 909,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -25,8 +25,8 @@
     "citing_batches": [
       {
         "tracked_works": 20,
-        "expected_matches": 522,
-        "retrieved_matches": 522,
+        "expected_matches": 524,
+        "retrieved_matches": 524,
         "complete": true
       },
       {
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-22T08:30:55+00:00",
-    "citing_last_attempt_at": "2026-12-22T08:30:55+00:00"
+    "citing_updated_at": "2026-12-22T16:07:04+00:00",
+    "citing_last_attempt_at": "2026-12-22T16:07:04+00:00"
   },
   "works": [
     {
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.7803,
-      "percentile": 0.62319677,
+      "fwci": 0.7691,
+      "percentile": 0.62087755,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1275,8 +1275,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 5.4623,
-      "percentile": 0.95701096,
+      "fwci": 5.3839,
+      "percentile": 0.95698308,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1459,8 +1459,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 6,
-      "fwci": 4.682,
-      "percentile": 0.94460473,
+      "fwci": 4.6148,
+      "percentile": 0.94350445,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1766,8 +1766,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 7.023,
-      "percentile": 0.97403347,
+      "fwci": 6.9222,
+      "percentile": 0.97275595,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -9175,9 +9175,9 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 137,
-      "fwci": 12.8876,
-      "percentile": 0.99661636,
+      "citations": 139,
+      "fwci": 12.8479,
+      "percentile": 0.99655685,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -9203,7 +9203,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 37
+          "cited_by_count": 39
         }
       ],
       "annual_counts_start": 2012,
@@ -13355,6 +13355,95 @@
   ],
   "citing_works": [
     {
+      "id": "https://openalex.org/W7253931045",
+      "doi": null,
+      "title": "Acupotomy Attenuates Cervical Intervertebral Disc Degeneration and Mechanical Hypersensitivity in Rats: Accompanying Changes in Piezo2 Expression and CaMKIIα Phosphorylation",
+      "date": "2026-12-21",
+      "year": 2026,
+      "journal": "Dove Medical Press (Taylor and Francis Group)",
+      "url": "https://openalex.org/W7253931045",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5170349517",
+          "name": "Wenlong Yang",
+          "orcid": null,
+          "position": "first",
+          "is_corresponding": true,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5110185283",
+          "name": "Muqing Liu",
+          "orcid": "https://orcid.org/0000-0001-6057-4960",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5170232173",
+          "name": "Lei Liu",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5170295077",
+          "name": "Fangming Liu",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5170360231",
+          "name": "Xueqi Li",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5141111765",
+          "name": "Miaomiao Tang",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5086962879",
+          "name": "Guanxi Jiang",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "id": "https://openalex.org/A5170242899",
+          "name": "Linlin Wang",
+          "orcid": null,
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": []
+        }
+      ],
+      "countries": [],
+      "cites": [
+        "10.1002/jsp2.1150"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
       "id": "https://openalex.org/W7252487842",
       "doi": "10.3390/nu18244212",
       "title": "Serum Vitamin D, BMI, and DunedinPACE in Relation to Pain-Related Outcomes: An Exploratory Cross-Sectional Analysis",
@@ -14206,6 +14295,181 @@
       ],
       "cites": [
         "10.3390/app11083673"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
+      "id": "https://openalex.org/W7253817954",
+      "doi": "10.2147/jpr.s662082",
+      "title": "Acupotomy Attenuates Cervical Intervertebral Disc Degeneration and Mechanical Hypersensitivity in Rats: Accompanying Changes in Piezo2 Expression and CaMKIIα Phosphorylation",
+      "date": "2026-12-01",
+      "year": 2026,
+      "journal": "Journal of Pain Research",
+      "url": "https://doi.org/10.2147/jpr.s662082",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5062942880",
+          "name": "Wenlong Yang",
+          "orcid": "https://orcid.org/0000-0002-0980-9282",
+          "position": "first",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I134738993",
+              "name": "Shandong University of Traditional Chinese Medicine",
+              "country_code": "CN"
+            },
+            {
+              "id": "https://openalex.org/I4210153274",
+              "name": "Shandong Provincial QianFoShan Hospital",
+              "country_code": "CN"
+            },
+            {
+              "id": "https://openalex.org/I4210163399",
+              "name": "Shandong First Medical University",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5110185283",
+          "name": "Muqing Liu",
+          "orcid": "https://orcid.org/0000-0001-6057-4960",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I134738993",
+              "name": "Shandong University of Traditional Chinese Medicine",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5125910688",
+          "name": "Lei Liu",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210153274",
+              "name": "Shandong Provincial QianFoShan Hospital",
+              "country_code": "CN"
+            },
+            {
+              "id": "https://openalex.org/I4210163399",
+              "name": "Shandong First Medical University",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5101705066",
+          "name": "Fangming Liu",
+          "orcid": "https://orcid.org/0009-0005-6959-4083",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210153274",
+              "name": "Shandong Provincial QianFoShan Hospital",
+              "country_code": "CN"
+            },
+            {
+              "id": "https://openalex.org/I4210163399",
+              "name": "Shandong First Medical University",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5125953545",
+          "name": "Xueqi Li",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I134738993",
+              "name": "Shandong University of Traditional Chinese Medicine",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5141111765",
+          "name": "Miaomiao Tang",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I134738993",
+              "name": "Shandong University of Traditional Chinese Medicine",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5086962879",
+          "name": "Guanxi Jiang",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I134738993",
+              "name": "Shandong University of Traditional Chinese Medicine",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5151192384",
+          "name": "Linlin Wang",
+          "orcid": null,
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I134738993",
+              "name": "Shandong University of Traditional Chinese Medicine",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        }
+      ],
+      "countries": [
+        "CN"
+      ],
+      "cites": [
+        "10.1002/jsp2.1150"
       ],
       "is_self_citation": false,
       "authors_truncated": false
@@ -16003,9 +16267,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5162600853",
+          "id": "https://openalex.org/A5016786534",
           "name": "Mohammad Sidiq",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-2448-8971",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -17950,11 +18214,21 @@
           "orcid": null,
           "position": "first",
           "is_corresponding": true,
-          "institutions": [],
-          "countries": []
+          "institutions": [
+            {
+              "id": "https://openalex.org/I3131177233",
+              "name": "Adesh University",
+              "country_code": "IN"
+            }
+          ],
+          "countries": [
+            "IN"
+          ]
         }
       ],
-      "countries": [],
+      "countries": [
+        "IN"
+      ],
       "cites": [
         "10.14245/ns.2551584.792"
       ],
@@ -18628,9 +18902,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5159305711",
+          "id": "https://openalex.org/A5136533584",
           "name": "Zhongyong Zhang",
-          "orcid": null,
+          "orcid": "https://orcid.org/0009-0006-1406-0292",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -20320,9 +20594,9 @@
       "url": "https://doi.org/10.1016/j.cej.2026.182558",
       "authors": [
         {
-          "id": "https://openalex.org/A5153659753",
+          "id": "https://openalex.org/A5123978088",
           "name": "Mei Li",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-9265-8541",
           "position": "first",
           "is_corresponding": true,
           "institutions": [
@@ -20526,7 +20800,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5153655080",
+          "id": "https://openalex.org/A5125525561",
           "name": "Limin Ma",
           "orcid": null,
           "position": "middle",
@@ -23627,7 +23901,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5151633612",
+          "id": "https://openalex.org/A5150607304",
           "name": "Xiaolong Wu",
           "orcid": null,
           "position": "middle",
@@ -24520,9 +24794,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5149738496",
+          "id": "https://openalex.org/A5046575110",
           "name": "Tao Li",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-9165-3239",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -36176,7 +36450,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5112161002",
+          "id": "https://openalex.org/A5135125993",
           "name": "Daisuke Nakagawa",
           "orcid": "https://orcid.org/0009-0005-1048-3012",
           "position": "middle",
@@ -36210,9 +36484,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5134791071",
+          "id": "https://openalex.org/A5071471987",
           "name": "Ryosuke Kuroda",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0001-5097-7264",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -36814,9 +37088,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5128888128",
+          "id": "https://openalex.org/A5136305639",
           "name": "Jian He",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-8425-3771",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -38609,7 +38883,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5121274660",
+          "id": "https://openalex.org/A5016786534",
           "name": "Mohammad Sidiq",
           "orcid": "https://orcid.org/0000-0003-2448-8971",
           "position": "middle",
@@ -40809,7 +41083,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5124140571",
+          "id": "https://openalex.org/A5051053699",
           "name": "Weida Li",
           "orcid": "https://orcid.org/0000-0001-6578-6321",
           "position": "last",
@@ -42470,7 +42744,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5146594138",
+          "id": "https://openalex.org/A5125943526",
           "name": "Wei Jiang",
           "orcid": null,
           "position": "middle",
@@ -43127,9 +43401,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5128813409",
+          "id": "https://openalex.org/A5135336582",
           "name": "Hamid Amini",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0001-5631-5325",
           "position": "last",
           "is_corresponding": true,
           "institutions": [],
@@ -44737,7 +45011,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5127732152",
+          "id": "https://openalex.org/A5136156266",
           "name": "Minghan Liu",
           "orcid": "https://orcid.org/0000-0002-8572-7668",
           "position": "middle",
@@ -44857,8 +45131,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5121530920",
-          "name": "Shengqi Su",
+          "id": "https://openalex.org/A5164371066",
+          "name": "Sheng-Qi Su",
           "orcid": null,
           "position": "last",
           "is_corresponding": true,
@@ -48208,8 +48482,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5112245806",
-          "name": "Hans Jörg Meisel",
+          "id": "https://openalex.org/A5021838474",
+          "name": "Hans-Joerg Meisel",
           "orcid": "https://orcid.org/0000-0003-3838-1489",
           "position": "middle",
           "is_corresponding": false,
@@ -51854,7 +52128,7 @@
       "authors": [
         {
           "id": "https://openalex.org/A5036794388",
-          "name": "Y. Cho",
+          "name": "Yun‐Ho Cho",
           "orcid": "https://orcid.org/0000-0002-6790-0308",
           "position": "first",
           "is_corresponding": false,
@@ -52646,8 +52920,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5017482674",
-          "name": "I. B. Han",
+          "id": "https://openalex.org/A5007647504",
+          "name": "Inbo Han",
           "orcid": "https://orcid.org/0000-0002-0834-9325",
           "position": "middle",
           "is_corresponding": false,
@@ -75869,9 +76143,9 @@
       "url": "https://doi.org/10.1177/17448069251342984",
       "authors": [
         {
-          "id": null,
+          "id": "https://openalex.org/A5089639000",
           "name": "Qianliang Wang",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-2550-5019",
           "position": "first",
           "is_corresponding": false,
           "institutions": [
@@ -128488,9 +128762,9 @@
           ]
         },
         {
-          "id": null,
+          "id": "https://openalex.org/A5101791027",
           "name": "Wentian Li",
-          "orcid": "https://orcid.org/0000-0002-1474-5703",
+          "orcid": "https://orcid.org/0000-0001-7268-557X",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -128774,7 +129048,7 @@
       "cites": [
         "10.1002/jsp2.1018"
       ],
-      "is_self_citation": null,
+      "is_self_citation": false,
       "authors_truncated": false
     },
     {
@@ -147556,7 +147830,7 @@
     "name": "Jordy Schol",
     "h_index": 20,
     "i10_index": 38,
-    "citations": 1276,
+    "citations": 1278,
     "status": "measured",
     "scope": "OpenAlex author profile, which can differ from the curated DOI collection"
   },
@@ -147660,7 +147934,7 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-22T08:30:16+00:00",
+  "collection_started_at": "2026-12-22T16:06:40+00:00",
   "citation_baseline": {
     "at": "2026-12-21T19:30:12+00:00",
     "edges": [
