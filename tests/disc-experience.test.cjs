@@ -52,9 +52,9 @@ test('assembly anchors track separated endplates and degeneration compression',(
 });
 
 test('all four degeneration levels use distinct 24-frame models with tissue-aware hover targets',()=>{
- const {tissueAt,detailFrame}=require('../disc-experience.js');
+ const {tissueAt,detailFrame,atlasAssetFrame,atlasPath}=require('../disc-experience.js');
  for(let grade=1;grade<=4;grade++){
-  const v='idd'+grade;assert.equal(MODES[v].count,24);assert.equal(detailFrame(v,0).path,'assets/home/disc-model-idd/grade-'+grade+'.webp');
+  const v='idd'+grade;assert.equal(MODES[v].count,24);assert.equal(detailFrame(v,0),null);assert.equal(atlasAssetFrame(v,0).w,1200);assert.equal(atlasPath(v,0),'assets/home/disc-model-idd-hd/turntable-'+grade+'-0.webp');
   for(const part of Object.keys(PARTS)){
    const p=calloutProjection(v,0,part);assert.equal(tissueAt(v,0,p.x,p.y),part);
    assert.notEqual(calloutProjection(v,Math.PI/2,part).x,p.x);
@@ -79,7 +79,7 @@ test('all five stages support exploded rotations and pixel-perfect compression b
  const {gradeView,isExploded,anatomyBands,calloutProjection}=require('../disc-experience.js'),fs=require('node:fs'),path=require('node:path');
  for(let g=0;g<=4;g++){
   const view=gradeView(g,true);assert.ok(isExploded(view));assert.equal(MODES[view].grade||0,g);
-  if(g)for(let i=0;i<4;i++){const b=fs.readFileSync(path.join(__dirname,'..','assets/home/disc-model-idd/exploded-'+g+'-'+i+'.webp'));assert.ok(b.length>50000);assert.equal(b.subarray(8,12).toString(),'WEBP')}
+  if(g)for(let i=0;i<4;i++){const b=fs.readFileSync(path.join(__dirname,'..','assets/home/disc-model-idd-hd/exploded-'+g+'-'+i+'.webp'));assert.ok(b.length>50000);assert.equal(b.subarray(8,12).toString(),'WEBP')}
   for(let i=0;i<24;i++)for(const part of ['np','af','ep']){const p=calloutProjection(view,i*Math.PI/12,part);assert.ok(p.x>0&&p.x<1&&p.y>0&&p.y<1)}
  }
  for(const h of [233.25,450,875.8,1200])for(const strain of [.1,.6,1]){
@@ -135,15 +135,27 @@ test('NP optical composite preserves alpha, excludes outer anatomy and has no ce
  const intact=base.slice();refineNpFrame(intact,w,h,'intact',0);assert.deepEqual(intact,base);
 });
 
-test('pathological exploded frontal views have matching high-resolution alpha WebP assets',()=>{
- const fs=require('node:fs'),path=require('node:path'),{detailFrame,gradeView}=require('../disc-experience.js');
- for(let g=1;g<=4;g++){
-  const v=gradeView(g,true),f=detailFrame(v,0);
-  assert.equal(f.w,960);assert.equal(f.h,720);assert.equal(detailFrame(v,1),null);
-  const b=fs.readFileSync(path.join(__dirname,'..',f.path));
-  assert.equal(b.subarray(8,12).toString(),'WEBP');assert.ok(b.length>20000);
-  assert.equal(b.subarray(12,16).toString(),'VP8X');assert.ok(b[20]&0x10,'WebP must carry a transparent alpha channel');
+test('every pathological rotation slot is a finished full-resolution render with transparent alpha',()=>{
+ const fs=require('node:fs'),path=require('node:path'),{detailFrame,gradeView,atlasAssetFrame,atlasPath}=require('../disc-experience.js');
+ for(let g=1;g<=4;g++)for(const exploded of [false,true]){
+  const v=gradeView(g,exploded);
+  for(let i=0;i<24;i++){
+   const f=atlasAssetFrame(v,i*Math.PI/12);
+   assert.equal(f.index,i);assert.equal(f.group,Math.floor(i/6));
+   assert.equal(f.w,1200);assert.equal(f.h,900);assert.equal(f.finished,true);
+   assert.equal(f.x,i%3*1200);assert.equal(f.y,Math.floor(i%6/3)*900);
+   assert.equal(detailFrame(v,i),null);
+  }
+  for(let group=0;group<4;group++){
+   const b=fs.readFileSync(path.join(__dirname,'..',atlasPath(v,group)));
+   assert.equal(b.subarray(8,12).toString(),'WEBP');assert.equal(b.subarray(12,16).toString(),'VP8X');
+   assert.ok(b[20]&0x10,'WebP must carry transparent alpha');
+   assert.equal(b.readUIntLE(24,3)+1,3600);assert.equal(b.readUIntLE(27,3)+1,1800);
+   assert.ok(b.length>50000);
+  }
  }
+ assert.equal(atlasAssetFrame('cutaway',0).finished,undefined);
+ assert.match(atlasPath('cutaway',0),/disc-model-vascular/);
 });
 
 test('whole anatomy finishing preserves transparent silhouette and previously refined NP core',()=>{
@@ -160,4 +172,6 @@ test('whole anatomy finishing preserves transparent silhouette and previously re
   const i=4*((y+m.y0)*w+x+m.x0);assert.deepEqual(p.slice(i,i+4),np.slice(i,i+4))
  }
  const together=src.slice();renderAnatomyFrame(together,w,h,'cutaway',0);assert.deepEqual(together,p);
+ const clean=src.slice();renderAnatomyFrame(clean,w,h,'cutaway',0,null,true);for(let i=3;i<src.length;i+=4)assert.equal(clean[i],src[i]);
 });
+

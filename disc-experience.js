@@ -13,15 +13,26 @@ const isExploded=view=>Boolean(MODES[view]?.exploded);
 const gradeView=(grade,exploded=false)=>exploded?(grade?"exploded"+grade:"exploded"):(grade?"idd"+grade:"cutaway");
 const TAU=Math.PI*2,W=600,H=450,PER=6,ASSEMBLY_COUNT=18,ASSEMBLY_DURATION=1450;
 // High-resolution cutaway and exploded frames, covering the exposed anatomy.
-const HD_W=1200,HD_H=900,DETAIL_FRAMES={cutaway:[0,1,35,2,34,3,33,4,32,5,31],exploded:[0,1,23,2,22]};
+const HD_W=1200,HD_H=900,IDD_W=1200,IDD_H=900,DETAIL_FRAMES={cutaway:[0,1,35,2,34,3,33,4,32,5,31],exploded:[0,1,23,2,22]};
 function detailFrame(view,index){
  const grade=MODES[view]?.grade;
- if(grade&&isExploded(view))return index===0?{index,x:0,y:0,w:960,h:720,path:"assets/home/disc-model-idd/exploded-grade-"+grade+".webp"}:null;
- if(grade)return index===0?{index,x:0,y:0,w:960,h:720,path:"assets/home/disc-model-idd/grade-"+grade+".webp"}:null;
+ // Degenerated views now have finished high-resolution atlas slots at every angle.
+ if(grade)return null;
  return (DETAIL_FRAMES[view]||[]).includes(index)?{index,x:0,y:0,w:HD_W,h:HD_H,path:"assets/home/disc-model-detail/"+view+"-"+String(index).padStart(2,"0")+".webp"}:null;
 }
 const wrap=(n,max)=>((n%max)+max)%max,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 function atlasFrame(view,angle){const n=MODES[view].count,index=wrap(Math.round(angle/TAU*n),n),group=Math.floor(index/PER),slot=index%PER;return{index,group,x:(slot%3)*W,y:Math.floor(slot/3)*H}}
+// Logical rotation coordinates remain at the original 4:3 scale; the
+// pathological assets use a separate full-resolution pixel grid.
+function atlasAssetFrame(view,angle){
+ const f=atlasFrame(view,angle);
+ if(!MODES[view]?.grade)return f;
+ const slot=f.index%PER;
+ return {...f,x:slot%3*IDD_W,y:Math.floor(slot/3)*IDD_H,w:IDD_W,h:IDD_H,finished:true};
+}
+function atlasPath(view,group){
+ return MODES[view]?.grade?"assets/home/disc-model-idd-hd/"+(isExploded(view)?"exploded-":"turntable-")+MODES[view].grade+"-"+group+".webp":"assets/home/disc-model-vascular/"+view+"-"+group+".webp";
+}
 function assemblyFrame(progress){
  const t=clamp(progress,0,1),eased=t*t*(3-2*t),position=eased*(ASSEMBLY_COUNT-1);
  const slot=i=>({index:i,group:Math.floor(i/PER),x:i%3*W,y:Math.floor(i%PER/3)*H});
@@ -290,7 +301,7 @@ function projection(view,angle,part){
   }
   return {field,radial,axial,arc,cut,step,cols,rows};
  }
- function finishAnatomyFrame(p,w,h,view,angle,assembly=null,npMask=null){
+ function finishAnatomyFrame(p,w,h,view,angle,assembly=null,npMask=null,precleaned=false){
   const material=anatomyMaterials(w,h,view,angle,assembly);
   const original=p.slice(),smooth=p.slice(),count=w*h,luma=new Float32Array(count);
   const hd=w>=900,sp=hd?2:1,grade=MODES[view].grade||0;
@@ -299,7 +310,7 @@ function projection(view,angle,part){
   // Denoise chroma more strongly than luminosity. The bilateral weights
   // protect thin vascular branches, cortical boundaries and lamellar seams.
   const offsets=[-1,1,-w,w,-w-1,-w+1,w-1,w+1];
-  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  if(!precleaned)for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
    const k=y*w+x,i=k*4;if(original[i+3]<220)continue;
    if(npMask&&x>=npMask.x0&&x<npMask.x0+npMask.rw&&y>=npMask.y0&&y<npMask.y0+npMask.rh&&npMask.coverage[(y-npMask.y0)*npMask.rw+x-npMask.x0]>.85)continue;
    const r=original[i],g=original[i+1],b=original[i+2],L=luma[k];
@@ -351,7 +362,7 @@ function projection(view,angle,part){
     }
    }
    const detail=clamp(L-sum/n,-28,28);
-   const gain=(hd?.27:.04)+bone*(hd?.25:.07)+annulus*(hd?.23:.10)-cartilage*.08-red*.10;
+   const gain=precleaned?.07:(hd?.27:.04)+bone*(hd?.25:.07)+annulus*(hd?.23:.10)-cartilage*.08-red*.10;
    // Subtle directional collagen bundles are anchored to the sampled
    // world-space surface, not the screen. Alternate lamellar angle and reduce
    // alignment with IDD. Avoid vascular branches and the NP/AF boundary.
@@ -387,16 +398,16 @@ function projection(view,angle,part){
   }
   return p;
  }
- function renderAnatomyFrame(p,w,h,view,angle,assembly=null){
+ function renderAnatomyFrame(p,w,h,view,angle,assembly=null,precleaned=false){
   const state={};
   refineNpFrame(p,w,h,view,angle,assembly,state);
-  return finishAnatomyFrame(p,w,h,view,angle,assembly,state.npMask);
+  return finishAnatomyFrame(p,w,h,view,angle,assembly,state.npMask,precleaned);
  }
  const gelCache=new Map();
  function gelFrame(d){
   const view=d.view||"cutaway",m=MODES[view];
   const angle=d.view?wrap(d.index/m.count*TAU+Math.PI,TAU)-Math.PI:0;
-  if(!d.image)return d;
+  if(!d.image||d.finished)return d;
   const w=d.w||W,h=d.h||H,key=[d.view||"assembly",d.index,w].join("/");
   if(gelCache.has(key))return gelCache.get(key);
   const sheet=document.createElement("canvas");sheet.width=w;sheet.height=h;
@@ -449,12 +460,18 @@ function init(){
  let pendingView=null,preferExploded=false,requestedGrade=0;
  let intro=reduced?"done":"waiting",introAssets=false,introVisible=false,introElapsed=0,booting=false;
  const atlases=new Map(),details=new Map();let active=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null;
- function path(v,g){return MODES[v]?.grade?"assets/home/disc-model-idd/"+(isExploded(v)?"exploded-":"turntable-")+MODES[v].grade+"-"+g+".webp":"assets/home/disc-model-vascular/"+v+"-"+g+".webp"}
  function load(v,g){
   const key=v+":"+g;if(atlases.has(key))return atlases.get(key);
-  const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=path(v,g)});
+  const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=atlasPath(v,g)});
   // Every caller handles failures (including background prefetch).
-  atlases.set(key,item);return item;
+  atlases.set(key,item);
+  // Decoded 3600 x 1800 sheets are large. Keep only nearby pathological
+  // groups in memory, particularly on mobile, rather than all four.
+  if(MODES[v]?.grade){
+   const limit=canvas.clientWidth<640?2:3,keys=[...atlases.keys()].filter(k=>k.startsWith(v+":")&&k!==key);
+   while(keys.length>=limit)atlases.delete(keys.shift());
+  }
+  return item;
  }
  function wantDetail(){return canvas.clientWidth*Math.min(root.devicePixelRatio||1,3)*state.zoom>W}
  function loadDetail(v,index){
@@ -474,6 +491,11 @@ function init(){
  }
  function prefetch(v){
    let groups=MODES[v].count/PER,order=[0,groups-1,...Array.from({length:groups-2},(_,i)=>i+1)];
+   if(MODES[v]?.grade){
+    if(canvas.clientWidth<640)return Promise.resolve();
+    const center=atlasFrame(v,state.angle).group;
+    order=[center,wrap(center-1,groups),wrap(center+1,groups)];
+   }
    return order.reduce((p,g)=>p.then(()=>state.view===v?load(v,g).promise:undefined).catch(()=>{}),Promise.resolve())
  }
  function updateSpin(){spinButton.setAttribute("aria-pressed",String(state.spin));spinButton.setAttribute("aria-label",state.spin?"Pause automatic rotation":"Resume automatic rotation");spinButton.firstElementChild.textContent=state.spin?"Ⅱ":"▷"}
@@ -553,14 +575,14 @@ function init(){
   }
  }
  function draw(ts){
-  resize();const d=atlasFrame(state.view,state.angle),item=load(state.view,d.group),detail=wantDetail()?loadDetail(state.view,d.index):null,rect=frameRect();
+  resize();const d=atlasAssetFrame(state.view,state.angle),item=load(state.view,d.group),detail=wantDetail()?loadDetail(state.view,d.index):null,rect=frameRect();
   const hd=Boolean(detail&&detail.image),key=state.view+":"+d.index+(hd?":hd":":base");
   if(!item.image&&!hd){item.promise.catch(()=>{});if(lastDraw){ctx.clearRect(0,0,canvas.width,canvas.height);drawFrame(lastDraw,1,rect);positionCallouts(rect,lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view)}return}
   // Always match the exact camera angle: replace the preview only after its detail frame loads.
   const desc=hd?{...detail,view:state.view}:{...d,image:item.image,view:state.view};
   if(key!==currentFrameKey){fadeFrom=lastDraw&&lastDraw.view===desc.view&&lastDraw.index!==desc.index?lastDraw:null;fadeStart=ts;currentFrameKey=key;lastDraw=desc}
   const t=reduced||drag||!state.spin?1:clamp((ts-fadeStart)/55,0,1);
-  canvas.dataset.quality=hd?"detail":"base";
+  canvas.dataset.quality=hd||desc.finished?"detail":"base";
   ctx.clearRect(0,0,canvas.width,canvas.height);
   // Crossfade camera views for a short transition; manual dragging stays immediate.
   if(fadeFrom&&t<1){drawFrame(fadeFrom,1-t,rect);ctx.globalCompositeOperation="lighter";drawFrame(desc,t,rect);ctx.globalCompositeOperation="source-over"}else{drawFrame(desc,1,rect);fadeFrom=null}
@@ -662,7 +684,8 @@ function init(){
  }else {active=true;introVisible=true;start()}
  if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready&&lastDraw){resize();positionCallouts(frameRect(),lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view)}}).observe(stage);else root.addEventListener("resize",request)
 }
-if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform,isExploded,gradeView,anatomyBands,NP_STAGES,npCellsAt,npCamera,npProject,npCoverage,refineNpFrame,finishAnatomyFrame,renderAnatomyFrame};
+if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,atlasAssetFrame,atlasPath,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform,isExploded,gradeView,anatomyBands,NP_STAGES,npCellsAt,npCamera,npProject,npCoverage,refineNpFrame,finishAnatomyFrame,renderAnatomyFrame};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
+
 

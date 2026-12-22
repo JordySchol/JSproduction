@@ -8,12 +8,16 @@ assert 0<=GRADE<=4
 D=GRADE/4
 COLOR_D=min(1,D*1.65)
 HEIGHT=1-.37*D
+# Optional low-variance profile for clean turntable exports. Default scene remains unchanged.
+CLEAN=os.environ.get('DISC_RENDER_LOW_NOISE')=='1'
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 S=bpy.context.scene
-S.render.engine='CYCLES';S.cycles.samples=int(os.environ.get('DISC_RENDER_SAMPLES','64'));S.cycles.use_denoising=True;S.cycles.max_bounces=10;S.cycles.transmission_bounces=7;S.cycles.transparent_max_bounces=12
+S.render.engine='CYCLES';S.cycles.samples=int(os.environ.get('DISC_RENDER_SAMPLES','64'));S.cycles.use_denoising=os.environ.get('DISC_RENDER_DENOISE','1')!='0';S.cycles.max_bounces=10;S.cycles.transmission_bounces=7;S.cycles.transparent_max_bounces=12
 # Use adaptive sampling to concentrate the ray budget on high-variance translucent tissue.
 S.cycles.use_adaptive_sampling=True;
-S.cycles.adaptive_threshold=float(os.environ.get('DISC_RENDER_NOISE','0.02'));S.cycles.adaptive_min_samples=min(8,S.cycles.samples)
+S.cycles.adaptive_threshold=float(os.environ.get('DISC_RENDER_NOISE','0.045' if CLEAN else '0.02'));S.cycles.adaptive_min_samples=min(8,S.cycles.samples)
+if CLEAN:
+    S.cycles.diffuse_bounces=1;S.cycles.glossy_bounces=2;S.cycles.transmission_bounces=3;S.cycles.max_bounces=6;S.cycles.sample_clamp_indirect=2.0;S.cycles.use_light_tree=True
 if os.environ.get('DISC_RENDER_DETAIL')=='1':
     S.cycles.diffuse_bounces=2;S.cycles.glossy_bounces=3;S.cycles.sample_clamp_indirect=3.0
 S.render.resolution_x=int(os.environ.get('DISC_RENDER_WIDTH','600'));S.render.resolution_y=round(S.render.resolution_x*.75);S.render.resolution_percentage=100
@@ -24,7 +28,7 @@ S.world.color=(.055,.071,.084)
 def material(name,c1,c2,rough=.48,sub=.05,scale=15,kind='tissue'):
     m=bpy.data.materials.new(name);m.use_nodes=True
     n=m.node_tree.nodes;l=m.node_tree.links;bs=n.get('Principled BSDF')
-    bs.inputs['Roughness'].default_value=rough;bs.inputs['Subsurface Weight'].default_value=sub;bs.inputs['Subsurface Radius'].default_value=(1,.45,.23)
+    bs.inputs['Roughness'].default_value=rough;bs.inputs['Subsurface Weight'].default_value=sub*(.25 if CLEAN else 1);bs.inputs['Subsurface Radius'].default_value=(1,.45,.23)
     tc=n.new('ShaderNodeTexCoord')
     tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=scale;tex.inputs['Detail'].default_value=4.5;tex.inputs['Roughness'].default_value=.7
     l.new(tc.outputs['Object'],tex.inputs['Vector'])
@@ -142,7 +146,7 @@ def cell_material(name, color, roughness=.44, sub=.10):
     b=m.node_tree.nodes.get('Principled BSDF')
     b.inputs['Base Color'].default_value=(*color,1)
     b.inputs['Roughness'].default_value=roughness
-    b.inputs['Subsurface Weight'].default_value=sub
+    b.inputs['Subsurface Weight'].default_value=sub*(.25 if CLEAN else 1)
     b.inputs['Coat Weight'].default_value=.025
     return m
 cell_mats={
@@ -407,4 +411,5 @@ else:
     else:
         for i in ([int(v) for v in args[4].split(',')] if len(args)>4 else range(start,end)):
             position(2*pi*i/n,view);S.render.filepath=os.path.join(dest,f'{view}-{i:02d}.png');bpy.ops.render.render(write_still=True)
+
 
