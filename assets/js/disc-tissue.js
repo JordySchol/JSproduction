@@ -148,8 +148,8 @@ function secretionCloud(source,index,grade,t){
 function drawNPSecretion(ctx,t,grade,sources){
  sources.forEach((source,index)=>secretionCloud(source,index,grade,t).forEach(p=>{
   const [x,y]=deform("np",grade,t,p.x,p.y);
-  ctx.globalAlpha=p.a;const bead=ctx.createRadialGradient(x-p.r*.35,y-p.r*.4,.15,x,y,p.r);bead.addColorStop(0,"#ffffff");bead.addColorStop(.40,p.color);bead.addColorStop(1,p.color+"25");ctx.fillStyle=bead;ctx.beginPath();ctx.arc(x,y,p.r,0,TAU);ctx.fill();
-  ctx.globalAlpha=p.a*.3;ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(x-p.r*.30,y-p.r*.31,p.r*.30,0,TAU);ctx.fill();
+  ctx.globalAlpha=p.a*.65;const bead=ctx.createRadialGradient(x-p.r*.35,y-p.r*.4,.15,x,y,p.r);bead.addColorStop(0,"#ffffff");bead.addColorStop(.40,p.color);bead.addColorStop(1,p.color+"25");ctx.fillStyle=bead;ctx.beginPath();ctx.arc(x,y,p.r,0,TAU);ctx.fill();
+  ctx.globalAlpha=p.a*.19;ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(x-p.r*.30,y-p.r*.31,p.r*.30,0,TAU);ctx.fill();
  }));
  ctx.globalAlpha=1;
 }
@@ -160,7 +160,10 @@ function drawNuclei(ctx,part,grade,t,nuclei){
   ctx.save();ctx.translate(x,y);ctx.scale(Math.hypot(xx-x,xy-y),Math.hypot(yx-x,yy-y));ctx.rotate(angle);
   const gradient=ctx.createRadialGradient(-rx*.22,-ry*.25,.1,0,0,rx);
   gradient.addColorStop(0,"#ba98d199");gradient.addColorStop(.30,"#65447eb0");gradient.addColorStop(.66,"#301b52a6");gradient.addColorStop(1,"#37234c15");
-  ctx.globalAlpha=.78;ctx.fillStyle=gradient;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,TAU);ctx.fill();ctx.restore();
+  ctx.globalAlpha=.78;ctx.fillStyle=gradient;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,TAU);ctx.fill();
+  ctx.lineWidth=.72;ctx.strokeStyle="#ead5fd55";ctx.stroke();
+  ctx.beginPath();ctx.ellipse(-rx*.22,-ry*.14,rx*.19,ry*.23,0,0,TAU);ctx.fillStyle="#352148ad";ctx.fill();
+  ctx.restore();
  }
  ctx.globalAlpha=1;
 }
@@ -190,7 +193,27 @@ function forceArrows(ctx,part,t){
  }
  ctx.textAlign="left";ctx.globalAlpha=1;
 }
-function paint3D(ctx,t,part,image,grade=0,exploded=false){
+// Edge-aware native-resolution texture pass, run once per decoded plate.
+function finishPlate(img,part){
+ if(!img.naturalWidth||!document.createElement)return img;
+ const sheet=document.createElement('canvas'),w=sheet.width=img.naturalWidth,h=sheet.height=img.naturalHeight;
+ const c=sheet.getContext('2d');if(!c)return img;
+ c.drawImage(img,0,0);
+ const pixels=c.getImageData(0,0,w,h),out=pixels.data,src=new Uint8ClampedArray(out);
+ const stride=w*4,neighbors=[-4,4,-stride,stride],amount=part==='af'?.24:.52;
+ for(let i=stride+4;i<src.length-stride-4;i+=4){
+  if(src[i+3]<65)continue;
+  let sum=0,total=0;
+  for(const delta of neighbors){
+   const k=i+delta,d=src[k+1]-src[i+1],weight=1/(1+d*d/180+Math.abs(src[k+3]-src[i+3]));
+   sum+=weight*d;total+=weight;
+  }
+  const l=src[i+1],adjust=amount*sum/(total+.4)+(l-112)*.046;
+  for(let j=0;j<3;j++)out[i+j]=src[i+j]+adjust+(src[i+j]-l)*.055;
+ }
+ c.putImageData(pixels,0,0);return sheet;
+}
+function paint3D(ctx,t,part,image,grade=0,exploded=false,annotate=true){
  ctx.clearRect(0,0,800,600);
  const bg=ctx.createRadialGradient(400,295,50,400,295,480);bg.addColorStop(0,part==="np"?"#19333caa":"#19333c");bg.addColorStop(.64,part==="np"?"#10212d55":"#10212d");bg.addColorStop(1,"#0a142000");ctx.fillStyle=bg;ctx.fillRect(0,0,800,600);
  if(!image)return;
@@ -221,20 +244,41 @@ function paint3D(ctx,t,part,image,grade=0,exploded=false){
     const pos=u*(path.length-1),k=Math.min(path.length-2,Math.floor(pos)),f=pos-k,jitter=blood?0:Math.sin(t*2+i*2+j)*1.5;
     const [x,y]=deform(part,grade,t,path[k][0]+(path[k+1][0]-path[k][0])*f+jitter,path[k][1]+(path[k+1][1]-path[k][1])*f);
     ctx.globalAlpha=blood?(cep?.9-grade*.045:.9):Math.min(1,u*7,(1-u)*7)*.92*(exchange?exchange.intensity:water?(1-grade*.14)*(0.3+cycle.strain*.7):transport?1-grade*.13:1);
+    if(blood){
+     const angle=Math.atan2(path[k+1][1]-path[k][1],path[k+1][0]-path[k][0]);
+     ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+     ctx.beginPath();ctx.ellipse(0,0,radius*1.55,radius*.85,0,0,TAU);
+     ctx.fillStyle=color;ctx.fill();ctx.beginPath();ctx.ellipse(0,0,radius*.78,radius*.42,0,0,TAU);
+     ctx.fillStyle="#42173558";ctx.fill();ctx.restore();continue;
+    }
     const glow=ctx.createRadialGradient(x-.6,y-.6,.3,x,y,radius*2.4);glow.addColorStop(0,"#fff9e9");glow.addColorStop(.35,color);glow.addColorStop(1,color+"00");ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,radius*2.4,0,TAU);ctx.fill();
    }
   });
  }
- ctx.globalAlpha=1;ctx.font="600 13px system-ui, sans-serif";ctx.textBaseline="middle";
+ ctx.globalAlpha=1;
+ // Follow the local fibre axis at projected AF cell locations during loading.
+ if(part==="af"&&!exploded&&cycle.strain>0){
+  ctx.save();ctx.lineCap="round";ctx.lineWidth=1.25;
+  for(const [x,y,rx,ry,theta] of nuclei||[]){
+   const distance=rx*1.6,dx=Math.cos(theta)*distance,dy=Math.sin(theta)*distance;
+   const a=deform(part,grade,t,x-dx,y-dy-ry*1.6),b=deform(part,grade,t,x+dx,y+dy-ry*1.6);
+   const sheen=ctx.createLinearGradient(...a,...b);
+   sheen.addColorStop(0,"#ffcc8500");sheen.addColorStop(.5,"#ffe2a3");sheen.addColorStop(1,"#ffcc8500");
+   ctx.strokeStyle=sheen;ctx.globalAlpha=cycle.strain*.8;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();
+  }
+  ctx.restore();
+ }
+ if(!annotate)return;
+ ctx.font="600 14px system-ui, sans-serif";ctx.textBaseline="middle";
  const explodedPositions={np:{tie2:[22,75],cell:[625,102],aggrecan:[590,300],collagen:[21,500]},af:{fibers:[25,106],cells:[23,475],lamella:[579,119],bridges:[572,505]},ep:{np:[582,75],cep:[580,298],bone:[588,508],capillary:[23,492],ingrowth:[24,106],immune:[24,177]}};
  for(const [key,[original,bx,by,color]] of Object.entries(TISSUES[part].labels)){
   const [x,y]=exploded?(explodedPositions[part][key]||[bx,by]):[bx,by];
   if(!labels[key] || (part==="np"&&key==="tie2"&&grade>=2))continue;
   const name=part==="np"&&key==="collagen"&&grade>=2?"Fibrotic collagen":part==="ep"&&key==="cep"&&grade>=2?"Fibrotic cartilage":part==="af"&&key==="fibers"&&grade>=2?"Disrupted bundles":original;
-  const [ax,ay]=exploded?labels[key]:deform(part,grade,t,...labels[key]),width=Math.min(212,name.length*7.1+22),end=x>400?x:x+width;
+  const [ax,ay]=exploded?labels[key]:deform(part,grade,t,...labels[key]),width=Math.min(800-x-4,(ctx.measureText?.(name)?.width||name.length*7.1)+22),end=x>400?x:x+width;
   ctx.strokeStyle=color+"bf";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(end,y);ctx.stroke();
   ctx.fillStyle="#0a1b27";ctx.beginPath();ctx.arc(ax,ay,4.5,0,TAU);ctx.fill();ctx.strokeStyle=color;ctx.stroke();
-  ctx.fillStyle="#0c1e2aee";ctx.fillRect(x,y-13,width,26);ctx.strokeStyle=color+"77";ctx.strokeRect(x,y-13,width,26);ctx.fillStyle=color;ctx.fillText(name,x+10,y);
+  ctx.fillStyle="#091924f2";ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y-15,width,30,8);else ctx.rect(x,y-15,width,30);ctx.fill();ctx.strokeStyle=color+"66";ctx.stroke();ctx.fillStyle=color;ctx.fillText(name,x+10,y);
  }
  if(part!=="ep"&&!exploded){
   // Approximate micro-scale for the undeformed 3D tissue field (1 scene unit ~20 µm).
@@ -243,9 +287,7 @@ function paint3D(ctx,t,part,image,grade=0,exploded=false){
  }
  if(!exploded)forceArrows(ctx,part,t);
  if(exploded)return;
- const phase=cycle.rest?"Resting":cycle.loading?"Gentle compression":"Unloading / recovery";
- const phaseDetail=part==="ep"?(cycle.loading?" · water / waste out":cycle.rest?" · nutrient diffusion":" · water / nutrient influx"):(cycle.rest?"":part==="af"?(cycle.loading?" · hoop tension":" · tension release"):(cycle.loading?" · fluid outflow":" · rehydration"));
- ctx.font="600 13px system-ui, sans-serif";ctx.fillStyle="#a0e4df";ctx.fillText(phase+phaseDetail,24,part==="np"?527:563);
+
 }
 function init(){
  const panel=document.querySelector(".disc-experience"),el=id=>document.getElementById(id);
@@ -254,17 +296,54 @@ function init(){
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  let mode="",visible=true,playing=!reduced,exploded=false,frame=0,elapsed=0,last=0,activePart="np",activeGrade=0,image=null,generation=0,failed=false;
  const cache={};
+ const study=el("atlas-study"),timeline=el("atlas-time"),speed=el("atlas-rate"),labels=el("atlas-labels"),full=el("atlas-full");
+ let rate=1,annotate=true;
+ function sync(){
+  if(!study)return;
+  study.hidden=!mode;
+  panel.querySelectorAll("[data-atlas]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.atlas===(mode?activePart:"disc"))));
+  study.querySelector(".atlas-playback").hidden=exploded;
+ }
+ function redraw(){stop();render(performance.now())}
+ if(study){
+  panel.querySelectorAll("[data-atlas]").forEach(b=>b.onclick=()=>{
+   const id=b.dataset.atlas;
+   if(id==="disc"){if(mode)backToAnatomy();b.focus({preventScroll:true})}
+   else if(!mode||activePart!==id)openMicro(id);
+  });
+  labels.onclick=()=>{annotate=!annotate;panel.classList.toggle("no-labels",!annotate);labels.setAttribute("aria-pressed",String(annotate));if(mode)redraw()};
+  speed.onclick=()=>{rate=rate===1?.5:rate===.5?.25:1;speed.textContent=rate+"×";speed.setAttribute('aria-label','Playback speed '+rate+' times')};
+  timeline.oninput=()=>{playing=false;elapsed=Number(timeline.value)/100;updatePause();redraw()};
+  if(document.fullscreenEnabled&&panel.requestFullscreen){
+   full.hidden=false;
+   full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await panel.requestFullscreen()}catch{full.title="Full screen unavailable"}};
+   document.addEventListener("fullscreenchange",()=>{full.textContent=document.fullscreenElement?"×":"⛶";full.setAttribute("aria-label",document.fullscreenElement?"Exit full screen":"Enter full screen")});
+  }
+ }
+ function arrive(first){
+  if(reduced||!micro.animate)return;
+  const anchor=panel.querySelector('[data-disc-part="'+activePart+'"]')?.parentElement?.style;
+  const x=anchor?.getPropertyValue('--anchor-x')||'50%',y=anchor?.getPropertyValue('--anchor-y')||'50%';
+  micro.getAnimations().forEach(a=>a.cancel());
+  micro.animate([{opacity:0,transformOrigin:x+' '+y,transform:first?'scale(.43)':'scale(.97)'},{opacity:1,transformOrigin:x+' '+y,transform:'scale(1)'}],{duration:first?580:300,easing:'cubic-bezier(.2,.7,.18,1)'});
+ }
+
  function stop(){if(frame)root.cancelAnimationFrame(frame);frame=0;last=0}
- function updatePause(){pause.textContent=playing?"Pause animation":"Play animation";pause.setAttribute("aria-pressed",String(!playing));pause.hidden=exploded; if(explodeButton){explodeButton.textContent=exploded?"Assembled view":"Exploded view";explodeButton.setAttribute("aria-pressed",String(exploded))}}
+ function updatePause(){pause.textContent=playing?"Pause cycle":"Play cycle";pause.setAttribute("aria-pressed",String(!playing));pause.hidden=exploded; if(explodeButton){explodeButton.textContent=exploded?"Assembled view":"Exploded view";explodeButton.setAttribute("aria-pressed",String(exploded))}}
  function render(ts){frame=0;if(mode!=="micro"||!ctx)return;const d=Math.min(root.devicePixelRatio||1,3),w=Math.max(1,Math.round(micro.clientWidth*d)),h=Math.max(1,Math.round(micro.clientHeight*d));
   if(micro.width!==w||micro.height!==h){micro.width=w;micro.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}
-  if(playing&&!exploded&&last)elapsed+=Math.max(0,Math.min(.05,(ts-last)/1000));
-  last=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,activeGrade,exploded);
+  if(playing&&!exploded&&last)elapsed+=rate*Math.max(0,Math.min(.05,(ts-last)/1000));
+  last=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,activeGrade,exploded,annotate);
+  if(timeline&&!exploded){
+   const cycle=loadCycle(elapsed),phase=cycle.rest?"Rest":cycle.loading?(activePart==="af"?"Hoop tension":"Compression"):"Recovery";
+   timeline.value=String(Math.round((elapsed%10)*100));
+   const output=el("atlas-phase");if(output.textContent!==phase)output.textContent=phase;
+  }
   if(playing&&!exploded&&visible&&image)frame=root.requestAnimationFrame(render);
  }
  function show(next){stop();generation++;mode=next;layer.hidden=!mode;stage.classList.toggle("disc-tissue-open",!!mode);
   stage.dataset.discMode=mode;if(!mode)stage.dataset.microPart="";panel.querySelectorAll(".disc-view-tools button").forEach(b=>{b.disabled=!!mode});legend.hidden=mode!=="micro";micro.hidden=mode!=="micro";pause.hidden=mode!=="micro";status.textContent="";
-  if(mode)panel.dispatchEvent(new CustomEvent("disc:pause"));
+  if(mode)panel.dispatchEvent(new CustomEvent("disc:pause"));else {sync();updateGrade(Number(slider.value))}
  }
  function updateGrade(n){const [name,desc]=GRADES[n];el("disc-idd-grade").textContent=name;slider.setAttribute("aria-valuetext",name);el("disc-idd-description").textContent=desc;}
  function severity(){
@@ -275,25 +354,27 @@ function init(){
  }
  function openMicro(part,grade=Number(slider.value)){
   if(!ctx||!TISSUES[part])return;
-  const switching=mode==="micro"&&activePart===part;if(!switching)exploded=false;
+  const first=!mode;const switching=mode==="micro"&&activePart===part;if(!switching)exploded=false;
   show("micro");activePart=part;stage.dataset.microPart=part;activeGrade=grade;if(!switching)elapsed=0;failed=false;
   const key=(exploded?"exploded-":"")+part+"-"+grade;image=cache[key]||null;
   title.textContent=TISSUES[part].title+" · "+GRADES[grade][0]+(exploded?" · Exploded":"");
   micro.setAttribute("aria-label",TISSUES[part].alt+". "+CHANGES[part][grade]);
-  const detail=el("disc-micro-change");if(detail)detail.textContent=CHANGES[part][grade];
+  el("disc-idd-description").textContent=CHANGES[part][grade];const detail=el("disc-micro-change");if(detail)detail.textContent=TISSUES[part].title+" · Structure and function";
   const tieLegend=el("disc-micro-tie2");if(tieLegend)tieLegend.hidden=part!=="np"||grade>=2;
   const immuneLegend=el("disc-micro-immune");if(immuneLegend)immuneLegend.hidden=part!=="ep"||grade<3;
   const vascularLegend=el("disc-micro-vascular");if(vascularLegend)vascularLegend.hidden=part!=="ep"||grade<3;
   panel.querySelectorAll("[data-micro-legend]").forEach(b=>{b.hidden=b.dataset.microLegend!==part});
-  updatePause();const token=generation;
-  if(image){render(performance.now());return}
+  sync();updatePause();const token=generation;
+  if(image){render(performance.now());arrive(first);return}
   status.textContent="Loading tissue close-up…";render(performance.now());
   const img=new Image();
-  img.onload=()=>{cache[key]=img;if(token!==generation)return;image=img;status.textContent="";stop();render(performance.now())};
+  img.onload=()=>{if(token!==generation)return;try{image=finishPlate(img,part)}catch{image=img}
+   if(Object.keys(cache).length>=7)delete cache[Object.keys(cache)[0]];
+   cache[key]=image;status.textContent="";redraw();arrive(first)};
   img.onerror=()=>{if(token!==generation)return;failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
   img.src=microPath(part,grade,exploded)+"?v=20261217exploded";
  }
- function backToAnatomy(){show("");panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus()}
+ function backToAnatomy(){show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus()}
  slider.addEventListener("input",severity);updateGrade(Number(slider.value));
  panel.addEventListener("disc:grade-ready",e=>{if(mode==="micro")return;slider.value=String(e.detail.grade);updateGrade(e.detail.grade)});
  back.addEventListener("click",backToAnatomy);

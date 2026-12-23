@@ -6,7 +6,7 @@ test('five severity stages have unique local rendered assets and descriptions',(
 });
 test('micro scene is deterministic and contains distinct cells, collagen, proteoglycans and secretion particles',()=>{
  const a=scene();assert.deepEqual(a,scene());assert.equal(a.cells.length,4);assert.ok(a.fibers.length>100);assert.ok(a.pgs.length>150);assert.ok(a.particles.length>50);assert.equal(new Set(a.particles.map(p=>p.cell)).size,4);
- const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(t,k,v){return true}});
+ const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(t,k,v){return true}});
  drawMicro(ctx,0);const first=JSON.stringify(calls);calls.length=0;drawMicro(ctx,3);assert.notEqual(JSON.stringify(calls),first);assert.ok(calls.some(c=>c[0]==='bezierCurveTo'));assert.ok(calls.some(c=>c[0]==='arc'));
 });
 test('homepage has one accessible IDD slider and microenvironment affordances',()=>{
@@ -18,7 +18,7 @@ test('interactive severity updates turntable and micro view pauses and exits',as
  const vm=require('node:vm'),source=fs.readFileSync(path.join(__dirname,'../assets/js/disc-tissue.js'),'utf8'),ids={},frames=new Map();let frame=0;
  function el(dataset={}){return {dataset,hidden:false,textContent:'',value:'0',attrs:{},events:{},classList:{toggle(){}},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.events[k]=f},click(){this.events.click?.()},focus(){}}}
  for(const k of ['disc-stage','disc-tissue-layer','disc-idd-image','disc-micro-canvas','disc-idd-slider','disc-tissue-back','disc-micro-pause','disc-tissue-status','disc-tissue-title','disc-idd-controls','disc-micro-legend','disc-idd-grade','disc-idd-description','disc-micro-tie2','disc-micro-explode'])ids[k]=el();
- const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return ()=>{}},set(){return true}});
+ const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return ()=>{}},set(){return true}});
  Object.assign(ids['disc-micro-canvas'],{clientWidth:600,clientHeight:450,getContext:()=>ctx});
  const views=[el({discView:'cutaway'}),el({discView:'exploded'})],parts=[el({discPart:'np'}),el({discPart:'af'}),el({discPart:'ep'})],panel=el(),grades=[];
  panel.querySelectorAll=s=>s==='[data-disc-part]'?parts:s==='[data-disc-view]'?views:[];panel.querySelector=()=>parts[0];panel.dispatchEvent=e=>{if(e.type==='disc:grade')grades.push(e.detail.grade);panel.events[e.type]?.(e)};
@@ -53,7 +53,7 @@ test('15 distinct 3D anatomy renders have projected callouts and flows',()=>{
   const b=fs.readFileSync(path.join(__dirname,'..',microPath(part,grade)));assert.ok(b.length>20000);assert.equal(b.subarray(8,12).toString(),'WEBP');hashes.add(require('node:crypto').createHash('sha256').update(b).digest('hex'));
   const expected=Object.keys(TISSUES[part].labels).filter(k=>!(part==='np'&&k==='tie2'&&grade>=2)&&!(part==='ep'&&grade<3&&['ingrowth','immune'].includes(k)));
   assert.deepEqual(Object.keys(MICRO_GEOMETRY[part][grade].labels).sort(),expected.sort());
-  const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(){return true}});
+  const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(){return true}});
   paint3D(ctx,0,part,{},grade);assert.ok(calls.some(c=>c[0]==='drawImage'));const before=JSON.stringify(calls);calls.length=0;paint3D(ctx,5,part,{},grade);assert.notEqual(JSON.stringify(calls),before);
  }
  assert.equal(hashes.size,15);assert.match(TISSUES.np.labels.tie2[0],/Tie2/);
@@ -123,7 +123,7 @@ test('fifteen separated close-up scenes have projected components and no transpo
   hashes.add(require('node:crypto').createHash('sha256').update(bytes).digest('hex'));assert.equal(bytes.subarray(8,12).toString(),'WEBP');
   const m=EXPLODED_GEOMETRY[part][g];assert.equal(m.nuclei.length,MICRO_GEOMETRY[part][g].nuclei.length);assert.deepEqual(m.flows,{});
   assert.deepEqual(Object.keys(m.labels).sort(),Object.keys(MICRO_GEOMETRY[part][g].labels).sort());
-  const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(){return true}});
+  const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(){return true}});
   paint3D(ctx,5,part,{},g,true);assert.ok(calls.some(c=>c[0]==='drawImage'));assert.ok(!calls.some(c=>c[0]==='fillText'&&String(c[1]).includes('compression')));
  }
  assert.equal(hashes.size,15);
@@ -133,5 +133,17 @@ test('force arrows identify axial compression and hoop tension',()=>{
  for(const [part,msg] of [['np','Axial compression'],['af','Circumferential (hoop) tension'],['ep','Supporting bone reaction']]){
   const calls=[];const ctx=new Proxy({}, {get(t,k){return (...args)=>calls.push([k,...args])},set(){return true}});
   forceArrows(ctx,part,4);assert.ok(calls.some(c=>c[0]==='fillText'&&c[1]===msg));assert.ok(calls.filter(c=>c[0]==='lineTo').length>=6);
+ }
+});
+
+test('teaching controls cover each scale and allow a clean unlabelled plate',()=>{
+ const html=require('fs').readFileSync(require('path').join(__dirname,'../index.html'),'utf8');
+ for(const id of ['atlas-labels','atlas-full','atlas-time','atlas-rate'])assert.equal(html.split('id="'+id+'"').length,2);
+ for(const part of ['disc','np','af','ep'])assert.ok(html.includes('data-atlas="'+part+'"'));
+ for(const part of ['np','af','ep']){
+  const text=[];
+  const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});if(k==='fillText')return value=>text.push(value);return ()=>{}},set(){return true}});
+  paint3D(ctx,3,part,{},0,false,false);assert.equal(text.length,0);
+  paint3D(ctx,3,part,{},0,false,true);assert.ok(text.length>0);
  }
 });
