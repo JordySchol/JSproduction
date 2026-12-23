@@ -295,6 +295,8 @@ function init(){
  const stage=el("disc-stage"),layer=el("disc-tissue-layer"),micro=el("disc-micro-canvas"),ctx=micro.getContext("2d"),slider=el("disc-idd-slider"),back=el("disc-tissue-back"),pause=el("disc-micro-pause"),status=el("disc-tissue-status"),title=el("disc-tissue-title"),legend=el("disc-micro-legend"),explodeButton=el("disc-micro-explode");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  let mode="",visible=true,playing=!reduced,exploded=false,frame=0,elapsed=0,last=0,activePart="np",activeGrade=0,image=null,generation=0,failed=false;
+ const gradeBlend=root.createDiscGradeBlend?.(micro,ctx,reduced);
+ let displayedGrade=0;
  const cache={};
  const study=el("atlas-study"),timeline=el("atlas-time"),speed=el("atlas-rate"),labels=el("atlas-labels"),full=el("atlas-full");
  let rate=1,annotate=true;
@@ -311,7 +313,7 @@ function init(){
    if(id==="disc"){if(mode)backToAnatomy();b.focus({preventScroll:true})}
    else if(!mode||activePart!==id)openMicro(id);
   });
-  labels.onclick=()=>{annotate=!annotate;panel.classList.toggle("no-labels",!annotate);labels.setAttribute("aria-pressed",String(annotate));if(mode)redraw()};
+  labels.onclick=()=>{gradeBlend?.cancel();annotate=!annotate;panel.classList.toggle("no-labels",!annotate);labels.setAttribute("aria-pressed",String(annotate));if(mode)redraw()};
   speed.onclick=()=>{rate=rate===1?.5:rate===.5?.25:1;speed.textContent=rate+"×";speed.setAttribute('aria-label','Playback speed '+rate+' times')};
   timeline.oninput=()=>{playing=false;elapsed=Number(timeline.value)/100;updatePause();redraw()};
   if(document.fullscreenEnabled&&panel.requestFullscreen){
@@ -333,13 +335,14 @@ function init(){
  function render(ts){frame=0;if(mode!=="micro"||!ctx)return;const d=Math.min(root.devicePixelRatio||1,3),w=Math.max(1,Math.round(micro.clientWidth*d)),h=Math.max(1,Math.round(micro.clientHeight*d));
   if(micro.width!==w||micro.height!==h){micro.width=w;micro.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}
   if(playing&&!exploded&&last)elapsed+=rate*Math.max(0,Math.min(.05,(ts-last)/1000));
-  last=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,activeGrade,exploded,annotate);
+  last=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,displayedGrade,exploded,annotate);
+  const blending=gradeBlend?.blend(ts);
   if(timeline&&!exploded){
    const cycle=loadCycle(elapsed),phase=cycle.rest?"Rest":cycle.loading?(activePart==="af"?"Hoop tension":"Compression"):"Recovery";
    timeline.value=String(Math.round((elapsed%10)*100));
    const output=el("atlas-phase");if(output.textContent!==phase)output.textContent=phase;
   }
-  if(playing&&!exploded&&visible&&image)frame=root.requestAnimationFrame(render);
+  if(visible&&image&&(blending||playing&&!exploded))frame=root.requestAnimationFrame(render);
  }
  function show(next){stop();generation++;mode=next;layer.hidden=!mode;stage.classList.toggle("disc-tissue-open",!!mode);
   stage.dataset.discMode=mode;if(!mode)stage.dataset.microPart="";panel.querySelectorAll(".disc-view-tools button").forEach(b=>{b.disabled=!!mode});legend.hidden=mode!=="micro";micro.hidden=mode!=="micro";pause.hidden=mode!=="micro";status.textContent="";
@@ -355,8 +358,10 @@ function init(){
  function openMicro(part,grade=Number(slider.value)){
   if(!ctx||!TISSUES[part])return;
   const first=!mode;const switching=mode==="micro"&&activePart===part;if(!switching)exploded=false;
+  const changingGrade=switching&&grade!==activeGrade&&!!image;
+  if(!changingGrade){gradeBlend?.cancel();image=null}
   show("micro");activePart=part;stage.dataset.microPart=part;activeGrade=grade;if(!switching)elapsed=0;failed=false;
-  const key=(exploded?"exploded-":"")+part+"-"+grade;image=cache[key]||null;
+  const key=(exploded?"exploded-":"")+part+"-"+grade;
   title.textContent=TISSUES[part].title+" · "+GRADES[grade][0]+(exploded?" · Exploded":"");
   micro.setAttribute("aria-label",TISSUES[part].alt+". "+CHANGES[part][grade]);
   el("disc-idd-description").textContent=CHANGES[part][grade];const detail=el("disc-micro-change");if(detail)detail.textContent=TISSUES[part].title+" · Structure and function";
@@ -365,16 +370,28 @@ function init(){
   const vascularLegend=el("disc-micro-vascular");if(vascularLegend)vascularLegend.hidden=part!=="ep"||grade<3;
   panel.querySelectorAll("[data-micro-legend]").forEach(b=>{b.hidden=b.dataset.microLegend!==part});
   sync();updatePause();const token=generation;
-  if(image){render(performance.now());arrive(first);return}
+  // Keep drawing the previous plate with its own tissue geometry until
+  // the requested grade is ready. A stale decode must never replace it.
+  function present(plate){
+   if(changingGrade)gradeBlend?.capture();
+   image=plate;displayedGrade=grade;status.textContent="";redraw();
+   if(!changingGrade)arrive(first);
+  }
+  if(cache[key]){present(cache[key]);return}
   status.textContent="Loading tissue close-up…";render(performance.now());
   const img=new Image();
-  img.onload=()=>{if(token!==generation)return;try{image=finishPlate(img,part)}catch{image=img}
+  img.onload=()=>{if(token!==generation)return;let plate;try{plate=finishPlate(img,part)}catch{plate=img}
    if(Object.keys(cache).length>=7)delete cache[Object.keys(cache)[0]];
-   cache[key]=image;status.textContent="";redraw();arrive(first)};
-  img.onerror=()=>{if(token!==generation)return;failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
+   cache[key]=plate;present(plate)};
+  img.onerror=()=>{if(token!==generation)return;if(changingGrade){
+    slider.value=String(displayedGrade);updateGrade(displayedGrade);
+    openMicro(part,displayedGrade);
+    status.textContent="Stage unavailable. Previous stage retained.";return;
+   }
+   failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
   img.src=microPath(part,grade,exploded)+"?v=20261217exploded";
  }
- function backToAnatomy(){show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus()}
+ function backToAnatomy(){gradeBlend?.cancel();show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus()}
  slider.addEventListener("input",severity);updateGrade(Number(slider.value));
  panel.addEventListener("disc:grade-ready",e=>{if(mode==="micro")return;slider.value=String(e.detail.grade);updateGrade(e.detail.grade)});
  back.addEventListener("click",backToAnatomy);
