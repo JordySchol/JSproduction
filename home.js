@@ -73,7 +73,18 @@
   const cacheReady=json('home-data.json').then(d=>{renderStats(d.stats);renderYouTube(d.youtube);renderLinkedIn(d.linkedin);}).catch(()=>{});
   Promise.allSettled([json('publications.json'),json('scholarly-outputs.json'),json('career-data.json')]).then(async ([papers,outputs,career])=>{
     await cacheReady;
-    const stats={};if(papers.status==='fulfilled'&&Array.isArray(papers.value))stats.papers=papers.value.length;
+    const stats={};if(papers.status==='fulfilled'&&Array.isArray(papers.value)){
+      stats.papers=papers.value.length;
+      // The publication archive is maintained newest first.
+      const latest=document.getElementById('latest-paper');
+      const paper=papers.value.find(p=>p.title && safeLink(p.url));
+      if(latest && paper){
+        latest.href=paper.url;
+        latest.querySelector('span').textContent=paper.title;
+        latest.hidden=false;
+        latest.style.display='block';
+      }
+    }
     if(outputs.status==='fulfilled'&&Array.isArray(outputs.value.abstracts))stats.abstracts=outputs.value.abstracts.length;
     if(career.status==='fulfilled'&&Array.isArray(career.value.grants))stats.grants=career.value.grants.length;renderStats(stats);
   });

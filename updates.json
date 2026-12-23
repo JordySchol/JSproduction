@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-24",
+    "category": "Career",
+    "id": "2026-phd-defence",
+    "title": "My PhD defence at Tokai University",
+    "summary": "On 24 December at 18:00 JST, I will present my doctoral research at Tokai University on how nucleus pulposus cells could help repair degenerating intervertebral discs. My thesis is titled “Development and Translation of Nucleus Pulposus Cell-Based Regenerative Therapies for Intervertebral Disc Degeneration.”",
+    "url": "news.html#phd-defence",
+    "label": "Defence details",
+    "image": "news-images/conference.svg",
+    "imageAlt": "Illustration of an academic presentation",
+    "imageCaption": "Illustration placeholder, not an event photograph.",
+    "imageWidth": 880,
+    "imageHeight": 520,
+    "featured": false
+  },
+  {
     "date": "2026-12",
     "category": "Career",
     "id": "2026-m3-teaching",

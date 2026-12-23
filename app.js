@@ -117,3 +117,94 @@
  for(const [lang,flag,label] of locales){const b=document.createElement('button');b.type='button';b.textContent=flag+' '+label;b.lang=lang;b.style.cssText='background:transparent;border:0;color:inherit;font:inherit;padding:5px;cursor:pointer';if(lang==='en'){b.setAttribute('aria-current','true');b.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.delete('lang');location.href=u.href})}else{b.disabled=true;b.title='Translation in preparation';b.style.opacity='.5';b.style.cursor='default'}bar.append(b)}
  footer.append(bar);
 })();
+
+/* Shared profile links and reading progress. */
+(()=>{
+ const identity=document.querySelector('.footer-identity');
+ if(identity){
+   const tools=document.createElement('div');
+   tools.style.cssText='display:grid;justify-items:start;gap:8px;margin-top:14px;font-size:.85rem;color:var(--muted)';
+   tools.innerHTML=`<a href="Jordy-Schol-CV.pdf" download>One-page CV (PDF) ↓</a>
+    <details><summary style="cursor:pointer;color:var(--accent);padding:5px 0">Share profile via QR</summary>
+    <a href="jordy-schol-qr.png" download style="display:grid;gap:6px">
+    <img src="jordy-schol-qr.png" loading="lazy" width="198" height="198" style="max-width:100%;height:auto;border-radius:10px" alt="Scan to open jordyschol.com">Download QR code ↓</a></details>`;
+   identity.append(tools);
+ }
+ const footer=document.querySelector('.footer-bottom,.impact-footer');
+ if(footer){
+   const time=document.createElement('time');
+   const date=new Date(document.lastModified);
+   if(Number.isFinite(+date)){
+     time.dateTime=date.toISOString();
+     time.textContent='Last updated '+date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Tokyo'});
+     time.style.cssText='font-size:.78rem;color:var(--muted,#abc6d3)';
+     footer.append(time);
+   }
+ }
+ const bar=document.createElement('div');
+ bar.setAttribute('aria-hidden','true');
+ bar.style.cssText='position:fixed;inset:0 0 auto;height:2px;pointer-events:none;background:var(--accent,#88e4d6);transform-origin:left;z-index:9999;opacity:.8';
+ document.body.append(bar);
+ function update(){
+   const range=document.documentElement.scrollHeight-innerHeight;
+   bar.style.transform='scaleX('+(range>innerHeight*.75?Math.min(1,Math.max(0,scrollY/range)):0)+')';
+ }
+ addEventListener('scroll',update,{passive:true});
+ addEventListener('resize',update);
+ if(window.ResizeObserver)new ResizeObserver(update).observe(document.body);
+ update();
+})();
+
+/* Local citation shortcut stays available without third-party research services. */
+(()=>{
+ for(const row of document.querySelectorAll('.pub.archive-record')){
+   const title=row.querySelector('.pub-title');
+   const tags=row.querySelector('.pub-tags');
+   if(!title||!tags)continue;
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent='Copy citation';
+   button.style.cssText='background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:16px;font:inherit;font-size:.78rem;padding:4px 10px;cursor:pointer';
+   button.setAttribute('aria-live','polite');
+   button.title='Copy available archive details, including authors when available';
+   tags.append(button);
+   let timer;
+   button.onclick=async()=>{
+     const text=selector=>row.querySelector(selector)?.textContent.trim()||'';
+     const authors=text('.pub-all-authors-panel')||text('.pub-authors:not([hidden]):not([data-source="Published author notes"])').replace(/^Authors\s*·\s*/,'');
+     const link=title.href?.startsWith('https://doi.org/')?title.href:'';
+     const value=text('.citation-text')||[authors,title.textContent.trim(),text('.pub-journal'),row.dataset.year,link].filter(Boolean).join('. ').replace(/([.?!])\. /g,'$1 ');
+     try{
+       await navigator.clipboard.writeText(value);
+       button.textContent='Copied ✓';
+       clearTimeout(timer);
+       timer=setTimeout(()=>button.textContent='Copy citation',2000);
+     }catch{window.prompt('Copy this citation',value)}
+   };
+ }
+})();
+
+/* Keep the announcement current even for pages left open during the defence. */
+(()=>{
+ const feed=document.querySelector('#home-news-feed');
+ const story=document.querySelector('[data-defence]');
+ if(!feed&&!story)return;
+ const cutoff=Date.parse('2026-12-24T19:00:00+09:00');
+ function refresh(){
+   const card=story||feed.querySelector('a[href$="#phd-defence"]');
+   if(!card)return;
+   const summary=card.querySelector('p');
+   if(!summary)return;
+   const after=Date.now()>=cutoff;
+   const copy=after
+     ?'On 24 December, I presented my doctoral research at Tokai University on how nucleus pulposus cells could help repair degenerating intervertebral discs.'
+     :'On 24 December at 18:00 JST, I will present my doctoral research at Tokai University on how nucleus pulposus cells could help repair degenerating intervertebral discs.';
+   if(summary.textContent!==copy)summary.textContent=copy;
+ }
+ if(feed)new MutationObserver(refresh).observe(feed,{childList:true});
+ refresh();
+ const delay=cutoff-Date.now();
+ if(delay>0&&delay<2147483647)setTimeout(refresh,delay);
+ addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',refresh);
+})();
