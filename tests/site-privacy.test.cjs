@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const original=fs.readFileSync(path.join(root,'site-privacy.js'),'utf8');
+const original=fs.readFileSync(path.join(root,'assets/js/site-privacy.js'),'utf8');
 const configured=original.replace(/const MEASUREMENT_ID = '[^']*';/,"const MEASUREMENT_ID = 'G-TEST123456';");
 const key='jsproduction-privacy-choice',version='2026-12-16-v1:G-TEST123456';
 const choice=(analytics,external,at=Date.now())=>JSON.stringify({version,at,analytics,external});
@@ -64,17 +64,17 @@ test('unconnected deployment never sends analytics; accept all changes only exte
 test('every portfolio HTML page uses the local consent gate and has no eager external scripts, styles, preconnects or images',()=>{
  for(const p of fs.readdirSync(root).filter(p=>p.endsWith('.html'))){
   const html=fs.readFileSync(path.join(root,p),'utf8');
-  assert.match(html,/<script src="site-privacy\.js\?/i,p);
+  assert.match(html,/<script src="assets\/js\/site-privacy\.js\?/i,p);
   for(const m of html.matchAll(/<(script|img|iframe|link|source|embed|object|video|audio)\b[^>]*>/gi)){
    const tag=m[0];if(/^<link\b/i.test(tag)&&/rel="canonical"/i.test(tag))continue;
    assert.doesNotMatch(tag,/(?:\s)(?:src|srcset|href|data|poster)\s*=\s*["'](?:https?:)?\/\//i,p+' '+tag.slice(0,150));
   }
  }
- const css=fs.readFileSync(path.join(root,'style.css'),'utf8');
+ const css=fs.readFileSync(path.join(root,'assets/css/style.css'),'utf8');
  assert.doesNotMatch(css,/@import\s+[^;]*https?:/i);
  const pubs=fs.readFileSync(path.join(root,'publications.html'),'utf8');
  assert.match(pubs,/data-external-src="https:\/\//);
- for(const file of ['publication-tools.js','publication-abstracts.js','career.js','featured-carousel.js'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/SitePrivacy\?\.allows\('external'\)/,file);
+ for(const file of ['assets/js/publication-tools.js','assets/js/publication-abstracts.js','assets/js/career.js','assets/js/featured-carousel.js'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/SitePrivacy\?\.allows\('external'\)/,file);
 });
 
 test('production GA4 ID is loaded only after consent and never via Tag Manager', () => {

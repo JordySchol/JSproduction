@@ -61,7 +61,7 @@
  }
  function localMetadata(){
   if(!metadataCache){
-   metadataCache=fetch('pdf-reader-metadata.json?v=20261217metadata',{credentials:'same-origin'})
+   metadataCache=fetch('data/pdf-reader-metadata.json?v=20261217metadata',{credentials:'same-origin'})
     .then(r=>{if(!r.ok)throw Error('metadata unavailable');return r.json()})
     .then(data=>data?.records||{}).catch(()=>{metadataCache=null;return {}});
   }

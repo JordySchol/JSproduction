@@ -1,9 +1,9 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const home=require('../home.js');
+const home=require('../assets/js/home.js');
 const html=fs.readFileSync('index.html','utf8');
-const css=fs.readFileSync('home.css','utf8');
+const css=fs.readFileSync('assets/css/home.css','utf8');
 test('safe links and images',()=>{
   assert.equal(home.safeLink('https://doi.org/10.1/test'),'https://doi.org/10.1/test');
   assert.equal(home.safeLink('publications.html#abstracts'),'publications.html#abstracts');

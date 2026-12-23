@@ -4,8 +4,8 @@
  /* Keep the portfolio in the current tab. Every outbound HTTP(S) link,
     including links inserted later by a third-party script, opens separately.
     Normal on-site navigation and page anchors stay in this tab. */
- const siteScript=document.querySelector('script[src*="app.js"]');
- const siteRoot=new URL('.',siteScript?.src||document.baseURI);
+
+ const siteRoot=new URL('.',document.baseURI);
  const sitePrefix=siteRoot.pathname.endsWith('/')?siteRoot.pathname:siteRoot.pathname+'/';
  function isOutbound(link){
    if(!link?.matches?.('a[href]'))return false;
@@ -124,7 +124,7 @@
  if(identity){
    const tools=document.createElement('div');
    tools.style.cssText='display:grid;justify-items:start;gap:8px;margin-top:14px;font-size:.85rem;color:var(--muted)';
-   tools.innerHTML=`<a href="Jordy-Schol-CV.pdf" download>One-page CV (PDF) ↓</a>
+   tools.innerHTML=`
     <details><summary style="cursor:pointer;color:var(--accent);padding:5px 0">Share profile via QR</summary>
     <a href="jordy-schol-qr.png" download style="display:grid;gap:6px">
     <img src="jordy-schol-qr.png" loading="lazy" width="198" height="198" style="max-width:100%;height:auto;border-radius:10px" alt="Scan to open jordyschol.com">Download QR code ↓</a></details>`;

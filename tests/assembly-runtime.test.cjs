@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
-const source=fs.readFileSync(require('path').join(__dirname,'../disc-experience.js'),'utf8');
+const source=fs.readFileSync(require('path').join(__dirname,'../assets/js/disc-experience.js'),'utf8');
 function mock(reduced, dpr=1, failDetail=false){
  const observers=[],frames=new Map(),images=[],draws=[];let id=0;
  function el(dataset={}){return {dataset,style:{},attrs:{},textContent:'',hidden:false,classList:{add(){}},firstElementChild:{textContent:''},listeners:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.listeners[k]=f},querySelector(){return el()}}}
@@ -7,7 +7,7 @@ function mock(reduced, dpr=1, failDetail=false){
  const canvas=ids['#disc-canvas'];Object.assign(canvas,{width:600,height:450,clientWidth:600,clientHeight:450,getContext:()=>({clearRect(){},drawImage(im){draws.push(im.src)}}),setPointerCapture(){}});
  const views=['cutaway','intact','exploded'].map(v=>el({discView:v})),parts=['np','af','ep'].map(p=>el({discPart:p}));
  const panel={querySelector:s=>ids[s],querySelectorAll:s=>s==='[data-disc-view]'?views:parts,events:{},addEventListener(k,f){this.events[k]=f},dispatchEvent(e){this.events[e.type]?.(e)}};
- const document={querySelector:()=>panel};
+ const document={querySelector:()=>panel,createElement(type){assert.equal(type,"canvas");const sheet={getContext:()=>({drawImage(im){sheet.src=im.src},getImageData(){return {data:new Uint8ClampedArray(sheet.width*sheet.height*4)}},putImageData(){}})};return sheet}};
  class IntersectionObserver{constructor(cb,options){this.cb=cb;this.options=options;observers.push(this)}observe(){}}
  class ResizeObserver{observe(){}}
  class Image{set src(v){this._src=v;images.push(v);Promise.resolve().then(()=>failDetail&&v.includes("disc-model-detail")?this.onerror?.():this.onload?.())}get src(){return this._src}}
@@ -70,7 +70,7 @@ test('each severity selects its own 360 degree atlas; zoom and rotation remain a
  let now=120;
  for(let grade=1;grade<=4;grade++){
   m.panel.dispatchEvent(new m.CustomEvent('disc:grade',{detail:{grade}}));await m.flush();m.step(now+=20);await m.flush();m.step(now+=20);
-  assert.ok(m.draws.at(-1).includes('disc-model-idd/turntable-'+grade+'-')||m.draws.at(-1).includes('grade-'+grade+'.webp'));
+  assert.ok(m.draws.at(-1).includes('disc-model-idd-hd/turntable-'+grade+'-')||m.draws.at(-1).includes('grade-'+grade+'.webp'));
   for(let j=0;j<7;j++)m.ids['#disc-turn-right'].listeners.click();
   await m.flush();m.step(now+=20);await m.flush();m.step(now+=20);
   assert.ok(m.draws.at(-1).includes('turntable-'+grade+'-'));

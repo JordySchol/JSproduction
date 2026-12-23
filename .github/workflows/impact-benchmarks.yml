@@ -10,7 +10,7 @@ on:
       - "scripts/collect_benchmarks.py"
       - "tests/test_benchmarks.py"
       - "tests/impact-benchmarks.test.cjs"
-      - "impact-benchmarks.js"
+      - "assets/js/impact-benchmarks.js"
 
 permissions:
   contents: write

@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {normalize,searchableText,matchesText}=require('../archive.js');
+const {normalize,searchableText,matchesText}=require('../assets/js/archive.js');
 function row(dataset={},fields={}) {
   return {dataset,querySelectorAll(selectors){
     return Object.entries(fields).filter(([selector])=>selectors.split(',').includes(selector)).map(([,textContent])=>({textContent}));

@@ -14,12 +14,12 @@ Anatomical references: [Contribution of the endplates to disc degeneration](http
 To regenerate, install Blender 4.3+ and Pillow, then run at repository root:
 
 ```sh
-blender -b -t 8 --python scripts/render_disc_model.py -- validate
-blender -b -t 8 --python scripts/render_disc_model.py -- cutaway 36
-blender -b -t 8 --python scripts/render_disc_model.py -- intact 24
-blender -b -t 8 --python scripts/render_disc_model.py -- exploded 24
-blender -b -t 8 --python scripts/render_disc_model.py -- assemble 18
-python scripts/pack_disc_frames.py
+blender -b -t 8 --python scripts/disc/render_disc_model.py -- validate
+blender -b -t 8 --python scripts/disc/render_disc_model.py -- cutaway 36
+blender -b -t 8 --python scripts/disc/render_disc_model.py -- intact 24
+blender -b -t 8 --python scripts/disc/render_disc_model.py -- exploded 24
+blender -b -t 8 --python scripts/disc/render_disc_model.py -- assemble 18
+python scripts/disc/pack_disc_frames.py
 node --test tests/disc-experience.test.cjs
 ```
 
@@ -35,9 +35,9 @@ Regenerate the high-detail frames independently with Blender, FFmpeg and Pillow:
 
 ```sh
 export DISC_RENDER_DIR=disc-detail-frames DISC_RENDER_WIDTH=1200 DISC_RENDER_SAMPLES=28 DISC_RENDER_DETAIL=1 DISC_RENDER_NOISE=.05
-blender -b -t 8 --python scripts/render_disc_model.py -- cutaway 36 0 36 '0,1,35,2,34,3,33,4,32,5,31'
-blender -b -t 8 --python scripts/render_disc_model.py -- exploded 24 0 24 '0,1,23,2,22'
-python scripts/pack_disc_detail.py disc-detail-frames assets/home/disc-model-detail
+blender -b -t 8 --python scripts/disc/render_disc_model.py -- cutaway 36 0 36 '0,1,35,2,34,3,33,4,32,5,31'
+blender -b -t 8 --python scripts/disc/render_disc_model.py -- exploded 24 0 24 '0,1,23,2,22'
+python scripts/disc/pack_disc_detail.py disc-detail-frames assets/home/disc-model-detail
 node --test tests/*.cjs
 ```
 
@@ -79,14 +79,14 @@ Regenerate the comparison sequence (requires Blender, FFmpeg and Pillow):
 ```sh
 mkdir -p assets/home/disc-model-idd
 for grade in 0 1 2 3 4; do
-  DISC_IDD_GRADE=$grade DISC_RENDER_DIR=disc-idd-frames DISC_RENDER_WIDTH=960 DISC_RENDER_THREADS=8 DISC_RENDER_SAMPLES=16 DISC_RENDER_DETAIL=1 blender -b -t 8 --python scripts/render_disc_model.py -- cutaway 1
-  python scripts/pack_disc_idd.py disc-idd-frames/cutaway-00.png assets/home/disc-model-idd/grade-$grade.webp
+  DISC_IDD_GRADE=$grade DISC_RENDER_DIR=disc-idd-frames DISC_RENDER_WIDTH=960 DISC_RENDER_THREADS=8 DISC_RENDER_SAMPLES=16 DISC_RENDER_DETAIL=1 blender -b -t 8 --python scripts/disc/render_disc_model.py -- cutaway 1
+  python scripts/disc/pack_disc_idd.py disc-idd-frames/cutaway-00.png assets/home/disc-model-idd/grade-$grade.webp
 done
 # Render non-front angles for each severity, then pack 4 six-frame atlases per level.
 for grade in 1 2 3 4; do
-  DISC_IDD_GRADE=$grade DISC_RENDER_DIR=disc-idd-turntable/$grade DISC_RENDER_WIDTH=600 DISC_RENDER_SAMPLES=10 DISC_RENDER_DETAIL=1 blender -b -t 8 --python scripts/render_disc_model.py -- cutaway 24 1 24
+  DISC_IDD_GRADE=$grade DISC_RENDER_DIR=disc-idd-turntable/$grade DISC_RENDER_WIDTH=600 DISC_RENDER_SAMPLES=10 DISC_RENDER_DETAIL=1 blender -b -t 8 --python scripts/disc/render_disc_model.py -- cutaway 24 1 24
 done
-python scripts/pack_disc_idd_turntable.py disc-idd-turntable assets/home/disc-model-idd
+python scripts/disc/pack_disc_idd_turntable.py disc-idd-turntable assets/home/disc-model-idd
 node --test tests/disc-experience.test.cjs tests/assembly-runtime.test.cjs tests/disc-tissue.test.cjs
 ```
 
@@ -95,14 +95,14 @@ Click any tissue label or visible tissue to magnify a healthy conceptual referen
 
 Sources: [Sakai et al., Tie2 progenitors](https://www.nature.com/articles/ncomms2226); [NP progenitor review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12952123/); [NP ECM](https://pmc.ncbi.nlm.nih.gov/articles/PMC4023659/); [AF organization](https://pmc.ncbi.nlm.nih.gov/articles/PMC6417974/); [AF cellular morphology](https://pmc.ncbi.nlm.nih.gov/articles/PMC1571197/); [CEP review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10751983/).
 
-Regenerate: \`MICRO_RENDER_DIR=/tmp/disc-micro blender -b --python scripts/render_disc_micro.py -- np\` (repeat for af and ep), convert resulting PNGs to WebP with alpha (quality 87), replace assets/home/disc-micro-3d/{np,af,ep}.webp and update MICRO_GEOMETRY in disc-tissue.js with generated JSON. Assets load on demand, pause off-screen, and honor reduced motion.
+Regenerate: \`MICRO_RENDER_DIR=/tmp/disc-micro blender -b --python scripts/disc/render_disc_micro.py -- np\` (repeat for af and ep), convert resulting PNGs to WebP with alpha (quality 87), replace assets/home/disc-micro-3d/{np,af,ep}.webp and update MICRO_GEOMETRY in assets/js/disc-tissue.js with generated JSON. Assets load on demand, pause off-screen, and honor reduced motion.
 
 ### Stage-specific tissue mechanics
 Each tissue now has five independently rendered 3D reference stages, with projected labels and flow paths for every stage. The IDD slider changes the selected microenvironment directly and preserves its grade on return. A 10-second conceptual loading cycle deforms NP and AF tissue (AF circumference expands under axial compression), while in CEP mode the superior NP compresses and the vertebral bone remains fixed. Blue fluid markers reverse during unloading; blood particles are red on the incoming limb and blue on the returning limb (illustrative convention, not literal blood color). Nutrient and waste exchange decreases at advanced grades. The green Tie2+ cell has enhanced secretion markers for visibility, not a quantitative or established secretion-rate claim. The healthy and early NP uses fine micrometre-scale aggrecan aggregates rather than cell-sized individual molecules. Collagen is represented by fine bundles, not individually resolved nanometre fibrils. NP/AF approximate scene scale is 20 µm/unit; the CEP is a multiscale anatomical schematic.
 
 Research: [aggrecan dimensions](https://pmc.ncbi.nlm.nih.gov/articles/PMC1783866/), [disc cell and matrix biology](https://pmc.ncbi.nlm.nih.gov/articles/PMC4139773/), [AF architecture and tension](https://pmc.ncbi.nlm.nih.gov/articles/PMC2899476/), [AF mechanical damage](https://pmc.ncbi.nlm.nih.gov/articles/PMC7212828/), [CEP mineralization and transport](https://pmc.ncbi.nlm.nih.gov/articles/PMC10751983/).
 
-Generate each stage with `MICRO_RENDER_DIR=/tmp/disc-micro-progress MICRO_WIDTH=840 MICRO_SAMPLES=15 blender -b --python scripts/render_disc_micro.py -- np 0` (repeat np/af/ep and grades 0–4). Pack PNGs into matching part-grade WebP assets and merge camera JSON into MICRO_GEOMETRY. The grading illustrations are conceptual, not clinical histology classifications or a poroelastic simulation.
+Generate each stage with `MICRO_RENDER_DIR=/tmp/disc-micro-progress MICRO_WIDTH=840 MICRO_SAMPLES=15 blender -b --python scripts/disc/render_disc_micro.py -- np 0` (repeat np/af/ep and grades 0–4). Pack PNGs into matching part-grade WebP assets and merge camera JSON into MICRO_GEOMETRY. The grading illustrations are conceptual, not clinical histology classifications or a poroelastic simulation.
 
 ### NP refinement
 NP geometry now models two levels of bottlebrush morphology: many individual aggrecan cores along curved HA filaments, each bearing fine GAG bristles. A dense, pink-magenta aggregate network is progressively depleted at higher grades. The collagen and aggregate label coordinates come from actual rendered geometry and the NP cell marker is centered on the non-Tie2 cell. Tie2-positive cell, receptor symbols, label and distinct secretion cloud are only shown in grades 0–1 (illustrative educational cutoff, not a clinical assertion). Individual spherical secretion markers use independently phased angular diffusion, and 48/37/25/14/6 water paths progressively decrease across the five grades. The NP-specific viewport is shortened while retaining proportional geometry. Stage 3 is named Severe across the viewer.
@@ -121,7 +121,7 @@ The optional anatomy loading cycle uses a 12-second smooth projected deformation
 
 ### Separated anatomy and force indications
 Assembled and exploded anatomy retain the same IDD grade with an independent 24-angle exploded turntable for each pathological grade. Tissue close-ups toggle between assembled and separated renders at every stage: NP cells, hydrated proteoglycan matrix and collagen; five AF lamellae; NP, cartilage and vascularized bone for CEP. Separated views pause deformation and transport. Amber arrows indicate axial compression in NP and CEP, supporting bone reaction in CEP, and circumferential hoop tension in AF. Compression uses non-overlapping integer-device-pixel bands to eliminate alpha blending seams. These are illustrative models, not measured loads.
-Regenerate anatomy with `DISC_IDD_GRADE=1 DISC_RENDER_DIR=/tmp/idd-exploded/1 blender -b -P scripts/render_disc_model.py -- exploded 24 0 24` for grades 1–4 then run `scripts/pack_disc_exploded.py`. Generate separated close-ups with `MICRO_EXPLODED=1 MICRO_RENDER_DIR=/tmp/disc-exploded-micro blender -b -P scripts/render_disc_micro.py -- np 0`, repeat all tissues and grades, convert PNGs to WebP and update EXPLODED_GEOMETRY.
+Regenerate anatomy with `DISC_IDD_GRADE=1 DISC_RENDER_DIR=/tmp/idd-exploded/1 blender -b -P scripts/disc/render_disc_model.py -- exploded 24 0 24` for grades 1–4 then run `scripts/disc/pack_disc_exploded.py`. Generate separated close-ups with `MICRO_EXPLODED=1 MICRO_RENDER_DIR=/tmp/disc-exploded-micro blender -b -P scripts/disc/render_disc_micro.py -- np 0`, repeat all tissues and grades, convert PNGs to WebP and update EXPLODED_GEOMETRY.
 
 ### Whole-disc NP optical and cellular refinement
 The turntable now refines the pre-rendered NP interior with a cached, anatomically masked optical composite. The legacy baked cell profiles are suppressed before adding a stable, depth-sorted population of nucleated cells. Ordinary NPCs and the illustrative green Tie2+ subset use the same enlarged radius range, rounded-to-ovoid morphology, translucent cytoplasm, membrane shading and enclosed eccentric nuclei. Cell centres remain fixed in world coordinates; projection shares the assembled/exploded camera and grade-specific axial compression. The conceptual NPC/Tie2+ counts are 28/6, 19/2, 11/0, 5/0 and 0/0, before occlusion; these are visualization choices, not measured cell counts or an assertion of complete cell loss in clinical advanced degeneration. NP matrix scattering progressively increases from cool hydrated gel to a warmer, less transparent fibrotic matrix, preserving tissue shading and alpha rather than replacing the anatomical shape. The optical treatment is a projected approximation over the original renders rather than a physically calibrated material simulation. The close-up render geometry remains unchanged.
@@ -132,4 +132,4 @@ All assembled, intact, exploded and assembly-animation frames receive a cached m
 ### Full-resolution pathological turntables
 The four IDD grades use 32 finished transparent WebP atlases, six 1200 × 900 frame slots per atlas, covering all 24 angles in both cutaway and exploded views. All views retain the existing anatomy and camera. Native higher-resolution Blender renders replace the principal frontal frames; other angles are edge-preserving denoised and resampled from the original 600 × 450 atlas slots. The precleaned NP/cell and material composite is baked offline at output resolution with reduced detail amplification. No lower-resolution pathological fallback is selected on mobile or during rotation. Only nearby decoded atlases are retained in memory; the healthy model continues using the original pipeline.
 
-For reproducibility, use `DISC_RENDER_LOW_NOISE=1 DISC_RENDER_DENOISE=0 DISC_RENDER_WIDTH=1200 DISC_RENDER_SAMPLES=32 DISC_IDD_GRADE=1 DISC_RENDER_DIR=/tmp/idd-native/1 blender -b -P scripts/render_disc_model.py -- cutaway 24 0 1` (repeat for all grades and both cutaway/exploded). For the other frontal angles use native 1080 px renders, 14 samples, and explicit index list `-- cutaway 24 0 24 1,2,22,23` or `-- exploded 24 0 24 1,23`. Denoising can be enabled on Blender builds supporting it. Then with Node, sharp and FFmpeg installed, run `node scripts/pack_disc_quality.cjs assets/home/disc-model-idd /tmp/idd-native assets/home/disc-model-idd-hd`. Original assets are retained as regeneration sources, not used by the live pathological viewer.
+For reproducibility, use `DISC_RENDER_LOW_NOISE=1 DISC_RENDER_DENOISE=0 DISC_RENDER_WIDTH=1200 DISC_RENDER_SAMPLES=32 DISC_IDD_GRADE=1 DISC_RENDER_DIR=/tmp/idd-native/1 blender -b -P scripts/disc/render_disc_model.py -- cutaway 24 0 1` (repeat for all grades and both cutaway/exploded). For the other frontal angles use native 1080 px renders, 14 samples, and explicit index list `-- cutaway 24 0 24 1,2,22,23` or `-- exploded 24 0 24 1,23`. Denoising can be enabled on Blender builds supporting it. Then with Node, sharp and FFmpeg installed, run `node scripts/disc/pack_disc_quality.cjs assets/home/disc-model-idd /tmp/idd-native assets/home/disc-model-idd-hd`. Original assets are retained as regeneration sources, not used by the live pathological viewer.

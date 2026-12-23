@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {crop,particleProgress,scanProgress,timeline}=require('../home-intro.js');
+const {crop,particleProgress,scanProgress,timeline}=require('../assets/js/home-intro.js');
 test('cover crop matches centered object-fit for landscape and portrait panels',()=>{
   assert.deepEqual(crop(1448,1086,724,543),{sx:0,sy:0,sw:1448,sh:1086});
   const c=crop(1448,1086,100,100);

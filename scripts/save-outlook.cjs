@@ -13,7 +13,7 @@ const ledger=read(path.join(__dirname,'../impact-data/outlook-revisions.json'));
 if(ledger.some(r=>r.saved.slice(0,7)===month))throw Error('Already archived');
 let result;
 global.self={postMessage:r=>result=r};
-require('../publication-model-v2.js');self.onmessage({data:input});
+require('../assets/js/publication-model-v2.js');self.onmessage({data:input});
 const {metrics,baseH,total}=result;
 const record={saved:today,date,model:2,revision};
 const report={saved:today,sourceDate:date,model:2,scenario:'Current pace',papersPerYear:input.output,measured:{citations:total,hIndex:baseH,papers:input.count},percentiles:[2.5,10,50,90,97.5],yearEnds:metrics[0].map((q,j)=>({year:year+j,citations:q,hIndex:metrics[1][j],annualCitations:metrics[2][j],papers:metrics[5][j]})),milestones:result.milestones.map(r=>({target:r.v,metric:['citations','h-index',null,null,null,'papers'][r.m],percentByYears:[1,3,5,10].map((n,i)=>[year+n,r.chances[i]/100])}))};

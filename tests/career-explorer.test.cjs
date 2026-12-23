@@ -2,12 +2,12 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const explorer=require('../career-explorer.js');
+const explorer=require('../assets/js/career-explorer.js');
 const read=name=>fs.readFileSync(require.resolve('../'+name),'utf8');
 const record=JSON.parse(read('career-data.json'));
 const sourcePublications=JSON.parse(read('publications.json'));
 const sourceOutputs=JSON.parse(read('scholarly-outputs.json'));
-const source=read('career.js');
+const source=read('assets/js/career.js');
 const context={};
 vm.createContext(context);
 vm.runInContext(source.slice(0,source.indexOf('function renderDynamic'))+'\nObject.assign(globalThis,{careerMonths,prepareCareerArchive,validDate,timelineDates});})();',context);
@@ -79,10 +79,10 @@ test('gallery draws unique verified local award photos in chronological order',(
  assert.equal(explorer.photosFor([{item:{photo:{src:'https://other.example/image.jpg'}}},...all,...all]).length,photos.length);
 });
 test('career page includes responsive controls and accessible dialog; full mode expands conference details',()=>{
- const page=read('career.html'),css=read('career.css');
+ const page=read('career.html'),css=read('assets/css/career.css');
  for(const id of ['cv-explorer-toolbar','cv-explorer-mode-select','cv-explorer-filter-button','cv-explorer-year-select','cv-explorer-stats','cv-explorer-year-list','cv-explorer-topic-rows','cv-explorer-gallery','cv-gallery-close','cv-gallery-original'])assert(page.includes('id="'+id+'"'),id);
- assert(page.includes('career-explorer.js?v='));
- assert(page.indexOf('career-explorer.js?v=')<page.indexOf('career.js?v='));
+ assert(page.includes('assets/js/career-explorer.js?v='));
+ assert(page.indexOf('assets/js/career-explorer.js?v=')<page.indexOf('assets/js/career.js?v='));
  assert(page.includes('<dialog class="cv-explorer-gallery"'));
  assert(css.includes('@media(max-width:580px)'));assert(css.includes('prefers-reduced-motion:reduce'));
  assert(css.includes('.cv-explorer-mode-select{display:block'));assert(css.includes('position:sticky'));
@@ -164,7 +164,7 @@ test('verified archive dates take priority, indexed dates are fallback and year-
 });
 
 test('portrait network expands beyond the photo while remaining inside its responsive canvas',()=>{
- const css=read('career.css');
+ const css=read('assets/css/career.css');
  assert(css.includes('inset:-10%;width:120%;height:120%'));
  assert(css.includes('@media(max-width:800px){.cv-neural-field{inset:-6%;width:112%;height:112%}}'));
  const script=source.slice(source.indexOf('function initLivingPortrait()'),source.indexOf('function initMosaic()'));
@@ -192,7 +192,7 @@ test('portrait network expands beyond the photo while remaining inside its respo
 
 
 test('portrait retains its introductory and click-to-reassemble animation without a hover disturbance',()=>{
- const page=read('career.html'),css=read('career.css');
+ const page=read('career.html'),css=read('assets/css/career.css');
  assert(page.includes('class="cv-portrait-mosaic"'));
  assert(page.includes('class="cv-neural-field"'));
  assert(!page.includes('cv-portrait-trail'));

@@ -236,7 +236,7 @@
   }
   async function loadLocalMetadata(){
     try{
-      const response=await fetch('publication-metadata.json',{cache:'no-cache'});
+      const response=await fetch('data/publication-metadata.json',{cache:'no-cache'});
       if(!response.ok)return;
       const json=await response.json();
       if(json?.records&&typeof json.records==='object')localMetadata=json.records;

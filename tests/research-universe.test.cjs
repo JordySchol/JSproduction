@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const u=require('../research-universe.js');
+const u=require('../assets/js/research-universe.js');
 const root=path.join(__dirname,'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p)));
 function paper(doi,title,year,tags){return {doi,title,year,tags,journal:'Example Journal'}}
