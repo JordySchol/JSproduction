@@ -492,6 +492,7 @@ function init(){
  const stage=panel.querySelector("#disc-stage"),canvas=panel.querySelector("#disc-canvas"),ctx=canvas.getContext("2d"),hint=panel.querySelector("#disc-hint"),viewLabel=panel.querySelector("#disc-view-label");
  const parts=[...panel.querySelectorAll("[data-disc-part]")],views=[...panel.querySelectorAll("[data-disc-view]")],spinButton=panel.querySelector("#disc-spin");
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const gradeBlend=root.createDiscGradeBlend?.(canvas,ctx,reduced);
  const loadButton=panel.querySelector("#disc-load"),loadPhase=panel.querySelector("#disc-load-phase");
  const state={loading:!reduced,loadTime:0,strain:0,view:reduced?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:false,selected:false,phase:0};
  let pendingView=null,preferExploded=false,requestedGrade=0;
@@ -563,6 +564,9 @@ function init(){
   // Commit the new severity only once its current view is decoded.
   load(v,atlasFrame(v,angle).group).promise.then(()=>{
    if(id!==requestedView)return;
+   if(preserve&&lastDraw&&v!==state.view&&!stage.classList.contains?.("disc-tissue-open")){
+    gradeBlend?.capture();
+   }else if(!preserve)gradeBlend?.cancel();
    state.view=v;state.angle=angle;if(!preserve)state.phase=0;
    if(v==="intact"&&state.part==="np")selection("af",false);
    if(loadButton)loadButton.disabled=isExploded(v);displayState(v);hint.textContent="Drag to rotate · Hover over a tissue · Click a tissue to zoom in";
@@ -624,6 +628,7 @@ function init(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   // Crossfade camera views for a short transition; manual dragging stays immediate.
   if(fadeFrom&&t<1){drawFrame(fadeFrom,1-t,rect);ctx.globalCompositeOperation="lighter";drawFrame(desc,t,rect);ctx.globalCompositeOperation="source-over"}else{drawFrame(desc,1,rect);fadeFrom=null}
+  gradeBlend?.blend(ts);
   positionCallouts(rect,d.index/MODES[state.view].count*TAU);if(hoverEvent)hoverCanvas(hoverEvent);
  }
  function tick(ts){
@@ -641,8 +646,8 @@ function init(){
   if(loadActive){state.loadTime=(state.loadTime+dt)%12;state.strain=anatomyStrain(state.loadTime);dirty=true}
   if(loadPhase)loadPhase.textContent=isExploded(state.view)?"":!state.loading?"Loading paused":state.loadTime<1||state.loadTime>=11?"Resting":state.loadTime<6?"Gentle compression · AF tension":"Relaxation · NP rehydration";
   if(state.spin&&!drag){state.phase+=dt*.40;state.angle=.62*Math.sin(state.phase);state.selected=false;dirty=true}
-  if(dirty||fadeFrom){draw(ts);dirty=false}
-  if(state.spin||fadeFrom||loadActive)frame=root.requestAnimationFrame(tick);else last=0;
+  if(dirty||fadeFrom||gradeBlend?.active){draw(ts);dirty=false}
+  if(state.spin||fadeFrom||loadActive||gradeBlend?.active)frame=root.requestAnimationFrame(tick);else last=0;
  }
  function zoom(n){finishIntro();stop();state.zoom=clamp(state.zoom*n,.72,1.55);request();prefetchDetail(state.view)}
  function reset(){finishIntro();state.loadTime=0;state.strain=0;state.angle=0;state.phase=0;state.zoom=1;state.selected=false;request()}
@@ -665,7 +670,7 @@ function init(){
    .then(()=>{introAssets=true;request()}).catch(()=>{finishIntro();if(!ready)fallback()});
  }
  // The extension owns the severity/micro views. Stop the original turntable underneath.
- panel.addEventListener?.("disc:pause",()=>{hideTooltip();finishIntro();stop();request()});
+ panel.addEventListener?.("disc:pause",()=>{gradeBlend?.cancel();hideTooltip();finishIntro();stop();request()});
  panel.addEventListener?.("disc:grade",e=>changeView(gradeView(e.detail.grade,preferExploded),false,true));
  views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView==="intact"?"intact":gradeView(requestedGrade,b.dataset.discView==="exploded"),false,false)));
  spinButton.addEventListener("click",()=>{finishIntro();state.spin=!state.spin;state.phase=0;state.selected=false;updateSpin();request()});updateSpin();
