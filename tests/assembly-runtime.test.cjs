@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync(require('path').join(__dirname,'../assets/js/disc-experience.js'),'utf8');
-function mock(reduced, dpr=1, failDetail=false){
+function mock(reduced, dpr=1, failDetail=false, worker=null){
  const observers=[],frames=new Map(),images=[],draws=[];let id=0;
  function el(dataset={}){return {dataset,style:{},attrs:{},textContent:'',hidden:false,classList:{add(){}},firstElementChild:{textContent:''},listeners:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.listeners[k]=f},querySelector(){return el()}}}
  const ids={};for(const key of ['disc-stage','disc-canvas','disc-hint','disc-view-label','disc-hotspot','disc-spin','disc-part-title','disc-part-description','disc-part-link','disc-zoom-in','disc-zoom-out','disc-reset','disc-turn-left','disc-turn-right'])ids['#'+key]=el();
@@ -12,8 +12,14 @@ function mock(reduced, dpr=1, failDetail=false){
  class ResizeObserver{observe(){}}
  class Image{set src(v){this._src=v;images.push(v);Promise.resolve().then(()=>failDetail&&v.includes("disc-model-detail")?this.onerror?.():this.onload?.())}get src(){return this._src}}
  const window={matchMedia:()=>({matches:reduced}),devicePixelRatio:dpr,IntersectionObserver,ResizeObserver,requestAnimationFrame(fn){frames.set(++id,fn);return id},cancelAnimationFrame(i){frames.delete(i)},addEventListener(){}};
+ if(worker){
+  document.currentScript={src:'disc-experience.js'};
+  window.Worker=class{constructor(){return worker}};
+  window.OffscreenCanvas=class{};
+  window.createImageBitmap=async()=>({});
+ }
  class CustomEvent{constructor(type,opts={}){this.type=type;this.detail=opts.detail}}
- vm.runInNewContext(source,{window,document,Image,IntersectionObserver,ResizeObserver,CustomEvent});
+ vm.runInNewContext(source,{window,Worker:window.Worker,document,Image,IntersectionObserver,ResizeObserver,CustomEvent});
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  function step(ts){const work=[...frames.values()];frames.clear();work.forEach(fn=>fn(ts))}
  function near(){observers[0].cb([{isIntersecting:true,intersectionRatio:0}])}
@@ -87,4 +93,31 @@ test('switching exploded mode retains severity, and IDD changes retain exploded 
  m.views[2].listeners.click();await m.flush();m.step(140);assert.ok(m.draws.at(-1).includes('exploded-2-'));
  m.panel.dispatchEvent(new m.CustomEvent('disc:grade',{detail:{grade:4}}));await m.flush();m.step(160);assert.ok(m.draws.at(-1).includes('exploded-4-'));
  m.views[0].listeners.click();await m.flush();m.step(180);assert.ok(m.draws.at(-1).includes('turntable-4-'));
+});
+
+
+test('worker delays never expose the baked NP blobs during assembly or rotation',async()=>{
+ const pending=[];
+ const worker={postMessage:job=>pending.push(job)};
+ const complete=()=>{
+  const {key}=pending.shift();
+  worker.onmessage({data:{key,image:{src:'processed:'+key}}});
+ };
+ const intro=mock(false,1,false,worker);
+ intro.near();await intro.flush();intro.step(10);await intro.flush();
+ assert.deepEqual(intro.draws,[]);
+ complete();intro.step(20);
+ assert.match(intro.draws.at(-1),/^processed:assembly/);
+
+ const m=mock(true,1,false,worker);
+ m.near();await m.flush();m.step(100);await m.flush();
+ assert.deepEqual(m.draws,[]);
+ complete();m.step(110);
+ const previous=m.draws.at(-1);
+ assert.match(previous,/^processed:cutaway/);
+ m.ids['#disc-turn-right'].listeners.click();m.step(120);await m.flush();
+ assert.equal(m.draws.at(-1),previous);
+ complete();m.step(130);
+ assert.notEqual(m.draws.at(-1),previous);
+ assert.ok(m.draws.every(src=>src.startsWith('processed:')));
 });
