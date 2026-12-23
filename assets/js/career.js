@@ -145,10 +145,13 @@ function renderProfiles(profile){
   const a=link(item.name,item.url,'cv-profile-link');
   a.title=item.name;
   a.setAttribute('aria-label',item.name);
-  a.textContent=({'Google Scholar':'Scholar'})[item.name]||item.name;
-  if(window.SitePrivacy?.allows('external')){
-   const img=E('img','cv-profile-logo');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(item.domain)+'&sz=64';
-   img.alt='';img.loading='lazy';img.width=21;img.height=21;img.referrerPolicy='no-referrer';a.prepend(img);
+  const slug={'LinkedIn':'linkedin','ResearchGate':'researchgate','Google Scholar':'scholar','ORCID':'orcid','Scopus':'scopus'}[item.name];
+  if(slug){
+   const img=E('img','cv-profile-logo');
+   img.alt='';img.width=29;img.height=29;
+   img.onerror=()=>a.replaceChildren(item.name);
+   img.src='assets/images/profiles/'+slug+'.svg';
+   a.replaceChildren(img);
   }
   host.append(a);
  });

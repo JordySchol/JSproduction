@@ -672,3 +672,10 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
  .cv-utilities .cv-profile-link{font-size:.71rem}
  .cv-utilities h1{font-size:clamp(1.35rem,6.3vw,1.85rem)}
 }
+
+@media screen {
+ .cv-utilities #cv-profiles{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.7vw,12px)}
+ #cv-profiles .cv-profile-link{display:inline-flex;justify-content:center;align-items:center;padding:0;min-width:44px;min-height:44px;border-radius:10px}
+ #cv-profiles .cv-profile-link:hover,#cv-profiles .cv-profile-link:focus-visible{background:#193546}
+ #cv-profiles .cv-profile-logo{width:29px;height:29px;object-fit:contain;border-radius:5px}
+}
