@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "profile": {
     "name": "Jordy Schol",
     "role": "Biomedical researcher · Translational spine regeneration",
@@ -202,10 +202,19 @@
   "education": [
     {
       "year": 2026,
+      "month": 12,
+      "date": "2026-12-24",
+      "dateLabel": "24 Dec 2026",
+      "title": "Doctoral thesis defence (PhD)",
+      "place": "Tokai University School of Medicine",
+      "description": "Development and Translation of Nucleus Pulposus Cell-Based Regenerative Therapies for Intervertebral Disc Degeneration.",
+      "defenceEnd": "2026-12-24T19:00:00+09:00"
+    },
+    {
+      "year": 2026,
       "title": "Doctoral thesis submitted",
       "place": "Tokai University School of Medicine",
-      "description": "Development and Translation of Nucleus Pulposus Cell-Based Regenerative Therapies for Intervertebral Disc Degeneration. Defense scheduled for December 24, 2026; degree not yet awarded.",
-      "status": "pending",
+      "description": "Development and Translation of Nucleus Pulposus Cell-Based Regenerative Therapies for Intervertebral Disc Degeneration.",
       "month": 10
     },
     {

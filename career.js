@@ -47,7 +47,7 @@ function infoItem(item,kind){
  if(item.description)card.append(E('p','cv-description',item.description));
  appendEvidenceLinks(card,item);
  if(item.end===null&&item.start&&['position','service'].includes(kind))card.append(E('span','cv-ongoing','Ongoing'));
- if(item.status==='pending')card.append(E('span','cv-pending','Degree pending'));
+ if(item.defenceEnd)card.append(defenceStatus(item));
  // Original award photographs enrich only the dynamic timeline.
  const photo=item.photo;
  if(photo&&/^assets\/(?:awards|NewsImages)\/(?:[a-z0-9_-]|%20)+\.(?:jpe?g|png|webp)$/i.test(photo.src||'')){
@@ -143,6 +143,9 @@ function renderProfiles(profile){
  host.replaceChildren();
  profile.profiles.forEach(item=>{
   const a=link(item.name,item.url,'cv-profile-link');
+  a.title=item.name;
+  a.setAttribute('aria-label',item.name);
+  a.textContent=({'Google Scholar':'Scholar'})[item.name]||item.name;
   if(window.SitePrivacy?.allows('external')){
    const img=E('img','cv-profile-logo');img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(item.domain)+'&sz=64';
    img.alt='';img.loading='lazy';img.width=21;img.height=21;img.referrerPolicy='no-referrer';a.prepend(img);
@@ -340,6 +343,17 @@ function appendEvidenceLinks(parent,item){
  entries.forEach((entry,index)=>{if(index)line.append(document.createTextNode(' · '));line.append(link(entry.label+' ↗',entry.url));});
  parent.append(line);
 }
+function defenceStatus(item){
+ const node=E('p','cv-resume-status');
+ const remaining=Date.parse(item.defenceEnd)-Date.now();
+ const finish=()=>node.textContent='Thesis presented on 24 December 2026.';
+ if(remaining<=0)finish();
+ else{
+  node.textContent='Scheduled for 24 December 2026 at 18:00 JST.';
+  if(remaining<2147483647)setTimeout(finish,remaining);
+ }
+ return node;
+}
 function cvResumeRow(item,options={}){
  const row=E('div','cv-resume-row'+(options.compact?' cv-resume-row-compact':''));
  const dates=E('div','cv-resume-dates',
@@ -350,7 +364,7 @@ function cvResumeRow(item,options={}){
  if(place)main.append(E('p','cv-resume-place',place));
  if(options.description&&item.description)main.append(E('p','cv-resume-detail',item.description));
  appendEvidenceLinks(main,item);
- if(item.status==='pending')main.append(E('p','cv-resume-status','Thesis submitted; doctoral defense scheduled for December 24, 2026. Degree not yet awarded.'));
+ if(item.defenceEnd)main.append(defenceStatus(item));
  row.append(dates,main);return row;
 }
 function renderRecruiter(data,pubs,outputs,host){
