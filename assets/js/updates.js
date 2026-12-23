@@ -80,7 +80,7 @@
  function validPdf(path){return typeof path==='string'&&/^assets\/papers\/[a-z0-9_-]+\.pdf$/i.test(path)?path:null}
  function validPreview(path){return typeof path==='string'&&/^news-images\/papers\/[a-z0-9_-]+\.(?:webp|png|jpe?g)$/i.test(path)?path:null}
  async function availablePapers(){
-  const data=await getJson('pdf-reader-metadata.json');
+  const data=await getJson('data/pdf-reader-metadata.json');
   const lookup=new Map();
   for(const [slug,meta] of Object.entries(data?.records||{})){
    const doi=doiNorm(meta?.doi);
@@ -89,7 +89,7 @@
   // Use the same local-PDF mapping as the publication archive, including PDFs added after the reader's metadata snapshot.
   // Parse the existing JSON object as data; do not execute or evaluate the fetched script.
   try{
-   const r=await fetch('publication-tools.js',{credentials:'same-origin',cache:'no-cache'});
+   const r=await fetch('assets/js/publication-tools.js',{credentials:'same-origin',cache:'no-cache'});
    if(r.ok){
     const code=await r.text(),match=code.match(/const localPdfs\s*=\s*(\{[^;]*\});/);
     if(match){

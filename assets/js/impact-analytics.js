@@ -1361,7 +1361,7 @@
     renderVelocity(); renderIndices(); renderRanking(); renderTopics(); renderHeatmap(); renderGeography(); renderCitingResearchers();
     const end = el('div', 'ia-endnote');
     end.append(note('Counts reflect available source coverage. Missing data are shown as unavailable, not zero.'),
-      link('Methodology and source definitions ↗', 'https://github.com/JordySchol/JSproduction/blob/main/IMPACT-TRACKING.md'));
+      link('Methodology and source definitions ↗', 'https://github.com/JordySchol/JSproduction/blob/main/docs/impact-tracking.md'));
     root.append(end);
   }
 

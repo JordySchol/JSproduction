@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT}=require('../disc-experience.js');
+const {MODES,PARTS,atlasFrame,projection,wrap,assemblyFrame,ASSEMBLY_COUNT}=require('../assets/js/disc-experience.js');
 test('all three modes have consistent six-frame atlases',()=>{for(const [v,m] of Object.entries(MODES)){assert.equal(m.count%6,0);for(let i=0;i<m.count;i++){const f=atlasFrame(v,i*2*Math.PI/m.count);assert.equal(f.index,i);assert.equal(f.group,Math.floor(i/6));assert.equal(f.x,i%3*600);assert.equal(f.y,Math.floor(i%6/3)*450)}}});
 test('turntable wraps cleanly in both directions',()=>{assert.equal(atlasFrame('cutaway',2*Math.PI).index,0);assert.equal(atlasFrame('cutaway',-2*Math.PI/36).index,35);assert.equal(wrap(-1,36),35)});
 test('anatomical landmarks project to on-screen positions in all front-facing modes',()=>{for(const [v,m] of Object.entries(MODES))for(const p of Object.keys(PARTS)){const a=projection(v,0,p);if(v==='intact'&&p==='np')assert.equal(a,null);else {assert.ok(a.x>.1&&a.x<.9);assert.ok(a.y>.1&&a.y<.9)}}});
@@ -28,7 +28,7 @@ test('assembly sequence starts exploded, advances smoothly and ends at the exact
 });
 
 
-const {calloutProjection,leaderGeometry}=require('../disc-experience.js');
+const {calloutProjection,leaderGeometry}=require('../assets/js/disc-experience.js');
 test('persistent callouts track every rendered angle and remain finite at every zoom',()=>{
  for(const view of ['cutaway','exploded'])for(let i=0;i<MODES[view].count;i++)for(const part of Object.keys(PARTS)){
   const p=calloutProjection(view,i/MODES[view].count*2*Math.PI,part);
@@ -52,7 +52,7 @@ test('assembly anchors track separated endplates and degeneration compression',(
 });
 
 test('all four degeneration levels use distinct 24-frame models with tissue-aware hover targets',()=>{
- const {tissueAt,detailFrame,atlasAssetFrame,atlasPath}=require('../disc-experience.js');
+ const {tissueAt,detailFrame,atlasAssetFrame,atlasPath}=require('../assets/js/disc-experience.js');
  for(let grade=1;grade<=4;grade++){
   const v='idd'+grade;assert.equal(MODES[v].count,24);assert.equal(detailFrame(v,0),null);assert.equal(atlasAssetFrame(v,0).w,1200);assert.equal(atlasPath(v,0),'assets/home/disc-model-idd-hd/turntable-'+grade+'-0.webp');
   for(const part of Object.keys(PARTS)){
@@ -64,7 +64,7 @@ test('all four degeneration levels use distinct 24-frame models with tissue-awar
 });
 
 test('whole-disc loading expands the annulus, compresses axial distance and preserves hit coordinates',()=>{
- const {anatomyStrain,anatomyDeform,anatomyUndeform}=require('../disc-experience.js');
+ const {anatomyStrain,anatomyDeform,anatomyUndeform}=require('../assets/js/disc-experience.js');
  assert.equal(anatomyStrain(0),0);assert.ok(anatomyStrain(6)>.999);assert.ok(anatomyStrain(11)<1e-10);
  for(const view of ['cutaway','idd1','idd2','idd3','idd4']){
   const top=anatomyDeform(view,1,.5,.22),bottom=anatomyDeform(view,1,.5,.80),annulus=anatomyDeform(view,1,.8,.52);
@@ -76,7 +76,7 @@ test('whole-disc loading expands the annulus, compresses axial distance and pres
 });
 
 test('all five stages support exploded rotations and pixel-perfect compression bands',()=>{
- const {gradeView,isExploded,anatomyBands,calloutProjection}=require('../disc-experience.js'),fs=require('node:fs'),path=require('node:path');
+ const {gradeView,isExploded,anatomyBands,calloutProjection}=require('../assets/js/disc-experience.js'),fs=require('node:fs'),path=require('node:path');
  for(let g=0;g<=4;g++){
   const view=gradeView(g,true);assert.ok(isExploded(view));assert.equal(MODES[view].grade||0,g);
   if(g)for(let i=0;i<4;i++){const b=fs.readFileSync(path.join(__dirname,'..','assets/home/disc-model-idd-hd/exploded-'+g+'-'+i+'.webp'));assert.ok(b.length>50000);assert.equal(b.subarray(8,12).toString(),'WEBP')}
@@ -89,7 +89,7 @@ test('all five stages support exploded rotations and pixel-perfect compression b
 });
 
 test('NP populations decline monotonically and both cell types share a consistent illustrative scale',()=>{
- const {NP_STAGES,npCellsAt,npCamera,npProject,gradeView}=require('../disc-experience.js');
+ const {NP_STAGES,npCellsAt,npCamera,npProject,gradeView}=require('../assets/js/disc-experience.js');
  assert.deepEqual(NP_STAGES.map(s=>[s.cells,s.tie2]),[[28,6],[19,2],[11,0],[5,0],[0,0]]);
  for(let g=0;g<5;g++){
   const cells=npCellsAt(g);
@@ -107,7 +107,7 @@ test('NP populations decline monotonically and both cell types share a consisten
  }
 });
 test('NP optical composite preserves alpha, excludes outer anatomy and has no cells in advanced endpoint',()=>{
- const {npCamera,npProject,npCellsAt,refineNpFrame,gradeView}=require('../disc-experience.js'),w=600,h=450;
+ const {npCamera,npProject,npCellsAt,refineNpFrame,gradeView}=require('../assets/js/disc-experience.js'),w=600,h=450;
  function synthetic(rgb){
   const p=new Uint8ClampedArray(w*h*4);
   for(let i=0;i<p.length;i+=4)p.set([...rgb,255],i);
@@ -136,7 +136,7 @@ test('NP optical composite preserves alpha, excludes outer anatomy and has no ce
 });
 
 test('every pathological rotation slot is a finished full-resolution render with transparent alpha',()=>{
- const fs=require('node:fs'),path=require('node:path'),{detailFrame,gradeView,atlasAssetFrame,atlasPath}=require('../disc-experience.js');
+ const fs=require('node:fs'),path=require('node:path'),{detailFrame,gradeView,atlasAssetFrame,atlasPath}=require('../assets/js/disc-experience.js');
  for(let g=1;g<=4;g++)for(const exploded of [false,true]){
   const v=gradeView(g,exploded);
   for(let i=0;i<24;i++){
@@ -159,7 +159,7 @@ test('every pathological rotation slot is a finished full-resolution render with
 });
 
 test('whole anatomy finishing preserves transparent silhouette and previously refined NP core',()=>{
- const {refineNpFrame,finishAnatomyFrame,renderAnatomyFrame}=require('../disc-experience.js'),w=180,h=135,src=new Uint8ClampedArray(w*h*4);
+ const {refineNpFrame,finishAnatomyFrame,renderAnatomyFrame}=require('../assets/js/disc-experience.js'),w=180,h=135,src=new Uint8ClampedArray(w*h*4);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const i=4*(y*w+x);src[i]=142+x%10;src[i+1]=126+y%8;src[i+2]=111;src[i+3]=(x>23&&x<158&&y>15&&y<120)?255:0;
  }

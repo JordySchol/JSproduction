@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const metrics = require('../impact-analytics.js');
+const metrics = require('../assets/js/impact-analytics.js');
 
 const paper = count => ({openalex_citations: count});
 const snapshot = (date, values, time = '00:00:00Z') => ({date, collected_at: date + 'T' + time,
@@ -268,7 +268,7 @@ test('historical collection indices use available citation vectors, zero and int
 test('all imported Dimensions months feed historical momentum and both collection indices', () => {
   const data=require('../impact-data/imported-monthly-history.json');
   const bibliography=require('../publications.json');
-  const prepared=require('../impact-historical.js').prepare(data,bibliography.map(p=>p.doi));
+  const prepared=require('../assets/js/impact-historical.js').prepare(data,bibliography.map(p=>p.doi));
   const workbook=metrics.workbookSnapshots(prepared.rows());
   const velocity=metrics.workbookVelocityRows(workbook),indices=metrics.workbookIndexRows(workbook);
   assert.equal(workbook.length,41);
@@ -376,11 +376,11 @@ test('monthly headline can use a labelled prior-month workbook record, never a f
 test('overview stays compact with four cards and initializes the shared analytics before dashboard rendering',()=>{
   const fs=require('node:fs');
   const html=fs.readFileSync(require.resolve('../impact-history.html'),'utf8');
-  const css=fs.readFileSync(require.resolve('../impact-dashboard.css'),'utf8');
-  const js=fs.readFileSync(require.resolve('../impact-dashboard.js'),'utf8');
+  const css=fs.readFileSync(require.resolve('../assets/css/impact-dashboard.css'),'utf8');
+  const js=fs.readFileSync(require.resolve('../assets/js/impact-dashboard.js'),'utf8');
   assert.equal((html.match(/class="impact-kpi(?: impact-kpi-change)?"/g)||[]).length,4);
   for(const id of ['kpi-dim','kpi-openalex','kpi-week','kpi-month']) assert(html.includes('id="'+id+'"'));
-  assert(html.indexOf('impact-analytics.js?v=')<html.indexOf('impact-dashboard.js?v='));
+  assert(html.indexOf('assets/js/impact-analytics.js?v=')<html.indexOf('assets/js/impact-dashboard.js?v='));
   assert(css.includes('#impact-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}'));
   assert(css.includes('@media(max-width:950px){.impact-page #impact-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}'));
   assert(!js.includes(" $('kpi-papers')"));

@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const vd=require('../visitor-dashboard.js');
+const vd=require('../assets/js/visitor-dashboard.js');
 const cfg={clientId:'123-example.apps.googleusercontent.com',propertyId:'123456789',streamId:'16559280189'};
 function raw(request){
  const dims=(request.dimensions||[]).map(x=>x.name),metrics=request.metrics.map(x=>x.name);
@@ -78,6 +78,7 @@ function app(config=cfg,consent=true){
   addEventListener:(name,fn)=>events[name]=fn,setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},clearTimeout(){},setInterval(){return 1;},clearInterval(){},
   fetch:async(url,opts)=>{
    calls.push(url);
+   if(url.endsWith('/searchAnalytics/query'))return {ok:true,json:async()=>({rows:[]})};
    if(url.endsWith('world-map.json'))return {ok:true,json:async()=>({features:[{properties:{code:'JP',name:'Japan',centroid:[138,36]},geometry:{type:'Polygon',coordinates:[[[130,30],[145,30],[145,44],[130,30]]]}}]})};
    return {ok:true,json:async()=>({reports:JSON.parse(opts.body).requests.map(raw)})};
   },
@@ -100,12 +101,12 @@ test('Google Identity Services script is loaded only following explicit sign-in 
 test('authorized mock account receives graphs, refresh and disconnect clear private data',async()=>{
  const a=app();assert.equal(a.nodes.get('vd-reports').hidden,true);assert.deepEqual(a.calls,[]);
  a.click('vd-connect');assert.equal(a.requested(),0);a.click('vd-connect');assert.equal(a.requested(),1);
- assert.equal(a.authorization().scope,vd.SCOPE);assert.equal(a.authorization().include_granted_scopes,false);
+ assert.equal(a.authorization().scope,vd.SCOPE+' https://www.googleapis.com/auth/webmasters.readonly');assert.equal(a.authorization().include_granted_scopes,false);
  a.authorization().callback({access_token:'test-token',scope:vd.SCOPE,expires_in:3600});await flush();
  assert.equal(a.nodes.get('vd-reports').hidden,false);assert.equal(a.nodes.get('vd-total-users').textContent,'5');assert.equal(a.nodes.get('vd-engagement').textContent,'31s');
  assert.equal(a.nodes.get('vd-trend-chart').querySelectorAll('circle').length,3);assert.ok(a.nodes.get('vd-map').querySelectorAll('path').length>0);
- assert.equal(a.calls.length,3);
- a.click('vd-refresh');await flush();assert.equal(a.calls.length,5);
+ assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,2);assert.equal(a.calls.filter(url=>url.endsWith('/searchAnalytics/query')).length,6);assert.equal(a.calls.length,9);
+ a.click('vd-refresh');await flush();assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,4);assert.equal(a.calls.length,17);
  a.click('vd-disconnect');assert.equal(a.revoked(),1);assert.equal(a.nodes.get('vd-reports').hidden,true);assert.equal(a.nodes.get('vd-total-users').textContent,'N/A');assert.equal(a.nodes.get('vd-map').children.length,0);
 });
 test('insufficient scope and expired token never reveal private reports',async()=>{

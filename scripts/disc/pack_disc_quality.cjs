@@ -1,11 +1,11 @@
 /* Offline anatomical render cleanup and packing. Requires sharp and ffmpeg.
- * Usage: node scripts/pack_disc_quality.cjs ORIGINAL_DIR NATIVE_RENDER_DIR OUTPUT_DIR [grade] [mode] [group]
+ * Usage: node scripts/disc/pack_disc_quality.cjs ORIGINAL_DIR NATIVE_RENDER_DIR OUTPUT_DIR [grade] [mode] [group]
  * Native frontal images: NATIVE_RENDER_DIR/{grade}/{cutaway,exploded}-00.png.
  * Other rotations retain their original mesh render, denoised before upsampling.
  * All atlas slots share the same 1200 x 900 pixel dimensions and alpha.
  */
 const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
-const sharp=require('sharp'),{renderAnatomyFrame}=require('../disc-experience.js');
+const sharp=require('sharp'),{renderAnatomyFrame}=require('../../assets/js/disc-experience.js');
 sharp.concurrency(1);
 const [src,rendered,dest,gradeArg,modeArg,groupArg]=process.argv.slice(2);
 if(!src||!rendered||!dest)throw Error('Source, render and output directories are required');

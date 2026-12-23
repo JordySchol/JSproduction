@@ -647,7 +647,7 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 
 /* Keep the CV views together at every viewport width. */
 @media screen {
- .cv-intro .cv-utilities{display:grid;grid-template-columns:auto minmax(335px,1fr) auto auto;gap:clamp(10px,1.2vw,20px);margin:14px 0 22px;align-items:center}
+ .cv-intro .cv-utilities{display:grid;grid-template-columns:auto minmax(335px,1fr) auto;gap:clamp(10px,1.2vw,20px);margin:14px 0 22px;align-items:center}
  .cv-utilities h1{font-size:clamp(1.7rem,2.55vw,2.35rem);margin:0;white-space:nowrap}
  .cv-utilities .cv-view-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border:1px solid #468880;padding:4px;gap:4px;background:#091b28}
  .cv-utilities .cv-view-switch :is(button,a){min-width:0;min-height:48px;padding:8px 2px;font-size:clamp(.82rem,1.08vw,1rem);font-weight:750;color:#effbff;background:#183747;border-radius:9px;gap:3px}
@@ -660,7 +660,7 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
  .cv-utilities .cv-profile-logo{width:16px;height:16px}
 }
 @media screen and (max-width:1200px){
- .cv-intro .cv-utilities{grid-template-columns:auto 1fr auto}
+ .cv-intro .cv-utilities{grid-template-columns:auto 1fr}
  .cv-utilities .cv-profile-links{grid-column:1/-1;gap:16px}
 }
 @media screen and (max-width:780px){

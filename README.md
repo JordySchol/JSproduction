@@ -1,5 +1,6 @@
 # Jordy Schol · Research portfolio
 
+See the [site architecture and maintenance guide](docs/architecture.md) for the repository layout, update jobs and validation steps.
 A static GitHub Pages website for Jordy Schol, biomedical researcher in regenerative medicine and spine biology.
 
 ## Public pages
@@ -14,7 +15,7 @@ A static GitHub Pages website for Jordy Schol, biomedical researcher in regenera
 
 ## Expandable article abstracts
 
-Every journal article in `publications.html` has a native `<details>` panel labeled **Read abstract**. On opening a panel, `publication-abstracts.js` requests the DOI-matched published abstract from Europe PMC, Crossref, or OpenAlex. Abstract content is rendered as text only, with a link to its metadata source. If none of the services provides an abstract, a clear fallback message links to the publisher's paper. The repository does not create or paraphrase abstracts. No requests are made until a reader expands a paper. When adding journal records, add a matching abstract expander and preserve the existing impact badges.
+Every journal article in `publications.html` has a native `<details>` panel labeled **Read abstract**. On opening a panel, `assets/js/publication-abstracts.js` requests the DOI-matched published abstract from Europe PMC, Crossref, or OpenAlex. Abstract content is rendered as text only, with a link to its metadata source. If none of the services provides an abstract, a clear fallback message links to the publisher's paper. The repository does not create or paraphrase abstracts. No requests are made until a reader expands a paper. When adding journal records, add a matching abstract expander and preserve the existing impact badges.
 
 ## Award-winning publications and presentations
 
@@ -26,12 +27,12 @@ Currently marked on **9 records**: the ISSLS Basic Science Prize (2024) journal 
 
 Every record in the publications archive has a curated `tags` array. Journal paper tags live in `publications.json`; book chapter, patent and conference tags live in `scholarly-outputs.json`. `publications.html` contains corresponding visible, clickable topic chips and `data-tags` attributes for all **138** records. The tags were curated using individual titles and established research themes rather than generated from impact metrics.
 
-`archive.js` populates the full topic dropdown from existing record tags and combines topic selection with title/tag keyword search, and year filters. The page also features popular-topic shortcuts; clicking a publication's topic chip resets other filters to display all related research. When adding a publication, update its tags in the source JSON and its corresponding HTML entry. Use the existing topic vocabulary where possible to keep filters useful. Do not drop the 50 journal abstract expanders or the 51 Dimensions/Altmetric pairs when regenerating the list.
+`assets/js/archive.js` populates the full topic dropdown from existing record tags and combines topic selection with title/tag keyword search, and year filters. The page also features popular-topic shortcuts; clicking a publication's topic chip resets other filters to display all related research. When adding a publication, update its tags in the source JSON and its corresponding HTML entry. Use the existing topic vocabulary where possible to keep filters useful. Do not drop the 50 journal abstract expanders or the 51 Dimensions/Altmetric pairs when regenerating the list.
 
 ## Verified bibliographic enrichment and citations
 
-- The six manually selected featured papers are kept in `featured-publications.json`. Each points to an existing DOI-identified journal record, not a duplicated bibliography entry.
-- `publication-tools.js` loads journal authors and citation metadata from DOI-matched Crossref records, highlights Jordy Schol where the verified author name matches, and offers copy citation, BibTeX and RIS export. The optional `publication-metadata.json` cache is currently empty; author names load from Crossref at view time. Do not populate it with unverified names or assume that every paper will have metadata.
+- The six manually selected featured papers are kept in `data/featured-publications.json`. Each points to an existing DOI-identified journal record, not a duplicated bibliography entry.
+- `assets/js/publication-tools.js` loads journal authors and citation metadata from DOI-matched Crossref records, highlights Jordy Schol where the verified author name matches, and offers copy citation, BibTeX and RIS export. The optional `data/publication-metadata.json` cache is currently empty; author names load from Crossref at view time. Do not populate it with unverified names or assume that every paper will have metadata.
 - Open-access links are shown **only** when OpenAlex explicitly identifies an OA location, and point to the indexed landing page or PDF. No full text is hosted here.
 - For conference abstracts, `scholarly-outputs.json` may contain `authorsKnown`, `authorListComplete`, `authorSource`, and DOI/proceedings data. ResearchGate sometimes exposes only part of an author list. Such partial lists are clearly labeled "Selected verified authors", with a source link; incomplete lists must not be represented as complete. At present 65 of the 83 conference records have sourced author information, including two EORS abstracts with DOI records; the remaining 18 are left unchanged pending confirmation. ResearchGate author previews from both the primary and older profile pages are usually incomplete, so selected names are labeled accordingly.
 - Where documented, conference presentations include their format, abstract identifier, location, and official programme link.
@@ -46,16 +47,16 @@ The workflow `.github/workflows/publication-watch.yml` checks Crossref and OpenA
 
 **Do not delete the existing research archive when updating the layout.** The current `publications.html` intentionally preserves 50 journal papers, 3 book chapters, 2 patent families, and 83 conference abstracts (138 records), together with 51 pairs of circular Dimensions and Altmetric badge embeds on DOI-linked works.
 
-The source records are also retained in `publications.json` (journal papers) and `scholarly-outputs.json` (chapters, patents, abstracts). The HTML archive is presently a static snapshot and must be regenerated or deliberately updated when the data files change. `archive.js` provides client-side search and filters. Automated discovery is enabled, but no unreviewed additions are automatically published.
+The source records are also retained in `publications.json` (journal papers) and `scholarly-outputs.json` (chapters, patents, abstracts). The HTML archive is presently a static snapshot and must be regenerated or deliberately updated when the data files change. `assets/js/archive.js` provides client-side search and filters. Automated discovery is enabled, but no unreviewed additions are automatically published.
 
 ## Style and behavior
 
-The deep-navy/turquoise palette and scientific editorial layout are in `style.css`. Shared navigation, accessible scroll reveals, and glass motion are in `app.js`. Motion is reduced for visitors preferring reduced motion. No build step or server-side application is required.
+The deep-navy/turquoise palette and scientific editorial layout are in `assets/css/style.css`. Shared navigation, accessible scroll reveals, and glass motion are in `assets/js/app.js`. Motion is reduced for visitors preferring reduced motion. No build step or server-side application is required.
 
 GitHub Pages should deploy branch `main` from the repository root. Deployments can be monitored under Actions.
 
 ## News and updates
 
-The website includes a curated news archive covering 2019 to 2026. Edit `updates.json` to add or revise entries. Each item must include a date in `YYYY-MM` format, a category (Awards, Publications, Conferences, or Grants), headline, concise summary, relevant supporting URL, call-to-action label, and local illustration path with descriptive alt text. `news.html` has an accessible static snapshot, and `updates.js` replaces it from JSON when available. The homepage shows the three most recent items through the same data feed. When updating an entry, also regenerate static HTML snapshots so the news remains available if JavaScript or fetch is disabled.
+The website includes a curated news archive covering 2019 to 2026. Edit `updates.json` to add or revise entries. Each item must include a date in `YYYY-MM` format, a category (Awards, Publications, Conferences, or Grants), headline, concise summary, relevant supporting URL, call-to-action label, and local illustration path with descriptive alt text. `news.html` has an accessible static snapshot, and `assets/js/updates.js` replaces it from JSON when available. The homepage shows the three most recent items through the same data feed. When updating an entry, also regenerate static HTML snapshots so the news remains available if JavaScript or fetch is disabled.
 
 The illustration assets are original editorial SVG artwork in `news-images/`, not photographs or original microscope images. If adding real photographs, verify image rights and captions. Do not invent dates, prizes, or publication status.

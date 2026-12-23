@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {parseCSV,metrics} = require('../impact-readership.js');
+const {parseCSV,metrics} = require('../assets/js/impact-readership.js');
 const papers=[{doi:'10.1234/one',title:'Paper One'},{doi:'10.1234/two',title:'Paper Two'}];
 
 test('empty header does not fabricate usage',()=>{

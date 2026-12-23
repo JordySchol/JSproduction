@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const b=require('../impact-benchmarks.js');
+const b=require('../assets/js/impact-benchmarks.js');
 test('rank accepts ties, rejects inconsistent peer counts and invalid percentiles',()=>{
  const valid={percentile:50,n:4,below:1,equal:2,above:1};
  assert.ok(b.valid(valid));assert.ok(!b.valid({...valid,n:0}));assert.ok(!b.valid({...valid,percentile:105}));assert.ok(!b.valid({...valid,above:9}));

@@ -14,7 +14,7 @@ There is no second publication database or additional collection workflow to mai
 
 ## Visual model
 
-`research-universe.js` assigns each paper a primary topic using ordered rules over its source tags. Unmatched records receive an Other research topic. Related papers use a weighted shared-tag similarity score, downweighting generic tags and excluding purely generic overlap. Each paper's strongest connections are rendered as edges; selected papers expose related records and shared tags. Edges do not mean that one paper cites another.
+`assets/js/research-universe.js` assigns each paper a primary topic using ordered rules over its source tags. Unmatched records receive an Other research topic. Related papers use a weighted shared-tag similarity score, downweighting generic tags and excluding purely generic overlap. Each paper's strongest connections are rendered as edges; selected papers expose related records and shared tags. Edges do not mean that one paper cites another.
 
 The map has search, topic and year controls, a citation-source selector, year-by-year growth playback, pan and zoom, an accessible list of matching papers, a selected-paper panel, and DOI/archive links. A direct paper link can use the query parameter `?paper=<encoded paper ID>`. No publication assets, analytics or citation providers are contacted by the visualization directly.
 

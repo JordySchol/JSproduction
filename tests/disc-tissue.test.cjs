@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud,cepExchange}=require('../disc-tissue.js');
+const {GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud,cepExchange}=require('../assets/js/disc-tissue.js');
 test('five severity stages have unique local rendered assets and descriptions',()=>{
  assert.equal(GRADES.length,5);assert.equal(GRADES[0][0],'Healthy');assert.equal(GRADES[3][0],'Severe');assert.equal(GRADES[4][0],'Advanced');
  for(let i=0;i<GRADES.length;i++){const p=path.join(__dirname,'..',gradePath(i));assert.ok(fs.statSync(p).size>10000);assert.equal(fs.readFileSync(p).subarray(8,12).toString(),'WEBP');assert.ok(GRADES[i][1].length>30)}
@@ -12,10 +12,10 @@ test('micro scene is deterministic and contains distinct cells, collagen, proteo
 test('homepage has one accessible IDD slider and microenvironment affordances',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
  for(const id of ['disc-idd-slider','disc-callouts','disc-micro-canvas','disc-tissue-back','disc-micro-pause'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
- assert.match(html,/label for="disc-idd-slider"/);assert.match(html,/class="disc-controls"/);assert.doesNotMatch(html,/class="disc-annotation"/);assert.match(html,/role="tooltip"/);assert.doesNotMatch(html,/id="disc-idd-controls"[^>]*hidden/);assert.doesNotMatch(html,/id="disc-idd-mode"|class="disc-parts"/);assert.equal((html.match(/data-disc-part="/g)||[]).length,3);assert.match(html,/not a clinical grading system/);assert.match(html,/disc-tissue.js/);assert.doesNotMatch(html,/data-disc-view="intact"/);
+ assert.match(html,/label for="disc-idd-slider"/);assert.match(html,/class="disc-controls"/);assert.doesNotMatch(html,/class="disc-annotation"/);assert.match(html,/role="tooltip"/);assert.doesNotMatch(html,/id="disc-idd-controls"[^>]*hidden/);assert.doesNotMatch(html,/id="disc-idd-mode"|class="disc-parts"/);assert.equal((html.match(/data-disc-part="/g)||[]).length,3);assert.match(html,/not a clinical grading system/);assert.match(html,/assets\/js\/disc-tissue\.js/);assert.doesNotMatch(html,/data-disc-view="intact"/);
 });
 test('interactive severity updates turntable and micro view pauses and exits',async()=>{
- const vm=require('node:vm'),source=fs.readFileSync(path.join(__dirname,'../disc-tissue.js'),'utf8'),ids={},frames=new Map();let frame=0;
+ const vm=require('node:vm'),source=fs.readFileSync(path.join(__dirname,'../assets/js/disc-tissue.js'),'utf8'),ids={},frames=new Map();let frame=0;
  function el(dataset={}){return {dataset,hidden:false,textContent:'',value:'0',attrs:{},events:{},classList:{toggle(){}},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.events[k]=f},click(){this.events.click?.()},focus(){}}}
  for(const k of ['disc-stage','disc-tissue-layer','disc-idd-image','disc-micro-canvas','disc-idd-slider','disc-tissue-back','disc-micro-pause','disc-tissue-status','disc-tissue-title','disc-idd-controls','disc-micro-legend','disc-idd-grade','disc-idd-description','disc-micro-tie2','disc-micro-explode'])ids[k]=el();
  const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});return ()=>{}},set(){return true}});
@@ -117,7 +117,7 @@ test('every tissue grade projects all intracellular nuclei from its actual 3D sc
 });
 
 test('fifteen separated close-up scenes have projected components and no transport',()=>{
- const {EXPLODED_GEOMETRY,microPath,paint3D}=require('../disc-tissue.js'),hashes=new Set();
+ const {EXPLODED_GEOMETRY,microPath,paint3D}=require('../assets/js/disc-tissue.js'),hashes=new Set();
  for(const part of ['np','af','ep'])for(let g=0;g<5;g++){
   const bytes=fs.readFileSync(path.join(__dirname,'..',microPath(part,g,true)));
   hashes.add(require('node:crypto').createHash('sha256').update(bytes).digest('hex'));assert.equal(bytes.subarray(8,12).toString(),'WEBP');
@@ -129,7 +129,7 @@ test('fifteen separated close-up scenes have projected components and no transpo
  assert.equal(hashes.size,15);
 });
 test('force arrows identify axial compression and hoop tension',()=>{
- const {forceArrows}=require('../disc-tissue.js');
+ const {forceArrows}=require('../assets/js/disc-tissue.js');
  for(const [part,msg] of [['np','Axial compression'],['af','Circumferential (hoop) tension'],['ep','Supporting bone reaction']]){
   const calls=[];const ctx=new Proxy({}, {get(t,k){return (...args)=>calls.push([k,...args])},set(){return true}});
   forceArrows(ctx,part,4);assert.ok(calls.some(c=>c[0]==='fillText'&&c[1]===msg));assert.ok(calls.filter(c=>c[0]==='lineTo').length>=6);
