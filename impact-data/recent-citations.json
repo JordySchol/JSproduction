@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2026-12-23T07:52:26+00:00",
+  "updated_at": "2026-12-23T15:31:39+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -56,10 +56,10 @@
   ],
   "collection_works": 50,
   "coverage": {
-    "citing_works": 851,
+    "citing_works": 853,
     "citing_status": "complete",
-    "citing_expected_matches": 909,
-    "citing_fetched_matches": 909,
+    "citing_expected_matches": 911,
+    "citing_fetched_matches": 911,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -67,8 +67,8 @@
     "citing_batches": [
       {
         "tracked_works": 20,
-        "expected_matches": 524,
-        "retrieved_matches": 524,
+        "expected_matches": 525,
+        "retrieved_matches": 525,
         "complete": true
       },
       {
@@ -79,8 +79,8 @@
       },
       {
         "tracked_works": 9,
-        "expected_matches": 40,
-        "retrieved_matches": 40,
+        "expected_matches": 41,
+        "retrieved_matches": 41,
         "complete": true
       }
     ],
@@ -94,6 +94,58 @@
     "bibliography_status": "partial"
   },
   "citations": [
+    {
+      "openalex_id": "https://openalex.org/W7253962880",
+      "title": "Early cervical disc changes associated with repeated prolonged cervical flexion in rats: a non-surgical model",
+      "date": "2026-12-22",
+      "year": 2026,
+      "authors": [
+        "Jing Li",
+        "Jiaming Hu",
+        "Xin Xiu",
+        "Guangqi Lu",
+        "Hanze Mao",
+        "Xinyue Sun",
+        "Yakun Liu",
+        "Mingming Ma",
+        "Shuaiqi Zhou",
+        "Minghui Zhuang",
+        "Jie Yu"
+      ],
+      "journal": "Frontiers in Medicine",
+      "doi": "https://doi.org/10.3389/fmed.2026.2000530",
+      "url": "https://doi.org/10.3389/fmed.2026.2000530",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7253956421",
+      "title": "Gas Bubble-Encapsulating Microcapsules (GEMs) Convert Hydrostatic Pressure into Triggered Therapeutic Release",
+      "date": "2026-12-22",
+      "year": 2026,
+      "authors": [
+        "Charles K. Yeh",
+        "Austin C. Jenk",
+        "Hunter Levis",
+        "Emily Cook",
+        "Sarah E. Gullbrand",
+        "Robert L. Mauck",
+        "Daeyeon Lee"
+      ],
+      "journal": "ACS Applied Materials & Interfaces",
+      "doi": "https://doi.org/10.1021/acsami.6c19513",
+      "url": "https://doi.org/10.1021/acsami.6c19513",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.70187",
+          "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design"
+        }
+      ]
+    },
     {
       "openalex_id": "https://openalex.org/W7253931045",
       "title": "Acupotomy Attenuates Cervical Intervertebral Disc Degeneration and Mechanical Hypersensitivity in Rats: Accompanying Changes in Piezo2 Expression and CaMKIIα Phosphorylation",
@@ -1363,49 +1415,6 @@
         {
           "doi": "10.1016/j.redox.2024.103091",
           "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7214521864",
-      "title": "Stem cell senescence as a regenerative bottleneck in age-related skeletal degeneration: Mechanistic crosstalk and translational strategies",
-      "date": "2026-09-27",
-      "year": 2026,
-      "authors": [
-        "Xinling Wang",
-        "Yong Huang",
-        "Tianming Zhu",
-        "Heng Qiu"
-      ],
-      "journal": "Regenerative Therapy",
-      "doi": "https://doi.org/10.1016/j.reth.2026.101175",
-      "url": "https://doi.org/10.1016/j.reth.2026.101175",
-      "cites": [
-        {
-          "doi": "10.1007/s00586-024-08163-3",
-          "title": "ISSLS PRIZE in Basic Science 2024: superiority of nucleus pulposus cell- versus mesenchymal stromal cell-derived extracellular vesicles in attenuating disc degeneration and alleviating pain"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7135083228",
-      "title": "Robotic Ultrasound Makes CBCT Alive",
-      "date": "2026-09-26",
-      "year": 2026,
-      "authors": [
-        "Feng Li",
-        "Ziyuan Li",
-        "Zhongliang Jiang",
-        "Nassir Navab",
-        "Yuan Bi"
-      ],
-      "journal": "Lecture notes in computer science",
-      "doi": "https://doi.org/10.1007/978-3-032-38236-8_42",
-      "url": "https://doi.org/10.1007/978-3-032-38236-8_42",
-      "cites": [
-        {
-          "doi": "10.1177/21925682221147867",
-          "title": "Low Radiation Protocol for Intraoperative Robotic C-Arm Can Enhance Adolescent Idiopathic Scoliosis Deformity Correction Accuracy and Safety"
         }
       ]
     }

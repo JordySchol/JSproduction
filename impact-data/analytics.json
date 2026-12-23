@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-23T07:52:26+00:00",
-  "last_attempt_at": "2026-12-23T07:52:26+00:00",
+  "updated_at": "2026-12-23T15:31:39+00:00",
+  "last_attempt_at": "2026-12-23T15:31:39+00:00",
   "date": "2026-12-23",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -14,10 +14,10 @@
     "annual_counts_works": 49,
     "open_access_works": 49,
     "altmetric_works": 0,
-    "citing_works": 851,
+    "citing_works": 853,
     "citing_status": "complete",
-    "citing_expected_matches": 909,
-    "citing_fetched_matches": 909,
+    "citing_expected_matches": 911,
+    "citing_fetched_matches": 911,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -25,8 +25,8 @@
     "citing_batches": [
       {
         "tracked_works": 20,
-        "expected_matches": 524,
-        "retrieved_matches": 524,
+        "expected_matches": 525,
+        "retrieved_matches": 525,
         "complete": true
       },
       {
@@ -37,8 +37,8 @@
       },
       {
         "tracked_works": 9,
-        "expected_matches": 40,
-        "retrieved_matches": 40,
+        "expected_matches": 41,
+        "retrieved_matches": 41,
         "complete": true
       }
     ],
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-23T07:52:26+00:00",
-    "citing_last_attempt_at": "2026-12-23T07:52:26+00:00"
+    "citing_updated_at": "2026-12-23T15:31:39+00:00",
+    "citing_last_attempt_at": "2026-12-23T15:31:39+00:00"
   },
   "works": [
     {
@@ -565,8 +565,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 2,
-      "fwci": 6.234,
-      "percentile": 0.93211567,
+      "fwci": 6.1577,
+      "percentile": 0.9310736,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -746,7 +746,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -832,15 +832,15 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 5,
-      "fwci": 15.5851,
-      "percentile": 0.99008708,
+      "citations": 6,
+      "fwci": 18.473,
+      "percentile": 0.99343687,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
         {
           "year": 2026,
-          "cited_by_count": 5
+          "cited_by_count": 6
         }
       ],
       "annual_counts_start": 2012,
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.7691,
-      "percentile": 0.62087755,
+      "fwci": 0.7603,
+      "percentile": 0.61741123,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1275,8 +1275,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 5.3839,
-      "percentile": 0.95698308,
+      "fwci": 5.3224,
+      "percentile": 0.95647194,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1459,8 +1459,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 6,
-      "fwci": 4.6148,
-      "percentile": 0.94350445,
+      "fwci": 4.562,
+      "percentile": 0.9430126,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1766,8 +1766,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 6.9222,
-      "percentile": 0.97275595,
+      "fwci": 6.8431,
+      "percentile": 0.97250859,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -2058,8 +2058,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 13,
-      "fwci": 1.6938,
-      "percentile": 0.8309085,
+      "fwci": 1.6757,
+      "percentile": 0.82810985,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -2304,8 +2304,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 30,
-      "fwci": 3.9087,
-      "percentile": 0.9547365,
+      "fwci": 3.8671,
+      "percentile": 0.95411955,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -2751,8 +2751,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 4,
-      "fwci": 1.0698,
-      "percentile": 0.70917052,
+      "fwci": 1.0622,
+      "percentile": 0.70782852,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -2942,7 +2942,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -3012,8 +3012,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 9,
-      "fwci": 2.4071,
-      "percentile": 0.87211577,
+      "fwci": 2.39,
+      "percentile": 0.87110904,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3286,7 +3286,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -4324,8 +4324,8 @@
       "author_role": "co_first",
       "author_role_source": "curated",
       "citations": 35,
-      "fwci": 9.361,
-      "percentile": 0.9899382,
+      "fwci": 9.2946,
+      "percentile": 0.9898105,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -4618,7 +4618,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -4722,8 +4722,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 60,
-      "fwci": 16.0475,
-      "percentile": 0.99720506,
+      "fwci": 15.9336,
+      "percentile": 0.99717304,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -4991,7 +4991,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -5262,8 +5262,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.8785,
-      "percentile": 0.82589791,
+      "fwci": 1.8722,
+      "percentile": 0.82540579,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -5435,7 +5435,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -5505,8 +5505,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 16,
-      "fwci": 3.0056,
-      "percentile": 0.90858314,
+      "fwci": 2.9955,
+      "percentile": 0.90811574,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -5689,7 +5689,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -5758,8 +5758,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 13,
-      "fwci": 2.1944,
-      "percentile": 0.87786709,
+      "fwci": 2.1911,
+      "percentile": 0.87751132,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -5907,7 +5907,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -5977,8 +5977,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 16,
-      "fwci": 2.7066,
-      "percentile": 0.90912225,
+      "fwci": 2.6967,
+      "percentile": 0.90870592,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -6160,7 +6160,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -6230,8 +6230,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 69,
-      "fwci": 12.9348,
-      "percentile": 0.99663895,
+      "fwci": 12.9182,
+      "percentile": 0.99657728,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -7345,8 +7345,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 19,
-      "fwci": 2.9061,
-      "percentile": 0.9055216,
+      "fwci": 2.8943,
+      "percentile": 0.90513369,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -7601,8 +7601,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 22,
-      "fwci": 3.4873,
-      "percentile": 0.929612,
+      "fwci": 3.4732,
+      "percentile": 0.92926916,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -7863,7 +7863,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -7937,8 +7937,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 19,
-      "fwci": 3.2936,
-      "percentile": 0.92243462,
+      "fwci": 3.2803,
+      "percentile": 0.92217469,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -8307,7 +8307,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -8381,8 +8381,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.2434,
-      "percentile": 0.75914244,
+      "fwci": 1.2451,
+      "percentile": 0.75941371,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -8561,7 +8561,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -8636,8 +8636,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 41,
-      "fwci": 1.709,
-      "percentile": 0.83919822,
+      "fwci": 1.6923,
+      "percentile": 0.83562861,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -8704,7 +8704,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -9175,9 +9175,9 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 139,
-      "fwci": 12.8479,
-      "percentile": 0.99655685,
+      "citations": 140,
+      "fwci": 12.8466,
+      "percentile": 0.99655673,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -9203,7 +9203,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 39
+          "cited_by_count": 40
         }
       ],
       "annual_counts_start": 2012,
@@ -9625,8 +9625,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 24,
-      "fwci": 3.8385,
-      "percentile": 0.94101759,
+      "fwci": 3.8138,
+      "percentile": 0.9403504,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -9799,7 +9799,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -9869,8 +9869,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 17,
-      "fwci": 2.4243,
-      "percentile": 0.87491137,
+      "fwci": 2.4087,
+      "percentile": 0.87398305,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -9992,7 +9992,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -10062,8 +10062,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 18,
-      "fwci": 2.6263,
-      "percentile": 0.88892265,
+      "fwci": 2.6095,
+      "percentile": 0.88795868,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -10236,7 +10236,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -10305,8 +10305,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 14,
-      "fwci": 1.1831,
-      "percentile": 0.74258675,
+      "fwci": 1.1778,
+      "percentile": 0.7415217,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -10560,7 +10560,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -10787,7 +10787,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -10861,8 +10861,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 0.9859,
-      "percentile": 0.70058162,
+      "fwci": 0.9815,
+      "percentile": 0.69967537,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -10993,7 +10993,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -11116,8 +11116,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 20,
-      "fwci": 2.2674,
-      "percentile": 0.85823196,
+      "fwci": 2.271,
+      "percentile": 0.85839508,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11218,7 +11218,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -11288,8 +11288,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 26,
-      "fwci": 2.9147,
-      "percentile": 0.88855548,
+      "fwci": 2.8983,
+      "percentile": 0.88800252,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11656,8 +11656,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.1118,
-      "percentile": 0.72887126,
+      "fwci": 1.1147,
+      "percentile": 0.72957559,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11796,7 +11796,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -11866,8 +11866,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 23,
-      "fwci": 2.6683,
-      "percentile": 0.87557911,
+      "fwci": 2.6754,
+      "percentile": 0.8758266,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -11976,7 +11976,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -12178,8 +12178,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 66,
-      "fwci": 4.6815,
-      "percentile": 0.95031974,
+      "fwci": 4.6794,
+      "percentile": 0.95020885,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -12468,7 +12468,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -12582,8 +12582,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 44,
-      "fwci": 4.4586,
-      "percentile": 0.94532954,
+      "fwci": 4.4566,
+      "percentile": 0.94529257,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -12765,7 +12765,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -12840,8 +12840,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 18,
-      "fwci": 0.5691,
-      "percentile": 0.53131999,
+      "fwci": 0.569,
+      "percentile": 0.53131574,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -12975,7 +12975,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -13044,8 +13044,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 25,
-      "fwci": 3.714,
-      "percentile": 0.92006745,
+      "fwci": 3.7181,
+      "percentile": 0.92017514,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -13162,7 +13162,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -13355,6 +13355,375 @@
   ],
   "citing_works": [
     {
+      "id": "https://openalex.org/W7253962880",
+      "doi": "10.3389/fmed.2026.2000530",
+      "title": "Early cervical disc changes associated with repeated prolonged cervical flexion in rats: a non-surgical model",
+      "date": "2026-12-22",
+      "year": 2026,
+      "journal": "Frontiers in Medicine",
+      "url": "https://doi.org/10.3389/fmed.2026.2000530",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5170461939",
+          "name": "Jing Li",
+          "orcid": null,
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5148810589",
+          "name": "Jiaming Hu",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5138079170",
+          "name": "Xin Xiu",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5135443951",
+          "name": "Guangqi Lu",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5110984622",
+          "name": "Hanze Mao",
+          "orcid": "https://orcid.org/0009-0006-4323-4124",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5035805805",
+          "name": "Xinyue Sun",
+          "orcid": "https://orcid.org/0000-0001-5653-5985",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5170471034",
+          "name": "Yakun Liu",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5102002274",
+          "name": "Mingming Ma",
+          "orcid": "https://orcid.org/0000-0002-1365-3559",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5062537621",
+          "name": "Shuaiqi Zhou",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5002443147",
+          "name": "Minghui Zhuang",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5170431214",
+          "name": "Jie Yu",
+          "orcid": null,
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210126517",
+              "name": "Wangjing Hospital of China Academy of Chinese Medical Sciences",
+              "country_code": "CN"
+            }
+          ],
+          "countries": [
+            "CN"
+          ]
+        }
+      ],
+      "countries": [
+        "CN"
+      ],
+      "cites": [
+        "10.1002/jsp2.1150"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
+      "id": "https://openalex.org/W7253956421",
+      "doi": "10.1021/acsami.6c19513",
+      "title": "Gas Bubble-Encapsulating Microcapsules (GEMs) Convert Hydrostatic Pressure into Triggered Therapeutic Release",
+      "date": "2026-12-22",
+      "year": 2026,
+      "journal": "ACS Applied Materials & Interfaces",
+      "url": "https://doi.org/10.1021/acsami.6c19513",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5170530795",
+          "name": "Charles K. Yeh",
+          "orcid": null,
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I79576946",
+              "name": "University of Pennsylvania",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5093128429",
+          "name": "Austin C. Jenk",
+          "orcid": "https://orcid.org/0000-0003-3481-1234",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210133394",
+              "name": "Philadelphia VA Medical Center",
+              "country_code": "US"
+            },
+            {
+              "id": "https://openalex.org/I79576946",
+              "name": "University of Pennsylvania",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5071823393",
+          "name": "Hunter Levis",
+          "orcid": "https://orcid.org/0000-0002-1720-6545",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210133394",
+              "name": "Philadelphia VA Medical Center",
+              "country_code": "US"
+            },
+            {
+              "id": "https://openalex.org/I79576946",
+              "name": "University of Pennsylvania",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5134231147",
+          "name": "Emily Cook",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210133394",
+              "name": "Philadelphia VA Medical Center",
+              "country_code": "US"
+            },
+            {
+              "id": "https://openalex.org/I79576946",
+              "name": "University of Pennsylvania",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5009313920",
+          "name": "Sarah E. Gullbrand",
+          "orcid": "https://orcid.org/0000-0001-7806-6606",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210133394",
+              "name": "Philadelphia VA Medical Center",
+              "country_code": "US"
+            },
+            {
+              "id": "https://openalex.org/I79576946",
+              "name": "University of Pennsylvania",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5018983636",
+          "name": "Robert L. Mauck",
+          "orcid": "https://orcid.org/0000-0002-9537-603X",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210133394",
+              "name": "Philadelphia VA Medical Center",
+              "country_code": "US"
+            },
+            {
+              "id": "https://openalex.org/I79576946",
+              "name": "University of Pennsylvania",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5086030263",
+          "name": "Daeyeon Lee",
+          "orcid": "https://orcid.org/0000-0001-6679-290X",
+          "position": "last",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I79576946",
+              "name": "University of Pennsylvania",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "cites": [
+        "10.1002/jsp2.70187"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
       "id": "https://openalex.org/W7253931045",
       "doi": null,
       "title": "Acupotomy Attenuates Cervical Intervertebral Disc Degeneration and Mechanical Hypersensitivity in Rats: Accompanying Changes in Piezo2 Expression and CaMKIIα Phosphorylation",
@@ -13489,7 +13858,7 @@
         {
           "id": "https://openalex.org/A5092573115",
           "name": "Kiari R Kinnie",
-          "orcid": "https://orcid.org/0009-0001-5696-1674",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -15688,9 +16057,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5163141005",
+          "id": "https://openalex.org/A5090371252",
           "name": "Zhuojing Luo",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-0671-8553",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -18214,13 +18583,7 @@
           "orcid": null,
           "position": "first",
           "is_corresponding": true,
-          "institutions": [
-            {
-              "id": "https://openalex.org/I3131177233",
-              "name": "Adesh University",
-              "country_code": "IN"
-            }
-          ],
+          "institutions": [],
           "countries": [
             "IN"
           ]
@@ -23736,7 +24099,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5113422524",
+          "id": "https://openalex.org/A5017436609",
           "name": "Zui Zou",
           "orcid": "https://orcid.org/0000-0002-8433-8388",
           "position": "middle",
@@ -27607,7 +27970,7 @@
         },
         {
           "id": "https://openalex.org/A5064097008",
-          "name": "Mehmet R. Dokmeci",
+          "name": "Mehmet Remzi Dokmeci",
           "orcid": "https://orcid.org/0000-0003-2226-9441",
           "position": "middle",
           "is_corresponding": false,
@@ -28603,9 +28966,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5143539358",
+          "id": "https://openalex.org/A5018023002",
           "name": "Tan Ding",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0001-6243-0004",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -29215,7 +29578,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -29412,7 +29775,7 @@
         {
           "id": "https://openalex.org/A5037315703",
           "name": "Wenying Xu",
-          "orcid": "https://orcid.org/0000-0002-5043-9148",
+          "orcid": "https://orcid.org/0000-0001-8722-2084",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -30892,7 +31255,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5138702160",
+          "id": "https://openalex.org/A5016432495",
           "name": "Yong Hai",
           "orcid": "https://orcid.org/0000-0002-7206-325X",
           "position": "last",
@@ -31523,7 +31886,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5133865406",
+          "id": "https://openalex.org/A5003408299",
           "name": "Hongping Deng",
           "orcid": "https://orcid.org/0000-0002-9637-2508",
           "position": "last",
@@ -32026,9 +32389,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5010340666",
+          "id": "https://openalex.org/A5103862131",
           "name": "Zhiqiang Luo",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-5651-3847",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -37134,7 +37497,7 @@
         {
           "id": "https://openalex.org/A5069327731",
           "name": "Peng Liu",
-          "orcid": "https://orcid.org/0000-0002-6678-2266",
+          "orcid": null,
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -39692,7 +40055,7 @@
         {
           "id": "https://openalex.org/A5102001573",
           "name": "John Thomas Martin",
-          "orcid": "https://orcid.org/0000-0002-5772-3926",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -43899,8 +44262,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5133038928",
-          "name": "Naji Al-bawah",
+          "id": "https://openalex.org/A5116245691",
+          "name": "Naji Al-Bawah",
           "orcid": "https://orcid.org/0009-0001-3519-6985",
           "position": "middle",
           "is_corresponding": true,
@@ -45219,7 +45582,7 @@
         },
         {
           "id": "https://openalex.org/A5063001658",
-          "name": "X. Zhang",
+          "name": "Xuanzong Zhang",
           "orcid": "https://orcid.org/0009-0004-4668-0707",
           "position": "middle",
           "is_corresponding": false,
@@ -49189,7 +49552,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5123694372",
+          "id": "https://openalex.org/A5014969495",
           "name": "Zhonghai Li",
           "orcid": "https://orcid.org/0000-0003-4735-1193",
           "position": "last",
@@ -50807,7 +51170,7 @@
         {
           "id": "https://openalex.org/A5032799600",
           "name": "Kai Zhang",
-          "orcid": "https://orcid.org/0000-0002-7021-5395",
+          "orcid": "https://orcid.org/0000-0001-7850-7643",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -51654,9 +52017,9 @@
           "countries": []
         },
         {
-          "id": "https://openalex.org/A5143868625",
-          "name": "A Gallace",
-          "orcid": null,
+          "id": "https://openalex.org/A5023099745",
+          "name": "Alberto Gallace",
+          "orcid": "https://orcid.org/0000-0002-4561-8926",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [],
@@ -53209,9 +53572,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5111069901",
+          "id": "https://openalex.org/A5028971138",
           "name": "Cailiang Shen",
-          "orcid": "https://orcid.org/0009-0009-8049-4576",
+          "orcid": "https://orcid.org/0000-0002-9835-6384",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -58521,7 +58884,7 @@
         {
           "id": "https://openalex.org/A5101321597",
           "name": "Han Zhou",
-          "orcid": "https://orcid.org/0009-0003-7472-3244",
+          "orcid": "https://orcid.org/0000-0001-9892-1438",
           "position": "first",
           "is_corresponding": false,
           "institutions": [
@@ -61828,7 +62191,7 @@
         },
         {
           "id": "https://openalex.org/A5023568361",
-          "name": "Steven G. Roth",
+          "name": "Steven Gregory Roth",
           "orcid": "https://orcid.org/0000-0001-5383-0428",
           "position": "middle",
           "is_corresponding": false,
@@ -66758,9 +67121,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5058121719",
+          "id": "https://openalex.org/A5101906270",
           "name": "Bo Gao",
-          "orcid": "https://orcid.org/0000-0001-5213-0286",
+          "orcid": "https://orcid.org/0000-0003-4578-0234",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -67299,7 +67662,7 @@
         },
         {
           "id": "https://openalex.org/A5020258880",
-          "name": "Aaron Rendahl",
+          "name": "Aaron K. Rendahl",
           "orcid": "https://orcid.org/0000-0001-5434-3592",
           "position": "middle",
           "is_corresponding": false,
@@ -78111,9 +78474,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5044248373",
+          "id": "https://openalex.org/A5101840383",
           "name": "Fei Zou",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-4358-9620",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -78969,9 +79332,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5044248373",
+          "id": "https://openalex.org/A5101840383",
           "name": "Fei Zou",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-4358-9620",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -80470,9 +80833,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5030672669",
+          "id": "https://openalex.org/A5045257827",
           "name": "Zhongliang Jiang",
-          "orcid": "https://orcid.org/0000-0001-7822-4520",
+          "orcid": "https://orcid.org/0000-0001-7461-2200",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -81706,7 +82069,7 @@
         {
           "id": "https://openalex.org/A5057005791",
           "name": "Xiaojian Hu",
-          "orcid": "https://orcid.org/0000-0002-7328-3588",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -83326,7 +83689,7 @@
         {
           "id": "https://openalex.org/A5100768305",
           "name": "Liang Li Wu",
-          "orcid": "https://orcid.org/0000-0001-6259-261X",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -83348,7 +83711,7 @@
         {
           "id": "https://openalex.org/A5101477113",
           "name": "Yiming Zhang",
-          "orcid": "https://orcid.org/0000-0002-3693-8039",
+          "orcid": "https://orcid.org/0000-0002-1970-6367",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -84624,9 +84987,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5110536613",
+          "id": "https://openalex.org/A5000319201",
           "name": "Cheng‐Nan Chen",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-1417-7734",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -84786,7 +85149,7 @@
         {
           "id": "https://openalex.org/A5082596677",
           "name": "Jianwei Zuo",
-          "orcid": "https://orcid.org/0009-0006-2633-0640",
+          "orcid": "https://orcid.org/0000-0002-2921-0584",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -85054,7 +85417,7 @@
         {
           "id": "https://openalex.org/A5055455306",
           "name": "Hui Liu",
-          "orcid": "https://orcid.org/0000-0002-8166-0216",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -89604,7 +89967,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -91746,7 +92109,7 @@
         },
         {
           "id": "https://openalex.org/A5030012610",
-          "name": "Frank Barry",
+          "name": "Frank P. Barry",
           "orcid": "https://orcid.org/0000-0002-5535-002X",
           "position": "middle",
           "is_corresponding": false,
@@ -92516,7 +92879,7 @@
         },
         {
           "id": "https://openalex.org/A5110425062",
-          "name": "E. Bord",
+          "name": "Eric Bord",
           "orcid": null,
           "position": "middle",
           "is_corresponding": false,
@@ -95834,7 +96197,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -96082,9 +96445,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5069233763",
+          "id": "https://openalex.org/A5070802145",
           "name": "Zhaomin Zheng",
-          "orcid": "https://orcid.org/0000-0003-3758-1681",
+          "orcid": "https://orcid.org/0000-0001-6232-1326",
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -103320,7 +103683,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -103642,7 +104005,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -108150,7 +108513,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -111037,7 +111400,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -112354,7 +112717,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -112576,7 +112939,7 @@
         },
         {
           "id": "https://openalex.org/A5076048446",
-          "name": "Philip M. Hansbro",
+          "name": "Philip Michael Hansbro",
           "orcid": "https://orcid.org/0000-0002-4741-3035",
           "position": "middle",
           "is_corresponding": false,
@@ -115091,7 +115454,7 @@
         {
           "id": "https://openalex.org/A5100346844",
           "name": "Peng Liu",
-          "orcid": "https://orcid.org/0000-0002-6678-2266",
+          "orcid": null,
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -116777,7 +117140,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -120001,7 +120364,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -120686,7 +121049,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -121151,7 +121514,7 @@
         {
           "id": "https://openalex.org/A5087222225",
           "name": "Yu Li",
-          "orcid": "https://orcid.org/0000-0002-2221-8911",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -123096,8 +123459,8 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5103417050",
-          "name": "Nam Viet Vo",
+          "id": "https://openalex.org/A5033101463",
+          "name": "Nam N. Vo",
           "orcid": "https://orcid.org/0000-0002-1265-8921",
           "position": "last",
           "is_corresponding": true,
@@ -125530,7 +125893,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -126468,7 +126831,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -128106,7 +128469,7 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5109759285",
+          "id": "https://openalex.org/A5079122878",
           "name": "Liming Bian",
           "orcid": "https://orcid.org/0000-0003-4739-0918",
           "position": "last",
@@ -131407,9 +131770,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5073892647",
-          "name": "Lebing Zhang",
-          "orcid": null,
+          "id": "https://openalex.org/A5100444047",
+          "name": "Lijuan Zhang",
+          "orcid": "https://orcid.org/0000-0002-4357-6566",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -132602,7 +132965,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -132729,7 +133092,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -132908,7 +133271,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -138450,7 +138813,7 @@
         },
         {
           "id": "https://openalex.org/A5110425062",
-          "name": "E. Bord",
+          "name": "Eric Bord",
           "orcid": null,
           "position": "middle",
           "is_corresponding": false,
@@ -139125,7 +139488,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -141093,7 +141456,7 @@
         },
         {
           "id": "https://openalex.org/A5030012610",
-          "name": "Frank Barry",
+          "name": "Frank P. Barry",
           "orcid": "https://orcid.org/0000-0002-5535-002X",
           "position": "last",
           "is_corresponding": true,
@@ -141349,9 +141712,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5100338982",
+          "id": "https://openalex.org/A5100338972",
           "name": "Huan Liu",
-          "orcid": "https://orcid.org/0000-0002-6204-7993",
+          "orcid": "https://orcid.org/0000-0002-5519-7336",
           "position": "middle",
           "is_corresponding": true,
           "institutions": [
@@ -143036,7 +143399,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -143713,7 +144076,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -145837,7 +146200,7 @@
         },
         {
           "id": "https://openalex.org/A5064097008",
-          "name": "Mehmet R. Dokmeci",
+          "name": "Mehmet Remzi Dokmeci",
           "orcid": "https://orcid.org/0000-0003-2226-9441",
           "position": "middle",
           "is_corresponding": false,
@@ -147244,7 +147607,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -147461,7 +147824,7 @@
         {
           "id": "https://openalex.org/A5053575988",
           "name": "Masahiko Watanabe",
-          "orcid": "https://orcid.org/0000-0001-9038-0446",
+          "orcid": null,
           "position": "last",
           "is_corresponding": false,
           "institutions": [
@@ -147830,7 +148193,7 @@
     "name": "Jordy Schol",
     "h_index": 20,
     "i10_index": 38,
-    "citations": 1278,
+    "citations": 1280,
     "status": "measured",
     "scope": "OpenAlex author profile, which can differ from the curated DOI collection"
   },
@@ -147934,7 +148297,7 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-23T07:51:57+00:00",
+  "collection_started_at": "2026-12-23T15:31:00+00:00",
   "citation_baseline": {
     "at": "2026-12-22T21:28:12+00:00",
     "edges": [

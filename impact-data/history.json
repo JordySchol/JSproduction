@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T07:52:26+00:00",
+  "updated_at": "2026-12-23T15:31:39+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -11753,9 +11753,22 @@
     },
     {
       "date": "2026-12-23",
-      "collected_at": "2026-12-23T07:52:26+00:00",
-      "collection_started_at": "2026-12-23T07:51:57+00:00",
-      "new_references": {},
+      "collected_at": "2026-12-23T15:31:39+00:00",
+      "collection_started_at": "2026-12-23T15:31:00+00:00",
+      "new_references": {
+        "10.1002/jsp2.1150": [
+          {
+            "title": "Early cervical disc changes associated with repeated prolonged cervical flexion in rats: a non-surgical model",
+            "url": "https://doi.org/10.3389/fmed.2026.2000530"
+          }
+        ],
+        "10.1002/jsp2.70187": [
+          {
+            "title": "Gas Bubble-Encapsulating Microcapsules (GEMs) Convert Hydrostatic Pressure into Triggered Therapeutic Release",
+            "url": "https://doi.org/10.1021/acsami.6c19513"
+          }
+        ]
+      },
       "papers": {
         "10.1007/s00586-026-10373-w": {
           "title": "The ISSLS VERTEBRA initiative: establishing reporting standards for regenerative medicine trials in disc degeneration and low back pain",
@@ -11773,7 +11786,7 @@
           "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design",
           "year": 2026,
           "dimensions_citations": 3,
-          "openalex_citations": 5
+          "openalex_citations": 6
         },
         "10.1177/21925682261447888": {
           "title": "Comparative Efficacy and Safety of Osteobiologics in Posterior Lumbar Fusion: A Network Meta-Analysis of Randomized Controlled Trials",
@@ -11953,7 +11966,7 @@
           "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section",
           "year": 2021,
           "dimensions_citations": 131,
-          "openalex_citations": 139
+          "openalex_citations": 140
         },
         "10.3390/ijms22094723": {
           "title": "Effect of Whole Tissue Culture and Basic Fibroblast Growth Factor on Maintenance of Tie2 Molecule Expression in Human Nucleus Pulposus Cells",
@@ -12062,7 +12075,7 @@
         "google_scholar": null,
         "researchgate": null,
         "scopus": null,
-        "openalex_author": 1278
+        "openalex_author": 1280
       },
       "profile_manual_recorded_on": null,
       "profile_provenance": {
