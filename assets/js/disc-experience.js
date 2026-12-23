@@ -479,7 +479,7 @@ function anatomyUndeform(view,strain,x,y){
  return {x:.5+(x-.5)/scale,y:sy};
 }
 function anatomyBands(view,strain,rect,sw,sh){
- const strips=Math.max(72,Math.min(220,Math.round(rect.h/3))),bands=[];
+ const strips=Math.max(32,Math.min(64,Math.round(rect.h/12))),bands=[];
  for(let i=0;i<strips;i++){
   const y=i/strips,next=(i+1)/strips,top=anatomyDeform(view,strain,0,y),bottom=anatomyDeform(view,strain,1,next);
   const left=anatomyDeform(view,strain,0,(y+next)/2),right=anatomyDeform(view,strain,1,(y+next)/2);
@@ -502,7 +502,18 @@ function init(){
  const atlases=new Map(),details=new Map();let active=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null;
  function load(v,g){
   const key=v+":"+g;if(atlases.has(key))return atlases.get(key);
-  const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=atlasPath(v,g)});
+  // These sheets already include the NP reconstruction and optical finish.
+  // Keep the original processing path as a network/decode fallback.
+  const item={image:null,promise:null,prepared:["assemble","cutaway","exploded"].includes(v)};
+  item.promise=new Promise((resolve,reject)=>{
+   const im=new Image();im.decoding="async";
+   im.onload=()=>{item.image=im;resolve(im);request()};
+   im.onerror=()=>{
+    if(item.prepared){item.prepared=false;im.src=atlasPath(v,g);return}
+    atlases.delete(key);reject(Error("Unable to load anatomical frame"));
+   };
+   im.src=item.prepared?"assets/home/disc-motion/"+v+"-"+g+".webp":atlasPath(v,g);
+  });
   // Every caller handles failures (including background prefetch).
   atlases.set(key,item);
   // Decoded 3600 x 1800 sheets are large. Keep only nearby pathological
@@ -512,6 +523,22 @@ function init(){
    while(keys.length>=limit)atlases.delete(keys.shift());
   }
   return item;
+ }
+ // Four front views share one small sheet. A moving camera always uses
+ // the exact rotation slot. Keep the large IDD sheets out of rapid scrubs.
+ const stageSheets=new Map();
+ function warmStages(v){
+  const key=isExploded(v)?"exploded":"turntable";
+  if(stageSheets.has(key))return;
+  const im=new Image();im.decoding="async";im.fetchPriority="low";
+  stageSheets.set(key,null);
+  im.onload=()=>{if(im.naturalWidth===1800)stageSheets.set(key,im)};
+  im.src="assets/home/disc-motion/"+key+"-stages.webp";
+ }
+ function frontStage(v,d){
+  const image=stageSheets.get(isExploded(v)?"exploded":"turntable"),slot=MODES[v].grade-1;
+  if(!image||d.index!==0||!MODES[v].grade||state.spin||drag||state.zoom>1)return null;
+  return {...d,view:v,image,x:slot%2*900,y:Math.floor(slot/2)*675,w:900,h:675,finished:true};
  }
  enableProcessor();redrawFrame=request;
  function wantDetail(){return canvas.clientWidth*Math.min(root.devicePixelRatio||1,3)*state.zoom>W}
@@ -532,7 +559,9 @@ function init(){
  }
  function prefetch(v){
    let groups=MODES[v].count/PER,order=[0,groups-1,...Array.from({length:groups-2},(_,i)=>i+1)];
+   warmStages(v);
    if(MODES[v]?.grade){
+    if(frontStage(v,atlasFrame(v,state.angle)))return Promise.resolve();
     if(canvas.clientWidth<640)return Promise.resolve();
     const center=atlasFrame(v,state.angle).group;
     order=[center,wrap(center-1,groups),wrap(center+1,groups)];
@@ -564,7 +593,9 @@ function init(){
   if(!MODES[v])return;finishIntro();preferExploded=isExploded(v);requestedGrade=MODES[v].grade||0;if(!ready){pendingView={v,focus,preserve};return}const id=++requestedView;if(!preserve)stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
   const angle=preserve?state.angle:0;
   // Commit the new severity only once its current view is decoded.
-  load(v,atlasFrame(v,angle).group).promise.then(()=>{
+  const target=atlasFrame(v,angle);
+  const readyFrame=frontStage(v,target)?Promise.resolve():load(v,target.group).promise;
+  readyFrame.then(()=>{
    if(id!==requestedView)return;
    if(preserve&&lastDraw&&v!==state.view&&!stage.classList.contains?.("disc-tissue-open")){
     gradeBlend?.capture();
@@ -573,12 +604,12 @@ function init(){
    if(v==="intact"&&state.part==="np")selection("af",false);
    if(loadButton)loadButton.disabled=isExploded(v);displayState(v);hint.textContent="Drag to rotate · Hover over a tissue · Click a tissue to zoom in";
    stage.dataset.discGrade=String(MODES[v].grade||0);
-   for(const key of atlases.keys())if(!key.startsWith(v+":")&&key!=="cutaway:0")atlases.delete(key);
+   for(const key of atlases.keys())if(!key.startsWith(v+":")&&!key.startsWith("cutaway:")&&!key.startsWith("exploded:"))atlases.delete(key);
    for(const key of details.keys())if(!key.startsWith(v+":"))details.delete(key);detailPrefetchView=null;request();prefetch(v);prefetchDetail(v);
    panel.dispatchEvent?.(new CustomEvent("disc:grade-ready",{detail:{grade:MODES[v].grade||0}}));
   }).catch(()=>{if(id===requestedView){hint.textContent="Unable to load this view · Try again";panel.dispatchEvent?.(new CustomEvent("disc:grade-ready",{detail:{grade:MODES[state.view].grade||0}}))}});
  }
- function resize(){const r=Math.min(root.devicePixelRatio||1,3),w=Math.max(1,Math.round(canvas.clientWidth*r)),h=Math.max(1,Math.round(canvas.clientHeight*r));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}}
+ function resize(){const r=Math.min(root.devicePixelRatio||1,3),w=Math.max(1,Math.round(canvas.clientWidth*r)),h=Math.max(1,Math.round(canvas.clientHeight*r));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="low"}}
  function frameRect(){
   const factor=Math.min(canvas.width/W,canvas.height/H)*state.zoom*1.035;
   return{x:(canvas.width-W*factor)/2,y:(canvas.height-H*factor)/2,w:W*factor,h:H*factor}
@@ -598,8 +629,8 @@ function init(){
  function drawAssembly(progress){
   resize();canvas.dataset.quality="base";const d=assemblyFrame(progress),rect=frameRect(),a=load("assemble",d.a.group),b=load("assemble",d.b.group);
   if(!a.image||!b.image){a.promise.catch(()=>{});b.promise.catch(()=>{});return}
-  const first=gelFrame({...d.a,image:a.image});
-  const second=d.mix>0?gelFrame({...d.b,image:b.image}):null;
+  const first=gelFrame({...d.a,image:a.image,finished:a.prepared});
+  const second=d.mix>0?gelFrame({...d.b,image:b.image,finished:b.prepared}):null;
   if(!first||d.mix>0&&!second)return false;
   ctx.clearRect(0,0,canvas.width,canvas.height);
   drawFrame(first,1-d.mix,rect);
@@ -624,12 +655,17 @@ function init(){
  }
  let waitingForFrame=false;
  function draw(ts){
-  resize();const d=atlasAssetFrame(state.view,state.angle),item=load(state.view,d.group),detail=wantDetail()?loadDetail(state.view,d.index):null,rect=frameRect();
-  const hd=Boolean(detail&&detail.image),key=state.view+":"+d.index+(hd?":hd":":base");
-  if(!item.image)item.promise.catch(()=>{});
-  const source=hd?{...detail,view:state.view}:item.image?{...d,image:item.image,view:state.view}:null;
-  const desc=source&&gelFrame(source);
-  waitingForFrame=!!source&&!desc;
+  resize();
+  const d=atlasAssetFrame(state.view,state.angle),preview=frontStage(state.view,d);
+  const item=preview?null:load(state.view,d.group),rect=frameRect();
+  const detail=!drag&&!state.spin&&wantDetail()?loadDetail(state.view,d.index):null;
+  const hd=Boolean(detail&&detail.image);
+  if(item&&!item.image)item.promise.catch(()=>{});
+  const base=preview||(item?.image?{...d,image:item.image,view:state.view,finished:d.finished||item.prepared}:null);
+  // Do not block interaction on a high-resolution upgrade.
+  const sharp=hd&&gelFrame({...detail,view:state.view});
+  const desc=sharp||(base&&gelFrame(base));
+  waitingForFrame=!!base&&!desc;
   if(!desc){
    // Retain the processed image and its matching callout positions while
    // decoding, including after a cache eviction or a change in resolution.
@@ -640,9 +676,10 @@ function init(){
    }
    return;
   }
+  const key=state.view+":"+d.index+(sharp?":hd":preview?":front":":base");
   if(key!==currentFrameKey){fadeFrom=lastDraw&&lastDraw.view===desc.view&&lastDraw.index!==desc.index?lastDraw:null;fadeStart=ts;currentFrameKey=key;lastDraw=desc}
-  const t=reduced||drag||!state.spin?1:clamp((ts-fadeStart)/110,0,1);
-  canvas.dataset.quality=hd||desc.finished?"detail":"base";
+  const t=reduced||drag?1:clamp((ts-fadeStart)/(state.spin?190:100),0,1);
+  canvas.dataset.quality=sharp||MODES[state.view].grade?"detail":"base";
   ctx.clearRect(0,0,canvas.width,canvas.height);
   // Crossfade camera views for a short transition; manual dragging stays immediate.
   if(fadeFrom&&t<1){drawFrame(fadeFrom,1-t,rect);ctx.globalCompositeOperation="lighter";drawFrame(desc,t,rect);ctx.globalCompositeOperation="source-over"}else{drawFrame(desc,1,rect);fadeFrom=null}
@@ -662,9 +699,18 @@ function init(){
    return;
   }
   const loadActive=state.loading&&!isExploded(state.view)&&!stage.classList.contains?.("disc-tissue-open");
-  if(loadActive){state.loadTime=(state.loadTime+dt)%12;state.strain=anatomyStrain(state.loadTime);dirty=true}
-  if(loadPhase)loadPhase.textContent=isExploded(state.view)?"":!state.loading?"Loading paused":state.loadTime<1||state.loadTime>=11?"Resting":state.loadTime<6?"Gentle compression · AF tension":"Relaxation · NP rehydration";
-  if(state.spin&&!drag&&!waitingForFrame){state.phase+=dt*.40;state.angle=.62*Math.sin(state.phase);state.selected=false;dirty=true}
+  if(loadActive){
+   state.loadTime=(state.loadTime+dt)%12;
+   const strain=anatomyStrain(state.loadTime);
+   // Skip subpixel changes below a fraction of one screen pixel.
+   if(Math.abs(strain-state.strain)>=.006||(!strain&&state.strain)){state.strain=strain;dirty=true}
+  }
+  if(loadPhase){const phase=isExploded(state.view)?"":!state.loading?"Loading paused":state.loadTime<1||state.loadTime>=11?"Resting":state.loadTime<6?"Gentle compression · AF tension":"Relaxation · NP rehydration";if(loadPhase.textContent!==phase)loadPhase.textContent=phase}
+  if(state.spin&&!drag&&!waitingForFrame){
+   const oldIndex=atlasFrame(state.view,state.angle).index;
+   state.phase+=dt*.72;state.angle=.62*Math.sin(state.phase);state.selected=false;
+   if(oldIndex!==atlasFrame(state.view,state.angle).index)dirty=true;
+  }
   if(dirty||fadeFrom||gradeBlend?.active){draw(ts);dirty=false}
   if(state.spin||fadeFrom||loadActive||gradeBlend?.active)frame=root.requestAnimationFrame(tick);else last=0;
  }
@@ -684,6 +730,7 @@ function init(){
   if(intro==="done"){fallback();return}
   // Load the first frame in advance, then the complete one-time assembly sequence.
   const first=load("assemble",0),cutaway=load("cutaway",0);
+  warmStages("cutaway");
   first.promise.then(markReady).catch(fallback);
   Promise.all([first.promise,cutaway.promise,...Array.from({length:ASSEMBLY_COUNT/PER-1},(_,i)=>load("assemble",i+1).promise)])
    .then(()=>{introAssets=true;request()}).catch(()=>{finishIntro();if(!ready)fallback()});
@@ -729,7 +776,7 @@ function init(){
  function end(e){
   if(!drag||drag.id!==e.pointerId)return;
   const click=e.type==="pointerup"&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7;
-  drag=null;
+  drag=null;request();
   if(click&&ready&&state.view!=="intact"){
    const part=hitAt(e);if(part){
     selection(part);panel.dispatchEvent(new CustomEvent("disc:micro",{detail:{part}}));
