@@ -72,9 +72,18 @@ test('every portfolio HTML page uses the local consent gate and has no eager ext
  }
  const css=fs.readFileSync(path.join(root,'assets/css/style.css'),'utf8');
  assert.doesNotMatch(css,/@import\s+[^;]*https?:/i);
+ // Profile icons are now local even when external research services are disabled.
+ const career=fs.readFileSync(path.join(root,'assets/js/career.js'),'utf8');
+ const profiles=career.slice(career.indexOf('function renderProfiles'),career.indexOf('const MONTH_NAMES'));
+ assert.ok(profiles.includes("img.src='assets/images/profiles/'+slug+'.svg'"));
+ assert.doesNotMatch(profiles,/https?:|fetch\(|\.domain/);
+ for(const name of ['linkedin','researchgate','scholar','orcid','scopus']){
+  const svg=fs.readFileSync(path.join(root,'assets/images/profiles',name+'.svg'),'utf8');
+  assert.doesNotMatch(svg,/<script|(?:href|src)\s*=|url\(/i);
+ }
  const pubs=fs.readFileSync(path.join(root,'publications.html'),'utf8');
  assert.match(pubs,/data-external-src="https:\/\//);
- for(const file of ['assets/js/publication-tools.js','assets/js/publication-abstracts.js','assets/js/career.js','assets/js/featured-carousel.js'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/SitePrivacy\?\.allows\('external'\)/,file);
+ for(const file of ['assets/js/publication-tools.js','assets/js/publication-abstracts.js','assets/js/featured-carousel.js'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/SitePrivacy\?\.allows\('external'\)/,file);
 });
 
 test('production GA4 ID is loaded only after consent and never via Tag Manager', () => {

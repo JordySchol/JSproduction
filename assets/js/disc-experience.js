@@ -404,12 +404,49 @@ function projection(view,angle,part){
   return finishAnatomyFrame(p,w,h,view,angle,assembly,state.npMask,precleaned);
  }
  const gelCache=new Map();
+ // A single transferable frame in flight keeps dragging responsive on mobile.
+ let processor=null,inFlight="",redrawFrame=()=>{},nextFrame=null;
+ if(typeof document==="undefined"&&typeof root.postMessage==="function"){
+  root.onmessage=({data:{bitmap,view,angle,assembly,key}})=>{
+   const w=bitmap.width,h=bitmap.height,surface=new OffscreenCanvas(w,h);
+   const context=surface.getContext("2d",{willReadFrequently:true});
+   context.drawImage(bitmap,0,0);bitmap.close();
+   const frame=context.getImageData(0,0,w,h);
+   renderAnatomyFrame(frame.data,w,h,view,angle,assembly);
+   context.putImageData(frame,0,0);
+   const image=surface.transferToImageBitmap();root.postMessage({image,key},[image]);
+  };
+ }
+ function enableProcessor(){
+  if(!root.Worker||!root.OffscreenCanvas||!root.createImageBitmap||!document.currentScript)return;
+  try{
+   processor=new Worker(document.currentScript.src);
+   processor.onerror=()=>{processor?.terminate();processor=null;inFlight="";nextFrame=null;redrawFrame()};
+   processor.onmessage=({data:{image,key}})=>{
+    if(gelCache.size>=12)gelCache.delete(gelCache.keys().next().value);
+    gelCache.set(key,{image,x:0,y:0});inFlight="";
+    const next=nextFrame;nextFrame=null;if(next)next();redrawFrame();
+   };
+  }catch{processor=null}
+ }
+
  function gelFrame(d){
   const view=d.view||"cutaway",m=MODES[view];
   const angle=d.view?wrap(d.index/m.count*TAU+Math.PI,TAU)-Math.PI:0;
   if(!d.image||d.finished)return d;
   const w=d.w||W,h=d.h||H,key=[d.view||"assembly",d.index,w].join("/");
-  if(gelCache.has(key))return gelCache.get(key);
+  if(gelCache.has(key))return {...d,...gelCache.get(key)};
+  if(processor){
+   const submit=()=>{
+    if(!processor||gelCache.has(key))return;
+    inFlight=key;
+    root.createImageBitmap(d.image,d.x,d.y,w,h).then(bitmap=>{
+     processor.postMessage({key,view,angle,bitmap,assembly:d.view?null:d.index/(ASSEMBLY_COUNT-1)},[bitmap]);
+    }).catch(()=>{processor?.terminate();processor=null;inFlight="";redrawFrame()});
+   };
+   if(!inFlight)submit();else if(inFlight!==key)nextFrame=submit;
+   return d;
+  }
   const sheet=document.createElement("canvas");sheet.width=w;sheet.height=h;
   const c=sheet.getContext("2d",{willReadFrequently:true});c.drawImage(d.image,d.x,d.y,w,h,0,0,w,h);
   const im=c.getImageData(0,0,w,h);
@@ -473,6 +510,7 @@ function init(){
   }
   return item;
  }
+ enableProcessor();redrawFrame=request;
  function wantDetail(){return canvas.clientWidth*Math.min(root.devicePixelRatio||1,3)*state.zoom>W}
  function loadDetail(v,index){
   const d=detailFrame(v,index);if(!d)return null;
@@ -527,7 +565,7 @@ function init(){
    if(id!==requestedView)return;
    state.view=v;state.angle=angle;if(!preserve)state.phase=0;
    if(v==="intact"&&state.part==="np")selection("af",false);
-   displayState(v);hint.textContent="Drag to rotate · Hover over a tissue · Click a tissue to zoom in";
+   if(loadButton)loadButton.disabled=isExploded(v);displayState(v);hint.textContent="Drag to rotate · Hover over a tissue · Click a tissue to zoom in";
    stage.dataset.discGrade=String(MODES[v].grade||0);
    for(const key of atlases.keys())if(!key.startsWith(v+":")&&key!=="cutaway:0")atlases.delete(key);
    for(const key of details.keys())if(!key.startsWith(v+":"))details.delete(key);detailPrefetchView=null;request();prefetch(v);prefetchDetail(v);
@@ -581,7 +619,7 @@ function init(){
   // Always match the exact camera angle: replace the preview only after its detail frame loads.
   const desc=hd?{...detail,view:state.view}:{...d,image:item.image,view:state.view};
   if(key!==currentFrameKey){fadeFrom=lastDraw&&lastDraw.view===desc.view&&lastDraw.index!==desc.index?lastDraw:null;fadeStart=ts;currentFrameKey=key;lastDraw=desc}
-  const t=reduced||drag||!state.spin?1:clamp((ts-fadeStart)/55,0,1);
+  const t=reduced||drag||!state.spin?1:clamp((ts-fadeStart)/110,0,1);
   canvas.dataset.quality=hd||desc.finished?"detail":"base";
   ctx.clearRect(0,0,canvas.width,canvas.height);
   // Crossfade camera views for a short transition; manual dragging stays immediate.
@@ -602,7 +640,7 @@ function init(){
   const loadActive=state.loading&&!isExploded(state.view)&&!stage.classList.contains?.("disc-tissue-open");
   if(loadActive){state.loadTime=(state.loadTime+dt)%12;state.strain=anatomyStrain(state.loadTime);dirty=true}
   if(loadPhase)loadPhase.textContent=isExploded(state.view)?"":!state.loading?"Loading paused":state.loadTime<1||state.loadTime>=11?"Resting":state.loadTime<6?"Gentle compression · AF tension":"Relaxation · NP rehydration";
-  if(state.spin&&!drag){state.phase+=dt*.56;state.angle=.62*Math.sin(state.phase);state.selected=false;dirty=true}
+  if(state.spin&&!drag){state.phase+=dt*.40;state.angle=.62*Math.sin(state.phase);state.selected=false;dirty=true}
   if(dirty||fadeFrom){draw(ts);dirty=false}
   if(state.spin||fadeFrom||loadActive)frame=root.requestAnimationFrame(tick);else last=0;
  }
@@ -650,7 +688,7 @@ function init(){
  }
  function hoverCanvas(e){hoverEvent=e;const part=hitAt(e);if(!part){if(tooltip)tooltip.hidden=true;return}const b=stage.getBoundingClientRect();showTooltip(part,e.clientX-b.left,e.clientY-b.top)}
  if(loadButton){
-  function loadStatus(){loadButton.setAttribute("aria-pressed",String(state.loading));loadButton.setAttribute("aria-label",state.loading?"Pause disc loading":"Resume disc loading");loadButton.title=state.loading?"Pause disc loading":"Resume disc loading"}
+  function loadStatus(){loadButton.textContent=state.loading?"Loading on":"Loading off";loadButton.setAttribute("aria-pressed",String(state.loading));loadButton.setAttribute("aria-label",state.loading?"Pause disc loading":"Resume disc loading");loadButton.title=state.loading?"Pause disc loading":"Resume disc loading"}
   loadStatus();loadButton.addEventListener("click",()=>{state.loading=!state.loading;loadStatus();request()});
  }
  canvas.addEventListener("pointerleave",hideTooltip);
