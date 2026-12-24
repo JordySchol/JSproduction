@@ -151,7 +151,6 @@
   content.append(dateInfo,heading,el('p',null,summary),links);layout.append(media,content);article.append(layout);return article;
  }
  function sortKey(card){
-  if(card.hasAttribute('data-defence'))return '2026-12-31~';
   const date=card.querySelector('time')?.getAttribute('datetime')||card.dataset.newsYear||'0000';
   return date.length===4?date+'-12-31':date.length===7?date+'-31':date;
  }
