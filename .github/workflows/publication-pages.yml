@@ -1,0 +1,32 @@
+name: Publication landing pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - publications.html
+      - scripts/generate_publication_pages.py
+      - .github/workflows/publication-pages.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '30 22 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: publication-landing-pages
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate static publication pages
+        run: python3 scripts/generate_publication_pages.py
+      - name: Commit generated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add papers publications.html sitemap.xml
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh publication landing pages and sitemap"
+          git pull --rebase origin main
+          git push origin HEAD:main
