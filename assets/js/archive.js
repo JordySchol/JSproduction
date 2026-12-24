@@ -59,6 +59,30 @@
   rows.forEach(row=>new Set(tagsOf(row)).forEach(tag=>counts.set(tag,(counts.get(tag)||0)+1)));
   return counts;
  };
+ function refreshCategoryCounts(){
+  sections.forEach(section=>{
+   const entries=[...section.querySelectorAll('.archive-record')];
+   const total=entries.length, pending=entries.filter(row=>row.dataset.kind==='in-press').length;
+   const value=section.id==='journals'&&pending?(total-pending)+' + '+pending:String(total);
+   const counter=document.querySelector('.archive-stat[href="#'+section.id+'"] strong');
+   if(counter)counter.textContent=value;
+   const eyebrow=section.querySelector('.archive-heading .eyebrow');
+   if(eyebrow){const name=eyebrow.textContent.split(' / ')[0];eyebrow.textContent=name+' / '+(section.id==='journals'?((total-pending)+' published'+(pending?' + '+pending+' in press':'')):total+' '+(total===1?'entry':'entries'));}
+  });
+ }
+ const sort=document.createElement('select');
+ sort.id='archive-sort';sort.setAttribute('aria-label','Sort research outputs');
+ [['default','Default order'],['newest','Newest first'],['oldest','Oldest first'],['title','Title A–Z']].forEach(([value,label])=>sort.add(new Option(label,value)));
+ year.after(sort);
+ const initialOrder=new WeakMap();currentRows().forEach((row,i)=>initialOrder.set(row,i));
+ sort.addEventListener('change',()=>{
+  sections.forEach(section=>{
+   const list=section.querySelector('.pub-list');if(!list)return;
+   const entries=[...list.children].filter(row=>row.matches('.archive-record'));
+   entries.sort((a,b)=>sort.value==='title'?collator.compare(a.querySelector('.pub-title')?.textContent||'',b.querySelector('.pub-title')?.textContent||''):sort.value==='oldest'?Number(a.dataset.year)-Number(b.dataset.year):sort.value==='newest'?Number(b.dataset.year)-Number(a.dataset.year):(initialOrder.get(a)??Infinity)-(initialOrder.get(b)??Infinity));
+   entries.forEach(row=>list.append(row));
+  });render();
+ });
  const tallies=getTallies();
  const tags=[...new Set([...tallies.keys(),OA_TOPIC])].sort(collator.compare);
  const refreshTagCounts=()=>{
@@ -93,6 +117,7 @@
  document.addEventListener('archive:oa-updated',()=>{refreshTagCounts();render()});
  function render(){
   rows=currentRows();
+  refreshCategoryCounts();
   const q=normalize(search.value);
   const tokens=q.split(/\s+/).filter(Boolean);
   const selectedYear=year.value;
