@@ -107,11 +107,12 @@
       Share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/>',
       X:'<path d="M4 3h4l12 18h-4L4 3Zm16 0L4 21"/>',
       LinkedIn:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7m0-10v.1M12 17v-7m0 3a3 3 0 0 1 6 0v4"/>',
+      Facebook:'<path d="M14 21v-8h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-4 0-6 2-6 5v2H6v4h3v8Z" fill="currentColor" stroke="none"/>',
       Email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
       Instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
       'Copy link':'<path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/>'
     };
-    const colors={X:'#e8f0f5',LinkedIn:'#69b8ff',Email:'#8bded0',Instagram:'#f49ac2','Copy link':'#b5cbd9'};
+    const colors={X:'#e8f0f5',LinkedIn:'#69b8ff',Facebook:'#79aaff',Email:'#8bded0',Instagram:'#f49ac2','Copy link':'#b5cbd9'};
     function decorate(el,label,main=false){
       el.className=main?'pub-disclosure-button pub-disclosure-button-citation pub-share':'pub-share-option';
       const icon=document.createElement('span');icon.className=main?'pub-disclosure-chevron':'pub-share-icon';
@@ -129,7 +130,7 @@
     }
     const panel=document.createElement('div');panel.className='pub-share-panel';panel.style.cssText='display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 4px;width:100%;box-sizing:border-box';
     const e=encodeURIComponent;
-    [['X','https://twitter.com/intent/tweet?text='+e(title)+'&url='+e(url)],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url)],['Email','mailto:?subject='+e(title)+'&body='+e(title+'\n'+url)]].forEach(([label,href])=>{
+    [['X','https://twitter.com/intent/tweet?text='+e(title)+'&url='+e(url)],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url)],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+e(url)],['Email','mailto:?subject='+e(title)+'&body='+e(title+'\n'+url)]].forEach(([label,href])=>{
       const link=document.createElement('a');decorate(link,label);link.href=href;if(label!=='Email'){link.target='_blank';link.rel='noopener noreferrer'}panel.append(link);
     });
     const copy=document.createElement('button');copy.type='button';const copyCaption=decorate(copy,'Copy link');
