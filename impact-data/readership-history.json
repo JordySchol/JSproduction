@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T21:34:05+09:00",
+  "updated_at": "2026-12-24T21:35:36+09:00",
   "snapshots": [
     {
       "date": "2026-12-16",
@@ -148,7 +148,7 @@
     },
     {
       "date": "2026-12-24",
-      "collected_at": "2026-12-24T21:34:05+09:00",
+      "collected_at": "2026-12-24T21:35:36+09:00",
       "status": "no_verified_source_data",
       "tracked_publications": 50,
       "verified_records": 0,
