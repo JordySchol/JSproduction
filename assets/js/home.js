@@ -3,7 +3,7 @@
   const VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/;
   const CHANNEL = 'https://www.youtube.com/@TheBasicDISCResearch';
   const safeLink = value => typeof value === 'string' && (/^https:\/\//i.test(value) || /^(?!\/|[a-z]+:)[\w./%-]+(?:[?#][\w.%=&/-]+)?$/i.test(value)) && !/[\x00-\x20\\]/.test(value) ? value : null;
-  const safeImage = value => typeof value === 'string' && /^(assets\/awards|news-images)\/[\w.-]+\.(jpg|jpeg|png|webp|svg)$/i.test(value) ? value : null;
+  const safeImage = value => value === 'assets/NewsImages/PhD%20defense.JPG' ? value : typeof value === 'string' && /^(assets\/awards|news-images)\/[\w.-]+\.(jpg|jpeg|png|webp|svg)$/i.test(value) ? value : null;
   const numeric = n => Number.isInteger(n) && n >= 0;
   const validDate = d => typeof d === 'string' && /^\d{4}-\d{2}(?:-\d{2})?(?:T.*)?$/.test(d) && !Number.isNaN(Date.parse(d.length === 7 ? d+'-01' : d));
   function formatDate(value) { return new Intl.DateTimeFormat('en', {month:'long',year:'numeric',timeZone:'UTC', ...(value.length > 7 ? {day:'numeric'} : {})}).format(new Date(value.length===7 ? value+'-01' : value)); }
