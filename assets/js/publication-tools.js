@@ -118,10 +118,16 @@
       icon.setAttribute('aria-hidden','true');
       icon.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[label]+'</svg>';
       const caption=document.createElement('span');caption.textContent=label;el.append(icon,caption);
-      if(!main)el.style.cssText='display:inline-flex;align-items:center;gap:7px;border:1px solid currentColor;border-radius:20px;padding:7px 12px;background:transparent;color:'+colors[label]+';font:inherit;font-size:.85rem;cursor:pointer;text-decoration:none;white-space:nowrap';
+      if(!main){
+        el.style.cssText='display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;box-sizing:border-box;border:1px solid color-mix(in srgb,currentColor 55%,transparent);border-radius:18px;padding:0 12px;background:transparent;color:'+colors[label]+';font:inherit;font-size:.82rem;font-weight:500;line-height:1;cursor:pointer;text-decoration:none;white-space:nowrap;vertical-align:middle';
+        icon.style.cssText='display:flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:16px;line-height:0';
+        icon.firstElementChild.style.cssText='display:block;width:16px;height:16px;flex:none';
+        caption.style.cssText='display:block;line-height:1;white-space:nowrap';
+        if(label==='X'){caption.hidden=true;caption.style.display='none';el.setAttribute('aria-label','Share on X');el.title='Share on X';el.style.width='36px';el.style.padding='0'}
+      }
       return caption;
     }
-    const panel=document.createElement('div');panel.className='pub-share-panel';panel.style.cssText='display:none;flex-wrap:wrap;gap:10px;padding:12px 0;width:100%;box-sizing:border-box';
+    const panel=document.createElement('div');panel.className='pub-share-panel';panel.style.cssText='display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 4px;width:100%;box-sizing:border-box';
     const e=encodeURIComponent;
     [['X','https://twitter.com/intent/tweet?text='+e(title)+'&url='+e(url)],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url)],['Email','mailto:?subject='+e(title)+'&body='+e(title+'\n'+url)]].forEach(([label,href])=>{
       const link=document.createElement('a');decorate(link,label);link.href=href;if(label!=='Email'){link.target='_blank';link.rel='noopener noreferrer'}panel.append(link);
