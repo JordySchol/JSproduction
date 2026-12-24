@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-23T20:54:45+00:00",
-  "last_attempt_at": "2026-12-23T20:54:45+00:00",
-  "date": "2026-12-23",
+  "updated_at": "2026-12-24T01:11:59+00:00",
+  "last_attempt_at": "2026-12-24T01:11:59+00:00",
+  "date": "2026-12-24",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
   "coverage": {
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-23T20:54:45+00:00",
-    "citing_last_attempt_at": "2026-12-23T20:54:45+00:00"
+    "citing_updated_at": "2026-12-24T01:11:59+00:00",
+    "citing_last_attempt_at": "2026-12-24T01:11:59+00:00"
   },
   "works": [
     {
@@ -148297,9 +148297,9 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-23T20:54:24+00:00",
+  "collection_started_at": "2026-12-24T01:11:24+00:00",
   "citation_baseline": {
-    "at": "2026-12-22T21:28:12+00:00",
+    "at": "2026-12-23T20:54:45+00:00",
     "edges": [
       "W2600019305|10.1002/jsp2.1150",
       "W2624450472|10.1016/j.jot.2017.02.001",
@@ -149533,7 +149533,9 @@
       "W7250412247|10.1002/jsp2.1348",
       "W7252487842|10.3390/app15126660",
       "W7253817954|10.1002/jsp2.1150",
-      "W7253931045|10.1002/jsp2.1150"
+      "W7253931045|10.1002/jsp2.1150",
+      "W7253956421|10.1002/jsp2.70187",
+      "W7253962880|10.1002/jsp2.1150"
     ]
   }
 }
