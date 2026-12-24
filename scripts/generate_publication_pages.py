@@ -41,12 +41,8 @@ for r in rows:
     structured=json.dumps(meta,ensure_ascii=False).replace('<','\\u003c')
     page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | Jordy Schol</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(url)}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta name="twitter:card" content="summary"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../assets/css/style.css"><script type="application/ld+json">{structured}</script></head><body><main class="shell" style="max-width:850px;padding:4rem 1.25rem"><p><a class="text-link" href="../publications.html#{e(slug)}">← Publication archive</a></p><p class="eyebrow">Research publication · {e(year)}</p><h1 style="font-size:clamp(1.7rem,4vw,2.8rem);overflow-wrap:anywhere">{e(title)}</h1><p>{e(journal)} · {e(year)}</p><p>DOI: <a href="https://doi.org/{e(doi)}">{e(doi)}</a></p><p><a class="btn" href="https://doi.org/{e(doi)}">Read publisher version ↗</a></p><p><a class="text-link" href="../research.html">Explore related research ↗</a></p></main></body></html>'''
     (out/(slug+'.html')).write_text(page+'\n')
-# Link every generated page from its archive record, without replacing the DOI link.
+# Keep landing pages discoverable through the sitemap without cluttering the archive.
 html=re.sub(r'<a class="publication-permalink"[^>]*>[^<]*</a>','',html)
-for r in rows:
-    pattern=r'(<article\b[^>]*\bid="'+re.escape(r['id'])+r'"[^>]*>[\s\S]*?</a>)'
-    html,n=re.subn(pattern,lambda m:m[0]+'<a class="publication-permalink" style="display:inline-block;margin-left:.5rem;font-size:.75rem" href="papers/'+r['id']+'.html" aria-label="Permanent publication page">Details ↗</a>',html,count=1)
-    if n!=1: raise ValueError('Missing archive anchor '+r['id'])
 source.write_text(html)
 sitemap=ROOT/'sitemap.xml'
 xml=sitemap.read_text()
