@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T07:27:42+00:00",
+  "updated_at": "2026-12-24T12:19:33+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -12091,8 +12091,8 @@
     },
     {
       "date": "2026-12-24",
-      "collected_at": "2026-12-24T07:27:42+00:00",
-      "collection_started_at": "2026-12-24T07:27:09+00:00",
+      "collected_at": "2026-12-24T12:19:33+00:00",
+      "collection_started_at": "2026-12-24T12:19:13+00:00",
       "new_references": {},
       "papers": {
         "10.1007/s00586-026-10373-w": {
@@ -12140,7 +12140,7 @@
         "10.2106/jbjs.24.01205": {
           "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis",
           "year": 2025,
-          "dimensions_citations": 11,
+          "dimensions_citations": 12,
           "openalex_citations": 13
         },
         "10.3390/app15126660": {
