@@ -98,7 +98,7 @@
     }
   });
   /* Share canonical links; keep the action row stationary. */
-  document.querySelectorAll('.archive-record[data-kind="journal"], #acknowledged-contributions .pub').forEach(row=>{
+  document.querySelectorAll('.archive-record[data-kind="journal"]').forEach(row=>{
     const title=row.querySelector('.pub-title')?.textContent.trim();
     const url=row.dataset.doi?'https://doi.org/'+row.dataset.doi:row.querySelector('.pub-title[href]')?.href;
     const host=row.querySelector('.pub-disclosure-controls')||row.querySelector('.pub-inpress-main');
