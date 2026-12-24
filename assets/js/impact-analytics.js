@@ -616,8 +616,8 @@
         item.points.forEach(point => {
           if (number(point.value) === null) {continues = false; return;}
           path += (continues ? ' L' : ' M') + x(point) + ' ' + y(point.value); continues = true;
-          const circle = svgNode('circle', {cx: x(point), cy: y(point.value), r: 4.5,
-            fill: color, class: 'impact-mark', tabindex: 0});
+          const circle = svgNode('circle', {cx: x(point), cy: y(point.value), r: point.datePrecision === 'month' ? 2.2 : 1.6,
+            fill: color, class: 'impact-mark', tabindex: 0, style: 'stroke-width:0.6px'});
           circle.append(svgNode('title', {}, item.name + ' · ' + (point.datePrecision === 'month' ? monthLabel(point.date) : dateLabel(point.date)) + ': ' + (unit === 'Growth (%)' ? formatPercent(point.value) : fmt(point.value)) +
             (point.count !== undefined ? ' · ' + point.count + ' papers' : '') + (point.source ? ' · ' + point.source : '') +
             (point.estimatedCount ? ' · ' + point.estimatedCount + ' papers with estimated values' : '') +
