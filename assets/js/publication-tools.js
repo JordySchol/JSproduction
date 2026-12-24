@@ -114,7 +114,19 @@
     copy.addEventListener('click',copyLink);
     const instagram=document.createElement('button');instagram.type='button';instagram.className='pub-disclosure-button';instagram.textContent='Instagram';instagram.title='Use device sharing or copy the link for Instagram';
     instagram.addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title,url});return}catch(err){if(err.name==='AbortError')return}}await copyLink();window.alert('Paste the paper link into Instagram to share it.')});
-    panel.append(instagram,copy);wrap.append(summary,panel);host.append(wrap);
+    panel.append(instagram,copy);
+    const panels=row.querySelector('.pub-disclosure-panels');
+    if(panels){
+      const button=document.createElement('button');button.type='button';button.className='pub-disclosure-button pub-disclosure-button-abstract';button.textContent='Share';button.setAttribute('aria-expanded','false');
+      panel.id=(row.id||'share-'+Array.from(document.querySelectorAll('.pub')).indexOf(row))+'-share-panel';button.setAttribute('aria-controls',panel.id);
+      panel.style.display='none';panels.append(panel);host.append(button);
+      button.addEventListener('click',()=>{
+        const open=button.getAttribute('aria-expanded')!=='true';
+        if(open)panels.querySelectorAll('details[open]').forEach(d=>d.open=false);
+        button.setAttribute('aria-expanded',String(open));panel.style.display=open?'flex':'none';
+      });
+      panels.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){button.setAttribute('aria-expanded','false');panel.style.display='none'}}));
+    }else{wrap.append(summary,panel);host.append(wrap);}
   });
   /* Keep the author disclosure trigger inline; expand a separate panel below the
      entire byline so the journal and author names never jump on toggle. */
