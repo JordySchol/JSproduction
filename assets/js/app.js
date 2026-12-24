@@ -155,35 +155,6 @@
  update();
 })();
 
-/* Local citation shortcut stays available without third-party research services. */
-(()=>{
- for(const row of document.querySelectorAll('.pub.archive-record')){
-   const title=row.querySelector('.pub-title');
-   const tags=row.querySelector('.pub-tags');
-   if(!title||!tags)continue;
-   const button=document.createElement('button');
-   button.type='button';
-   button.textContent='Copy citation';
-   button.style.cssText='background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:16px;font:inherit;font-size:.78rem;padding:4px 10px;cursor:pointer';
-   button.setAttribute('aria-live','polite');
-   button.title='Copy available archive details, including authors when available';
-   tags.append(button);
-   let timer;
-   button.onclick=async()=>{
-     const text=selector=>row.querySelector(selector)?.textContent.trim()||'';
-     const authors=text('.pub-all-authors-panel')||text('.pub-authors:not([hidden]):not([data-source="Published author notes"])').replace(/^Authors\s*·\s*/,'');
-     const link=title.href?.startsWith('https://doi.org/')?title.href:'';
-     const value=text('.citation-text')||[authors,title.textContent.trim(),text('.pub-journal'),row.dataset.year,link].filter(Boolean).join('. ').replace(/([.?!])\. /g,'$1 ');
-     try{
-       await navigator.clipboard.writeText(value);
-       button.textContent='Copied ✓';
-       clearTimeout(timer);
-       timer=setTimeout(()=>button.textContent='Copy citation',2000);
-     }catch{window.prompt('Copy this citation',value)}
-   };
- }
-})();
-
 /* Keep the announcement current even for pages left open during the defence. */
 (()=>{
  const feed=document.querySelector('#home-news-feed');
