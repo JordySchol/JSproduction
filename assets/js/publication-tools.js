@@ -138,7 +138,7 @@
     const instagram=document.createElement('button');instagram.type='button';decorate(instagram,'Instagram');
     instagram.addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title,url});return}catch(err){if(err.name==='AbortError')return}}await copyLink();window.alert('Paste the paper link into Instagram to share it.')});
     panel.append(instagram,copy);
-    const button=document.createElement('button');button.type='button';decorate(button,'Share',true);button.setAttribute('aria-expanded','false');
+    const button=document.createElement('button');button.type='button';decorate(button,'Share',true);button.style.setProperty('color','#8ecbff','important');button.querySelector('.pub-disclosure-chevron').style.cssText='color:#8ecbff;border-color:#8ecbff';button.setAttribute('aria-expanded','false');
     panel.id=(row.id||'share-'+Array.from(document.querySelectorAll('.pub')).indexOf(row))+'-share-panel';button.setAttribute('aria-controls',panel.id);
     const controls=row.querySelector('.pub-disclosure-controls');
     const panels=row.querySelector('.pub-disclosure-panels');
