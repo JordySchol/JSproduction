@@ -97,36 +97,53 @@
       }));
     }
   });
-  /* Share canonical paper links without loading social trackers. */
+  /* Share canonical links; keep the action row stationary. */
   document.querySelectorAll('.archive-record[data-kind="journal"], #acknowledged-contributions .pub').forEach(row=>{
     const title=row.querySelector('.pub-title')?.textContent.trim();
     const url=row.dataset.doi?'https://doi.org/'+row.dataset.doi:row.querySelector('.pub-title[href]')?.href;
     const host=row.querySelector('.pub-disclosure-controls')||row.querySelector('.pub-inpress-main');
     if(!title||!url||!host||row.querySelector('.pub-share'))return;
-    const wrap=document.createElement('details');wrap.className='pub-share';wrap.style.cssText='position:relative;display:inline-block;margin-inline-start:8px';
-    const summary=document.createElement('summary');summary.className='pub-disclosure-button';summary.textContent='Share';summary.style.cssText='cursor:pointer;list-style:none';
-    const panel=document.createElement('div');panel.style.cssText='display:flex;flex-wrap:wrap;gap:8px;padding:8px 0';
+    const icons={
+      Share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/>',
+      X:'<path d="M4 3h4l12 18h-4L4 3Zm16 0L4 21"/>',
+      LinkedIn:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7m0-10v.1M12 17v-7m0 3a3 3 0 0 1 6 0v4"/>',
+      Email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+      Instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+      'Copy link':'<path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/>'
+    };
+    const colors={X:'#e8f0f5',LinkedIn:'#69b8ff',Email:'#8bded0',Instagram:'#f49ac2','Copy link':'#b5cbd9'};
+    function decorate(el,label,main=false){
+      el.className=main?'pub-disclosure-button pub-disclosure-button-citation pub-share':'pub-share-option';
+      const icon=document.createElement('span');icon.className=main?'pub-disclosure-chevron':'pub-share-icon';
+      icon.setAttribute('aria-hidden','true');
+      icon.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[label]+'</svg>';
+      const caption=document.createElement('span');caption.textContent=label;el.append(icon,caption);
+      if(!main)el.style.cssText='display:inline-flex;align-items:center;gap:7px;border:1px solid currentColor;border-radius:20px;padding:7px 12px;background:transparent;color:'+colors[label]+';font:inherit;font-size:.85rem;cursor:pointer;text-decoration:none;white-space:nowrap';
+      return caption;
+    }
+    const panel=document.createElement('div');panel.className='pub-share-panel';panel.style.cssText='display:none;flex-wrap:wrap;gap:10px;padding:12px 0;width:100%;box-sizing:border-box';
     const e=encodeURIComponent;
-    const links=[['X','https://twitter.com/intent/tweet?text='+e(title)+'&url='+e(url)],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url)],['Email','mailto:?subject='+e(title)+'&body='+e(title+'\n'+url)]];
-    links.forEach(([label,href])=>{const a=document.createElement('a');a.className='pub-disclosure-button';a.textContent=label;a.href=href;if(label!=='Email'){a.target='_blank';a.rel='noopener noreferrer'}panel.append(a)});
-    const copy=document.createElement('button');copy.type='button';copy.className='pub-disclosure-button';copy.textContent='Copy link';
-    async function copyLink(){try{await navigator.clipboard.writeText(url);copy.textContent='Copied!';return true}catch(_){window.prompt('Copy this paper link:',url);return false}}
+    [['X','https://twitter.com/intent/tweet?text='+e(title)+'&url='+e(url)],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url)],['Email','mailto:?subject='+e(title)+'&body='+e(title+'\n'+url)]].forEach(([label,href])=>{
+      const link=document.createElement('a');decorate(link,label);link.href=href;if(label!=='Email'){link.target='_blank';link.rel='noopener noreferrer'}panel.append(link);
+    });
+    const copy=document.createElement('button');copy.type='button';const copyCaption=decorate(copy,'Copy link');
+    async function copyLink(){try{await navigator.clipboard.writeText(url);copyCaption.textContent='Copied!';return true}catch(_){window.prompt('Copy this paper link:',url);return false}}
     copy.addEventListener('click',copyLink);
-    const instagram=document.createElement('button');instagram.type='button';instagram.className='pub-disclosure-button';instagram.textContent='Instagram';instagram.title='Use device sharing or copy the link for Instagram';
+    const instagram=document.createElement('button');instagram.type='button';decorate(instagram,'Instagram');
     instagram.addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title,url});return}catch(err){if(err.name==='AbortError')return}}await copyLink();window.alert('Paste the paper link into Instagram to share it.')});
     panel.append(instagram,copy);
+    const button=document.createElement('button');button.type='button';decorate(button,'Share',true);button.setAttribute('aria-expanded','false');
+    panel.id=(row.id||'share-'+Array.from(document.querySelectorAll('.pub')).indexOf(row))+'-share-panel';button.setAttribute('aria-controls',panel.id);
+    const controls=row.querySelector('.pub-disclosure-controls');
     const panels=row.querySelector('.pub-disclosure-panels');
-    if(panels){
-      const button=document.createElement('button');button.type='button';button.className='pub-disclosure-button pub-disclosure-button-abstract';button.textContent='Share';button.setAttribute('aria-expanded','false');
-      panel.id=(row.id||'share-'+Array.from(document.querySelectorAll('.pub')).indexOf(row))+'-share-panel';button.setAttribute('aria-controls',panel.id);
-      panel.style.display='none';panels.append(panel);host.append(button);
-      button.addEventListener('click',()=>{
-        const open=button.getAttribute('aria-expanded')!=='true';
-        if(open)panels.querySelectorAll('details[open]').forEach(d=>d.open=false);
-        button.setAttribute('aria-expanded',String(open));panel.style.display=open?'flex':'none';
-      });
-      panels.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){button.setAttribute('aria-expanded','false');panel.style.display='none'}}));
-    }else{wrap.append(summary,panel);host.append(wrap);}
+    host.append(button);
+    if(controls){controls.style.alignItems='center';controls.after(panel)}else{host.append(panel)}
+    button.addEventListener('click',()=>{
+      const open=button.getAttribute('aria-expanded')!=='true';
+      if(open&&panels)panels.querySelectorAll('details[open]').forEach(d=>d.open=false);
+      button.setAttribute('aria-expanded',String(open));panel.style.display=open?'flex':'none';
+    });
+    if(panels)panels.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){button.setAttribute('aria-expanded','false');panel.style.display='none'}}));
   });
   /* Keep the author disclosure trigger inline; expand a separate panel below the
      entire byline so the journal and author names never jump on toggle. */
