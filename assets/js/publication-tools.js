@@ -97,6 +97,25 @@
       }));
     }
   });
+  /* Share canonical paper links without loading social trackers. */
+  document.querySelectorAll('.archive-record[data-kind="journal"], #acknowledged-contributions .pub').forEach(row=>{
+    const title=row.querySelector('.pub-title')?.textContent.trim();
+    const url=row.dataset.doi?'https://doi.org/'+row.dataset.doi:row.querySelector('.pub-title[href]')?.href;
+    const host=row.querySelector('.pub-disclosure-controls')||row.querySelector('.pub-inpress-main');
+    if(!title||!url||!host||row.querySelector('.pub-share'))return;
+    const wrap=document.createElement('details');wrap.className='pub-share';wrap.style.cssText='position:relative;display:inline-block;margin-inline-start:8px';
+    const summary=document.createElement('summary');summary.className='pub-disclosure-button';summary.textContent='Share';summary.style.cssText='cursor:pointer;list-style:none';
+    const panel=document.createElement('div');panel.style.cssText='display:flex;flex-wrap:wrap;gap:8px;padding:8px 0';
+    const e=encodeURIComponent;
+    const links=[['X','https://twitter.com/intent/tweet?text='+e(title)+'&url='+e(url)],['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+e(url)],['Email','mailto:?subject='+e(title)+'&body='+e(title+'\n'+url)]];
+    links.forEach(([label,href])=>{const a=document.createElement('a');a.className='pub-disclosure-button';a.textContent=label;a.href=href;if(label!=='Email'){a.target='_blank';a.rel='noopener noreferrer'}panel.append(a)});
+    const copy=document.createElement('button');copy.type='button';copy.className='pub-disclosure-button';copy.textContent='Copy link';
+    async function copyLink(){try{await navigator.clipboard.writeText(url);copy.textContent='Copied!';return true}catch(_){window.prompt('Copy this paper link:',url);return false}}
+    copy.addEventListener('click',copyLink);
+    const instagram=document.createElement('button');instagram.type='button';instagram.className='pub-disclosure-button';instagram.textContent='Instagram';instagram.title='Use device sharing or copy the link for Instagram';
+    instagram.addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title,url});return}catch(err){if(err.name==='AbortError')return}}await copyLink();window.alert('Paste the paper link into Instagram to share it.')});
+    panel.append(instagram,copy);wrap.append(summary,panel);host.append(wrap);
+  });
   /* Keep the author disclosure trigger inline; expand a separate panel below the
      entire byline so the journal and author names never jump on toggle. */
   function addAuthorDisclosure(row,target,full,count){
