@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "profile": {
     "name": "Jordy Schol",
     "role": "Biomedical researcher · Translational spine regeneration",
@@ -698,6 +698,24 @@
         "alt": "Jordy as a child",
         "caption": "The beginning of the story."
       }
+    },
+    {
+      "year": 2024,
+      "month": 4,
+      "title": "ORS Spine Section Internship",
+      "place": "Orthopaedic Research Society · Spine Section",
+      "description": "My appointment as an ORS Spine Section intern was announced in the April 2024 issue of the Spinal Column newsletter.",
+      "kind": "service",
+      "url": "https://www.ors.org/wp-content/uploads/2024/05/Spinal-Column-April-2024.pdf#page=1"
+    },
+    {
+      "year": 2023,
+      "month": 12,
+      "title": "ORS Spine Section Member Spotlight",
+      "place": "Orthopaedic Research Society · Spine Section",
+      "description": "I was featured in the December 2023 issue of the Spinal Column newsletter, discussing my academic background, mentors and research interests.",
+      "kind": "milestone",
+      "url": "https://www.ors.org/wp-content/uploads/2023/12/Spinal-Column-December-2023.pdf#page=3"
     }
   ],
   "timelinePublicationDates": {
