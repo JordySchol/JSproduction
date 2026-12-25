@@ -1104,3 +1104,20 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 .pub-tag[data-topic="Review"][aria-pressed="true"],.topic-preset[data-topic="Review"][aria-pressed="true"]{
  color:#f3eaff;border-color:#d0b5ff;background:rgba(151,107,220,.38);
 }
+
+/* Inline byline flow: allow the venue to occupy the remaining space on the
+   last author line, not a separate flex item. Keep the existing colors and
+   author disclosure panel, and allow normal wrapping on narrow screens. */
+.archive-record[data-kind="journal"] .pub-byline{
+ display:block;line-height:1.55;min-width:0;overflow-wrap:anywhere;
+}
+.archive-record[data-kind="journal"] .pub-byline .pub-authors,
+.archive-record[data-kind="journal"] .pub-byline .pub-journal{
+ display:inline;margin:0;line-height:inherit;white-space:normal;
+}
+.archive-record[data-kind="journal"] .pub-byline .pub-journal::before{
+ content:" ·\00a0";margin:0;
+}
+.archive-record[data-kind="journal"] .pub-byline .pub-authors[hidden]+.pub-journal::before{
+ content:none;
+}

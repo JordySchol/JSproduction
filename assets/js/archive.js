@@ -8,7 +8,39 @@
   ...[...row.querySelectorAll('.pub-title,.pub-journal,.pub-authors,.pub-author-full,.pub-all-authors-panel,.conference-authors,.conference-all-authors')].map(el=>el.textContent)
  ].join(' '));
  const matchesText=(row,tokens)=>{const haystack=searchableText(row);return tokens.every(token=>haystack.includes(token));};
- if(typeof module==='object'&&module.exports)module.exports={normalize,searchableText,matchesText};
+ const numeric=v=>{
+  if(typeof v==='string'&&/^\d+(?:\.\d+)?$/.test(v.trim().replace(/,(?=\d{3}(?:,|\.|$))/g,'')))v=Number(v.trim().replace(/,/g,''));
+  return typeof v==='number'&&Number.isFinite(v)&&v>=0?v:-1;
+ };
+ const scoreFromLabel=value=>{
+  const match=String(value||'').match(/\baltmetric\s+(?:attention\s+)?score\s*(?:of\s+|is\s+|[:=]\s*)?(\d[\d,]*(?:\.\d+)?)/i);
+  return match?numeric(match[1]):-1;
+ };
+ function badgeScore(badge){
+  if(!badge)return -1;
+  const nodes=[badge,...badge.querySelectorAll('*')];
+  // Read only the score exposed by Altmetric's own badge, never DOI digits,
+  // individual mention counts, image filenames, or unrelated metric badges.
+  for(const node of nodes){
+   for(const name of ['data-altmetric-score','data-score']){
+    const value=numeric(node.getAttribute?.(name));if(value>=0)return value;
+   }
+   for(const name of ['aria-label','alt','title']){
+    const value=scoreFromLabel(node.getAttribute?.(name));if(value>=0)return value;
+   }
+  }
+  for(const node of badge.querySelectorAll('.altmetric-score,.altmetric-embed-score,[class*="attention-score"]')){
+   const value=numeric(node.textContent);if(value>=0)return value;
+  }
+  const svgText=[...badge.querySelectorAll('svg text')].map(node=>numeric(node.textContent)).filter(v=>v>=0);
+  if(svgText.length===1)return svgText[0];
+  const plain=numeric(badge.textContent);if(plain>=0)return plain;
+  // Some versions of the embedded badge use an open shadow root.
+  for(const node of nodes){if(node.shadowRoot){const value=badgeScore(node.shadowRoot);if(value>=0)return value;}}
+  return -1;
+ }
+ const compareMetric=(a,b,originalA,originalB)=>numeric(b)-numeric(a)||originalA-originalB;
+ if(typeof module==='object'&&module.exports)module.exports={normalize,searchableText,matchesText,numeric,scoreFromLabel,badgeScore,compareMetric};
  if(typeof document==='undefined')return;
  const search=document.getElementById('archive-search');
  const year=document.getElementById('archive-year');
@@ -76,40 +108,88 @@
  year.after(sort);
  const sortNote=document.createElement('p');sortNote.className='external-service-note';sortNote.setAttribute('role','status');sortNote.hidden=true;sort.parentElement.after(sortNote);
  const initialOrder=new WeakMap();currentRows().forEach((row,i)=>initialOrder.set(row,i));
- const doiOf=row=>(row.dataset.doi||'').toLowerCase();
+ const doiOf=row=>(row.dataset.doi||'').trim().toLowerCase();
  let metrics=new Map(),snapshotDate='',historyPromise;
  const altScores=new Map();
+ let historyLoaded=false, badgeRefresh=0, badgePoll=0;
  function loadHistory(){
   return historyPromise||(historyPromise=fetch('impact-data/history.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('history');return r.json()}).then(data=>{
    const latest=(data.snapshots||[]).filter(x=>x.papers&&Object.keys(x.papers).length).sort((a,b)=>String(a.date).localeCompare(String(b.date))).at(-1);
-   metrics=new Map(Object.entries(latest?.papers||{}).map(([doi,p])=>[doi.toLowerCase(),p]));snapshotDate=latest?.date||'';
+   metrics=new Map(Object.entries(latest?.papers||{}).map(([doi,p])=>[doi.toLowerCase(),p]));snapshotDate=latest?.date||'';historyLoaded=true;
   }).catch(()=>{historyPromise=null;}));
  }
- const numeric=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:-1;
  function score(row,mode){const p=metrics.get(doiOf(row));return mode==='citations'?numeric(p?.dimensions_citations):numeric(altScores.get(doiOf(row))??p?.altmetric_score);}
  function applySort(){
   sections.forEach(section=>{
    const list=section.querySelector('.pub-list');if(!list)return;
    if(['citations','altmetric'].includes(sort.value)&&section.id!=='journals')return;
    const entries=[...list.children].filter(row=>row.matches('.archive-record'));
-   entries.sort((a,b)=>sort.value==='title'?collator.compare(a.querySelector('.pub-title')?.textContent||'',b.querySelector('.pub-title')?.textContent||''):sort.value==='oldest'?Number(a.dataset.year)-Number(b.dataset.year):sort.value==='newest'?Number(b.dataset.year)-Number(a.dataset.year):['citations','altmetric'].includes(sort.value)?score(b,sort.value)-score(a,sort.value)||(initialOrder.get(a)??Infinity)-(initialOrder.get(b)??Infinity):(initialOrder.get(a)??Infinity)-(initialOrder.get(b)??Infinity));
-   entries.forEach(row=>list.append(row));
+   entries.sort((a,b)=>sort.value==='title'?collator.compare(a.querySelector('.pub-title')?.textContent||'',b.querySelector('.pub-title')?.textContent||''):sort.value==='oldest'?Number(a.dataset.year)-Number(b.dataset.year):sort.value==='newest'?Number(b.dataset.year)-Number(a.dataset.year):['citations','altmetric'].includes(sort.value)?compareMetric(score(a,sort.value),score(b,sort.value),initialOrder.get(a)??Infinity,initialOrder.get(b)??Infinity):(initialOrder.get(a)??Infinity)-(initialOrder.get(b)??Infinity));
+   const before=[...list.children].filter(row=>row.matches('.archive-record'));
+   if(entries.some((row,i)=>row!==before[i]))entries.forEach(row=>list.append(row));
   });render();
  }
+ function collectBadgeScores(){
+  if(!window.SitePrivacy?.allows('external'))return false;
+  let changed=false;
+  currentRows().filter(row=>row.dataset.kind==='journal').forEach(row=>{
+   const doi=doiOf(row), value=badgeScore(row.querySelector('.altmetric-embed'));
+   if(doi&&value>=0&&altScores.get(doi)!==value){altScores.set(doi,value);changed=true;}
+  });
+  return changed;
+ }
+ function showMetricStatus(){
+  const mode=sort.value;
+  if(!['citations','altmetric'].includes(mode))return;
+  const journalRows=currentRows().filter(row=>row.dataset.kind==='journal');
+  const known=journalRows.filter(row=>score(row,mode)>=0).length;
+  sortNote.hidden=false;
+  if(!known){
+   sortNote.textContent=mode==='altmetric'
+    ?(!window.SitePrivacy?.allows('external')?'Allow external research services to load Altmetric badges.':'Waiting for Altmetric badges; scores not supplied by Altmetric remain unavailable.')
+    :(historyLoaded?'No citation data available for this sort.':'Loading publication metrics…');
+   return;
+  }
+  sortNote.textContent=(mode==='citations'?'Dimensions citation snapshot '+snapshotDate:'Altmetric scores')+' · '+known+' of '+journalRows.length+' journal papers measured; unavailable scores appear last.';
+ }
+ function refreshBadgeSort(){
+  badgeRefresh=0;
+  if(sort.value!=='altmetric')return;
+  if(collectBadgeScores())applySort();
+  showMetricStatus();
+ }
+ function queueBadgeSort(){
+  if(sort.value==='altmetric'&&!badgeRefresh)badgeRefresh=window.setTimeout(refreshBadgeSort,80);
+ }
+ // Badge loading is asynchronous and may finish in any order. Observe the
+ // existing embeds rather than issuing an unauthenticated Altmetric API call.
+ const badgeObserver=new MutationObserver(queueBadgeSort);
+ currentRows().forEach(row=>{
+  const badge=row.querySelector('.altmetric-embed');
+  if(badge)badgeObserver.observe(badge,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','alt','title','data-score','data-altmetric-score']});
+ });
  let sortRun=0;
  sort.addEventListener('change',async()=>{
-  const run=++sortRun,mode=sort.value;sortNote.hidden=true;
+  const run=++sortRun,mode=sort.value;
+  window.clearInterval(badgePoll);badgePoll=0;
+  sortNote.hidden=true;
   if(!['citations','altmetric'].includes(mode)){applySort();return;}
-  sortNote.hidden=false;sortNote.textContent='Loading publication metrics…';
-  await loadHistory();if(run!==sortRun)return;
-  if(mode==='altmetric'&&window.SitePrivacy?.allows('external')){
-   const queue=currentRows().map(doiOf).filter(Boolean).filter(doi=>!altScores.has(doi)&&numeric(metrics.get(doi)?.altmetric_score)<0);
-   await Promise.all(Array.from({length:3},async()=>{while(queue.length&&run===sortRun){const doi=queue.shift();try{const response=await fetch('https://api.altmetric.com/v1/doi/'+encodeURIComponent(doi),{credentials:'omit',signal:AbortSignal.timeout(8000)});if(response.ok){const data=await response.json();if(numeric(data.score)>=0)altScores.set(doi,data.score);}}catch(_){}}}));
+  if(mode==='altmetric'){
+   collectBadgeScores();
+   // Poll briefly as well for badge implementations with open shadow DOM.
+   if(window.SitePrivacy?.allows('external')){
+    let ticks=0;
+    badgePoll=window.setInterval(()=>{
+     refreshBadgeSort();
+     if(++ticks>=60){window.clearInterval(badgePoll);badgePoll=0;}
+    },1000);
+   }
   }
+  applySort();showMetricStatus();
+  await loadHistory();
   if(run!==sortRun)return;
-  const journalRows=currentRows().filter(row=>row.dataset.kind==='journal'),known=journalRows.filter(row=>score(row,mode)>=0).length;
-  if(!known){sortNote.textContent=mode==='altmetric'&&!window.SitePrivacy?.allows('external')?'Allow external research services to retrieve Altmetric scores.':'No metric data available for this sort.';return;}
-  applySort();sortNote.textContent=(mode==='citations'?'Dimensions citation snapshot '+snapshotDate:'Altmetric scores')+' · '+known+' of '+journalRows.length+' journal papers measured; unavailable scores appear last.';
+  if(mode==='altmetric')collectBadgeScores();
+  applySort();showMetricStatus();
  });
  const tallies=getTallies();
  const tags=[...new Set([...tallies.keys(),OA_TOPIC])].sort(collator.compare);

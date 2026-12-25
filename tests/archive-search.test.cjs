@@ -46,3 +46,26 @@ test('searching Luca or Luca Ambrosio finds all identified Luca Ambrosio confere
     for(const query of ['Luca','Ambrosio','Luca Ambrosio'])assert(matches(recordRow,query),query+' failed for '+record.title);
   }
 });
+
+const {numeric,scoreFromLabel,badgeScore,compareMetric}=require('../assets/js/archive.js');
+test('Altmetric sorting is numeric, stable for ties, and distinguishes zero from unavailable',()=>{
+  const papers=[{id:'missing',score:null},{id:'nine',score:'9'},{id:'hundred',score:'100'},{id:'zero',score:0},{id:'same',score:100},{id:'empty',score:''}];
+  const ranks=new Map(papers.map((p,i)=>[p.id,i]));
+  const sort=()=>papers.sort((a,b)=>compareMetric(a.score,b.score,ranks.get(a.id),ranks.get(b.id)));
+  assert.deepEqual(sort().map(p=>p.id),['hundred','same','nine','zero','missing','empty']);
+  papers.find(p=>p.id==='missing').score=200;
+  assert.deepEqual(sort().map(p=>p.id),['missing','hundred','same','nine','zero','empty']);
+  assert.deepEqual(papers.filter(p=>['nine','zero','missing'].includes(p.id)).map(p=>p.id),['missing','nine','zero']);
+  assert.equal(numeric('1,234'),1234);assert.equal(numeric('  '),-1);assert.equal(numeric(-2),-1);
+});
+test('badge scores use explicit score labels, not arbitrary numbers',()=>{
+  assert.equal(scoreFromLabel('Article has an altmetric score of 27'),27);
+  assert.equal(scoreFromLabel('Altmetric Attention Score: 0'),0);
+  assert.equal(scoreFromLabel('DOI 10.1002/jsp2.1238'),-1);
+  const node=(attrs={},textContent='',children=[])=>({getAttribute:key=>attrs[key]??null,textContent,querySelectorAll:selector=>selector==='*'?children:[]});
+  const badge=node({},'',[]);
+  assert.equal(badgeScore(badge),-1);
+  const loaded=node({},'', [node({alt:'Article has an altmetric score of 102'})]);
+  assert.equal(badgeScore(loaded),102);
+  assert.equal(badgeScore(node({},'', [node({title:'12 news mentions'})])),-1);
+});
