@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T07:25:21+00:00",
+  "updated_at": "2026-12-25T15:00:47+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -12416,8 +12416,8 @@
     },
     {
       "date": "2026-12-25",
-      "collected_at": "2026-12-25T07:25:21+00:00",
-      "collection_started_at": "2026-12-25T07:25:05+00:00",
+      "collected_at": "2026-12-25T15:00:47+00:00",
+      "collection_started_at": "2026-12-25T15:00:27+00:00",
       "new_references": {},
       "papers": {
         "10.1007/s00586-026-10373-w": {
@@ -12615,7 +12615,7 @@
         "10.1002/jsp2.1150": {
           "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section",
           "year": 2021,
-          "dimensions_citations": 131,
+          "dimensions_citations": 133,
           "openalex_citations": 140
         },
         "10.3390/ijms22094723": {

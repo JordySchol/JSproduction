@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-25T07:25:21+00:00",
-  "last_attempt_at": "2026-12-25T07:25:21+00:00",
+  "updated_at": "2026-12-25T15:00:47+00:00",
+  "last_attempt_at": "2026-12-25T15:00:47+00:00",
   "date": "2026-12-25",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-25T07:25:21+00:00",
-    "citing_last_attempt_at": "2026-12-25T07:25:21+00:00"
+    "citing_updated_at": "2026-12-25T15:00:47+00:00",
+    "citing_last_attempt_at": "2026-12-25T15:00:47+00:00"
   },
   "works": [
     {
@@ -565,8 +565,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 2,
-      "fwci": 6.1577,
-      "percentile": 0.9310736,
+      "fwci": 6.076,
+      "percentile": 0.93007462,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -833,8 +833,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 6,
-      "fwci": 18.473,
-      "percentile": 0.99343687,
+      "fwci": 18.228,
+      "percentile": 0.99326247,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -3355,8 +3355,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 17,
-      "fwci": 1.1056,
-      "percentile": 0.71306818,
+      "fwci": 1.0933,
+      "percentile": 0.71000405,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3642,8 +3642,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 4,
-      "fwci": 1.0698,
-      "percentile": 0.70917052,
+      "fwci": 1.0583,
+      "percentile": 0.70666253,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3777,8 +3777,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 27,
-      "fwci": 1.756,
-      "percentile": 0.83157468,
+      "fwci": 1.7364,
+      "percentile": 0.8290806,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -4006,8 +4006,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 42,
-      "fwci": 2.7316,
-      "percentile": 0.91842532,
+      "fwci": 2.7011,
+      "percentile": 0.91737546,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -4199,8 +4199,8 @@
       "author_role": "first",
       "author_role_source": "openalex_identity",
       "citations": 3,
-      "fwci": 0.7783,
-      "percentile": 0.65983199,
+      "fwci": 0.7699,
+      "percentile": 0.65780832,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -13538,7 +13538,7 @@
           "name": "Jie Yu",
           "orcid": null,
           "position": "last",
-          "is_corresponding": false,
+          "is_corresponding": true,
           "institutions": [
             {
               "id": "https://openalex.org/I4210126517",
@@ -14576,7 +14576,7 @@
         {
           "id": "https://openalex.org/A5044669654",
           "name": "Xinna Wang",
-          "orcid": "https://orcid.org/0000-0002-4156-7228",
+          "orcid": "https://orcid.org/0000-0002-7234-1037",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -88256,7 +88256,7 @@
       "title": "Cell-based medicinal products: a review of current research",
       "date": "2024-12-22",
       "year": 2024,
-      "journal": "Biological Products Prevention Diagnosis Treatment",
+      "journal": "Biological Products. Prevention, Diagnosis, Treatment",
       "url": "https://doi.org/10.30895/2221-996x-2024-557",
       "authors": [
         {
@@ -148297,5 +148297,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-25T07:25:05+00:00"
+  "collection_started_at": "2026-12-25T15:00:27+00:00"
 }
