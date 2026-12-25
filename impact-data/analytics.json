@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-25T00:48:37+00:00",
-  "last_attempt_at": "2026-12-25T00:48:37+00:00",
+  "updated_at": "2026-12-25T07:25:21+00:00",
+  "last_attempt_at": "2026-12-25T07:25:21+00:00",
   "date": "2026-12-25",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -15,7 +15,7 @@
     "open_access_works": 49,
     "altmetric_works": 0,
     "citing_works": 853,
-    "citing_status": "stale",
+    "citing_status": "complete",
     "citing_expected_matches": 911,
     "citing_fetched_matches": 911,
     "citing_tracked_works": 49,
@@ -43,25 +43,12 @@
       }
     ],
     "warnings": [
-      "A citing-work page was unavailable",
-      "OpenAlex metadata resolved for 49/50 tracked DOI records",
-      "api.openalex.org: repeated failures stopped further requests in this run",
-      "Citing-work refresh failed; previous citing records retain their original observation date"
+      "OpenAlex metadata resolved for 49/50 tracked DOI records"
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-24T22:12:33+00:00",
-    "citing_last_attempt_at": "2026-12-25T00:48:37+00:00",
-    "citing_latest_attempt": {
-      "status": "unavailable",
-      "attempted_at": "2026-12-25T00:48:37+00:00",
-      "tracked_works": 49,
-      "warnings": [
-        "A citing-work page was unavailable",
-        "OpenAlex metadata resolved for 49/50 tracked DOI records",
-        "api.openalex.org: repeated failures stopped further requests in this run"
-      ]
-    }
+    "citing_updated_at": "2026-12-25T07:25:21+00:00",
+    "citing_last_attempt_at": "2026-12-25T07:25:21+00:00"
   },
   "works": [
     {
@@ -148310,5 +148297,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-25T00:48:11+00:00"
+  "collection_started_at": "2026-12-25T07:25:05+00:00"
 }
