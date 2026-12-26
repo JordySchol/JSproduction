@@ -34,19 +34,28 @@ function chart(svg,empty,series) {
  svg.replaceChildren();
  const active=series.map(s=>({...s,points:s.points.filter(p=>Number.isFinite(dateNum(p.date)))})).filter(s=>s.points.some(p=>valid(p.value)!==null));
  empty.hidden=active.length>0;
- if(!active.length)return;
- const all=active.flatMap(s=>s.points).filter(p=>valid(p.value)!==null),width=960,height=350,left=90,right=24,top=26,bottom=46;
+ const timeAxis=globalThis.ImpactTimeAxis;
+ if(!active.length){timeAxis?.hide(svg);return;}
+ const all=active.flatMap(s=>s.points).filter(p=>valid(p.value)!==null),height=350,left=90,right=24,top=26,bottom=46;
  let min=Math.min(...all.map(p=>dateNum(p.date))),max=Math.max(...all.map(p=>dateNum(p.date)));
  if(min===max){min-=86400000*5;max+=86400000*5}
+ const monthly=$('impact-frequency').value==='monthly',layout=timeAxis?.layout(min,max,left,right,monthly),width=layout?.width||960;
  const ymax=Math.max(1,...all.map(p=>p.value))*1.1, pw=width-left-right,ph=height-top-bottom;
- svg.append(svgNode('text',{x:15,y:height/2,transform:'rotate(-90 15 '+height/2+')',class:'impact-axis','text-anchor':'middle'},'Citations (n)'));
+ svg.append(svgNode('text',{x:15,y:height/2,transform:'rotate(-90 15 '+height/2+')',class:'impact-axis','text-anchor':'middle','data-time-y-axis':''},'Citations (n)'));
  const x=p=>left+(dateNum(p.date)-min)/(max-min)*pw,y=v=>top+ph-v/ymax*ph;
  for(let i=0;i<=4;i++){
   const value=ymax*i/4,yy=y(value);
   svg.append(svgNode('line',{x1:left,x2:width-right,y1:yy,y2:yy,class:'impact-gridline'}));
-  svg.append(svgNode('text',{x:left-10,y:yy+4,class:'impact-axis','text-anchor':'end'},fmt(Number(value.toFixed(value<10?1:0)))));
+  svg.append(svgNode('text',{x:left-10,y:yy+4,class:'impact-axis','text-anchor':'end','data-time-y-axis':''},fmt(Number(value.toFixed(value<10?1:0)))));
  }
- for(let i=0;i<3;i++){
+ if(timeAxis){
+  const at=t=>left+(t-min)/(max-min)*pw;
+  for(const tick of timeAxis.ticks(min,max,at,monthly)){
+   const tx=at(tick.time);
+   svg.append(svgNode('line',{x1:tx,x2:tx,y1:top,y2:height-bottom,class:'impact-gridline',opacity:.5}));
+   svg.append(svgNode('text',{x:tx,y:height-12,class:'impact-axis','text-anchor':tx-left<40?'start':width-right-tx<40?'end':'middle'},tick.label));
+  }
+ }else for(let i=0;i<3;i++){
   const timestamp=min+(max-min)*i/2;
   svg.append(svgNode('text',{x:left+pw*i/2,y:height-12,class:'impact-axis','text-anchor':i===0?'start':i===2?'end':'middle'},new Date(timestamp).toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})));
  }
@@ -64,7 +73,8 @@ function chart(svg,empty,series) {
    svg.append(circle);
   });
  });
- globalThis.ImpactReveal?.register(svg,'impact-plot','line');
+ if(timeAxis)timeAxis.mount(svg,$('impact-graph-area'),{width,height,left,title:'Citation history by publication and source'});
+ else globalThis.ImpactReveal?.register(svg,'impact-plot','line');
 }
 function current(){return snaps.at(-1)||null}
 function kpi(id,key,note) {
