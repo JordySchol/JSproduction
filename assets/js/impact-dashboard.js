@@ -39,7 +39,7 @@ function chart(svg,empty,series) {
  const all=active.flatMap(s=>s.points).filter(p=>valid(p.value)!==null),height=350,left=90,right=24,top=26,bottom=46;
  let min=Math.min(...all.map(p=>dateNum(p.date))),max=Math.max(...all.map(p=>dateNum(p.date)));
  if(min===max){min-=86400000*5;max+=86400000*5}
- const monthly=$('impact-frequency').value==='monthly',layout=timeAxis?.layout(min,max,left,right,monthly),width=layout?.width||960;
+ const frequency=$('impact-frequency').value,layout=timeAxis?.layout(min,max,left,right,frequency),width=layout?.width||960;
  const ymax=Math.max(1,...all.map(p=>p.value))*1.1, pw=width-left-right,ph=height-top-bottom;
  svg.append(svgNode('text',{x:15,y:height/2,transform:'rotate(-90 15 '+height/2+')',class:'impact-axis','text-anchor':'middle','data-time-y-axis':''},'Citations (n)'));
  const x=p=>left+(dateNum(p.date)-min)/(max-min)*pw,y=v=>top+ph-v/ymax*ph;
@@ -50,7 +50,7 @@ function chart(svg,empty,series) {
  }
  if(timeAxis){
   const at=t=>left+(t-min)/(max-min)*pw;
-  for(const tick of timeAxis.ticks(min,max,at,monthly)){
+  for(const tick of timeAxis.ticks(min,max,at,frequency)){
    const tx=at(tick.time);
    svg.append(svgNode('line',{x1:tx,x2:tx,y1:top,y2:height-bottom,class:'impact-gridline',opacity:.5}));
    svg.append(svgNode('text',{x:tx,y:height-12,class:'impact-axis','text-anchor':tx-left<40?'start':width-right-tx<40?'end':'middle'},tick.label));
@@ -119,16 +119,17 @@ function renderKpis() {
  $('impact-last-update').textContent=current()?'Updated '+dateLabel(current().date):'';
 }
 function comparisonSeries(){
- const doi=$('impact-paper').value,monthly=$('impact-frequency').value==='monthly';
+ const doi=$('impact-paper').value,frequency=$('impact-frequency').value;
+ const sample=points=>globalThis.ImpactTimeAxis?.sample?globalThis.ImpactTimeAxis.sample(points,frequency):frequency==='monthly'?monthPoints(points):points;
  const checked=new Set([...document.querySelectorAll('#impact-provider-switches input:checked')].map(el=>el.value));
  const source=(id,key,name,color)=>{
   const points=aggregate(key,doi);
-  return {id,name,color,points:monthly?monthPoints(points):points};
+  return {id,name,color,points:sample(points)};
  };
  const series=[];
  if(checked.has('dimensions'))series.push(source('dimensions','dimensions_citations','Dimensions',palette.dimensions));
  if(checked.has('openalex'))series.push(source('openalex','openalex_citations','OpenAlex',palette.openalex));
- if(checked.has('dimensions_history'))series.push({id:'dimensions_history',name:'Dimensions (historical)',color:historyColor,historical:true,points:workbookPoints('dimensions_citations',doi)});
+ if(checked.has('dimensions_history'))series.push({id:'dimensions_history',name:'Dimensions (historical)',color:historyColor,historical:true,points:sample(workbookPoints('dimensions_citations',doi))});
  return series;
 }
 function renderPapersChart() {
@@ -143,7 +144,9 @@ function renderPapersChart() {
  $('impact-trend-legend').textContent=doi==='all'?'Collection citation totals':'Selected publication';
  const automaticDates=new Set(series.filter(item=>!item.historical).flatMap(item=>item.points.filter(p=>valid(p.value)!==null).map(p=>p.date)));
  const historicalCount=series.find(item=>item.historical)?.points.filter(p=>valid(p.value)!==null).length||0;
- $('impact-trend-period').textContent=automaticDates.size+' automated observations · '+historicalCount+' historical months';
+ $('impact-trend-period').textContent=automaticDates.size+' automated observations · '+historicalCount+' historical observations';
+ const frequencyNote=$('impact-frequency-note');
+ if(frequencyNote)frequencyNote.textContent=$('impact-frequency').value==='daily'?'Daily uses recorded observations; older monthly records retain their original precision.':'Latest available observation per '+($('impact-frequency').value==='yearly'?'calendar year':'calendar month')+' and source. Dates and source precision are preserved.';
  $('impact-history-key').hidden=!historicalCount;
  renderObservationTable(series,denom);
 }
