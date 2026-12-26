@@ -591,25 +591,38 @@
     const lineChart = (parent, series, title, bindPoint) => {
       const points = series.flatMap(item => item.points).filter(point => number(point.value) !== null && Number.isFinite(dateTime(point.date)));
       if (!points.length) {empty(parent, 'No dated observations available for this chart.'); return;}
+      const timeAxis = /by topic/i.test(title) ? null : globalThis.ImpactTimeAxis;
       const chart = svgNode('svg', {viewBox: '0 0 960 290', role: bindPoint ? 'group' : 'img', 'aria-label': title, class: 'ia-chart'});
       chart.append(svgNode('title', {}, title));
       const unit = /percentage|growth/i.test(title)?'Growth (%)':/daily change/i.test(title)?'Citations/day':/index/i.test(title)?'Index (n)':'Citations (n)';
-      chart.append(svgNode('text',{x:15,y:128,transform:'rotate(-90 15 128)',class:'impact-axis','text-anchor':'middle'},unit));
+      chart.append(svgNode('text',{x:15,y:128,transform:'rotate(-90 15 128)',class:'impact-axis','text-anchor':'middle','data-time-y-axis':''},unit));
       let loDate = Math.min(...points.map(point => dateTime(point.date))), hiDate = Math.max(...points.map(point => dateTime(point.date)));
       if (loDate === hiDate) {loDate -= DAY * 3; hiDate += DAY * 3;}
       const low = Math.min(0, ...points.map(point => point.value)), high = Math.max(1, ...points.map(point => point.value));
-      const range = (high - low) || 1, left = 84, right = 936, top = 16, bottom = 242;
+      const range = (high - low) || 1, left = 84, top = 16, bottom = 242;
+      const monthly = /growth percentage/i.test(title);
+      const layout = timeAxis?.layout(loDate, hiDate, left, 24, monthly);
+      const right = (layout?.width || 960) - 24;
       const x = point => left + (dateTime(point.date) - loDate) / (hiDate - loDate) * (right - left);
       const y = value => bottom - (value - low) / range * (bottom - top);
       for (let i = 0; i <= 4; i++) {
         const value = low + range * i / 4;
         chart.append(svgNode('line', {x1: left, x2: right, y1: y(value), y2: y(value), class: 'impact-gridline'}));
-        chart.append(svgNode('text', {x: left - 10, y: y(value) + 4, 'text-anchor': 'end', class: 'impact-axis'}, unit === 'Growth (%)' ? formatPercent(value) : fmt(value, Math.abs(value) < 10 ? 1 : 0)));
+        chart.append(svgNode('text', {x: left - 10, y: y(value) + 4, 'text-anchor': 'end', class: 'impact-axis','data-time-y-axis':''}, unit === 'Growth (%)' ? formatPercent(value) : fmt(value, Math.abs(value) < 10 ? 1 : 0)));
       }
-      const monthAxis = points.some(point => point.datePrecision === 'month');
-      const axisLabel = monthAxis ? monthLabel : dateLabel;
-      for (let i = 0; i < 3; i++) chart.append(svgNode('text', {x: left + (right - left) * i / 2, y: 274,
-        'text-anchor': i === 0 ? 'start' : i === 2 ? 'end' : 'middle', class: 'impact-axis'}, axisLabel(new Date(loDate + (hiDate - loDate) * i / 2).toISOString())));
+      if(timeAxis){
+        const at = t => left + (t-loDate)/(hiDate-loDate)*(right-left);
+        for(const tick of timeAxis.ticks(loDate,hiDate,at,monthly)){
+          const tx=at(tick.time);
+          chart.append(svgNode('line',{x1:tx,x2:tx,y1:top,y2:bottom,class:'impact-gridline',opacity:.5}));
+          chart.append(svgNode('text',{x:tx,y:274,'text-anchor':tx-left<40?'start':right-tx<40?'end':'middle',class:'impact-axis'},tick.label));
+        }
+      }else{
+        const monthAxis = points.some(point => point.datePrecision === 'month');
+        const axisLabel = monthAxis ? monthLabel : dateLabel;
+        for (let i = 0; i < 3; i++) chart.append(svgNode('text', {x: left + (right - left) * i / 2, y: 274,
+          'text-anchor': i === 0 ? 'start' : i === 2 ? 'end' : 'middle', class: 'impact-axis'}, axisLabel(new Date(loDate + (hiDate - loDate) * i / 2).toISOString())));
+      }
       series.forEach((item, index) => {
         const color = item.color || COLORS[index % COLORS.length];
         let path = '', continues = false;
@@ -632,8 +645,11 @@
         });
         if (path) chart.prepend(svgNode('path', {d: path, stroke: color, class: 'impact-line', ...(item.historical ? {'stroke-dasharray': '6 4'} : {})}));
       });
-      const scroll = el('div', 'ia-chart-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', title); scroll.append(chart); parent.append(scroll);
-      globalThis.ImpactReveal?.register(chart, title, 'line');
+      if(timeAxis)timeAxis.mount(chart,parent,{width:layout.width,height:290,left,title});
+      else{
+        const scroll = el('div', 'ia-chart-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', title); scroll.append(chart); parent.append(scroll);
+        globalThis.ImpactReveal?.register(chart, title, 'line');
+      }
       legend(parent, series.map((item, index) => [item.name, item.color || COLORS[index % COLORS.length]]));
     };
 
