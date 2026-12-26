@@ -69,10 +69,10 @@
   <div class="impact-kpi impact-kpi-change"><div class="impact-kpi-label">Citations last month <span id="kpi-month-source">Dimensions</span></div><strong id="kpi-month">N/A</strong><small id="kpi-month-note">Awaiting 30-day baseline</small></div>
  </section>
  <section class="impact-card" aria-labelledby="paper-trend-title">
-  <div class="impact-card-header"><div><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency"><option value="daily">Daily</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label></div>
+  <div class="impact-card-header"><div><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency" aria-describedby="impact-frequency-note"><option value="daily">Daily</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label></div>
   <label class="impact-paper-picker">Publication<select id="impact-paper"><option value="all">Entire collection (all tracked DOI papers)</option></select></label>
   <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose citation series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="dimensions_history" checked> <span class="impact-dot" style="background:#bba6f6"></span>Dimensions (historical)</label></div>
-  <div id="impact-collection-notice" class="impact-hint"></div><p class="impact-hint" id="impact-frequency-note">Daily uses recorded observations; older monthly records retain their original precision.</p>
+  <div id="impact-collection-notice" class="impact-hint"></div><p class="impact-time-sr-only" id="impact-frequency-note">Daily uses recorded observations; older monthly records retain their original precision.</p>
   <div class="impact-graph-area" id="impact-graph-area"><svg id="impact-plot" viewBox="0 0 960 350" role="img" aria-label="Citation history by publication and source"></svg><div class="impact-graph-empty" id="impact-plot-empty">No observations for the selected series.</div></div>
   <div class="impact-chart-foot"><span id="impact-trend-legend">Collection citation totals</span><span id="impact-trend-period">Recorded observations</span></div>
   <p id="impact-history-key" class="impact-hint" hidden>Dashed lilac: historical monthly Dimensions records. Workbook dates have month precision; estimates and source coverage are indicated in tooltips and the table.</p>
@@ -592,7 +592,11 @@ window.addEventListener('pagehide',()=>closeForecast());
 .impact-time-shell svg,.impact-graph-area .impact-time-shell svg{display:block;max-width:none;max-height:none;min-width:0;min-height:0;margin:0;border:0;border-radius:0;background:none;flex:none}
 .impact-time-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 12px;border-top:1px solid rgba(147,207,222,.12);font-size:.72rem;color:#9bb6c2}
 .impact-time-nav[hidden]{display:none}
-.impact-time-buttons{display:flex;gap:6px;margin-left:auto}
+.impact-time-buttons{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-left:auto}
+.impact-time-buttons label{display:inline-flex;flex:0 0 auto;align-items:center;gap:5px;min-width:0;margin:0;padding:0;font-size:.72rem;font-weight:600;white-space:nowrap}
+.impact-time-buttons label select{display:block;width:auto;min-width:0;max-width:100%;margin:0;padding:4px 8px;border:1px solid #37606e;border-radius:6px;background:#132f40;color:#d4e9ef;font:inherit;line-height:1.2}
+.impact-time-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:600px){.impact-time-nav{padding:5px 7px;gap:3px}.impact-time-nav>span{display:none}.impact-time-buttons{width:100%;justify-content:space-between;gap:4px}.impact-time-buttons label{font-size:0;gap:0}.impact-time-buttons label select{font-size:.72rem}.impact-time-buttons button{padding-inline:7px}}
 .impact-time-buttons button{font:inherit;color:#9fe9df;background:#132f40;border:1px solid #37606e;border-radius:6px;padding:4px 10px;cursor:pointer}
 .impact-time-buttons button:disabled{opacity:.45;cursor:default}
 .impact-time-track:focus-visible,.impact-time-buttons button:focus-visible{outline:2px solid #79e4d6;outline-offset:-2px}
@@ -635,7 +639,7 @@ window.addEventListener('pagehide',()=>closeForecast());
   if(!output.length||Math.abs(x(min)-x(output.at(-1).time))>=90){const label=fmt(min);if(!output.length||label!==output.at(-1).label)output.push({time:min,label})}
   return output.reverse();
  }
- function mount(svg,parent,{width,height,left,title}){
+ function mount(svg,parent,{width,height,left,title,frequencyControl}){
   let state=states.get(svg);
   if(!state){
    const wrapper=node('div','impact-time-shell'),body=node('div','impact-time-body'),track=node('div','impact-time-track');
@@ -648,17 +652,22 @@ window.addEventListener('pagehide',()=>closeForecast());
    body.append(axis,track);wrapper.append(body,nav);
    if(svg.parentNode===parent)parent.insertBefore(wrapper,svg);else parent.append(wrapper);
    track.append(svg);
-   const update=()=>{if(!track.clientWidth)return;const end=Math.max(0,track.scrollWidth-track.clientWidth);nav.hidden=end<=2;earlier.disabled=track.scrollLeft<=2;latest.disabled=track.scrollLeft>=end-2};
+   const update=()=>{if(!track.clientWidth)return;const end=Math.max(0,track.scrollWidth-track.clientWidth);nav.hidden=end<=2&&!state.frequencyControl;hint.textContent=end<=2?'All dates visible':'Scroll left to see earlier dates';earlier.disabled=track.scrollLeft<=2;latest.disabled=track.scrollLeft>=end-2};
    earlier.addEventListener('click',()=>track.scrollBy({left:-Math.max(100,track.clientWidth*.8),behavior:'auto'}));
    latest.addEventListener('click',()=>{track.scrollLeft=track.scrollWidth});
    track.addEventListener('scroll',update,{passive:true});
-   state={wrapper,axis,track,nav,update,pending:true};states.set(svg,state);
+   state={wrapper,axis,track,nav,buttons,earlier,update,pending:true};states.set(svg,state);
    if('ResizeObserver' in window){
     const ro=new ResizeObserver(()=>{if(!wrapper.isConnected){ro.disconnect();return}if(track.clientWidth&&state.pending){track.scrollLeft=track.scrollWidth;state.pending=false}update()});ro.observe(track);
    }
   }
   const {wrapper,axis,track,update}=state,axisWidth=left-6;
   wrapper.hidden=false;wrapper.style.setProperty('--time-axis-width',axisWidth+'px');
+  if(frequencyControl){
+   if(!state.frequencyControl){state.frequencyControl=frequencyControl;state.frequencyHome=frequencyControl.parentNode;}
+   state.buttons.insertBefore(frequencyControl,state.earlier);
+   state.nav.hidden=false;
+  }
   axis.replaceChildren(...svg.querySelectorAll('[data-time-y-axis]'));
   axis.setAttribute('viewBox','0 0 '+axisWidth+' '+height);
   axis.style.width=axisWidth+'px';axis.style.height=height+'px';
@@ -667,14 +676,14 @@ window.addEventListener('pagehide',()=>closeForecast());
   state.pending=true;
   requestAnimationFrame(()=>{if(track.clientWidth){track.scrollLeft=track.scrollWidth;state.pending=false;update()}});
  }
- function hide(svg){const state=states.get(svg);if(state)state.wrapper.hidden=true}
+ function hide(svg){const state=states.get(svg);if(state){if(state.frequencyHome&&state.frequencyControl)state.frequencyHome.append(state.frequencyControl);state.wrapper.hidden=true}}
  window.ImpactTimeAxis={layout,ticks,mount,hide,sample};
 })();
 </script>
 <script src="assets/js/impact-reveal.js?v=20261216reveal" defer></script>
 <script src="assets/js/impact-historical.js?v=20261216dimensions" defer></script>
-<script src="assets/js/impact-analytics.js?v=20261226frequency" defer></script>
-<script src="assets/js/impact-dashboard.js?v=20261226frequency" defer></script>
+<script src="assets/js/impact-analytics.js?v=20261226compactfrequency" defer></script>
+<script src="assets/js/impact-dashboard.js?v=20261226compactfrequency" defer></script>
 <script src="assets/js/impact-benchmarks.js?v=20261216neutralguide" defer></script>
 
 </body>
