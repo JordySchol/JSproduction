@@ -582,10 +582,85 @@ window.addEventListener('pagehide',()=>closeForecast());
 })();
 </script>
 <footer class="impact-footer shell"><span>Jordy Schol · Research impact history</span><span>Sources: Dimensions Metrics API, historical Dimensions records, and OpenAlex. · <a href="visitor-statistics.html">Visitor statistics</a></span></footer>
+<style>
+.impact-time-shell{min-width:0;max-width:100%;margin:16px 0 8px;border:1px solid rgba(147,207,222,.12);border-radius:10px;background:rgba(6,22,35,.34);overflow:hidden}
+.impact-time-shell[hidden]{display:none}
+.impact-graph-area .impact-time-shell{margin:0;border:0;background:none}
+.impact-time-body{display:grid;grid-template-columns:var(--time-axis-width) minmax(0,1fr);min-width:0}
+.impact-time-axis{display:block;pointer-events:none}
+.impact-time-track{overflow-x:auto;overflow-y:hidden;min-width:0;max-width:100%;scrollbar-width:thin;scrollbar-color:#487984 #102b3b;overscroll-behavior-x:contain}
+.impact-time-shell svg,.impact-graph-area .impact-time-shell svg{display:block;max-width:none;max-height:none;min-width:0;min-height:0;margin:0;border:0;border-radius:0;background:none;flex:none}
+.impact-time-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 12px;border-top:1px solid rgba(147,207,222,.12);font-size:.72rem;color:#9bb6c2}
+.impact-time-nav[hidden]{display:none}
+.impact-time-buttons{display:flex;gap:6px;margin-left:auto}
+.impact-time-buttons button{font:inherit;color:#9fe9df;background:#132f40;border:1px solid #37606e;border-radius:6px;padding:4px 10px;cursor:pointer}
+.impact-time-buttons button:disabled{opacity:.45;cursor:default}
+.impact-time-track:focus-visible,.impact-time-buttons button:focus-visible{outline:2px solid #79e4d6;outline-offset:-2px}
+</style>
+<script>
+(function(){
+ 'use strict';
+ const DAY=86400000,NS='http://www.w3.org/2000/svg';
+ const node=(tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n};
+ const svgNode=(tag,attrs)=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
+ const states=new WeakMap();
+ function layout(min,max,left,right,monthly){
+  const span=Math.max(1,(max-min)/DAY),pxPerDay=monthly?3:12;
+  const plot=Math.max(Math.min(860,Math.max(180,innerWidth-160)),Math.ceil(span*pxPerDay));
+  return {width:left+plot+right,monthly,plot};
+ }
+ function ticks(min,max,x,monthly){
+  const output=[],fmt=t=>new Date(t).toLocaleDateString('en-US',{month:'short',...(monthly?{year:'2-digit'}:{day:'numeric',year:'2-digit'}),timeZone:'UTC'});
+  // Anchor the tick grid to real calendar dates while keeping the latest observation in view.
+  let cursor=monthly?Date.UTC(new Date(max).getUTCFullYear(),new Date(max).getUTCMonth(),1):Math.floor(max/DAY)*DAY;
+  // Weekly ticks count backwards from the latest day; historical monthly ticks use month starts.
+  for(let i=0;i<2000&&cursor>=min;i++){
+   if(output.length===0||Math.abs(x(cursor)-x(output.at(-1).time))>=70)output.push({time:cursor,label:fmt(cursor)});
+   if(monthly){const d=new Date(cursor);cursor=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-1,1)}else cursor-=7*DAY;
+  }
+  if(!output.length||Math.abs(x(min)-x(output.at(-1).time))>=85)output.push({time:min,label:fmt(min)});
+  return output.reverse();
+ }
+ function mount(svg,parent,{width,height,left,title}){
+  let state=states.get(svg);
+  if(!state){
+   const wrapper=node('div','impact-time-shell'),body=node('div','impact-time-body'),track=node('div','impact-time-track');
+   const axis=svgNode('svg',{class:'impact-time-axis','aria-hidden':'true',focusable:'false'});
+   track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label',title+' timeline; scroll horizontally for older dates');
+   const nav=node('div','impact-time-nav'),hint=node('span'),buttons=node('div','impact-time-buttons');
+   hint.textContent='Scroll left to see earlier dates';
+   const earlier=node('button'),latest=node('button');earlier.type=latest.type='button';earlier.textContent='← Earlier';latest.textContent='Latest →';
+   buttons.append(earlier,latest);nav.append(hint,buttons);
+   body.append(axis,track);wrapper.append(body,nav);
+   if(svg.parentNode===parent)parent.insertBefore(wrapper,svg);else parent.append(wrapper);
+   track.append(svg);
+   const update=()=>{if(!track.clientWidth)return;const end=Math.max(0,track.scrollWidth-track.clientWidth);nav.hidden=end<=2;earlier.disabled=track.scrollLeft<=2;latest.disabled=track.scrollLeft>=end-2};
+   earlier.addEventListener('click',()=>track.scrollBy({left:-Math.max(100,track.clientWidth*.8),behavior:'auto'}));
+   latest.addEventListener('click',()=>{track.scrollLeft=track.scrollWidth});
+   track.addEventListener('scroll',update,{passive:true});
+   state={wrapper,axis,track,nav,update,pending:true};states.set(svg,state);
+   if('ResizeObserver' in window){
+    const ro=new ResizeObserver(()=>{if(!wrapper.isConnected){ro.disconnect();return}if(track.clientWidth&&state.pending){track.scrollLeft=track.scrollWidth;state.pending=false}update()});ro.observe(track);
+   }
+  }
+  const {wrapper,axis,track,update}=state,axisWidth=left-6;
+  wrapper.hidden=false;wrapper.style.setProperty('--time-axis-width',axisWidth+'px');
+  axis.replaceChildren(...svg.querySelectorAll('[data-time-y-axis]'));
+  axis.setAttribute('viewBox','0 0 '+axisWidth+' '+height);
+  axis.style.width=axisWidth+'px';axis.style.height=height+'px';
+  svg.setAttribute('viewBox',axisWidth+' 0 '+(width-axisWidth)+' '+height);
+  svg.style.width=(width-axisWidth)+'px';svg.style.height=height+'px';
+  state.pending=true;
+  requestAnimationFrame(()=>{if(track.clientWidth){track.scrollLeft=track.scrollWidth;state.pending=false;update()}});
+ }
+ function hide(svg){const state=states.get(svg);if(state)state.wrapper.hidden=true}
+ window.ImpactTimeAxis={layout,ticks,mount,hide};
+})();
+</script>
 <script src="assets/js/impact-reveal.js?v=20261216reveal" defer></script>
 <script src="assets/js/impact-historical.js?v=20261216dimensions" defer></script>
-<script src="assets/js/impact-analytics.js?v=20261225smallmarkers" defer></script>
-<script src="assets/js/impact-dashboard.js?v=20261216kpis" defer></script>
+<script src="assets/js/impact-analytics.js?v=20261226timeline" defer></script>
+<script src="assets/js/impact-dashboard.js?v=20261226timeline" defer></script>
 <script src="assets/js/impact-benchmarks.js?v=20261216neutralguide" defer></script>
 
 </body>
