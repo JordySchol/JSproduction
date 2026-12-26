@@ -595,18 +595,21 @@
       const monthlyOnly=/growth percentage/i.test(title);
       const options=monthlyOnly?[['monthly','Monthly'],['yearly','Yearly']]:[['daily','Daily'],['monthly','Monthly'],['yearly','Yearly']];
       const initial=chosenFrequencies.get(title)||(monthlyOnly?'monthly':'daily');
-      const controls=el('div','ia-controls'),body=el('div'),hint=el('p','impact-hint');
+      const controls=el('div'),body=el('div'),hint=el('span','impact-time-sr-only');
       const frequencyId='ia-frequency-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-');
       function draw(frequency){
         chosenFrequencies.set(title,frequency);body.replaceChildren();
         const shown=series.map(item=>({...item,points:timeAxis.sample(item.points,frequency)}));
-        drawLineChart(body,shown,title,bindPoint,frequency);
         hint.textContent=frequency==='daily'?'Daily uses recorded observations; historical monthly values keep their original precision.':'Latest available observation per calendar '+(frequency==='yearly'?'year':'month')+' and series.'+(/daily change/i.test(title)?' Rates still describe their original measurement intervals, not whole-period averages.':'');
+        select.title=hint.textContent;
+        drawLineChart(body,shown,title,bindPoint,frequency,label);
+        if(!label.isConnected)body.prepend(label);
       }
-      control(controls,'Frequency',frequencyId,options,initial,draw);
-      parent.append(controls,hint,body);draw(initial);
+      const select=control(controls,'Frequency',frequencyId,options,initial,draw),label=select.closest('label');
+      hint.id=frequencyId+'-note';select.setAttribute('aria-describedby',hint.id);
+      parent.append(hint,body);draw(initial);
     };
-    const drawLineChart = (parent, series, title, bindPoint, selectedFrequency) => {
+    const drawLineChart = (parent, series, title, bindPoint, selectedFrequency, frequencyControl) => {
       const points = series.flatMap(item => item.points).filter(point => number(point.value) !== null && Number.isFinite(dateTime(point.date)));
       if (!points.length) {empty(parent, 'No dated observations available for this chart.'); return;}
       const timeAxis = /by topic/i.test(title) ? null : globalThis.ImpactTimeAxis;
@@ -663,7 +666,7 @@
         });
         if (path) chart.prepend(svgNode('path', {d: path, stroke: color, class: 'impact-line', ...(item.historical ? {'stroke-dasharray': '6 4'} : {})}));
       });
-      if(timeAxis)timeAxis.mount(chart,parent,{width:layout.width,height:290,left,title});
+      if(timeAxis)timeAxis.mount(chart,parent,{width:layout.width,height:290,left,title,frequencyControl});
       else{
         const scroll = el('div', 'ia-chart-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', title); scroll.append(chart); parent.append(scroll);
         globalThis.ImpactReveal?.register(chart, title, 'line');
