@@ -69,10 +69,10 @@
   <div class="impact-kpi impact-kpi-change"><div class="impact-kpi-label">Citations last month <span id="kpi-month-source">Dimensions</span></div><strong id="kpi-month">N/A</strong><small id="kpi-month-note">Awaiting 30-day baseline</small></div>
  </section>
  <section class="impact-card" aria-labelledby="paper-trend-title">
-  <div class="impact-card-header"><div><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency"><option value="weekly">All observations</option><option value="monthly">Monthly (last automated observation)</option></select></label></div>
+  <div class="impact-card-header"><div><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency"><option value="daily">Daily</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label></div>
   <label class="impact-paper-picker">Publication<select id="impact-paper"><option value="all">Entire collection (all tracked DOI papers)</option></select></label>
   <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose citation series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="dimensions_history" checked> <span class="impact-dot" style="background:#bba6f6"></span>Dimensions (historical)</label></div>
-  <div id="impact-collection-notice" class="impact-hint"></div>
+  <div id="impact-collection-notice" class="impact-hint"></div><p class="impact-hint" id="impact-frequency-note">Daily uses recorded observations; older monthly records retain their original precision.</p>
   <div class="impact-graph-area" id="impact-graph-area"><svg id="impact-plot" viewBox="0 0 960 350" role="img" aria-label="Citation history by publication and source"></svg><div class="impact-graph-empty" id="impact-plot-empty">No observations for the selected series.</div></div>
   <div class="impact-chart-foot"><span id="impact-trend-legend">Collection citation totals</span><span id="impact-trend-period">Recorded observations</span></div>
   <p id="impact-history-key" class="impact-hint" hidden>Dashed lilac: historical monthly Dimensions records. Workbook dates have month precision; estimates and source coverage are indicated in tooltips and the table.</p>
@@ -604,21 +604,35 @@ window.addEventListener('pagehide',()=>closeForecast());
  const node=(tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n};
  const svgNode=(tag,attrs)=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
  const states=new WeakMap();
- function layout(min,max,left,right,monthly){
-  const span=Math.max(1,(max-min)/DAY),pxPerDay=monthly?3:12;
-  const plot=Math.max(Math.min(860,Math.max(180,innerWidth-160)),Math.ceil(span*pxPerDay));
-  return {width:left+plot+right,monthly,plot};
- }
- function ticks(min,max,x,monthly){
-  const output=[],fmt=t=>new Date(t).toLocaleDateString('en-US',{month:'short',...(monthly?{year:'2-digit'}:{day:'numeric',year:'2-digit'}),timeZone:'UTC'});
-  // Anchor the tick grid to real calendar dates while keeping the latest observation in view.
-  let cursor=monthly?Date.UTC(new Date(max).getUTCFullYear(),new Date(max).getUTCMonth(),1):Math.floor(max/DAY)*DAY;
-  // Weekly ticks count backwards from the latest day; historical monthly ticks use month starts.
-  for(let i=0;i<2000&&cursor>=min;i++){
-   if(output.length===0||Math.abs(x(cursor)-x(output.at(-1).time))>=70)output.push({time:cursor,label:fmt(cursor)});
-   if(monthly){const d=new Date(cursor);cursor=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-1,1)}else cursor-=7*DAY;
+ const mode=value=>value===true?'monthly':value===false?'daily':value==='yearly'?'yearly':value==='monthly'?'monthly':'daily';
+ function sample(points,frequency){
+  const n=mode(frequency)==='yearly'?4:mode(frequency)==='monthly'?7:10, buckets=new Map();
+  for(const point of points.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))){
+   if(!Number.isFinite(Date.parse(point.date)))continue;
+   const key=String(point.date).slice(0,n), previous=buckets.get(key);
+   // Prefer the latest available measurement, retaining a null point if none exists.
+   if(!previous||Number.isFinite(point.value)||!Number.isFinite(previous.value))buckets.set(key,point);
   }
-  if(!output.length||Math.abs(x(min)-x(output.at(-1).time))>=85)output.push({time:min,label:fmt(min)});
+  return [...buckets.values()];
+ }
+ function layout(min,max,left,right,frequency){
+  const selected=mode(frequency),span=Math.max(1,(max-min)/DAY),pxPerDay=selected==='yearly'?.32:selected==='monthly'?3:12;
+  const plot=Math.max(Math.min(1100,Math.max(180,innerWidth-160)),Math.ceil(span*pxPerDay));
+  return {width:left+plot+right,frequency:selected,plot};
+ }
+ function ticks(min,max,x,frequency){
+  const selected=mode(frequency),output=[];
+  const fmt=t=>new Date(t).toLocaleDateString('en-US',selected==='yearly'?{year:'numeric',timeZone:'UTC'}:selected==='monthly'?{month:'short',year:'2-digit',timeZone:'UTC'}:{month:'short',day:'numeric',...(new Date(t).getUTCMonth()===0&&new Date(t).getUTCDate()<=7?{year:'2-digit'}:{}),timeZone:'UTC'});
+  const d=new Date(max);
+  let cursor=selected==='yearly'?Date.UTC(d.getUTCFullYear(),0,1):selected==='monthly'?Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1):Math.floor(max/DAY)*DAY;
+  for(let i=0;i<2000&&cursor>=min;i++){
+   if(output.length===0||Math.abs(x(cursor)-x(output.at(-1).time))>=78)output.push({time:cursor,label:fmt(cursor)});
+   const date=new Date(cursor);
+   if(selected==='yearly')cursor=Date.UTC(date.getUTCFullYear()-1,0,1);
+   else if(selected==='monthly')cursor=Date.UTC(date.getUTCFullYear(),date.getUTCMonth()-1,1);
+   else cursor-=7*DAY;
+  }
+  if(!output.length||Math.abs(x(min)-x(output.at(-1).time))>=90){const label=fmt(min);if(!output.length||label!==output.at(-1).label)output.push({time:min,label})}
   return output.reverse();
  }
  function mount(svg,parent,{width,height,left,title}){
@@ -654,13 +668,13 @@ window.addEventListener('pagehide',()=>closeForecast());
   requestAnimationFrame(()=>{if(track.clientWidth){track.scrollLeft=track.scrollWidth;state.pending=false;update()}});
  }
  function hide(svg){const state=states.get(svg);if(state)state.wrapper.hidden=true}
- window.ImpactTimeAxis={layout,ticks,mount,hide};
+ window.ImpactTimeAxis={layout,ticks,mount,hide,sample};
 })();
 </script>
 <script src="assets/js/impact-reveal.js?v=20261216reveal" defer></script>
 <script src="assets/js/impact-historical.js?v=20261216dimensions" defer></script>
-<script src="assets/js/impact-analytics.js?v=20261226timeline" defer></script>
-<script src="assets/js/impact-dashboard.js?v=20261226timeline" defer></script>
+<script src="assets/js/impact-analytics.js?v=20261226frequency" defer></script>
+<script src="assets/js/impact-dashboard.js?v=20261226frequency" defer></script>
 <script src="assets/js/impact-benchmarks.js?v=20261216neutralguide" defer></script>
 
 </body>
