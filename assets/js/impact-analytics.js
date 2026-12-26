@@ -588,7 +588,25 @@
       globalThis.ImpactReveal?.register(chart, title, 'bars');
       legend(parent, labels.map((label, index) => [label, COLORS[index % COLORS.length]]));
     };
+    const chosenFrequencies = new Map();
     const lineChart = (parent, series, title, bindPoint) => {
+      const timeAxis=globalThis.ImpactTimeAxis;
+      if(!timeAxis?.sample||/by topic/i.test(title)){drawLineChart(parent,series,title,bindPoint);return;}
+      const monthlyOnly=/growth percentage/i.test(title);
+      const options=monthlyOnly?[['monthly','Monthly'],['yearly','Yearly']]:[['daily','Daily'],['monthly','Monthly'],['yearly','Yearly']];
+      const initial=chosenFrequencies.get(title)||(monthlyOnly?'monthly':'daily');
+      const controls=el('div','ia-controls'),body=el('div'),hint=el('p','impact-hint');
+      const frequencyId='ia-frequency-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+      function draw(frequency){
+        chosenFrequencies.set(title,frequency);body.replaceChildren();
+        const shown=series.map(item=>({...item,points:timeAxis.sample(item.points,frequency)}));
+        drawLineChart(body,shown,title,bindPoint,frequency);
+        hint.textContent=frequency==='daily'?'Daily uses recorded observations; historical monthly values keep their original precision.':'Latest available observation per calendar '+(frequency==='yearly'?'year':'month')+' and series.'+(/daily change/i.test(title)?' Rates still describe their original measurement intervals, not whole-period averages.':'');
+      }
+      control(controls,'Frequency',frequencyId,options,initial,draw);
+      parent.append(controls,hint,body);draw(initial);
+    };
+    const drawLineChart = (parent, series, title, bindPoint, selectedFrequency) => {
       const points = series.flatMap(item => item.points).filter(point => number(point.value) !== null && Number.isFinite(dateTime(point.date)));
       if (!points.length) {empty(parent, 'No dated observations available for this chart.'); return;}
       const timeAxis = /by topic/i.test(title) ? null : globalThis.ImpactTimeAxis;
@@ -600,8 +618,8 @@
       if (loDate === hiDate) {loDate -= DAY * 3; hiDate += DAY * 3;}
       const low = Math.min(0, ...points.map(point => point.value)), high = Math.max(1, ...points.map(point => point.value));
       const range = (high - low) || 1, left = 84, top = 16, bottom = 242;
-      const monthly = /growth percentage/i.test(title);
-      const layout = timeAxis?.layout(loDate, hiDate, left, 24, monthly);
+      const frequency = selectedFrequency || (/growth percentage/i.test(title)?'monthly':'daily');
+      const layout = timeAxis?.layout(loDate, hiDate, left, 24, frequency);
       const right = (layout?.width || 960) - 24;
       const x = point => left + (dateTime(point.date) - loDate) / (hiDate - loDate) * (right - left);
       const y = value => bottom - (value - low) / range * (bottom - top);
@@ -612,7 +630,7 @@
       }
       if(timeAxis){
         const at = t => left + (t-loDate)/(hiDate-loDate)*(right-left);
-        for(const tick of timeAxis.ticks(loDate,hiDate,at,monthly)){
+        for(const tick of timeAxis.ticks(loDate,hiDate,at,frequency)){
           const tx=at(tick.time);
           chart.append(svgNode('line',{x1:tx,x2:tx,y1:top,y2:bottom,class:'impact-gridline',opacity:.5}));
           chart.append(svgNode('text',{x:tx,y:274,'text-anchor':tx-left<40?'start':right-tx<40?'end':'middle',class:'impact-axis'},tick.label));
