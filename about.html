@@ -13,8 +13,6 @@
 .about-live-small{width:6px;height:6px;margin:0 6px 0 0;vertical-align:middle}
 .about-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:21px}
 .about-portrait-wrap{min-width:0;align-self:center}
-.about-portrait-caption{font-size:.72rem;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin:25px 0 0;text-align:center}
-.about-portrait-caption span{color:var(--accent);margin-inline:5px}
 .about-heading{margin-bottom:24px}
 .about-heading-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:clamp(22px,4vw,56px);align-items:end}
 .about-heading h2,.about-politics h2{font-size:clamp(2.05rem,3.7vw,3.5rem);line-height:1.13;letter-spacing:-.045em;margin:10px 0 0}
@@ -84,20 +82,20 @@
 .about-politics .politics-copy strong{color:var(--ink)}
 .about-politics .politics-copy .mini{margin:0}
 @media(max-width:980px){.about-page .page-intro{padding-block:40px}.about-portrait-wrap{width:100%;margin-top:4px}.about-heading-split{align-items:start}.about-community-layout{gap:28px}}
-@media(max-width:750px){.about-heading-split,.about-community-layout,.about-politics .politics-layout{grid-template-columns:1fr;gap:14px}.about-heading{margin-bottom:20px}.about-pillars{grid-template-columns:1fr;gap:22px}.about-pillars article{padding-top:13px}.about-journey-stages{gap:12px}.about-journey-stages h3{font-size:1rem}.about-journey-stages p{font-size:.78rem}.about-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.about-community-layout{gap:30px}.about-research-principle{margin-top:20px}.about-map #status{font-size:.8rem}.about-portrait-caption{margin-top:20px}}
+@media(max-width:750px){.about-heading-split,.about-community-layout,.about-politics .politics-layout{grid-template-columns:1fr;gap:14px}.about-heading{margin-bottom:20px}.about-pillars{grid-template-columns:1fr;gap:22px}.about-pillars article{padding-top:13px}.about-journey-stages{gap:12px}.about-journey-stages h3{font-size:1rem}.about-journey-stages p{font-size:.78rem}.about-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.about-community-layout{gap:30px}.about-research-principle{margin-top:20px}.about-map #status{font-size:.8rem}}
 @media(max-width:440px){.about-page .page-intro{padding-block:30px}.about-hero .about-purpose{font-size:1.4rem}.about-lead{font-size:.93rem}.about-journey-stages{grid-template-columns:1fr;gap:9px}.about-journey-stages article{display:grid;grid-template-columns:minmax(80px,96px) minmax(0,1fr);gap:2px 11px;align-items:baseline;padding:8px 0}.about-journey-stages article p{grid-column:2}.about-journey-stages h3{margin:0}.about-role-row{grid-template-columns:minmax(85px,.7fr) minmax(0,1.3fr);gap:10px}.about-gallery figcaption{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.live-dot,.career-drop,.network-reveal{animation:none}}
 
 /* Decorative, transparent portrait vignettes. */
 .about-hero{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(22px,3vw,44px)}
 
-.about-portrait-scene{--portrait-w:min(48%,275px);display:grid;place-items:center;min-width:0;position:relative;isolation:isolate;width:100%;max-width:100%;margin-inline:auto}
+.about-portrait-scene{--portrait-w:min(53%,330px);display:grid;place-items:center;min-width:0;position:relative;isolation:isolate;width:100%;max-width:100%;margin-inline:auto}
 .about-page .about-portrait-scene img{display:block;width:var(--portrait-w);height:auto;max-height:none;aspect-ratio:518/640;object-fit:cover;position:relative;z-index:2;border-radius:18px}
 .about-portrait-scene svg{position:absolute;bottom:-10%;height:auto;overflow:visible;display:block;pointer-events:none;z-index:1;filter:drop-shadow(0 0 7px #68e0d322)}
 /* Align the mill hub and the pagoda's central axis with the portrait edges.
    The opaque photo naturally masks their inner halves while the blades and petals keep moving. */
-.about-portrait-scene .portrait-dutch{width:43%;left:calc((100% - var(--portrait-w))/2);transform:translateX(-49.54%)}
-.about-portrait-scene .portrait-japanese{width:41%;left:calc((100% + var(--portrait-w))/2);transform:translateX(-32%)}
+.about-portrait-scene .portrait-dutch{width:46%;left:calc((100% - var(--portrait-w))/2);transform:translateX(-49.54%)}
+.about-portrait-scene .portrait-japanese{width:43%;left:calc((100% + var(--portrait-w))/2);transform:translateX(-32%)}
 .portrait-landmark{color:#68e0d3}
 .portrait-landmark .landmark-line{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .portrait-landmark .landmark-fine{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.46;stroke-linecap:round;stroke-linejoin:round}
@@ -113,8 +111,8 @@
 @keyframes about-mill-turn{to{transform:rotate(360deg)}}
 .portrait-sakura-petal{fill:#efabc0;opacity:0;transform-box:fill-box;transform-origin:center;animation:about-petal-fall var(--duration,10s) linear infinite;animation-delay:var(--delay,0s)}
 @keyframes about-petal-fall{0%{opacity:0;transform:translate(0,0) rotate(-15deg)}12%{opacity:.85}38%{transform:translate(-13px,46px) rotate(105deg)}67%{opacity:.72;transform:translate(13px,96px) rotate(225deg)}100%{opacity:0;transform:translate(3px,160px) rotate(340deg)}}
-@media(max-width:980px){.about-hero{grid-template-columns:1fr;gap:24px}.about-hero h1{font-size:clamp(3.1rem,9vw,5.4rem)}.about-portrait-scene{width:min(100%,650px);margin-inline:auto}}
-@media(max-width:650px){.about-portrait-scene{--portrait-w:min(48%,245px)}.about-portrait-scene .portrait-japanese{width:38%}.about-page .about-portrait-scene img{border-radius:12px}}
+@media(max-width:980px){.about-hero{grid-template-columns:1fr;gap:24px}.about-hero h1{font-size:clamp(3.1rem,9vw,5.4rem)}.about-portrait-scene{width:min(100%,680px);margin-inline:auto}}
+@media(max-width:650px){.about-portrait-scene{--portrait-w:min(50%,270px)}.about-portrait-scene .portrait-dutch{width:43%}.about-portrait-scene .portrait-japanese{width:38%}.about-page .about-portrait-scene img{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.portrait-mill-blades{animation:none}.portrait-sakura-petal{animation:none;opacity:.64}}
 
 /* Keep landmark outlines transparent, but allow both types of falling petals to remain filled. */
@@ -265,7 +263,6 @@
   </g>
   <g class="landmark-soft-node"><circle cx="19" cy="266" r="1.6"/><circle cx="70" cy="266" r="1.8"/><circle cx="132" cy="266" r="1.9"/><circle cx="177" cy="266" r="1.6"/><circle cx="253" cy="266" r="1.7"/></g>
 <rect class="portrait-interaction" id="portrait-sakura-trigger" x="130" y="50" width="132" height="214" rx="24" role="button" tabindex="0" aria-label="Release cherry blossom petals"><title>Release cherry blossom petals</title></rect><g id="portrait-petal-burst" aria-hidden="true"></g></svg></div>
-      <p class="about-portrait-caption">The Netherlands <span aria-hidden="true">·</span> Japan</p>
     </div>
   </section>
 
