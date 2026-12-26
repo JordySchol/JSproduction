@@ -73,7 +73,7 @@ function chart(svg,empty,series) {
    svg.append(circle);
   });
  });
- if(timeAxis)timeAxis.mount(svg,$('impact-graph-area'),{width,height,left,title:'Citation history by publication and source'});
+ if(timeAxis)timeAxis.mount(svg,$('impact-graph-area'),{width,height,left,title:'Citation history by publication and source',frequencyControl:$('impact-frequency').closest('label')});
  else globalThis.ImpactReveal?.register(svg,'impact-plot','line');
 }
 function current(){return snaps.at(-1)||null}
@@ -146,7 +146,7 @@ function renderPapersChart() {
  const historicalCount=series.find(item=>item.historical)?.points.filter(p=>valid(p.value)!==null).length||0;
  $('impact-trend-period').textContent=automaticDates.size+' automated observations · '+historicalCount+' historical observations';
  const frequencyNote=$('impact-frequency-note');
- if(frequencyNote)frequencyNote.textContent=$('impact-frequency').value==='daily'?'Daily uses recorded observations; older monthly records retain their original precision.':'Latest available observation per '+($('impact-frequency').value==='yearly'?'calendar year':'calendar month')+' and source. Dates and source precision are preserved.';
+ if(frequencyNote){frequencyNote.textContent=$('impact-frequency').value==='daily'?'Daily uses recorded observations; older monthly records retain their original precision.':'Latest available observation per '+($('impact-frequency').value==='yearly'?'calendar year':'calendar month')+' and source. Dates and source precision are preserved.';$('impact-frequency').title=frequencyNote.textContent;}
  $('impact-history-key').hidden=!historicalCount;
  renderObservationTable(series,denom);
 }
