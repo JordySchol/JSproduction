@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2026-12-26T07:27:59+00:00",
+  "updated_at": "2026-12-26T09:15:49+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -252,6 +252,29 @@
       ]
     },
     {
+      "openalex_id": "https://openalex.org/W7249443148",
+      "title": "ISO10993 ‐Compliant Injectable Anti‐Inflammatory Hyaluronic Acid/Collagen‐Based Hydrogel for Intervertebral Disc Repair: Preclinical Safety and Efficacy Studies",
+      "date": "2026-12-09",
+      "year": 2026,
+      "authors": [
+        "Mwafaq Kmail",
+        "Izzat Zulkiflee",
+        "Nurul Fariha Za'aba",
+        "Taty Anna Kamarudin",
+        "Sibylle Grad",
+        "Isma Liza Mohd Isa"
+      ],
+      "journal": "JOR Spine",
+      "doi": "https://doi.org/10.1002/jsp2.70232",
+      "url": "https://doi.org/10.1002/jsp2.70232",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1238",
+          "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods"
+        }
+      ]
+    },
+    {
       "openalex_id": "https://openalex.org/W7242141295",
       "title": "Mechanical Loading Positively Modulates Intervertebral Disc Cell Responses in a Wharton’s Jelly-Based Biomaterial",
       "date": "2026-12-02",
@@ -322,29 +345,6 @@
         {
           "doi": "10.1002/jsp2.1150",
           "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7249443148",
-      "title": "ISO10993 ‐Compliant Injectable Anti‐Inflammatory Hyaluronic Acid/Collagen‐Based Hydrogel for Intervertebral Disc Repair: Preclinical Safety and Efficacy Studies",
-      "date": "2026-12-01",
-      "year": 2026,
-      "authors": [
-        "Mwafaq Kmail",
-        "Izzat Zulkiflee",
-        "Nurul Fariha Za'aba",
-        "Taty Anna Kamarudin",
-        "Sibylle Grad",
-        "Isma Liza Mohd Isa"
-      ],
-      "journal": "JOR Spine",
-      "doi": "https://doi.org/10.1002/jsp2.70232",
-      "url": "https://doi.org/10.1002/jsp2.70232",
-      "cites": [
-        {
-          "doi": "10.1002/jsp2.1238",
-          "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods"
         }
       ]
     },
@@ -830,6 +830,31 @@
       ]
     },
     {
+      "openalex_id": "https://openalex.org/W7225824966",
+      "title": "H3K18 Lactylation in Degenerated Nucleus Pulposus Cells Suppresses CD248 Through Transcriptional and Post‐Translational Modifications to Promote Apoptosis and Extracellular Matrix Degradation",
+      "date": "2026-11-10",
+      "year": 2026,
+      "authors": [
+        "Yiming Ma",
+        "Tuo Shao",
+        "Qichang Gao",
+        "Jiaao Gu",
+        "Wenbo Zhan",
+        "Shuning Han",
+        "Song Li",
+        "Zhange Yu"
+      ],
+      "journal": "Aging Cell",
+      "doi": "https://doi.org/10.1111/acel.70810",
+      "url": "https://doi.org/10.1111/acel.70810",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1150",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
+        }
+      ]
+    },
+    {
       "openalex_id": "https://openalex.org/W7225229065",
       "title": "Extracellular vesicles reprogram cytokine signaling and the immune microenvironment in intervertebral disc degeneration",
       "date": "2026-11-04",
@@ -873,31 +898,6 @@
         {
           "doi": "10.2106/jbjs.24.01205",
           "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7225824966",
-      "title": "H3K18 Lactylation in Degenerated Nucleus Pulposus Cells Suppresses CD248 Through Transcriptional and Post‐Translational Modifications to Promote Apoptosis and Extracellular Matrix Degradation",
-      "date": "2026-11-01",
-      "year": 2026,
-      "authors": [
-        "Yiming Ma",
-        "Tuo Shao",
-        "Qichang Gao",
-        "Jiaao Gu",
-        "Wenbo Zhan",
-        "Shuning Han",
-        "Song Li",
-        "Zhange Yu"
-      ],
-      "journal": "Aging Cell",
-      "doi": "https://doi.org/10.1111/acel.70810",
-      "url": "https://doi.org/10.1111/acel.70810",
-      "cites": [
-        {
-          "doi": "10.1002/jsp2.1150",
-          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
         }
       ]
     },
