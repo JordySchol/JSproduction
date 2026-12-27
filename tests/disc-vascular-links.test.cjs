@@ -38,3 +38,18 @@ test("normal supply calibre narrows progressively, independently of focal ingrow
  assert.ok(radius(4,"capillary")/radius(0,"capillary")<.57);
  assert.ok(radius(4,"ingrowth")>.004);
 });
+test("off-axis anatomy masks hide the lower marrow network behind overlying AF and bone",()=>{
+ const {segmentVisibility}=require("../assets/js/disc-vascular-links.js");
+ const tau=Math.PI*2;
+ for(let grade=0;grade<5;grade++){
+  for(const row of LINKS[grade]){
+   assert.equal(row.assembled.length,120);assert.equal(row.exploded.length,120);
+   assert.equal(row.intro.length,5);
+   assert.ok(row.assembled.every(bits=>bits>=0&&bits<(1<<(row.points.length-1))));
+   if(row.sign===-1){assert.equal(segmentVisibility(row,25*tau/120,0),0);assert.equal(segmentVisibility(row,30*tau/120,0),0)}
+   for(let i=0;i<120;i++)assert.equal(segmentVisibility(row,(i+.5)*tau/120,0),row.assembled[i]&row.assembled[(i+1)%120]);
+  }
+  const rotated=projectLinks(grade,Math.PI/2);
+  assert.ok(rotated.length>0);assert.ok(rotated.every(row=>row.sign===1));
+ }
+});

@@ -438,7 +438,7 @@ if mode=='vascular-links':
     # Export only the added geometrically connected curves. Existing baked
     # anatomy and cell textures remain unchanged; coordinates match the camera.
     from mathutils.geometry import interpolate_bezier
-    build(True);bpy.context.view_layer.update()
+    obs=build(True);bpy.context.view_layer.update()
     curves=[]
     for ob,side,sign,kind in vascular_links:
         sp=ob.data.splines[0].bezier_points
@@ -453,6 +453,48 @@ if mode=='vascular-links':
         a=side*pi*.32
         outward=(Vector(pnt(a+.001,1,0))-Vector(pnt(a-.001,1,0))).normalized()*(-side)
         curves.append({'side':side,'sign':sign,'kind':kind,'normal':[round(v,5) for v in outward],'points':points})
+    # Offline depth visibility from the original 3D anatomical surfaces. Normal
+    # facing alone is insufficient: the opposite vertebral wall / annulus may
+    # occlude a front-facing cut plane. Test centreline segments conservatively
+    # against the true anatomy for assembled and separated poses.
+    from mathutils.bvhtree import BVHTree
+    surfaces=[(ob,delta) for ob,delta in obs if ob.name.startswith(('Annular lamella','Hydrogel nucleus pulposus','Cartilage endplate','Vertebral cancellous marrow core','Lateral cortical shell'))]
+    def occluder(gap):
+        verts=[];polys=[]
+        for ob,delta in surfaces:
+            offset=len(verts)
+            shift=Vector((0,0,delta*gap))
+            verts.extend(ob.matrix_world@v.co+shift for v in ob.data.vertices)
+            polys.extend(tuple(offset+i for i in p.vertices) for p in ob.data.polygons)
+        return BVHTree.FromPolygons(verts,polys,all_triangles=False)
+    # 120 angle entries at 3-degree spacing. For each path segment, all three
+    # locations must be unoccluded. Encode each angle as a hexadecimal bitset.
+    N=120
+    def mask(row,tree,angle,gap,elevation):
+        theta=angle+pi*.10
+        direction=Vector((6*sin(theta),-6*cos(theta),elevation)).normalized()
+        if Vector(row['normal']).dot(direction)<=.025:return '0'
+        if row['kind']=='ingrowth' and gap>.001:return '0'
+        shift=Vector((0,0,0 if row['kind']=='ingrowth' else row['sign']*.56*gap))
+        bits=0
+        for i,(a,b) in enumerate(zip(row['points'],row['points'][1:])):
+            p=Vector(a[:3])+shift;q=Vector(b[:3])+shift
+            # A tiny forward lift covers the surface of the vessel itself, not
+            # the thickness of a surrounding vertebra or disc tissue.
+            lift=max(.002,min(a[3],b[3])*.7)
+            if all(tree.ray_cast(v+direction*lift,direction)[0] is None for v in (p,p.lerp(q,.5),q)):
+                bits|=1<<i
+        return format(bits,'x')
+    for name,gap,elevation in [('assembled',0,2.5),('exploded',1,2.48)]:
+        tree=occluder(gap)
+        for row in curves:
+            row[name]=[mask(row,tree,i*2*pi/N,gap,elevation) for i in range(N)]
+    # Intro only uses the forward camera; store five assembly visibility poses.
+    for i in range(5):
+        gap=i/4
+        tree=occluder(gap)
+        for row in curves:
+            row.setdefault('intro',[]).append(mask(row,tree,0,gap,2.5-.02*gap))
     with open(os.path.join(dest,'vascular-'+str(GRADE)+'.json'),'w') as f:json.dump(curves,f,separators=(',',':'))
     print('Connected vascular curves:',len(curves))
 elif mode=='validate':

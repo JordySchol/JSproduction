@@ -161,7 +161,24 @@ def np_scene():
  centers=[(-1.68,-.55,.12),(.03,.35,.35),(1.50,-.35,-.02),(-.65,1.0,-.70),(1.52,1.03,-.75),(-1.2,-.5,-.93)]
  centers=centers[:[6,6,5,4,3][grade]]
  if grade>=2:centers[1]=(.46,.03,.30)
- matrix=sphere('Hydrated translucent extracellular matrix',(0,.18,-.21),(2.85,1.36,1.23-.28*deg),gel,noise=.045+.06*deg)
+ # A rounded excised tissue block rather than a free-floating ellipsoid.
+ # This is a section of the NP matrix, not the gross shape of the entire NP.
+ halfz=1.22-.19*deg
+ matrix=slab('Hydrated translucent extracellular matrix',(0,.15,-.16),(5.72,2.78,2*halfz),gel,bevel=.23-.06*deg)
+ bpy.context.view_layer.objects.active=matrix
+ bpy.ops.object.modifier_apply(modifier='Rounded tissue edge')
+ bpy.ops.object.modifier_apply(modifier='Smooth normal')
+ # Keep fine ECM within the cut specimen, including the ends of each fibril and
+ # bottlebrush. A small inset avoids dangling strands off the rounded corners.
+ def inside_np(p,margin=.09):
+  x,y,z=abs(p.x),abs(p.y-.15),abs(p.z+.16)
+  a,b,c=2.86-margin,1.39-margin,halfz-margin
+  if x>a or y>b or z>c:return False
+  r=.23
+  return sum(max(0,q-(h-r))**2 for q,h in ((x,a),(y,b),(z,c)))<=r*r
+ # A slightly less transparent matrix reveals the planar faces of this section.
+ mix=next(n for n in gel.node_tree.nodes if n.type=='MIX_SHADER')
+ mix.inputs[0].default_value=.70-.25*deg
  # A recessed irregular cleft is a true mesh subtraction, not a line drawn on the image.
  if grade>=2:
   cx=-.33; z=-.56; length=.95+.43*deg; gap=.035+.092*deg
@@ -200,9 +217,9 @@ def np_scene():
     paths('Cell matrix attachment',[wave(p0,p1,.009)],.004,elastic)
  fibers=[];scar=[]
  for i in range(235+grade*42):
-  a=Vector((random.uniform(-2.65,2.65),random.uniform(-1.12,1.31),random.uniform(-1.10,.92)))
+  a=Vector((random.uniform(-2.65,2.65),random.uniform(-1.12,1.31),random.uniform(-halfz+.02,halfz-.30)))
   b=a+Vector((random.uniform(-.60,.60)*(1+.42*deg),random.uniform(-.46,.46),random.uniform(-.38,.38)))
-  if all((a-Vector(c)).length>.55 and (b-Vector(c)).length>.5 for c in centers) and not (grade>=2 and abs(a.x+.33)<1.35 and a.y<.2 and abs(a.z+.56)<.15):
+  if inside_np(a) and inside_np(b) and all((a-Vector(c)).length>.55 and (b-Vector(c)).length>.5 for c in centers) and not (grade>=2 and abs(a.x+.33)<1.35 and a.y<.2 and abs(a.z+.56)<.15):
    (scar if i%8 < grade else fibers).append(wave(a,b,.025+.035*deg,random.random()*6,20))
  # One visible, accurately anchored collagen bundle in the foreground.
  anchor_fiber=wave((-2.30,-.91,-.39),(-1.73,-.98,-.70),.034,1.5,28)
@@ -213,8 +230,8 @@ def np_scene():
  # Much denser HA–aggrecan aggregates, most in the matrix volume;
  # reduce abundance and hydration along the degeneration continuum.
  for i in range([1100,830,505,265,110][grade]):
-  p=Vector((random.uniform(-2.65,2.65),random.uniform(-1.14,1.23),random.uniform(-1.1,.92)))
-  if all((p-Vector(c)).length>.57 for c in centers) and (p.x/2.9)**2+((p.y-.10)/1.45)**2+((p.z+.18)/1.35)**2<1.30 and not (grade>=2 and (p.x+.6)**2+(p.z+.42)**2<.16+.35*deg):points.append(p)
+  p=Vector((random.uniform(-2.65,2.65),random.uniform(-1.14,1.23),random.uniform(-halfz+.02,halfz-.30)))
+  if all((p-Vector(c)).length>.57 for c in centers) and inside_np(p,.20) and not (grade>=2 and (p.x+.6)**2+(p.z+.42)**2<.16+.35*deg):points.append(p)
  # Place a visible real HA aggregate close to the front surface for the label,
  # using its actual 3D center rather than an arbitrary anatomical coordinate.
  pg_anchor=(.74,-1.00,-.69)
@@ -223,7 +240,7 @@ def np_scene():
  for i in range([48,37,25,14,6][grade]):
   a=i*2*pi/[48,37,25,14,6][grade]+random.uniform(-.065,.065)
   v=Vector((cos(a)*2.22,sin(a)*1.04,random.uniform(-.64,.48)))
-  flow('water',[v*.66,v*.91,v*1.26])
+  flow('water',[v*.64,v*.83,v*1.02])
 def af_scene():
  # A magnified radial cutaway of the curved lamellar wall. Rear layers are
  # inner AF; the stepped front cut exposes the outer AF and adjacent interfaces.

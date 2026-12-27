@@ -645,7 +645,7 @@ function init(){
  function drawVascularConnections(view,angle,rect,gradeDelta=0,assembly=null){
   if(!root.DiscVascularLinks||view==="intact")return;
   const m=MODES[view],gap=assembly===null?(isExploded(view)?1:0):1-assembly;
-  const options={scale:assembly===null?m.scale:5.10-1.20*assembly,elevation:assembly===null?m.elevation:2.48+.02*assembly,gap,exploded:isExploded(view)};
+  const options={scale:assembly===null?m.scale:5.10-1.20*assembly,elevation:assembly===null?m.elevation:2.48+.02*assembly,gap,exploded:isExploded(view),assembly:assembly!==null};
   root.DiscVascularLinks.drawLinks(ctx,m.grade||0,angle,rect,options,(x,y)=>{
    const p=assembly===null?anatomyDeform(view,state.strain,x,y):{x,y};
    return {x:p.x,y:gradeDelta?gradeWarpY(view,gradeDelta,p.y):p.y};
@@ -712,9 +712,11 @@ function init(){
   canvas.dataset.quality=desc.w===HD_W?"detail":"motion";
   ctx.clearRect(0,0,canvas.width,canvas.height);
   stage.classList.add("disc-drawn");
+  let vascularAngle=desc.angle??angle;
   if(moving()&&!gradeBlend?.active&&!reduced&&!lowPower){
    const bracket=motionBracket(state.view,state.pose),left=load(state.view,bracket.a.group),right=load(state.view,bracket.b.group);
    if(left.image&&right.image&&bracket.mix>.035&&bracket.mix<.965){
+    vascularAngle=state.pose;
     drawFrame({...bracket.a,image:left.image,view:state.view},1-bracket.mix,rect);
     ctx.globalCompositeOperation="lighter";
     drawFrame({...bracket.b,image:right.image,view:state.view},bracket.mix,rect);
@@ -724,7 +726,7 @@ function init(){
     drawFrame(desc,1,rect,gradeDelta);
    }
   }else drawFrame(desc,1,rect,gradeDelta);
-  drawVascularConnections(state.view,moving()?state.pose:angle,rect,gradeDelta);
+  drawVascularConnections(state.view,vascularAngle,rect,gradeDelta);
   if(gradeBlend?.active&&morph){
    const previousDelta=virtualGrade-morph.from;
    gradeBlend.blend(ts,(snapshot,context)=>{
