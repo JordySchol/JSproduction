@@ -61,6 +61,42 @@ def heterogeneity(m,base,amount,scale):
  l.new(tex.outputs['Fac'],ramp.inputs[0]);l.new(ramp.outputs[0],b.inputs['Base Color'])
 heterogeneity(gel,(.08+.42*deg,.38-.13*deg,.40-.30*deg),.14+.21*deg,4.5)
 heterogeneity(plate,(.16+.28*deg,.42+.08*deg,.41-.17*deg),.10+.21*deg,6.5)
+# NP tissue has a hydrated, disordered matrix rather than AF-like lamellae.
+# Several scales of continuous texture recreate wet, mottled tissue without
+# adding pores, geometric fibers or a new runtime rendering pass.
+def np_matrix_surface(m):
+ n=m.node_tree.nodes;l=m.node_tree.links;b=n.get('Principled BSDF')
+ coord=n.new('ShaderNodeTexCoord')
+ def noise(name,scale,detail,roughness):
+  t=n.new('ShaderNodeTexNoise');t.label=name;t.inputs['Scale'].default_value=scale;t.inputs['Detail'].default_value=detail;t.inputs['Roughness'].default_value=roughness
+  l.new(coord.outputs['Object'],t.inputs['Vector']);return t.outputs['Fac']
+ cloud=noise('Broad hydration and fibrotic mottling',2.3+deg*1.0,4.5,.66)
+ medium=noise('Disordered matrix microrelief',13.5,3.4,.70)
+ fine=noise('Fine ECM grain',45,2.4,.66)
+ def mathnode(op,a,bval):
+  node=n.new('ShaderNodeMath');node.operation=op;l.new(a,node.inputs[0])
+  if isinstance(bval,(int,float)):node.inputs[1].default_value=bval
+  else:l.new(bval,node.inputs[1])
+  return node.outputs[0]
+ color_signal=mathnode('ADD',mathnode('MULTIPLY',cloud,.72),mathnode('MULTIPLY',medium,.28))
+ ramp=n.new('ShaderNodeValToRGB');ramp.label='Natural hydrated to fibrotic matrix tones'
+ healthy=[(.095,.19,.18),(.27,.43,.39),(.54,.68,.61)]
+ advanced=[(.20,.105,.052),(.43,.27,.14),(.70,.54,.36)]
+ ramp.color_ramp.elements.new(.51)
+ for e,p,c0,c1 in zip(list(ramp.color_ramp.elements),[.24,.51,.78],healthy,advanced):
+  e.position=p;e.color=(*(a*(1-deg)+v*deg for a,v in zip(c0,c1)),1)
+ l.new(color_signal,ramp.inputs[0]);l.new(ramp.outputs['Color'],b.inputs['Base Color'])
+ # The wet tissue catches varied, broad highlights rather than looking like
+ # smooth tinted glass. Fine bump overlays the larger, nonlamellar relief.
+ bump=n.new('ShaderNodeBump');bump.label='Mesoscopic ECM topography';bump.inputs['Strength'].default_value=.28+.22*deg;bump.inputs['Distance'].default_value=.065+.025*deg;l.new(medium,bump.inputs['Height'])
+ detail=n.new('ShaderNodeBump');detail.label='Microscopic matrix texture';detail.inputs['Strength'].default_value=.25+.10*deg;detail.inputs['Distance'].default_value=.016;l.new(fine,detail.inputs['Height']);l.new(bump.outputs['Normal'],detail.inputs['Normal']);l.new(detail.outputs['Normal'],b.inputs['Normal'])
+ rough=n.new('ShaderNodeMapRange');rough.inputs['From Min'].default_value=.15;rough.inputs['From Max'].default_value=.85;rough.inputs['To Min'].default_value=.25+.16*deg;rough.inputs['To Max'].default_value=.46+.20*deg;l.new(cloud,rough.inputs['Value']);l.new(rough.outputs['Result'],b.inputs['Roughness'])
+ b.inputs['Subsurface Weight'].default_value=.075-.035*deg
+ b.inputs['Coat Weight'].default_value=.16*(1-deg)+.025;b.inputs['Coat Roughness'].default_value=.30+.18*deg
+ # Modulate opacity spatially but retain a clear view of the cells and ECM.
+ # Transparent regions are illustrative, not literal pores or MRI intensity.
+ opacity=n.new('ShaderNodeMapRange');opacity.label='Spatial hydration-dependent optical clarity';opacity.inputs['From Min'].default_value=.18;opacity.inputs['From Max'].default_value=.82;opacity.inputs['To Min'].default_value=.52-.24*deg;opacity.inputs['To Max'].default_value=.84-.25*deg;l.new(cloud,opacity.inputs['Value'])
+ mix=next(node for node in n if node.type=='MIX_SHADER');l.new(opacity.outputs['Result'],mix.inputs[0])
 def smooth(o):
  for p in o.data.polygons:p.use_smooth=True
  return o
@@ -178,8 +214,7 @@ def np_scene():
   r=.23
   return sum(max(0,q-(h-r))**2 for q,h in ((x,a),(y,b),(z,c)))<=r*r
  # A slightly less transparent matrix reveals the planar faces of this section.
- mix=next(n for n in gel.node_tree.nodes if n.type=='MIX_SHADER')
- mix.inputs[0].default_value=.70-.25*deg
+ np_matrix_surface(gel)
  # A physiological cleft is an irregular, gently tapering matrix separation,
  # not a rectangular excision. Opposing lips differ, residual bridges remain,
  # depth varies, and the defect ends within the tissue (no missing slab).
