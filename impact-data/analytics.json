@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-27T01:47:05+00:00",
-  "last_attempt_at": "2026-12-27T01:47:05+00:00",
+  "updated_at": "2026-12-27T08:14:30+00:00",
+  "last_attempt_at": "2026-12-27T08:14:30+00:00",
   "date": "2026-12-27",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-27T01:47:05+00:00",
-    "citing_last_attempt_at": "2026-12-27T01:47:05+00:00"
+    "citing_updated_at": "2026-12-27T08:14:30+00:00",
+    "citing_last_attempt_at": "2026-12-27T08:14:30+00:00"
   },
   "works": [
     {
@@ -48126,9 +48126,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5124734048",
+          "id": "https://openalex.org/A5088492383",
           "name": "Jiangang Shi",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-2133-0108",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -51857,9 +51857,9 @@
       "url": "https://doi.org/10.22603/ssrr.2026-0308",
       "authors": [
         {
-          "id": "https://openalex.org/A5147489907",
+          "id": "https://openalex.org/A5068142508",
           "name": "Junho Song",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0002-4853-4736",
           "position": "first",
           "is_corresponding": false,
           "institutions": [
@@ -52434,9 +52434,9 @@
           "countries": []
         },
         {
-          "id": "https://openalex.org/A5163621234",
+          "id": "https://openalex.org/A5024382139",
           "name": "Daisuke Sakai",
-          "orcid": null,
+          "orcid": "https://orcid.org/0000-0003-4189-9270",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [],
@@ -116247,8 +116247,8 @@
       "url": "https://doi.org/10.1186/s40824-023-00368-9",
       "authors": [
         {
-          "id": "https://openalex.org/A5110476376",
-          "name": "Young Won Koo",
+          "id": "https://openalex.org/A5008567174",
+          "name": "YoungWon Koo",
           "orcid": null,
           "position": "first",
           "is_corresponding": false,
@@ -121998,9 +121998,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5081551396",
-          "name": "Jing-kai Wang",
-          "orcid": null,
+          "id": "https://openalex.org/A5101917590",
+          "name": "Jingkai Wang",
+          "orcid": "https://orcid.org/0000-0003-4905-3595",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -124089,8 +124089,8 @@
       "url": "https://doi.org/10.31083/j.fbl2704131",
       "authors": [
         {
-          "id": "https://openalex.org/A5013016908",
-          "name": "Qiuming Yuan",
+          "id": "https://openalex.org/A5001668538",
+          "name": "Qiu‐ming Yuan",
           "orcid": null,
           "position": "first",
           "is_corresponding": false,
@@ -136973,9 +136973,9 @@
           ]
         },
         {
-          "id": null,
-          "name": "Hyun Bae",
-          "orcid": "https://orcid.org/0000-0003-4860-2281",
+          "id": "https://openalex.org/A5067842337",
+          "name": "Hyun W. Bae",
+          "orcid": "https://orcid.org/0000-0002-6386-344X",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -137131,7 +137131,7 @@
       "cites": [
         "10.1007/s00264-018-4223-1"
       ],
-      "is_self_citation": null,
+      "is_self_citation": false,
       "authors_truncated": false
     },
     {
@@ -148297,7 +148297,7 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-27T01:46:38+00:00",
+  "collection_started_at": "2026-12-27T08:14:10+00:00",
   "citation_baseline": {
     "at": "2026-12-26T22:19:25+00:00",
     "edges": [
