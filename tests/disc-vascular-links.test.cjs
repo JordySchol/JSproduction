@@ -1,0 +1,31 @@
+const {test}=require("node:test"),assert=require("node:assert/strict");
+const {LINKS,projectLinks,drawLinks}=require("../assets/js/disc-vascular-links.js");
+const group=(rows,side,sign,kind)=>rows.filter(r=>r.side===side&&r.sign===sign&&r.kind===kind);
+const key=p=>p.slice(0,3).join(",");
+test("each arterial and venular marrow trunk connects the three original root branches",()=>{
+ for(const rows of LINKS)for(const side of [-1,1])for(const sign of [-1,1])for(const kind of ["arterial","venous"]){
+  const paths=group(rows,side,sign,kind);assert.equal(paths.length,5);
+  const nodes=new Map();
+  for(const r of paths){const a=key(r.points[0]),b=key(r.points.at(-1));if(!nodes.has(a))nodes.set(a,[]);if(!nodes.has(b))nodes.set(b,[]);nodes.get(a).push(b);nodes.get(b).push(a)}
+  const seen=new Set(),stack=[nodes.keys().next().value];while(stack.length){const n=stack.pop();if(seen.has(n))continue;seen.add(n);stack.push(...nodes.get(n))}
+  assert.equal(seen.size,nodes.size);assert.equal([...nodes.values()].filter(x=>x.length===1).length,3);
+ }
+});
+test("healthy marrow links stay on bone side; focal feeders occur only in illustrative degeneration",()=>{
+ assert.equal(LINKS[0].filter(r=>r.kind==="ingrowth").length,0);assert.equal(LINKS[1].filter(r=>r.kind==="ingrowth").length,0);
+ for(let grade=0;grade<5;grade++){
+  const rows=LINKS[grade];assert.equal(rows.filter(r=>r.kind==="ingrowth").length,Math.max(0,grade-1)*2);
+  for(const row of rows){assert.ok(row.points.every(p=>p.every(Number.isFinite)&&p[3]>0));if(row.kind!=="ingrowth")assert.ok(row.points.every(p=>p[2]*row.sign>.31-.27*(.37*grade/4)))}
+ }
+ assert.ok(LINKS[4].filter(r=>r.kind==="capillary").length<LINKS[0].filter(r=>r.kind==="capillary").length);
+});
+test("rotating cutaway culls back-facing repair geometry and separates exploded layers",()=>{
+ for(let g=0;g<5;g++){const front=projectLinks(g,0),back=projectLinks(g,Math.PI);assert.ok(front.length>0);assert.equal(back.length,0);assert.ok(front.every(r=>r.points.every(p=>p.every(Number.isFinite))));
+  const ex=projectLinks(g,0,{scale:5.10,elevation:2.48,gap:1,exploded:true});assert.ok(ex.every(r=>r.kind!=="ingrowth"));
+ }
+});
+test("rendering batches connected vessels with a bounded number of strokes",()=>{
+ const calls=[];const ctx=new Proxy({}, {get(t,k){return (...a)=>calls.push([k,...a])},set(t,k,v){calls.push(["set",k,v]);return true}});
+ drawLinks(ctx,4,0,{x:0,y:0,w:1200,h:900},{scale:3.90});assert.ok(calls.some(c=>c[0]==="set"&&c[1]==="globalCompositeOperation"&&c[2]==="source-atop"));
+ assert.ok(calls.filter(c=>c[0]==="stroke").length<=16);assert.ok(calls.filter(c=>c[0]==="lineTo").length>100);
+});

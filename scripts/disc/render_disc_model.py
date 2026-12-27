@@ -1,4 +1,4 @@
-import bpy, math, random, os, sys
+import bpy, math, random, os, sys, json
 from mathutils import Vector
 from math import sin,cos,pi,sqrt
 random.seed(721)
@@ -225,6 +225,8 @@ venous=cell_material('Venular vessels',(.18,.018,.040),.42,.05)
 capillary=cell_material('Endplate capillary loops',(.43,.039,.044),.43,.03)
 BONE_H=.37
 BONE_C=.533
+vascular_links=[]
+vascular_tips={}
 def tube(name,points,radii,mat,obs,delta):
     cu=bpy.data.curves.new(name,'CURVE');cu.dimensions='3D';cu.resolution_u=7
     cu.bevel_depth=1;cu.bevel_resolution=3;cu.use_fill_caps=True
@@ -233,6 +235,11 @@ def tube(name,points,radii,mat,obs,delta):
         bp.co=co;bp.radius=r;bp.handle_left_type='AUTO';bp.handle_right_type='AUTO'
     ob=bpy.data.objects.new(name,cu);bpy.context.collection.objects.link(ob);cu.materials.append(mat)
     obs.append((ob,delta))
+    return ob
+def vascular_link(name,points,radii,mat,obs,delta,side,sign,kind):
+    ob=tube('Connected vascular '+name,points,radii,mat,obs,delta)
+    vascular_links.append((ob,side,sign,kind))
+    return ob
 def vasculature(obs,sign):
     # Both exposed radial section planes. Capillary loops lie immediately next to
     # the osseous endplate; terminal vessel tips never cross its cartilage border.
@@ -244,7 +251,9 @@ def vasculature(obs,sign):
             v=depth if sign>0 else 1-depth
             p=Vector(band_point(a,r,v,BONE_H,sign*BONE_C,'bone',.035))
             return p+outward*raise_
-        # Three paired branching vascular trees along each radial slice.
+        # Original terminal paths stay bit-for-bit reproducible; the new
+        # connected marrow trunks share their exact roots and do not consume RNG.
+        roots={False:[],True:[]};beds=[]
         for j,center in enumerate((.19,.49,.78)):
             jitter=random.uniform(-.045,.045);center+=jitter
             for vein in (False,True):
@@ -252,17 +261,46 @@ def vasculature(obs,sign):
                 base=center+shift
                 mat=venous if vein else arterial
                 lean=random.uniform(-.06,.065);bend=random.uniform(-.035,.038);depth=random.uniform(.85,.97)
-                tube('Marrow vessel',[co(base+lean,depth,.001),co(base+bend,.70,.002),co(base+lean*.30,.49,.003),co(base,.36,.003)],[.014,.012,.009,.007],mat,obs,sign*.56)
+                root=co(base+lean,depth,.001);roots[vein].append((center,root))
+                tube('Marrow vessel',[root,co(base+bend,.70,.002),co(base+lean*.30,.49,.003),co(base,.36,.003)],[.014,.012,.009,.007],mat,obs,sign*.56)
                 for k in (-1,0,1):
                     end=center+k*.082+shift*.40
                     tube('Terminal branch',[co(base,.37,.003),co(base+(end-base)*.58,.25,.002),co(end,.13,.001)],[.007,.005,.0038],mat,obs,sign*.56)
+            bed=[]
             for k in (-1,0,1):
                 middle=center+k*.082
-                tube('Capillary bed loop',[co(middle-.014,.13,.001),co(middle-.020,.060,.002),co(middle+random.uniform(-.006,.007),random.uniform(.018,.032),.003),co(middle+.019,.055,.002),co(middle+.014,.13,.001)],[.0050,.0048,.0043,.0048,.0050],capillary,obs,sign*.56)
+                pts=[co(middle-.014,.13,.001),co(middle-.020,.060,.002),co(middle+random.uniform(-.006,.007),random.uniform(.018,.032),.003),co(middle+.019,.055,.002),co(middle+.014,.13,.001)]
+                tube('Capillary bed loop',pts,[.0050,.0048,.0043,.0048,.0050],capillary,obs,sign*.56)
+                bed.append((middle,pts))
+            beds.append(bed)
             # Fine anastomotic connectors close to the marrow/endplate boundary.
             for k in (-1,0):
                 left=center+k*.082;right=left+.082
                 tube('Capillary anastomosis',[co(left+.018,.075,.001),co((left+right)/2,.047,.001),co(right-.018,.075,.001)],[.0041,.0037,.0041],capillary,obs,sign*.56)
+        # Feed and return trunks connect each previously isolated branch tree.
+        # A modest depth separation and irregular contour preserve the
+        # distinction between arterial inflow and venous drainage.
+        for vein,items in roots.items():
+            mat=venous if vein else arterial;kind='venous' if vein else 'arterial'
+            # Follow the actual proximal stem positions rather than an abstract
+            # line across the cut surface. Keep both trunks in cancellous bone.
+            level=.76 if vein else .89
+            stations=[co(c+(.038 if vein else -.035),level+.028*sin(i*2.2+side),.006) for i,(c,_) in enumerate(items)]
+            for i,((c,r),station) in enumerate(zip(items,stations)):
+                vascular_link(kind+' feeder',[r,r.lerp(station,.48)+outward*.003,station],[.014,.012,.012],mat,obs,sign*.56,side,sign,kind)
+            for i in range(len(stations)-1):
+                mid=(items[i][0]+items[i+1][0])/2
+                vascular_link(kind+' marrow trunk',[stations[i],co(mid,level-.06*sin(i+1),.006),stations[i+1]],[.0135,.0125,.0135],mat,obs,sign*.56,side,sign,kind)
+        # Connect neighbouring capillary beds near the osseous interface.
+        # In the illustrative late stages, retain sparse fine channels rather
+        # than implying a universal increase of normal endplate vascularity.
+        for i in range(len(beds)-1):
+            if GRADE>=3 and i==1:continue
+            left,lp=beds[i][-1];right,rp=beds[i+1][0]
+            radius=.0042*(1-.24*D)
+            vascular_link('capillary interbed',[lp[3],co((left+right)/2,.095+.015*i,.004),rp[1]],[radius,radius*.85,radius],capillary,obs,sign*.56,side,sign,'capillary')
+        vascular_tips[(sign,side)]=[(middle,pts[4]) for bed in beds for middle,pts in bed]
+
 
 def af_cells(obs):
     # Elongated, directionally oriented cells distributed between collagen lamellae.
@@ -340,6 +378,7 @@ def build(cut):
         cortex=band('Lateral cortical shell',1.005,1.055,BONE_H,sign*BONE_C,cut,boneouter,'bone',152,.035)
         obs.append((cortex,sign*.56))
         if cut:vasculature(obs,sign)
+    ingrowth_roots=[]
     if GRADE:
         # Conceptual focal defects and neovascular ingrowth, not universal features.
         for sign in (-1,1):
@@ -349,7 +388,9 @@ def build(cut):
                 outward=Vector((cos(a),sin(a),0))*(-1 if a>0 else 1)
                 def v(z,rr):
                     return Vector(pnt(a,rr,z))+outward*.008
-                tube('Focal vascular ingrowth',[v(sign*.41,r),v(sign*.30,r),v(sign*(.26-.027*GRADE),r-.055),v(sign*(.19-.018*GRADE),r-.09)],[.011,.009,.006,.003],arterial,obs,0)
+                root=v(sign*.41,r)
+                tube('Focal vascular ingrowth',[root,v(sign*.30,r),v(sign*(.26-.027*GRADE),r-.055),v(sign*(.19-.018*GRADE),r-.09)],[.011,.009,.006,.003],arterial,obs,0)
+                ingrowth_roots.append((sign,-1 if a<0 else 1,r,root))
                 tube('Endplate fissure',[v(sign*.343,r-.025),v(sign*.31,r),v(sign*.265,r+.024)],[.012,.017,.009],boneinside,obs,0)
         # Compress the disc and move both vertebral bodies and endplates inward coherently.
         for ob,delta in obs:
@@ -358,6 +399,17 @@ def build(cut):
                 ob.scale.z*=HEIGHT
             else:
                 ob.location.z-=math.copysign(.27*(1-HEIGHT),delta)
+        # Both endpoints must be in the final compressed coordinate system:
+        # bone translates, disc/ingrowth shortens. Bridge only the representative
+        # focal pathological vessels and never healthy cartilage.
+        if cut:
+            for sign,side,r,root in ingrowth_roots:
+                tips=vascular_tips.get((sign,side),[])
+                if not tips:continue
+                _,p=min(tips,key=lambda item:abs(item[0]-r))
+                start=p.copy();start.z-=sign*.27*(1-HEIGHT)
+                end=root.copy();end.z*=HEIGHT
+                vascular_link('focal pathological feeder',[start,start.lerp(end,.47),end],[.0045,.006,.0105],arterial,obs,0,side,sign,'ingrowth')
     return obs
 def area(name,location,power,color,size):
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.color=color;d.shape='DISK';d.size=size
@@ -375,7 +427,28 @@ def position(angle,view):
     camd.ortho_scale=3.90 if view!='exploded' else 5.10
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['preview']
 mode=args[0];dest=os.path.abspath(os.environ.get('DISC_RENDER_DIR','disc-render-frames'));os.makedirs(dest,exist_ok=True)
-if mode=='validate':
+if mode=='vascular-links':
+    # Export only the added geometrically connected curves. Existing baked
+    # anatomy and cell textures remain unchanged; coordinates match the camera.
+    from mathutils.geometry import interpolate_bezier
+    build(True);bpy.context.view_layer.update()
+    curves=[]
+    for ob,side,sign,kind in vascular_links:
+        sp=ob.data.splines[0].bezier_points
+        points=[]
+        for i in range(len(sp)-1):
+            a,b=sp[i],sp[i+1]
+            for j,p in enumerate(interpolate_bezier(a.co,a.handle_right,b.handle_left,b.co,7)):
+                if i and j==0:continue
+                q=ob.matrix_world@(a.co if j==0 else b.co if j==6 else p)
+                radius=(a.radius+(b.radius-a.radius)*j/6)
+                points.append([round(q.x,5),round(q.y,5),round(q.z,5),round(radius,5)])
+        a=side*pi*.32
+        outward=(Vector(pnt(a+.001,1,0))-Vector(pnt(a-.001,1,0))).normalized()*(-side)
+        curves.append({'side':side,'sign':sign,'kind':kind,'normal':[round(v,5) for v in outward],'points':points})
+    with open(os.path.join(dest,'vascular-'+str(GRADE)+'.json'),'w') as f:json.dump(curves,f,separators=(',',':'))
+    print('Connected vascular curves:',len(curves))
+elif mode=='validate':
     obs=build(True)
     gel_ob=next(ob for ob,_ in obs if ob.name.startswith('Hydrogel nucleus pulposus'))
     bm=bmesh.new();bm.from_mesh(gel_ob.data)
@@ -398,7 +471,9 @@ else:
     view=mode;n=int(args[1]) if len(args)>1 else 24;start=int(args[2]) if len(args)>2 else 0;end=int(args[3]) if len(args)>3 else n
     obs=build(view!='intact')
     if view=='exploded':
-        for ob,delta in obs:ob.location.z+=delta
+        for ob,delta in obs:
+            ob.location.z+=delta
+            if ob.name.startswith('Connected vascular focal pathological'):ob.hide_render=True
     if view=='assemble':
         # Keep each object's local cell/structure position, then translate tissue layers together.
         base=[(ob,ob.location.z,delta) for ob,delta in obs]

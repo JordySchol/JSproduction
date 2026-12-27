@@ -642,6 +642,15 @@ function init(){
   }
   ctx.globalAlpha=1;
  }
+ function drawVascularConnections(view,angle,rect,gradeDelta=0,assembly=null){
+  if(!root.DiscVascularLinks||view==="intact")return;
+  const m=MODES[view],gap=assembly===null?(isExploded(view)?1:0):1-assembly;
+  const options={scale:assembly===null?m.scale:5.10-1.20*assembly,elevation:assembly===null?m.elevation:2.48+.02*assembly,gap,exploded:isExploded(view)};
+  root.DiscVascularLinks.drawLinks(ctx,m.grade||0,angle,rect,options,(x,y)=>{
+   const p=assembly===null?anatomyDeform(view,state.strain,x,y):{x,y};
+   return {x:p.x,y:gradeDelta?gradeWarpY(view,gradeDelta,p.y):p.y};
+  });
+ }
  function drawAssembly(progress){
   resize();canvas.dataset.quality="base";const d=assemblyFrame(progress),rect=frameRect(),a=load("assemble",d.a.group),b=load("assemble",d.b.group);
   if(!a.image||!b.image){a.promise.catch(()=>{});b.promise.catch(()=>{});return}
@@ -652,7 +661,8 @@ function init(){
   stage.classList.add("disc-drawn");
   drawFrame(first,1-d.mix,rect);
   if(d.mix>0){ctx.globalCompositeOperation="lighter";drawFrame(second,d.mix,rect);ctx.globalCompositeOperation="source-over"}
-  positionCallouts(rect,0,(d.a.index+d.mix)/ (ASSEMBLY_COUNT-1));
+  const assembly=(d.a.index+d.mix)/(ASSEMBLY_COUNT-1);drawVascularConnections("cutaway",0,rect,0,assembly);
+  positionCallouts(rect,0,assembly);
   return true;
  }
  function positionCallouts(rect,actualAngle,assembly=null,view=state.view){
@@ -689,7 +699,7 @@ function init(){
   if(!desc){
    if(lastDraw&&!gradeBlend?.active){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    drawFrame(lastDraw,1,rect);
+    drawFrame(lastDraw,1,rect);drawVascularConnections(lastDraw.view,lastDraw.angle??0,rect);
     positionCallouts(rect,lastDraw.angle??0,null,lastDraw.view);
    }
    return;
@@ -714,6 +724,7 @@ function init(){
     drawFrame(desc,1,rect,gradeDelta);
    }
   }else drawFrame(desc,1,rect,gradeDelta);
+  drawVascularConnections(state.view,moving()?state.pose:angle,rect,gradeDelta);
   if(gradeBlend?.active&&morph){
    const previousDelta=virtualGrade-morph.from;
    gradeBlend.blend(ts,(snapshot,context)=>{
