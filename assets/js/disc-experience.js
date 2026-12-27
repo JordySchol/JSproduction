@@ -726,10 +726,15 @@ function init(){
    });
   }else gradeBlend?.blend(ts);
   if(!gradeBlend?.active&&morph){morph=null;prefetchDetail(state.view)}
+  const lens=panel.dataset.atlasLens;
+  if(root.DiscAtlasStudio&&(lens==="mechanics"||lens==="biology")&&!isExploded(state.view)){
+   const regions=Object.keys(PARTS).map(part=>{const p=calloutProjection(state.view,angle,part,{grade:virtualGrade});if(p.occluded)return null;const q=anatomyDeform(state.view,state.strain,p.x,p.y);return [part,rect.x+q.x*rect.w,rect.y+q.y*rect.h,rect.w*(part==="np"?.18:part==="af"?.14:.12)]}).filter(Boolean);
+   root.DiscAtlasStudio.mapOverlay(ctx,regions,state.strain,lens,virtualGrade);
+  }
   positionCallouts(rect,moving()?state.pose:angle,null,state.view);
  }
  function tick(ts){
-  frame=0;if(!active||!ready)return;const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;
+  frame=0;if(!active||!ready||stage.dataset.atlasAlt==="true"){last=0;return}const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;
   if(intro!=="done"){
    if(intro==="waiting"&&introAssets&&introVisible){intro="playing";introElapsed=0;viewLabel.textContent="Assembling disc";hint.textContent="Assembling the disc…"}
    if(intro==="playing"){
@@ -779,6 +784,7 @@ function init(){
    .then(()=>{introAssets=true;request()}).catch(()=>{finishIntro();if(!ready)fallback()});
  }
  // The extension owns the severity/micro views. Stop the original turntable underneath.
+ panel.addEventListener?.("atlas:lens",()=>{if(stage.dataset.atlasAlt==="true"){gradeBlend?.cancel();hideTooltip();finishIntro();stop();if(frame)root.cancelAnimationFrame(frame);frame=0;last=0}else request()});
  panel.addEventListener?.("disc:pause",()=>{gradeBlend?.cancel();hideTooltip();finishIntro();stop();request()});
  panel.addEventListener?.("disc:grade",e=>changeView(gradeView(e.detail.grade,preferExploded),false,true));
  views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView==="intact"?"intact":gradeView(requestedGrade,b.dataset.discView==="exploded"),false,false)));
@@ -837,7 +843,7 @@ function init(){
  if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready&&lastDraw){resize();positionCallouts(frameRect(),lastDraw.angle??0,null,lastDraw.view)}}).observe(stage);else root.addEventListener("resize",request)
 }
 if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,atlasAssetFrame,atlasPath,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform,isExploded,gradeView,anatomyBands,NP_STAGES,npCellsAt,npCamera,npProject,npCoverage,refineNpFrame,finishAnatomyFrame,renderAnatomyFrame,enhanceTissueTextures,MOTION_FACTOR,motionFrame,motionBracket,snapMotionAngle,motionPath,motionDetailFrame,gradeWarpY,gradeWarpBands};
-if(typeof document!=="undefined")init();
+if(typeof document!=="undefined"){root.DiscAtlasMacro={anatomyBands,gradeView};init()}
 })(typeof window==="undefined"?globalThis:window);
 
 

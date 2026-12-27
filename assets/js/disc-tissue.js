@@ -193,7 +193,7 @@ function drawAFTension(ctx,grade,t){
   }
  });ctx.restore();
 }
-function drawDeformed(ctx,image,part,grade,t){
+function drawDeformed(ctx,image,part,grade,t,budget=54){
  const iw=image.naturalWidth||image.width||800,ih=image.naturalHeight||image.height||600;
  if(part!=="ep"){
   const a=deform(part,grade,t,0,0),b=deform(part,grade,t,800,600);
@@ -203,7 +203,7 @@ function drawDeformed(ctx,image,part,grade,t){
  // retaining the bone/endplate interface at its original projected position.
  const transform=ctx.getTransform?.(),sx=transform?.a||1,sy=transform?.d||1,tx=transform?.e||0,ty=transform?.f||0;
  const snapX=x=>(Math.round(x*sx+tx)-tx)/sx,snapY=y=>(Math.round(y*sy+ty)-ty)/sy;
- const strips=54;
+ const strips=budget;
  for(let i=0;i<strips;i++){
   const y=i*600/strips,next=(i+1)*600/strips,lo=deform(part,grade,t,0,y),hi=deform(part,grade,t,800,next),left=deform(part,grade,t,0,(y+next)/2),right=deform(part,grade,t,800,(y+next)/2);
   const dx=snapX(left[0]),ex=snapX(right[0]),dy=snapY(lo[1]),ey=snapY(hi[1]);
@@ -346,15 +346,20 @@ function processPlate(img,part){
  }catch{return Promise.resolve(img)}
 }
 const plateWorkerSource=typeof document!=="undefined"?document.currentScript?.src:null;
-function paint3D(ctx,t,part,image,grade=0,exploded=false,annotate=true,afAtlas=null){
+function paint3D(ctx,t,part,image,grade=0,exploded=false,annotate=true,afAtlas=null,lens="anatomy"){
  ctx.clearRect(0,0,800,600);
- const bg=ctx.createRadialGradient(400,295,50,400,295,480);bg.addColorStop(0,part==="np"?"#19333caa":"#19333c");bg.addColorStop(.64,part==="np"?"#10212d55":"#10212d");bg.addColorStop(1,"#0a142000");ctx.fillStyle=bg;ctx.fillRect(0,0,800,600);
  if(!image)return;
  if(exploded)ctx.drawImage(image,0,0,800,600);else if(part==="af"&&afAtlas)drawAFLoadPlate(ctx,afAtlas,grade,t);else drawDeformed(ctx,image,part,grade,t);
  const {flows,labels,secretors,nuclei}=(exploded?EXPLODED_GEOMETRY:MICRO_GEOMETRY)[part][grade],cycle=loadCycle(t);
+ // Restrict the qualitative map to rendered tissue alpha, before the background.
+ if(root.DiscAtlasStudio&&!exploded&&(lens==="mechanics"||lens==="biology")){
+  const point=part==="np"?labels.collagen:part==="af"?labels.fibers:labels.cep;
+  if(point){const [x,y]=deform(part,grade,t,...point);root.DiscAtlasStudio.mapOverlay(ctx,[[part,x,y,part==="af"?220:165]],cycle.strain,lens,grade)}
+ }
+ ctx.save();ctx.globalCompositeOperation="destination-over";const bg=ctx.createRadialGradient(400,295,50,400,295,480);bg.addColorStop(0,part==="np"?"#19333c66":"#19333c88");bg.addColorStop(.64,"#10212d33");bg.addColorStop(1,"#0a142000");ctx.fillStyle=bg;ctx.fillRect(0,0,800,600);ctx.restore();
  drawNuclei(ctx,part,grade,exploded?0:t,nuclei);
- if(part==="np"&&!exploded){drawNPSecretion(ctx,t,grade,secretors||[]);drawNPStress(ctx,t,grade,secretors||[])}
- for(const [kind,paths] of Object.entries(flows)){
+ if(part==="np"&&!exploded&&lens!=="mechanics"){drawNPSecretion(ctx,t,grade,secretors||[]);drawNPStress(ctx,t,grade,secretors||[])}
+ for(const [kind,paths] of Object.entries(lens==="mechanics"?{}:flows)){
   if(part==="af"&&["signal","tieSignal","matrix"].includes(kind))continue;
   if(kind==="immune"){
    // Macrophage-like cell moves up an ingrown vessel and exits locally.
@@ -390,7 +395,7 @@ function paint3D(ctx,t,part,image,grade=0,exploded=false,annotate=true,afAtlas=n
  }
  ctx.globalAlpha=1;
  // Tensile highlights follow actual collagen fascicles, not cell profiles.
- if(part==="af"&&!exploded&&annotate&&afAtlas)drawAFTension(ctx,grade,t);
+ if(part==="af"&&!exploded&&annotate&&afAtlas&&lens!=="biology")drawAFTension(ctx,grade,t);
  if(!annotate)return;
  ctx.font="600 14px system-ui, sans-serif";ctx.textBaseline="middle";
  const explodedPositions={np:{tie2:[22,75],cell:[625,102],aggrecan:[590,300],collagen:[21,500]},af:{},ep:{np:[582,75],cep:[580,298],bone:[588,508],capillary:[23,492],ingrowth:[24,106],immune:[24,177]}};
@@ -408,7 +413,7 @@ function paint3D(ctx,t,part,image,grade=0,exploded=false,annotate=true,afAtlas=n
   const bar=400/7.25,bx=555,by=522;ctx.strokeStyle="#cfdfdf";ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+bar,by);ctx.stroke();ctx.font="10px system-ui, sans-serif";ctx.fillStyle="#d1e4e9";ctx.fillText("~10 µm (reference)",bx,by+12);
  }
- if(!exploded)forceArrows(ctx,part,t);
+ if(!exploded&&lens!=="biology")forceArrows(ctx,part,t);
  if(exploded)return;
 
 }
@@ -458,22 +463,22 @@ function init(){
   }
  }
  function arrive(first){
-  if(reduced||!micro.animate)return;
+  if(reduced||!micro.animate){stage.classList.toggle("atlas-entering",false);return}
   const anchor=panel.querySelector('[data-disc-part="'+activePart+'"]')?.parentElement?.style;
   const x=anchor?.getPropertyValue('--anchor-x')||'50%',y=anchor?.getPropertyValue('--anchor-y')||'50%';
   micro.getAnimations().forEach(a=>a.cancel());
-  micro.animate([{opacity:0,transformOrigin:x+' '+y,transform:first?'scale(.43)':'scale(.97)'},{opacity:1,transformOrigin:x+' '+y,transform:'scale(1)'}],{duration:first?580:300,easing:'cubic-bezier(.2,.7,.18,1)'});
+  const arrival=micro.animate([{opacity:0,transformOrigin:x+' '+y,transform:first?'scale(.43)':'scale(.97)'},{opacity:1,transformOrigin:x+' '+y,transform:'scale(1)'}],{duration:first?580:300,easing:'cubic-bezier(.2,.7,.18,1)'});if(first){const token=generation;arrival.finished.then(()=>{if(token===generation)stage.classList.toggle("atlas-entering",false)}).catch(()=>{})}
  }
 
  function stop(){if(frame)root.cancelAnimationFrame(frame);frame=0;last=0;lastPaint=0}
  function updatePause(){pause.textContent=playing?"Pause cycle":"Play cycle";pause.setAttribute("aria-pressed",String(!playing));pause.hidden=exploded; if(explodeButton){explodeButton.textContent=exploded?"Assembled view":"Exploded view";explodeButton.setAttribute("aria-pressed",String(exploded))}}
- function render(ts){frame=0;if(mode!=="micro"||!ctx)return;const d=Math.min(root.devicePixelRatio||1,micro.clientWidth<640?1.75:2),w=Math.max(1,Math.round(micro.clientWidth*d)),h=Math.max(1,Math.round(micro.clientHeight*d));
+ function render(ts){frame=0;if(mode!=="micro"||!ctx||stage.dataset.atlasAlt==="true")return;const d=Math.min(root.devicePixelRatio||1,micro.clientWidth<640?1.75:2),w=Math.max(1,Math.round(micro.clientWidth*d)),h=Math.max(1,Math.round(micro.clientHeight*d));
   if(micro.width!==w||micro.height!==h){micro.width=w;micro.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="medium"}
   if(playing&&!exploded&&last)elapsed+=rate*Math.max(0,Math.min(.05,(ts-last)/1000));
   last=ts;
   // Cap passive microscopy animation at a smooth 30 fps; controls redraw immediately.
   if(playing&&!exploded&&lastPaint&&ts-lastPaint<30&&!gradeBlend?.active){if(visible&&image)frame=root.requestAnimationFrame(render);return}
-  lastPaint=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,displayedGrade,exploded,annotate,activePart==="af"&&afMotionGrade===displayedGrade?afMotion:null);
+  lastPaint=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,displayedGrade,exploded,annotate,activePart==="af"&&afMotionGrade===displayedGrade?afMotion:null,panel.dataset.atlasLens||"anatomy");
   const blending=gradeBlend?.blend(ts);
   if(timeline&&!exploded){
    const cycle=loadCycle(elapsed),phase=activePart==="af"?afPhase(elapsed):cycle.rest?"Rest":cycle.loading?"Compression":"Recovery";
@@ -513,6 +518,7 @@ function init(){
   const first=!mode;const switching=mode==="micro"&&activePart===part;if(!switching)exploded=false;
   const changingGrade=switching&&grade!==activeGrade&&!!image;
   if(!changingGrade){gradeBlend?.cancel();image=null}
+  if(first&&!reduced)stage.classList.toggle("atlas-entering",true);else if(!first)stage.classList.toggle("atlas-entering",false);
   show("micro");activePart=part;stage.dataset.microPart=part;activeGrade=grade;if(!switching)elapsed=0;failed=false;
   const key=(exploded?"exploded-":"")+part+"-"+grade;
   title.textContent=TISSUES[part].title+" · "+GRADES[grade][0]+(exploded?" · Exploded":"");
@@ -523,13 +529,13 @@ function init(){
   const immuneLegend=el("disc-micro-immune");if(immuneLegend)immuneLegend.hidden=part!=="ep"||grade<3;
   const vascularLegend=el("disc-micro-vascular");if(vascularLegend)vascularLegend.hidden=part!=="ep"||grade<3;
   panel.querySelectorAll("[data-micro-legend]").forEach(b=>{b.hidden=b.dataset.microLegend!==part});
-  sync();updatePause();const token=generation;
+  sync();updatePause();panel.dispatchEvent(new CustomEvent("atlas:scale"));const token=generation;
   // Keep drawing the previous plate with its own tissue geometry until
   // the requested grade is ready. A stale decode must never replace it.
   function present(plate){
    if(changingGrade)gradeBlend?.capture();
    image=plate;displayedGrade=grade;status.textContent="";redraw();
-   if(part==="af"&&!exploded)requestAFMotion(grade);
+   if(part==="af"&&!exploded&&stage.dataset.atlasAlt!=="true")requestAFMotion(grade);
    if(!changingGrade)arrive(first);
   }
   if(cache[key]){present(cache[key]);return}
@@ -543,22 +549,23 @@ function init(){
     openMicro(part,displayedGrade);
     status.textContent="Stage unavailable. Previous stage retained.";return;
    }
-   failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
+   stage.classList.toggle("atlas-entering",false);failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
   img.src=microPath(part,grade,exploded)+(part==="af"?"?v=af-architecture-20261227":"?v=histology-20261227");
  }
- function backToAnatomy(){root.clearTimeout?.(gradeTimer);gradeTimer=0;gradeBlend?.cancel();show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus()}
+ function backToAnatomy(){stage.classList.toggle("atlas-entering",false);root.clearTimeout?.(gradeTimer);gradeTimer=0;gradeBlend?.cancel();show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus();panel.dispatchEvent(new CustomEvent("atlas:scale"));if(!reduced&&stage.dataset.atlasAlt!=="true"){el("disc-canvas")?.animate?.([{opacity:.45,transform:"scale(1.045)"},{opacity:1,transform:"scale(1)"}],{duration:330,easing:"ease-out"})}}
  slider.addEventListener("input",severity);updateGrade(Number(slider.value));
  panel.addEventListener("disc:grade-ready",e=>{if(mode==="micro"||gradeTimer)return;slider.value=String(e.detail.grade);updateGrade(e.detail.grade)});
  back.addEventListener("click",backToAnatomy);
  pause.addEventListener("click",()=>{playing=!playing;stop();updatePause();render(performance.now())});
  if(explodeButton)explodeButton.addEventListener("click",()=>{exploded=!exploded;openMicro(activePart,activeGrade)});
+ panel.addEventListener("atlas:lens",()=>{if(stage.dataset.atlasAlt==="true")stop();else if(mode==="micro"){if(activePart==="af"&&!exploded)requestAFMotion(displayedGrade);redraw()}});
  panel.addEventListener("disc:micro",e=>openMicro(e.detail?.part||"np"));
  panel.querySelectorAll("[data-disc-part]").forEach(b=>b.addEventListener("click",()=>{openMicro(b.dataset.discPart)}));
  panel.querySelectorAll("[data-disc-view]").forEach(b=>b.addEventListener("click",()=>{if(mode)show("")}));
- panel.addEventListener("keydown",e=>{if(e.key==="Escape"&&mode)backToAnatomy()});
+ panel.addEventListener("keydown",e=>{if(e.key==="Escape"&&mode&&!panel.classList.contains?.("atlas-presentation"))backToAnatomy()});
  if("IntersectionObserver" in root)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stop();else if(mode==="micro"&&!frame)render(performance.now())}).observe(stage);
  if("ResizeObserver" in root)new ResizeObserver(()=>{if(mode==="micro"&&!frame)render(performance.now())}).observe(stage);
 }
 if(typeof module==="object"&&module.exports)module.exports={GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud,cepExchange,EXPLODED_GEOMETRY,forceArrows,EVIDENCE,evidenceFor,npStressMarkers,afFrameAt,afPhase,afLoadPath,afTensionPaths,drawAFLoadPlate};
-if(typeof document!=="undefined")init();
+if(typeof document!=="undefined"){root.DiscAtlasMicro={drawDeformed,drawAFLoadPlate,afLoadPath};init()}
 })(typeof window==="undefined"?globalThis:window);
