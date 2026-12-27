@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#080e19"/><circle cx="32" cy="32" r="23" fill="none" stroke="#68e0d3" stroke-width="1.5" opacity=".3"/><path d="M27 10c-10 9-8 15 2 21s12 10 4 16-6 7-1 9" fill="none" stroke="#68e0d3" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="10" r="3.5" fill="#b9fff7"/><circle cx="28" cy="31" r="3" fill="#b9fff7"/><circle cx="33" cy="47" r="3" fill="#b9fff7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 64 64">
+  <title>Jordy Schol signature monogram</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#192a35"/>
+      <stop offset=".52" stop-color="#080e19"/>
+      <stop offset="1" stop-color="#050a12"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#c3fff6"/>
+      <stop offset=".45" stop-color="#68e0d3"/>
+      <stop offset="1" stop-color="#20b7ac"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#bg)" stroke="#31444e" stroke-width="1.25"/>
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#68e0d3" stroke-opacity=".15" stroke-width="1"/>
+  <g fill="none" stroke="url(#ink)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 16H31L32 40 13 48 21 33"/>
+    <path d="M32 23 53 12M32 40 53 33 24 54"/>
+  </g>
+</svg>
