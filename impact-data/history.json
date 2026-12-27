@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T08:14:30+00:00",
+  "updated_at": "2026-12-27T13:58:09+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -13066,8 +13066,8 @@
     },
     {
       "date": "2026-12-27",
-      "collected_at": "2026-12-27T08:14:30+00:00",
-      "collection_started_at": "2026-12-27T08:14:10+00:00",
+      "collected_at": "2026-12-27T13:58:09+00:00",
+      "collection_started_at": "2026-12-27T13:57:51+00:00",
       "new_references": {},
       "papers": {
         "10.1007/s00586-026-10373-w": {
@@ -13163,7 +13163,7 @@
         "10.1002/jsp2.1348": {
           "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis",
           "year": 2024,
-          "dimensions_citations": 40,
+          "dimensions_citations": 41,
           "openalex_citations": 42
         },
         "10.3928/24748307-20240515-02": {
@@ -13265,7 +13265,7 @@
         "10.1002/jsp2.1150": {
           "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section",
           "year": 2021,
-          "dimensions_citations": 133,
+          "dimensions_citations": 134,
           "openalex_citations": 140
         },
         "10.3390/ijms22094723": {
