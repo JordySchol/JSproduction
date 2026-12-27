@@ -111,7 +111,7 @@
   // Add another site here once its owner grants Google reporting access.
   const COMPARISON_SITES=Object.freeze([
     {key:'jordy',name:'Jordy Schol',domain:'jordyschol.com',propertyId:CONFIG.propertyId,streamId:CONFIG.streamId,searchSite:'sc-domain:jordyschol.com',color:'#65ded4'},
-    {key:'luca',name:'Luca Ambrosio',domain:'lucaambrosio.com',propertyId:'',streamId:'16633725906',searchSite:'sc-domain:lucaambrosio.com',color:'#e6a088'}
+    {key:'luca',name:'Luca Ambrosio',domain:'lucaambrosio.com',propertyId:'571728772',streamId:'16633725906',searchSite:'sc-domain:lucaambrosio.com',color:'#e6a088'}
   ]);
   const COMPARISON_METRICS=['totalUsers','sessions','screenPageViews'];
   function comparisonPeriod(days,now=new Date()){

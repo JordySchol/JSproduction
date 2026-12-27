@@ -106,8 +106,8 @@ test('authorized mock account receives graphs, refresh and disconnect clear priv
  a.authorization().callback({access_token:'test-token',scope:vd.SCOPE,expires_in:3600});await flush();
  assert.equal(a.nodes.get('vd-reports').hidden,false);assert.equal(a.nodes.get('vd-total-users').textContent,'5');assert.equal(a.nodes.get('vd-engagement').textContent,'31s');
  assert.equal(a.nodes.get('vd-trend-chart').querySelectorAll('circle').length,3);assert.ok(a.nodes.get('vd-map').querySelectorAll('path').length>0);
- assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,2);assert.equal(a.calls.filter(url=>url.endsWith('/searchAnalytics/query')).length,8);assert.equal(a.calls.length,12);
- a.click('vd-refresh');await flush();assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,4);assert.equal(a.calls.length,23);
+ assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,2);assert.equal(a.calls.filter(url=>url.endsWith('/searchAnalytics/query')).length,8);assert.equal(a.calls.length,13);
+ a.click('vd-refresh');await flush();assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,4);assert.equal(a.calls.length,25);
  a.click('vd-disconnect');assert.equal(a.revoked(),1);assert.equal(a.nodes.get('vd-reports').hidden,true);assert.equal(a.nodes.get('vd-total-users').textContent,'N/A');assert.equal(a.nodes.get('vd-map').children.length,0);
 });
 test('insufficient scope and expired token never reveal private reports',async()=>{
@@ -131,7 +131,7 @@ test('the production client is connected to the correct property and remains aut
  a.click('vd-connect');a.click('vd-connect');assert.equal(a.authorization().client_id,vd.CONFIG.clientId);
  assert.deepEqual(a.calls,[]);
  a.authorization().callback({access_token:'test-token',scope:vd.SCOPE,expires_in:3600});await flush();
- assert.ok(a.calls.filter(url=>url.includes('analyticsdata.googleapis.com')).every(url=>url.includes('/properties/570271760:batchRunReports')||url.includes('/properties/570271760:runReport')));
+ assert.ok(a.calls.filter(url=>url.includes('analyticsdata.googleapis.com')).every(url=>url.includes('/properties/570271760:batchRunReports')||url.includes('/properties/570271760:runReport')||url.includes('/properties/571728772:runReport')));
  assert.equal(a.nodes.get('vd-total-users').textContent,'5');
  a.click('vd-disconnect');assert.equal(a.nodes.get('vd-reports').hidden,true);
 });
@@ -166,13 +166,13 @@ test('comparison uses identical exact calendar dates and stream-specific aggrega
  assert.equal(vd.comparisonMetrics(results[1]).users,5);
  assert.equal(vd.comparisonPlan({...s[1],propertyId:''},range),null);
 });
-test('comparison is hidden and cleared on disconnect; an entered Luca property is fetched only after authorization',async()=>{
+test('comparison is hidden and cleared on disconnect; the configured Luca property is fetched only after authorization',async()=>{
  const a=app();
- a.nodes.get('vd-luca-property').value='999999999';
+ assert.equal(a.nodes.get('vd-luca-property-setup').hidden,true);
  assert.deepEqual(a.calls,[]);
  a.click('vd-connect');a.click('vd-connect');
  a.authorization().callback({access_token:'test-token',scope:vd.SCOPE,expires_in:3600});await flush();
- assert.ok(a.calls.some(url=>url.includes('/properties/999999999:runReport')));
+ assert.ok(a.calls.some(url=>url.includes('/properties/571728772:runReport')));
  assert.equal(a.nodes.get('vd-compare-results').children.length,1);
  a.nodes.get('vd-compare-period').value='7';await a.nodes.get('vd-compare-period').fire('change');await flush();
  assert.ok(a.nodes.get('vd-compare-status').textContent.includes('Shared reporting dates'));
