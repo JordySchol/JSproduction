@@ -13,7 +13,7 @@ out=os.environ.get('MICRO_RENDER_DIR','micro-render-frames')
 os.makedirs(out,exist_ok=True); random.seed({'np':44,'af':45,'ep':46}[mode])
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 S=bpy.context.scene
-S.render.engine='CYCLES';S.cycles.samples=int(os.environ.get('MICRO_SAMPLES','24'));S.cycles.use_denoising=False
+S.render.engine='CYCLES';S.cycles.samples=int(os.environ.get('MICRO_SAMPLES','24'));S.cycles.use_denoising=os.environ.get('MICRO_DENOISE','0')=='1'
 S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.055;S.cycles.max_bounces=7;S.cycles.transparent_max_bounces=12;S.cycles.transmission_bounces=4;S.cycles.diffuse_bounces=2
 S.render.resolution_x=int(os.environ.get('MICRO_WIDTH','960'));S.render.resolution_y=round(S.render.resolution_x*.75);S.render.resolution_percentage=100
 S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA';S.render.film_transparent=True
@@ -44,7 +44,20 @@ artery=mat('Capillary blood lumen',(.63,.065,.08),.28,.08,0,.08)
 vein=mat('Marrow venous vessel',(.31,.045,.16),.35,.05)
 gel=mat('Water-rich ECM',(.08+.42*deg,.38-.13*deg,.40-.30*deg),.24+.25*deg,.03,.83-.24*deg,.06+.18*deg)
 fibrotic=mat('Fibrotic collagen I',(.60,.36,.16),.51,.04,0,.16)
-mineral=mat('Focal CEP mineralization',(.70,.65,.47),.58,.03,0,.4)
+mineral=mat('Focal CEP mineralization',(.81,.73,.48),.58,.03,0,.4)
+scar_pcm=mat('Dense pericellular cluster matrix',(.37,.28,.35),.48,.08,.60,.18)
+cleft_inner=mat('Recessed fibrotic fissure walls',(.19,.115,.08),.75,.02,0,.20)
+# Matrix density varies spatially rather than changing to a uniformly solid color.
+def heterogeneity(m,base,amount,scale):
+ n=m.node_tree.nodes;l=m.node_tree.links;b=n.get('Principled BSDF')
+ tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=scale;tex.inputs['Detail'].default_value=3.2;tex.inputs['Roughness'].default_value=.62
+ coord=n.new('ShaderNodeTexCoord');l.new(coord.outputs['Generated'],tex.inputs['Vector'])
+ ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].position=.20;ramp.color_ramp.elements[1].position=.80
+ ramp.color_ramp.elements[0].color=(*(max(0,c*(1-amount)) for c in base),1)
+ ramp.color_ramp.elements[1].color=(*(min(1,c*(1+amount)) for c in base),1)
+ l.new(tex.outputs['Fac'],ramp.inputs[0]);l.new(ramp.outputs[0],b.inputs['Base Color'])
+heterogeneity(gel,(.08+.42*deg,.38-.13*deg,.40-.30*deg),.14+.21*deg,4.5)
+heterogeneity(plate,(.16+.28*deg,.42+.08*deg,.41-.17*deg),.10+.21*deg,6.5)
 def smooth(o):
  for p in o.data.polygons:p.use_smooth=True
  return o
@@ -145,7 +158,33 @@ def np_scene():
  centers=[(-1.68,-.55,.12),(.03,.35,.35),(1.50,-.35,-.02),(-.65,1.0,-.70),(1.52,1.03,-.75),(-1.2,-.5,-.93)]
  centers=centers[:[6,6,5,4,3][grade]]
  if grade>=2:centers[1]=(.46,.03,.30)
- sphere('Hydrated translucent extracellular matrix',(0,.18,-.21),(2.85,1.36,1.23-.28*deg),gel,noise=.045+.06*deg)
+ matrix=sphere('Hydrated translucent extracellular matrix',(0,.18,-.21),(2.85,1.36,1.23-.28*deg),gel,noise=.045+.06*deg)
+ # A recessed irregular cleft is a true mesh subtraction, not a line drawn on the image.
+ if grade>=2:
+  cx=-.33; z=-.56; length=.95+.43*deg; gap=.035+.092*deg
+  xs=[cx-length+2*length*i/12 for i in range(13)]
+  profile=[(x,z+.08*sin(i*.81)+.035*sin(i*2.2)) for i,x in enumerate(xs)]
+  polygon=[(x,q+gap*(.50+.50*sin(pi*i/12))) for i,(x,q) in enumerate(profile)]
+  polygon+= [(x,q-gap*(.50+.50*sin(pi*i/12))) for i,(x,q) in reversed(list(enumerate(profile)))]
+  v=[(x,y,q) for y in (-1.62,-.10+.28*deg) for x,q in polygon];n=len(polygon)
+  f=[tuple(reversed(range(n))),tuple(range(n,n*2))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
+  mesh=bpy.data.meshes.new('Irregular NP cleft cutter');mesh.from_pydata(v,[],f);mesh.update()
+  cut=bpy.data.objects.new('NP cleft cutter',mesh);bpy.context.collection.objects.link(cut)
+  # Recalculate face normals to keep the cutter watertight.
+  import bmesh
+  bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(mesh);bm.free()
+  cut.data.materials.append(cleft_inner);matrix.data.materials.append(cleft_inner)
+  bpy.context.view_layer.objects.active=matrix;mod=matrix.modifiers.new('Focal intranuclear cleft','BOOLEAN');mod.operation='DIFFERENCE';mod.object=cut;mod.solver='EXACT';mod.material_mode='TRANSFER'
+  bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(cut,do_unlink=True)
+  lab('cleft',(cx,-1.10,z))
+ # In degenerate human discs, clusters coexist with fewer healthy isolated cells.
+ # The illustrated cluster is a small local example, not a stage-specific cell count.
+ if grade>=2:
+  center=Vector((.36,-.57,.42-.065*deg))
+  sphere('Cluster pericellular matrix sheath',center,(.50,.30,.33),scar_pcm,noise=.10)
+  for k,offset in enumerate([(-.23,-.08,.04),(.20,-.08,.08),(.025,.02,-.17)][:2 if grade==2 else 3]):
+   p=center+Vector(offset);cellbody(p,(.17,.135,.155),halo=False)
+  lab('cluster',center+Vector((0,-.18,.065)))
  for i,p in enumerate(centers):
   size=(.48 if i in (0,2) else .34)*(1-.06*deg);is_tie=i==0 and grade<2
   cellbody(p,(size,size*.83,size*(.9-.13*deg)),progenitor=is_tie)
@@ -160,7 +199,7 @@ def np_scene():
  for i in range(235+grade*42):
   a=Vector((random.uniform(-2.65,2.65),random.uniform(-1.12,1.31),random.uniform(-1.10,.92)))
   b=a+Vector((random.uniform(-.60,.60)*(1+.42*deg),random.uniform(-.46,.46),random.uniform(-.38,.38)))
-  if all((a-Vector(c)).length>.55 and (b-Vector(c)).length>.5 for c in centers):
+  if all((a-Vector(c)).length>.55 and (b-Vector(c)).length>.5 for c in centers) and not (grade>=2 and abs(a.x+.33)<1.35 and a.y<.2 and abs(a.z+.56)<.15):
    (scar if i%8 < grade else fibers).append(wave(a,b,.025+.035*deg,random.random()*6,20))
  # One visible, accurately anchored collagen bundle in the foreground.
  anchor_fiber=wave((-2.30,-.91,-.39),(-1.73,-.98,-.70),.034,1.5,28)
@@ -172,7 +211,7 @@ def np_scene():
  # reduce abundance and hydration along the degeneration continuum.
  for i in range([1100,830,505,265,110][grade]):
   p=Vector((random.uniform(-2.65,2.65),random.uniform(-1.14,1.23),random.uniform(-1.1,.92)))
-  if all((p-Vector(c)).length>.57 for c in centers) and (p.x/2.9)**2+((p.y-.10)/1.45)**2+((p.z+.18)/1.35)**2<1.30:points.append(p)
+  if all((p-Vector(c)).length>.57 for c in centers) and (p.x/2.9)**2+((p.y-.10)/1.45)**2+((p.z+.18)/1.35)**2<1.30 and not (grade>=2 and (p.x+.6)**2+(p.z+.42)**2<.16+.35*deg):points.append(p)
  # Place a visible real HA aggregate close to the front surface for the label,
  # using its actual 3D center rather than an arbitrary anatomical coordinate.
  pg_anchor=(.74,-1.00,-.69)
@@ -189,13 +228,13 @@ def af_scene():
  for i in range(5):
   layer_before=set(bpy.context.scene.objects)
   cy=.9-i*.39;cx=(i-2)*.38;ww=5.4-i*.56;hh=2.34-i*.12
-  if i%2 and grade>=2:cy-=.12*deg
+  if i%2 and grade>=2:cy-=.30*deg
   if grade>=3 and i>=2:
-   gap=.10+.09*deg;cut=.56;left=cx-ww/2;right=cx+ww/2
+   gap=.095+.10*deg;cut=.48+.13*sin(i*1.7);left=cx-ww/2;right=cx+ww/2
    for j,(a,b) in enumerate([(left,cut-gap),(cut+gap,right)]):
     if b>a:slab('Fissured lamella '+str(i+1),( (a+b)/2,cy,0),(b-a,.22,hh),slabmat[i],.045)
   else:slab('Lamella '+str(i+1),(cx,cy,0),(ww,.22,hh),slabmat[i],.055)
-  angle=(1 if i%2==0 else -1)*pi/6;d=Vector((cos(angle),0,sin(angle)));n=Vector((-sin(angle),0,cos(angle)))
+  angle=(1 if i%2==0 else -1)*(pi/6+.10*deg*sin(i*2.1));d=Vector((cos(angle),0,sin(angle)));n=Vector((-sin(angle),0,cos(angle)))
   bundles=[]
   for j in range(-48,49):
    offset=j*.047;pts=[];phase=random.random()*6
@@ -203,7 +242,7 @@ def af_scene():
     t=-4+8*k/115;p=Vector((cx,cy-.135,0))+n*offset+d*t
     if abs(p.x-cx)<ww/2-.035 and abs(p.z)<hh/2-.035:
      # progressive disrupted, wavering fibers; discrete radial fissure in advanced stages
-     if grade>=2 and i>=2 and abs(p.x-.55-.13*sin(p.z*5))<.04+deg*.10 and (abs(p.z)<deg*.9 or grade>=3):
+     if grade>=2 and i>=2 and abs(p.x-(.48+.13*sin(i*1.7))-.11*sin(p.z*5))<.04+deg*.13 and (abs(p.z)<deg*.9 or grade>=3):
       if len(pts)>2:bundles.append(pts)
       pts=[];continue
      pts.append(p+n*((.010+.052*deg)*sin(t*9+phase)) +Vector((0,.009*sin(t*13+j*.29),0)))
@@ -219,10 +258,20 @@ def af_scene():
    for j in range(14-grade*2):
     x=cx-ww*.40+j*ww*.75/max(1,14-grade*2);p=Vector((x,cy-.17,-hh*.40));q=p+Vector((.12,-.37,.04));bridges.append(wave(p,q,.018+.02*deg,j,10))
    paths('Elastic interlamellar bridges',bridges,.006,elastic,1)
+  if grade>=2 and i==4:
+   lab('fissure',(.48+.13*sin(i*1.7),cy-.14,.03))
+   # Representative rounded cells near a damaged lamella, distinct from normal spindle cells.
+   if grade>=3:
+    center=Vector((.96,cy-.20,-.18))
+    for off in [(-.12,0,.07),(.13,0,-.06)]:
+     cellbody(center+Vector(off),(.135,.093,.115),angle,halo=True)
+    lab('cluster',center)
   if exploded:
    shift=Vector(((i-2)*.87,-(i-2)*.22,-(i-2)*.12))
    for o in set(bpy.context.scene.objects)-layer_before:o.location+=shift
-   if i==4 and 'cells' in labels:labels['cells']=tuple(Vector(labels['cells'])+shift)
+   if i==4:
+    for key in ('cells','fissure','cluster'):
+     if key in labels:labels[key]=tuple(Vector(labels[key])+shift)
  lab('fibers',(-.40,-.72,.62));lab('lamella',(-2.40,.5,.42));lab('bridges',(-1.4,-.35,-.90))
  if exploded:
   for key,i in [('fibers',4),('lamella',0),('bridges',3)]:
@@ -274,10 +323,13 @@ def ep_scene():
  paths('NP collagen network',fibers,.005+.005*deg,coll2 if grade<2 else fibrotic)
  holes=[] if grade<3 else [(.20,.13 if grade==3 else .18)] if grade==3 else [(.20,.18),(1.38,.16)]
  irregular_cep(holes)
+ if holes:lab('defect',(holes[0][0],-1.02,.43))
  if grade:
   for j in range(grade*12):
    x=-2.55+random.random()*5.1;y=(-.995 if j%2==0 else -1+random.random()*2.0);z=.28+random.random()*.24
-   if not any(abs(x-c)<w+.04 for c,w in holes):sphere('Focal calcified cartilage',(x,y,z),(.05+.11*deg,.05+.08*deg,.035+.06*deg),mineral,noise=.25)
+   if not any(abs(x-c)<w+.04 for c,w in holes):
+    sphere('Focal calcified cartilage',(x,y,z),(.05+.11*deg,.05+.08*deg,.035+.06*deg),mineral,noise=.25)
+    if j%2==0 and 'mineral' not in labels:lab('mineral',(x,y,z))
  # Declining representative chondrocytes; distribute remaining cells throughout
  # the field rather than simply removing the rightmost column.
  count=[16,13,9,6,3][grade]
@@ -372,7 +424,7 @@ if exploded and mode!='af':
    elif o.name.startswith(('Hydrated translucent extracellular','Hyaluronan filaments','Aggrecan protein','Aggrecan GAG')):offset_object(o,pgscale,pgshift)
    else:offset_object(o,cellscale,cellshift)
   for key in labels:
-   sc,sh=(collscale,collshift) if key=='collagen' else (pgscale,pgshift) if key=='aggrecan' else (cellscale,cellshift)
+   sc,sh=(collscale,collshift) if key=='collagen' else (pgscale,pgshift) if key in ('aggrecan','cleft') else (cellscale,cellshift)
    labels[key]=offset_point(labels[key],sc,sh)
  elif mode=='ep':
   bpy.context.view_layer.update()

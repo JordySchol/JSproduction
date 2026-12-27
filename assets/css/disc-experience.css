@@ -232,3 +232,18 @@
  #interactive-disc .disc-view-hint:after{content:'Drag to rotate · Tap a tissue';font-size:10px}
  #interactive-disc .disc-micro-legend-panel{grid-template-columns:1fr 1fr;font-size:12px}
 }
+
+/* Evidence-linked teaching content, tucked away until a visitor expands it. */
+#interactive-disc .disc-idd-references{display:flex;flex-wrap:wrap;gap:5px 7px;margin-top:9px}
+#interactive-disc .disc-idd-references a{font-size:10px;line-height:1.3;color:#a1e5da;border:1px solid #41676866;border-radius:4px;padding:3px 6px;text-decoration:none}
+#interactive-disc .disc-idd-references a:hover,#interactive-disc .disc-idd-references a:focus-visible{border-color:#8de4d6;text-decoration:underline}
+#interactive-disc .disc-evidence-panel{grid-column:1/-1;color:#b8cdd7;margin:10px 0 0;padding:11px 15px;background:#0d202b80;border:1px solid #4d75843d;border-radius:9px}
+#interactive-disc .disc-evidence-panel summary{cursor:pointer;color:#b3e7e0;font-size:13px;font-weight:650}
+#interactive-disc .disc-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:15px}
+#interactive-disc .disc-evidence-grid article{border-left:2px solid #5cc1b2;padding-left:12px;min-width:0;font-size:12px}
+#interactive-disc .disc-evidence-grid article[hidden]{display:none}
+#interactive-disc .disc-evidence-grid h3{font-size:15px;margin:0 0 6px;color:#e5f3f4}
+#interactive-disc .disc-evidence-grid p{font-size:13px;line-height:1.55;margin:6px 0}
+#interactive-disc .disc-evidence-mechanism,#interactive-disc .disc-evidence-note{color:#b5c9d4}
+#interactive-disc .disc-evidence-note{font-size:12px;line-height:1.6;margin:14px 0 0}
+#interactive-disc .disc-evidence-panel a{color:#91e0d3;text-decoration:underline;text-underline-offset:2px}

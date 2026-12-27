@@ -12,7 +12,7 @@ test('micro scene is deterministic and contains distinct cells, collagen, proteo
 test('homepage has one accessible IDD slider and microenvironment affordances',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
  for(const id of ['disc-idd-slider','disc-callouts','disc-micro-canvas','disc-tissue-back','disc-micro-pause'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
- assert.match(html,/label for="disc-idd-slider"/);assert.match(html,/class="disc-controls"/);assert.doesNotMatch(html,/class="disc-annotation"/);assert.match(html,/role="tooltip"/);assert.doesNotMatch(html,/id="disc-idd-controls"[^>]*hidden/);assert.doesNotMatch(html,/id="disc-idd-mode"|class="disc-parts"/);assert.equal((html.match(/data-disc-part="/g)||[]).length,3);assert.match(html,/not a clinical grading system/);assert.match(html,/assets\/js\/disc-tissue\.js/);assert.doesNotMatch(html,/data-disc-view="intact"/);
+ assert.match(html,/label for="disc-idd-slider"/);assert.match(html,/class="disc-controls"/);assert.doesNotMatch(html,/class="disc-annotation"/);assert.match(html,/role="tooltip"/);assert.doesNotMatch(html,/id="disc-idd-controls"[^>]*hidden/);assert.doesNotMatch(html,/id="disc-idd-mode"|class="disc-parts"/);assert.equal((html.match(/data-disc-part="/g)||[]).length,3);assert.match(html,/not Pfirrmann MRI grades or a histological score/);assert.match(html,/assets\/js\/disc-tissue\.js/);assert.doesNotMatch(html,/data-disc-view="intact"/);
 });
 test('interactive severity updates turntable and micro view pauses and exits',async()=>{
  const vm=require('node:vm'),source=fs.readFileSync(path.join(__dirname,'../assets/js/disc-tissue.js'),'utf8'),ids={},frames=new Map();let frame=0;
@@ -51,7 +51,13 @@ test('15 distinct 3D anatomy renders have projected callouts and flows',()=>{
  const hashes=new Set();
  for(const part of ['np','af','ep'])for(let grade=0;grade<5;grade++){
   const b=fs.readFileSync(path.join(__dirname,'..',microPath(part,grade)));assert.ok(b.length>20000);assert.equal(b.subarray(8,12).toString(),'WEBP');hashes.add(require('node:crypto').createHash('sha256').update(b).digest('hex'));
-  const expected=Object.keys(TISSUES[part].labels).filter(k=>!(part==='np'&&k==='tie2'&&grade>=2)&&!(part==='ep'&&grade<3&&['ingrowth','immune'].includes(k)));
+  const edu=microPath(part,grade).includes('disc-micro-edu');
+  const expected=Object.keys(TISSUES[part].labels).filter(k=>{
+   if(part==='np'){if(k==='tie2')return grade<2;if(['cluster','cleft'].includes(k))return edu&&grade>=2;}
+   if(part==='af'){if(k==='fissure')return edu&&grade>=2;if(k==='cluster')return edu&&grade>=3;}
+   if(part==='ep'){if(['ingrowth','immune'].includes(k))return grade>=3;if(k==='mineral')return edu&&grade>=1;if(k==='defect')return edu&&grade>=3;}
+   return true;
+  });
   assert.deepEqual(Object.keys(MICRO_GEOMETRY[part][grade].labels).sort(),expected.sort());
   const calls=[];const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(){return true}});
   paint3D(ctx,0,part,{},grade);assert.ok(calls.some(c=>c[0]==='drawImage'));const before=JSON.stringify(calls);calls.length=0;paint3D(ctx,5,part,{},grade);assert.notEqual(JSON.stringify(calls),before);
@@ -111,7 +117,8 @@ test('silver secretion markers increase in healthy tissue and retain Tie2-specif
 
 test('every tissue grade projects all intracellular nuclei from its actual 3D scene',()=>{
  for(const [part,counts] of Object.entries({np:[6,6,5,4,3],af:[15,15,15,10,10],ep:[21,18,13,12,12]})){
-  assert.deepEqual(MICRO_GEOMETRY[part].map(g=>g.nuclei.length),counts);
+  const additions={np:[0,0,2,3,3],af:[0,0,0,2,2],ep:[0,0,0,0,0]};
+  assert.deepEqual(MICRO_GEOMETRY[part].map(g=>g.nuclei.length),counts.map((n,i)=>n+(microPath(part,i).includes('disc-micro-edu')?additions[part][i]:0)));
   for(const g of MICRO_GEOMETRY[part])assert.ok(g.nuclei.every(([x,y,rx,ry,a])=>x>0&&x<800&&y>0&&y<600&&rx>0&&ry>0&&Number.isFinite(a)));
  }
 });
@@ -146,4 +153,18 @@ test('teaching controls cover each scale and allow a clean unlabelled plate',()=
   paint3D(ctx,3,part,{},0,false,false);assert.equal(text.length,0);
   paint3D(ctx,3,part,{},0,false,true);assert.ok(text.length>0);
  }
+});
+
+test('education references and stress markers are tissue-specific and bounded',()=>{
+ const {evidenceFor,npStressMarkers}=require('../assets/js/disc-tissue.js');
+ for(const part of ['np','af','ep','disc']){
+  const refs=evidenceFor(part);assert.ok(refs.length>=2);assert.ok(refs.every(r=>r[1].startsWith('10.')));
+ }
+ const source=MICRO_GEOMETRY.np[0].secretors[0];
+ assert.equal(npStressMarkers(source,0,0,1).length,0);
+ assert.ok(npStressMarkers(source,0,4,1).length>npStressMarkers(source,0,1,1).length);
+ assert.ok(npStressMarkers(source,0,4,1).every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.alpha)));
+});
+test('all thirty teaching plates are activated with the matching render projections',()=>{
+ for(const part of ['np','af','ep'])for(let g=0;g<5;g++)for(const exploded of [false,true])assert.match(microPath(part,g,exploded),/disc-micro-edu/);
 });
