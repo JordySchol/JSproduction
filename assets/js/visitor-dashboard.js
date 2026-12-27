@@ -108,6 +108,48 @@
     }
     return out;
   }
+  // Add another site here once its owner grants Google reporting access.
+  const COMPARISON_SITES=Object.freeze([
+    {key:'jordy',name:'Jordy Schol',domain:'jordyschol.com',propertyId:CONFIG.propertyId,streamId:CONFIG.streamId,searchSite:'sc-domain:jordyschol.com',color:'#65ded4'},
+    {key:'luca',name:'Luca Ambrosio',domain:'lucaambrosio.com',propertyId:'',streamId:'16633725906',searchSite:'sc-domain:lucaambrosio.com',color:'#e6a088'}
+  ]);
+  const COMPARISON_METRICS=['totalUsers','sessions','screenPageViews'];
+  function comparisonPeriod(days,now=new Date()){
+    days=Number(days);if(![7,30,365].includes(days))throw Error('Invalid comparison period');
+    // Search Console dates follow Pacific time. Use a shared finalized window,
+    // with a three-day lag, rather than compare different days across properties.
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+    const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+    const end=Date.UTC(+p.year,+p.month-1,+p.day)-3*86400000,start=end-(days-1)*86400000;
+    const iso=t=>new Date(t).toISOString().slice(0,10);
+    return {startDate:iso(start),endDate:iso(end)};
+  }
+  function comparisonPlan(site,range){
+    if(!/^\d+$/.test(site.propertyId)||!/^\d+$/.test(site.streamId))return null;
+    return {dateRanges:[range],metrics:COMPARISON_METRICS.map(name=>({name})),dimensionFilter:{filter:{fieldName:'streamId',stringFilter:{matchType:'EXACT',value:site.streamId,caseSensitive:true}}}};
+  }
+  async function retrieveComparison(fetcher,sites,token,range,signal){
+    const settle=async(fn)=>{try{return {data:await fn()};}catch(e){return {error:e.status||'network'};}};
+    return Promise.all(sites.map(async site=>{
+      const plan=comparisonPlan(site,range);
+      const ga=plan?settle(async()=>parse(await query(fetcher,site.propertyId,token,'runReport',plan,signal))):Promise.resolve({error:'setup'});
+      const sc=site.searchSite?settle(async()=>{
+        const response=await fetcher('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(site.searchSite)+'/searchAnalytics/query',{
+          method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},
+          body:JSON.stringify({...range,dimensions:[],type:'web',dataState:'final',rowLimit:1}),
+          cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal
+        });
+        if(!response.ok){const e=Error('Search Console API returned '+response.status);e.status=response.status;throw e;}
+        return response.json();
+      }):Promise.resolve({error:'setup'});
+      const [analytics,search]=await Promise.all([ga,sc]);
+      return {site,analytics,search};
+    }));
+  }
+  function comparisonMetrics(result){
+    const a=result.analytics?.data?.rows?.[0]||{},g=result.search?.data?.rows?.[0]||{};
+    return {users:numeric(a.totalUsers),sessions:numeric(a.sessions),views:numeric(a.screenPageViews),clicks:numeric(g.clicks),impressions:numeric(g.impressions),ctr:numeric(g.ctr),position:numeric(g.position)};
+  }
   function dateValue(value,grain){
     const s=String(value||'');
     if(grain==='date'&&/^\d{8}$/.test(s)){
@@ -158,7 +200,7 @@
     const document=window.document,$=id=>document.getElementById(id);
     if(!$('vd-status'))return;
     const allowed=()=>window.SitePrivacy?.allows('external')===true;
-    const state={token:null,expiresAt:0,client:null,data:{},world:null,grain:'date',range:null,sequence:0,controller:null,expiryTimer:null,refreshTimer:null,loading:false};
+    const state={token:null,expiresAt:0,client:null,data:{},world:null,grain:'date',range:null,sequence:0,controller:null,expiryTimer:null,refreshTimer:null,loading:false,comparisonController:null,comparisonSequence:0};
     const status=value=>$('vd-status').textContent=value;
     const msg=value=>$('vd-auth-message').textContent=value;
     const connect=$('vd-connect'),controls=$('vd-controls'),reports=$('vd-reports'),auth=$('vd-auth');
@@ -172,6 +214,8 @@
     const summaryIds=['vd-total-users','vd-sessions','vd-views','vd-new-users','vd-engagement','vd-engagement-rate'];
     const renderIds=['vd-trend-table','vd-country-table','vd-source-table','vd-page-table','vd-landing-table','vd-device-table','vd-returning-table','vd-map','vd-trend-chart'];
     function clearRendered(){
+      state.comparisonSequence++;state.comparisonController?.abort();state.comparisonController=null;
+      $('vd-compare-results')?.replaceChildren();if($('vd-compare-status'))set('vd-compare-status','');
       summaryIds.forEach(id=>set(id,'N/A')); $('vd-search-results')?.replaceChildren();
       renderIds.forEach(id=>$(id).replaceChildren());
       set('vd-country-count','');set('vd-trend-period','');set('vd-updated','');
@@ -307,6 +351,66 @@
       const timezone=data.find(x=>x.timezone)?.timezone;
       set('vd-period-note','Last '+$('vd-period').value+' complete calendar days ending yesterday'+(timezone?' · Property time zone: '+timezone:'')+'. Recent data may still be processing. Reports refresh every five minutes while this tab is open and visible.');
     }
+    function comparisonSiteList(){
+      // The numeric property ID is not a credential. An ID entered here remains
+      // in this tab only; the existing read-only OAuth token controls access.
+      const entered=String($('vd-luca-property')?.value||'').trim();
+      return COMPARISON_SITES.map(site=>{
+        if(site.key==='jordy')return {...site,propertyId:config.propertyId,streamId:config.streamId};
+        if(site.key==='luca'&&!site.propertyId&&/^\d{6,15}$/.test(entered))return {...site,propertyId:entered};
+        return site;
+      });
+    }
+    function comparisonStatus(result){
+      const problems=[];
+      const describe=(source,o,missing)=>{
+        if(o.error==='setup')problems.push(source+': '+missing);
+        else if(o.error===403||o.error===404)problems.push(source+': access or verification required');
+        else if(o.error===401)problems.push(source+': reconnect');
+        else if(o.error===429)problems.push(source+': quota reached');
+        else if(o.error)problems.push(source+': unavailable');
+        else if(!o.data?.rows?.length)problems.push(source+': no reported data');
+        else if(o.data.thresholded||o.data.sampled||o.data.dataLoss)problems.push(source+': partial reporting');
+      };
+      describe('Analytics',result.analytics,'property ID needed');
+      describe('Search',result.search,'property not configured');
+      return problems.join(' · ')||'Reports available';
+    }
+    function renderComparison(results,range){
+      const host=$('vd-compare-results');
+      const rows=results.map(result=>({...result,...comparisonMetrics(result)}));
+      const headings=['Website','Visitors','Sessions','Page views','Search clicks','Impressions','CTR','Avg. position'];
+      const scroll=el('div','vd-compare-scroll'),table=el('table','vd-compare-table');
+      const thead=el('thead'),head=el('tr');
+      headings.forEach(label=>{const th=el('th','',label);th.setAttribute('scope','col');head.append(th);});thead.append(head);table.append(thead);
+      const tbody=el('tbody'),maxUsers=Math.max(1,...rows.map(r=>r.users??0)),maxClicks=Math.max(1,...rows.map(r=>r.clicks??0));
+      rows.forEach(row=>{
+        const tr=el('tr'),site=el('th','vd-compare-name');site.setAttribute('scope','row');
+        const mark=el('span','vd-compare-site-mark');mark.style.background=row.site.color;mark.setAttribute('aria-hidden','true');
+        site.append(mark,el('span','vd-compare-site',row.site.name),el('small','',row.site.domain),el('small','vd-compare-coverage',comparisonStatus(row)));tr.append(site);
+        ['users','sessions','views','clicks','impressions','ctr','position'].forEach(key=>{
+          const n=row[key],td=el('td');
+          td.append(el('strong','',key==='ctr'?fmtPct(n):key==='position'?(n===null?'N/A':n.toFixed(1)):fmt(n)));
+          if((key==='users'||key==='clicks')&&n!==null){
+            const bar=el('div','vd-compare-meter'),fill=el('span');fill.style.background=row.site.color;fill.style.width=(100*n/(key==='users'?maxUsers:maxClicks))+'%';bar.setAttribute('aria-hidden','true');bar.append(fill);td.append(bar);
+          }
+          tr.append(td);
+        });tbody.append(tr);
+      });table.append(tbody);scroll.append(table);host.replaceChildren(scroll);
+      set('vd-compare-status',range.startDate+' to '+range.endDate+' · Shared reporting dates');
+    }
+    async function refreshComparison(){
+      if(!active()||!$('vd-compare-results')||reports.hidden)return;
+      const days=Number($('vd-compare-period').value)||30,range=comparisonPeriod(days),seq=++state.comparisonSequence,token=state.token;
+      state.comparisonController?.abort();const controller=new window.AbortController();state.comparisonController=controller;
+      $('vd-compare-results').replaceChildren();set('vd-compare-status','Loading private comparison reports…');
+      try{
+        const results=await retrieveComparison(fetcher,comparisonSiteList(),token,range,controller.signal);
+        if(!active()||seq!==state.comparisonSequence||controller.signal.aborted)return;
+        if(results.some(r=>r.analytics.error===401||r.search.error===401)){disconnect('Google authorization expired. Connect again.');return;}
+        renderComparison(results,range);
+      }catch(_){if(active()&&seq===state.comparisonSequence&&!controller.signal.aborted)set('vd-compare-status','Comparison unavailable. Try refreshing.');}
+    }
     async function searchReport(days,signal,sequence){
       const host=$('vd-search-results');if(!host)return;
       const end=new Date(Date.now()-3*86400000),start=new Date(end.getTime()-(days-1)*86400000);
@@ -358,6 +462,7 @@
           set('vd-updated','Updated '+new Date().toLocaleString());
           status('Private reports connected');
           searchReport(days,controller.signal,sequence);
+          refreshComparison();
         }else{
           const notice=$('vd-report-notice');notice.textContent=reportError(next)+(keepPrior?' The previous report remains displayed.':'');notice.hidden=false;status(keepPrior?'Reports could not refresh':'Reports unavailable');
         }
@@ -402,11 +507,14 @@
     connect.addEventListener('click',prepare);
     $('vd-disconnect').addEventListener('click',()=>disconnect('Google Analytics disconnected.',true));
     $('vd-refresh').addEventListener('click',refresh);
+    $('vd-compare-period')?.addEventListener('change',refreshComparison);
+    $('vd-luca-property')?.addEventListener('change',refreshComparison);
+    if($('vd-luca-property-setup'))$('vd-luca-property-setup').hidden=!!COMPARISON_SITES.find(x=>x.key==='luca')?.propertyId;
     $('vd-period').addEventListener('change',refresh);$('vd-grain').addEventListener('change',refresh);
     document.querySelectorAll('#vd-trend-switches input').forEach(n=>n.addEventListener('change',()=>{if(active()&&reportOf('trend'))trend();}));
     window.addEventListener('pagehide',()=>{if(state.token)disconnect('Google Analytics disconnected.');});
     window.addEventListener('pageshow',event=>{if(event.persisted&&state.token)disconnect('Connect again to view private reports.');});
     disconnect(configured(config)?'Private report · not connected to your account':'Dashboard ready · Google Cloud connection pending');
   }
-  return {CONFIG,SCOPE,configured,numeric,fmt,fmtPct,duration,plan,parse,retrieve,dateValue,dateLabel,nextPeriod,trendRows,summaryValues,pageLabel,reportError,init};
+  return {CONFIG,SCOPE,configured,numeric,fmt,fmtPct,duration,plan,parse,retrieve,dateValue,dateLabel,nextPeriod,trendRows,summaryValues,pageLabel,reportError,COMPARISON_SITES,comparisonPeriod,comparisonPlan,retrieveComparison,comparisonMetrics,init};
 });

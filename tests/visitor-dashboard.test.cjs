@@ -80,6 +80,7 @@ function app(config=cfg,consent=true){
    calls.push(url);
    if(url.endsWith('/searchAnalytics/query'))return {ok:true,json:async()=>({rows:[]})};
    if(url.endsWith('world-map.json'))return {ok:true,json:async()=>({features:[{properties:{code:'JP',name:'Japan',centroid:[138,36]},geometry:{type:'Polygon',coordinates:[[[130,30],[145,30],[145,44],[130,30]]]}}]})};
+   if(url.endsWith(':runReport'))return {ok:true,json:async()=>raw(JSON.parse(opts.body))};
    return {ok:true,json:async()=>({reports:JSON.parse(opts.body).requests.map(raw)})};
   },
   get localStorage(){throw Error('Dashboard must not use persistent storage');},
@@ -105,8 +106,8 @@ test('authorized mock account receives graphs, refresh and disconnect clear priv
  a.authorization().callback({access_token:'test-token',scope:vd.SCOPE,expires_in:3600});await flush();
  assert.equal(a.nodes.get('vd-reports').hidden,false);assert.equal(a.nodes.get('vd-total-users').textContent,'5');assert.equal(a.nodes.get('vd-engagement').textContent,'31s');
  assert.equal(a.nodes.get('vd-trend-chart').querySelectorAll('circle').length,3);assert.ok(a.nodes.get('vd-map').querySelectorAll('path').length>0);
- assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,2);assert.equal(a.calls.filter(url=>url.endsWith('/searchAnalytics/query')).length,6);assert.equal(a.calls.length,9);
- a.click('vd-refresh');await flush();assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,4);assert.equal(a.calls.length,17);
+ assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,2);assert.equal(a.calls.filter(url=>url.endsWith('/searchAnalytics/query')).length,8);assert.equal(a.calls.length,12);
+ a.click('vd-refresh');await flush();assert.equal(a.calls.filter(url=>url.endsWith(':batchRunReports')).length,4);assert.equal(a.calls.length,23);
  a.click('vd-disconnect');assert.equal(a.revoked(),1);assert.equal(a.nodes.get('vd-reports').hidden,true);assert.equal(a.nodes.get('vd-total-users').textContent,'N/A');assert.equal(a.nodes.get('vd-map').children.length,0);
 });
 test('insufficient scope and expired token never reveal private reports',async()=>{
@@ -130,7 +131,50 @@ test('the production client is connected to the correct property and remains aut
  a.click('vd-connect');a.click('vd-connect');assert.equal(a.authorization().client_id,vd.CONFIG.clientId);
  assert.deepEqual(a.calls,[]);
  a.authorization().callback({access_token:'test-token',scope:vd.SCOPE,expires_in:3600});await flush();
- assert.ok(a.calls.filter(url=>url.includes('analyticsdata.googleapis.com')).every(url=>url.includes('/properties/570271760:batchRunReports')));
+ assert.ok(a.calls.filter(url=>url.includes('analyticsdata.googleapis.com')).every(url=>url.includes('/properties/570271760:batchRunReports')||url.includes('/properties/570271760:runReport')));
  assert.equal(a.nodes.get('vd-total-users').textContent,'5');
  a.click('vd-disconnect');assert.equal(a.nodes.get('vd-reports').hidden,true);
+});
+
+test('comparison uses identical exact calendar dates and stream-specific aggregate counts',async()=>{
+ const range=vd.comparisonPeriod(7,new Date('2026-12-27T03:00:00Z'));
+ assert.deepEqual(range,{startDate:'2026-12-17',endDate:'2026-12-23'});
+ assert.equal(vd.comparisonPeriod(365,new Date('2026-12-27T03:00:00Z')).startDate,'2025-12-24');
+ const s=vd.COMPARISON_SITES.map((site,i)=>({...site,propertyId:i?'999999999':'123456789'}));
+ const calls=[];
+ const fetcher=async(url,opts)=>{
+  calls.push({url,...opts});
+  if(url.includes('lucaambrosio.com'))return {ok:false,status:403};
+  if(url.endsWith('/searchAnalytics/query'))return {ok:true,json:async()=>({rows:[{clicks:3,impressions:100,ctr:.03,position:12.4}]})};
+  return {ok:true,json:async()=>raw(JSON.parse(opts.body))};
+ };
+ const results=await vd.retrieveComparison(fetcher,s,'token',range);
+ assert.equal(calls.length,4);
+ for(const call of calls){
+   const body=JSON.parse(call.body);
+   assert.equal(call.headers.Authorization,'Bearer token');
+   assert.equal(call.cache,'no-store');
+   assert.equal(call.credentials,'omit');
+   if(call.url.endsWith(':runReport')){
+      assert.deepEqual(body.dateRanges,[range]);assert.equal(body.dimensions,undefined);
+      assert.equal(body.dimensionFilter.filter.stringFilter.value,call.url.includes('999999999')?'16633725906':'16559280189');
+   }else{assert.equal(body.startDate,range.startDate);assert.equal(body.endDate,range.endDate);assert.equal(body.dataState,'final');}
+ }
+ assert.deepEqual(vd.comparisonMetrics(results[0]),{users:5,sessions:7,views:11,clicks:3,impressions:100,ctr:.03,position:12.4});
+ assert.equal(results[1].search.error,403);
+ assert.equal(vd.comparisonMetrics(results[1]).position,null);
+ assert.equal(vd.comparisonMetrics(results[1]).users,5);
+ assert.equal(vd.comparisonPlan({...s[1],propertyId:''},range),null);
+});
+test('comparison is hidden and cleared on disconnect; an entered Luca property is fetched only after authorization',async()=>{
+ const a=app();
+ a.nodes.get('vd-luca-property').value='999999999';
+ assert.deepEqual(a.calls,[]);
+ a.click('vd-connect');a.click('vd-connect');
+ a.authorization().callback({access_token:'test-token',scope:vd.SCOPE,expires_in:3600});await flush();
+ assert.ok(a.calls.some(url=>url.includes('/properties/999999999:runReport')));
+ assert.equal(a.nodes.get('vd-compare-results').children.length,1);
+ a.nodes.get('vd-compare-period').value='7';await a.nodes.get('vd-compare-period').fire('change');await flush();
+ assert.ok(a.nodes.get('vd-compare-status').textContent.includes('Shared reporting dates'));
+ a.click('vd-disconnect');assert.equal(a.nodes.get('vd-compare-results').children.length,0);assert.equal(a.nodes.get('vd-reports').hidden,true);
 });
