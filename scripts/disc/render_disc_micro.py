@@ -83,12 +83,12 @@ def wave(a,b,amp=.035,phase=0,n=25):
  if perp.length<.01:perp=d.cross(Vector((0,1,0)))
  perp.normalize()
  return [a+d*(i/(n-1))+perp*(amp*sin(i/(n-1)*pi*5+phase)) for i in range(n)]
-def cellbody(p,sc=(.4,.34,.35),ang=0,progenitor=False,halo=True):
+def cellbody(p,sc=(.4,.34,.35),ang=0,progenitor=False,halo=True,af_spindle=True):
  p=Vector(p);rx,ry,rz=sc
  if halo:sphere('Pericellular matrix sheath',p,(rx*1.22,ry*1.23,rz*1.22),pcm,rot=(0,0,ang))
  rot=(0,-ang,0) if mode=="af" else (0,0,ang)
  body=sphere('Cell membrane and translucent cytoplasm',p,sc,progen if progenitor else cell,rot=rot,noise=.065)
- if mode=="af":
+ if mode=="af" and af_spindle:
   # Tapered bipolar fibroblast-like outline, aligned with the collagen lamella.
   for v in body.data.vertices:
    x=v.co.x; taper=max(.16,1-.65*abs(x)**.85)
@@ -222,60 +222,155 @@ def np_scene():
   v=Vector((cos(a)*2.22,sin(a)*1.04,random.uniform(-.64,.48)))
   flow('water',[v*.66,v*.91,v*1.26])
 def af_scene():
- # Unwrapped outer AF: lamellae stacked radially (y), fiber orientations alternate
- # in circumferential/axial x-z plane. Exposed cut edges reveal neighboring layers.
- slabmat=[mat('Lamellar matrix '+str(i),(.30+.055*i,.17+.033*i,.08+.02*i),.52,.06,.53,.20) for i in range(5)]
+ # A magnified radial cutaway of the curved lamellar wall. Rear layers are
+ # inner AF; the stepped front cut exposes the outer AF and adjacent interfaces.
+ # The radial, circumferential and cellular scales are intentionally illustrative.
+ rng=random.Random(450)
+ basecolors=[(.34,.39,.34),(.40,.37,.28),(.49,.36,.24),(.55,.39,.26),(.60,.43,.29)]
+ slabmat=[];bundlemat=[];fine=[]
+ for i,base in enumerate(basecolors):
+  c=tuple(v*(1-.12*deg) for v in base)
+  m=mat('AF hydrated lamellar matrix '+str(i),c,.42+.14*deg,.08,.23-.13*deg,.18+.15*deg)
+  heterogeneity(m,c,.19+.12*deg,6);slabmat.append(m)
+  c2=tuple(min(1,v*1.32+.08) for v in base)
+  bundlemat.append(mat('Aligned fascicle '+str(i),c2,.40,.05,0,.10))
+  fine.append(mat('Fine fibrillar detail '+str(i),tuple(min(1,v*1.12) for v in c2),.46,.04,0,.12))
+ ilm=mat('Hydrated proteoglycan-rich interlamellar matrix',(.28,.46,.38),.42,.07,.39-.13*deg,.12)
+ ilm_fib=mat('Elastin and collagen VI bridges',(.25,.55,.40),.44,.04,0,.10)
+ sparse=mat('Proteoglycan-rich interlamellar aggregates',(.62,.22,.40),.48,.05)
+ neuro=mat('Focal nerve fascicle',(.87,.62,.18),.45,.03)
+ centers=[];layer_shifts=[]
  for i in range(5):
-  layer_before=set(bpy.context.scene.objects)
-  cy=.9-i*.39;cx=(i-2)*.38;ww=5.4-i*.56;hh=2.34-i*.12
-  if i%2 and grade>=2:cy-=.30*deg
-  if grade>=3 and i>=2:
-   gap=.095+.10*deg;cut=.48+.13*sin(i*1.7);left=cx-ww/2;right=cx+ww/2
-   for j,(a,b) in enumerate([(left,cut-gap),(cut+gap,right)]):
-    if b>a:slab('Fissured lamella '+str(i+1),( (a+b)/2,cy,0),(b-a,.22,hh),slabmat[i],.045)
-  else:slab('Lamella '+str(i+1),(cx,cy,0),(ww,.22,hh),slabmat[i],.055)
-  angle=(1 if i%2==0 else -1)*(pi/6+.10*deg*sin(i*2.1));d=Vector((cos(angle),0,sin(angle)));n=Vector((-sin(angle),0,cos(angle)))
-  bundles=[]
-  for j in range(-48,49):
-   offset=j*.047;pts=[];phase=random.random()*6
-   for k in range(116):
-    t=-4+8*k/115;p=Vector((cx,cy-.135,0))+n*offset+d*t
-    if abs(p.x-cx)<ww/2-.035 and abs(p.z)<hh/2-.035:
-     # progressive disrupted, wavering fibers; discrete radial fissure in advanced stages
-     if grade>=2 and i>=2 and abs(p.x-(.48+.13*sin(i*1.7))-.11*sin(p.z*5))<.04+deg*.13 and (abs(p.z)<deg*.9 or grade>=3):
-      if len(pts)>2:bundles.append(pts)
-      pts=[];continue
-     pts.append(p+n*((.010+.052*deg)*sin(t*9+phase)) +Vector((0,.009*sin(t*13+j*.29),0)))
-   if len(pts)>2:bundles.append(pts)
-  paths('Aligned crimped collagen bundles '+str(i),bundles,.010+.004*deg,col1[i%4],1)
+  before=set(bpy.context.scene.objects)
+  cy=1.00-i*.49;cx=(i-2)*.36;ww=5.50-i*.51;hh=3.12-i*.13
+  if grade>=2 and i%2:cy-=.15*deg
+  # Continuous curvature around the NP plus subtly irregular tissue surface.
+  def point(x,z,depth=0):
+   u=(x-cx)/(ww*.5);v=z/(hh*.5)
+   zz=z+.055*sin(u*3.4+i*.7)+(.025+.065*deg)*sin(u*11+v*5+i)
+   xx=x-.13*u*(abs(v)**5)+(.015+.045*deg)*sin(v*9+i)*abs(u)**5
+   yy=cy+.21*(u*u-.36)+.045*sin(u*3+v*2+i*.5)+depth
+   if grade>=2:yy+=.10*deg*sin(u*5+v*5+i)
+   return Vector((xx,yy,zz))
+  # Jagged fissure through selected lamellae; the healthy surface is manifold.
+  crack_center=.32+.15*sin(i*1.6)
+  def crack(z):return crack_center+.09*sin(z*5.6+i*.65)+.045*sin(z*13+i)
+  crackwidth=(.035+.085*deg) if grade==2 else (.10+.12*deg)
+  torn=grade>=3 and i>=2
+  def bounds(z,side):
+   l=cx-ww*.5+.06*sin(z*3+i);r=cx+ww*.5+.06*sin(z*3+i+.9)
+   if side<0:r=min(r,crack(z)-crackwidth)
+   elif side>0:l=max(l,crack(z)+crackwidth)
+   return l,r
+  def sheet(name,side,dep,thick,ma):
+   nx,nz=34,25;verts=[];faces=[]
+   for direction in (-1,1):
+    for j in range(nz):
+     z=(j/(nz-1)-.5)*hh
+     l,r=bounds(z,side)
+     for k in range(nx):
+      x=l+(r-l)*k/(nx-1);verts.append(point(x,z,dep+direction*thick*.5))
+   count=nx*nz
+   for j in range(nz-1):
+    for k in range(nx-1):
+     q=j*nx+k
+     faces.append((q,q+nx,q+nx+1,q+1));faces.append((q+count,q+count+1,q+nx+1+count,q+nx+count))
+   edge=[*range(nx),*[j*nx+nx-1 for j in range(1,nz)],*range(count-2,count-nx-1,-1),*[j*nx for j in range(nz-2,0,-1)]]
+   for a,b in zip(edge,edge[1:]+edge[:1]):faces.append((a,b,b+count,a+count))
+   mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update();o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);mesh.materials.append(ma)
+   smooth(o);bevel=o.modifiers.new('Soft irregular cut edge','BEVEL');bevel.width=.018;bevel.segments=2
+   bevel.limit_method='ANGLE';return o
+  for side in ([-1,1] if torn else [0]):sheet('Fissured curved lamella' if torn else 'Curved collagen lamella',side,0,.22,slabmat[i])
+  # Slightly steeper angle towards the NP (inner AF); angle-ply sign alternates.
+  angle=(1 if i%2==0 else -1)*math.radians(43-i*3.75)
+  d=Vector((cos(angle),0,sin(angle)));n=Vector((-sin(angle),0,cos(angle)))
+  # Parallel fascicles at several depths, with subordinate paired fibrils.
+  def damaged(x,z):
+   return grade>=2 and i>=2 and abs(x-crack(z))<crackwidth and (torn or abs(z)<.52+.28*deg)
+  primary=[];secondary=[];short=[]
+  spacing=.067
+  for j in range(-65,66):
+   off=j*spacing;phase=rng.uniform(0,6.28);pts=[];tails=[[],[]]
+   for k in range(112):
+    t=-4.6+9.2*k/111
+    p=Vector((cx,0,0))+n*off+d*t
+    xx,zz=p.x,p.z
+    l,r=bounds(zz,0)
+    valid=l+.035<xx<r-.035 and abs(zz)<hh*.5-.035 and not damaged(xx,zz)
+    if valid:
+     # Spatially correlated healthy crimp; heterogeneous distortion with degeneration.
+     amp=.013+.016*deg+(.035*deg if (j//5+i)%3==0 else 0)
+     w=amp*sin(t*14+phase)+(.018+.050*deg)*sin(t*3+j*.12)
+     p+=n*w;pt=point(p.x,p.z,-.115-.007*sin(t*11+phase))
+     pts.append(pt)
+     for ri,shift in enumerate((-.018,.018)):
+      q=p+n*shift;tails[ri].append(point(q.x,q.z,-.122+.004*sin(t*7+phase)))
+    else:
+     if len(pts)>2:primary.append(pts);secondary.extend([a for a in tails if len(a)>2])
+     pts=[];tails=[[],[]]
+   if len(pts)>2:primary.append(pts);secondary.extend([a for a in tails if len(a)>2])
+  paths('Crimped collagen fascicles '+str(i),primary,.014+.002*deg,bundlemat[i],1)
+  paths('Fine parallel fibrils '+str(i),secondary,.0045,fine[i],1)
+  # Short disorganized fibers near a lesion, rather than uniformly wavy strands.
+  if grade>=2 and i>=2:
+   for j in range(22+grade*8):
+    z=rng.uniform(-hh*.40,hh*.40);x=crack(z)+rng.choice((-1,1))*rng.uniform(crackwidth+.04,crackwidth+.29)
+    a=point(x,z,-.15);b=point(x+rng.uniform(-.11,.11),z+rng.uniform(-.12,.12),-.15)
+    short.append(wave(a,b,.02,rng.random()*6,7))
+   paths('Frayed collagen ends '+str(i),short,.009,bundlemat[i],1)
+  # Elongated outer AF cells versus more rounded fibrocartilage cells in inner AF.
   for j in range(3 if grade<3 else 2):
-   p=(cx-ww*.43+(j*ww*.28 if i==4 else 0),cy-.16,-hh*.31+j*hh*.29)
-   cellbody(p,(.31,.064,.082),angle,halo=False)
+   z=-hh*.31+j*hh*.29
+   x=cx-ww*.40+(j*ww*.25 if i==4 else .05*sin(j+i))
+   p=point(x,z,-.15)
+   spindle=i>=2
+   sc=(.25,.072,.083) if spindle else (.16,.105,.139)
+   cellbody(p,sc,angle,halo=not spindle,af_spindle=spindle)
    if i==4 and j==1:lab('cells',p)
-   a=Vector(p);flow('matrix',[a,a+d*.33,a+d*.62]);flow('signal',[a,a+n*.20,a+n*.38])
+   if i==0 and j==1:lab('innercell',p)
+   flow('matrix',[p,p+d*.29,p+d*.55]);flow('signal',[p,p+n*.18,p+n*.34])
+  # Interlamellar matrix is a separate, partly hydrated interface; actual
+  # cross-bridges connect adjacent radial layers along the exposed left/top edge.
   if i<4:
-   bridges=[]
-   for j in range(14-grade*2):
-    x=cx-ww*.40+j*ww*.75/max(1,14-grade*2);p=Vector((x,cy-.17,-hh*.40));q=p+Vector((.12,-.37,.04));bridges.append(wave(p,q,.018+.02*deg,j,10))
-   paths('Elastic interlamellar bridges',bridges,.006,elastic,1)
-  if grade>=2 and i==4:
-   lab('fissure',(.48+.13*sin(i*1.7),cy-.14,.03))
-   # Representative rounded cells near a damaged lamella, distinct from normal spindle cells.
+   xleft=cx-ww*.5
+   matrix=[];bridges=[];agg=[]
+   for j in range(16-grade*2):
+    z=-hh*.43+j*hh*.85/max(1,15-grade*2)
+    a=point(xleft+.43,z,-.11);b=point(xleft+.66,z+.06,-.38)
+    # Fine elastic / type VI collagen crossing the hydrated gap.
+    bridges.append(wave(a,b,.024+.01*deg,j,11))
+    for dz in (-.025,.03):
+     matrix.append(wave(a+Vector((0,.01,dz)),b+Vector((-.04,.02,dz)),.016,j*.75,8))
+    for q in range(3 if i<2 else 2):
+     p=a.lerp(b,rng.uniform(.20,.85))+Vector((rng.uniform(-.06,.06),-.005,rng.uniform(-.055,.055)))
+     agg.append([p,p+Vector((.030,-.012,.033)),p+Vector((.045,-.02,.013))])
+   paths('Interlamellar hydrated ECM network '+str(i),matrix,.010,ilm,1)
+   paths('Elastin and collagen VI cross bridges '+str(i),bridges,.013,ilm_fib,2)
+   paths('Interlamellar proteoglycans '+str(i),agg,.009,sparse,1)
+   if i==2:
+    lab('bridges',bridges[len(bridges)//2][5]);lab('matrix',matrix[2][4])
+  if i==4:
+   lab('fibers',point(cx+.31,.63,-.13))
+   if grade>=2:lab('fissure',point(crack(.04),.04,-.125))
    if grade>=3:
-    center=Vector((.96,cy-.20,-.18))
-    for off in [(-.12,0,.07),(.13,0,-.06)]:
-     cellbody(center+Vector(off),(.135,.093,.115),angle,halo=True)
+    center=point(crack(-.19)+crackwidth+.20,-.19,-.19)
+    for off in [(-.105,0,.07),(.13,0,-.09)]:
+     cellbody(center+Vector(off),(.125,.105,.115),angle,halo=True,af_spindle=False)
     lab('cluster',center)
+    # Focal neovascularization / adjacent sensory nerve only in a damaged
+    # outer-annular fissure. This is not a universal feature of advanced IDD.
+    seq=[point(crack(z)+.018*sin(z*8),z,-.16) for z in [hh*.48,1.05,.78,.46,.12,-.10]]
+    branch=[seq[3],point(crack(.32)-.09,.32,-.18),point(crack(.07)-.065,.07,-.18)]
+    paths('Illustrative focal capillary ingrowth',[seq,branch],.019 if grade==3 else .025,artery,2)
+    nervepath=[q+Vector((.05,-.018,.018*sin(k))) for k,q in enumerate(seq[:-1])]
+    paths('Adjacent fine sensory nerve',[nervepath],.010,neuro,1)
+    lab('ingrowth',seq[3])
+  if i==0:lab('lamella',point(cx-1.66,.62,-.13))
+  shift=Vector(((i-2)*.73,-(i-2)*.25,-(i-2)*.13)) if exploded else Vector((0,0,0))
   if exploded:
-   shift=Vector(((i-2)*.87,-(i-2)*.22,-(i-2)*.12))
-   for o in set(bpy.context.scene.objects)-layer_before:o.location+=shift
-   if i==4:
-    for key in ('cells','fissure','cluster'):
-     if key in labels:labels[key]=tuple(Vector(labels[key])+shift)
- lab('fibers',(-.40,-.72,.62));lab('lamella',(-2.40,.5,.42));lab('bridges',(-1.4,-.35,-.90))
- if exploded:
-  for key,i in [('fibers',4),('lamella',0),('bridges',3)]:
-   labels[key]=tuple(Vector(labels[key])+Vector(((i-2)*.87,-(i-2)*.22,-(i-2)*.12)))
+   for obj in set(bpy.context.scene.objects)-before:obj.location+=shift
+   for key,layer in [('lamella',0),('innercell',0),('bridges',2),('matrix',2),('fibers',4),('cells',4),('fissure',4),('cluster',4),('ingrowth',4)]:
+    if i==layer and key in labels:labels[key]=tuple(Vector(labels[key])+shift)
 def irregular_cep(holes):
  # Continuous plate at early grades, jagged fibrotic segments separated by
  # focal full-thickness fissures at late grades. Vascular loops pass only through defects.
@@ -447,8 +542,8 @@ light('Cyan rim',(3.7,2.8,5),1000,(.44,.8,1),4)
 light('Frontal fill',(2,-7,1.8),420,(.81,.92,1),4)
 light('Lower rim',(-3,2,-4),500,(.47,.71,.9),3)
 camd=bpy.data.cameras.new('Tissue camera');cam=bpy.data.objects.new('Tissue camera',camd);bpy.context.collection.objects.link(cam);S.camera=cam
-cam.location=(-3.8,-11,3.8) if mode=='af' else ((2.6,-12,3.0) if mode=='ep' else (2.5,-11,5.0))
-target=Vector((0,.05,-.04));cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camd.type='ORTHO';camd.ortho_scale=(11.6 if mode=='af' else 9.5 if mode=='ep' else 8.7) if exploded else (7.65 if mode=='af' else 7.25)
+cam.location=(-4.0,-11,4.5) if mode=='af' else ((2.6,-12,3.0) if mode=='ep' else (2.5,-11,5.0))
+target=Vector((0,.05,-.04));cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camd.type='ORTHO';camd.ortho_scale=(10.9 if mode=='af' else 9.5 if mode=='ep' else 8.7) if exploded else (7.65 if mode=='af' else 7.25)
 bpy.context.view_layer.update()
 def project(p):
  q=world_to_camera_view(S,cam,Vector(p));return [round(q.x*800,2),round((1-q.y)*600,2)]

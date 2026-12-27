@@ -54,7 +54,7 @@ test('15 distinct 3D anatomy renders have projected callouts and flows',()=>{
   const edu=microPath(part,grade).includes('disc-micro-edu');
   const expected=Object.keys(TISSUES[part].labels).filter(k=>{
    if(part==='np'){if(k==='tie2')return grade<2;if(['cluster','cleft'].includes(k))return edu&&grade>=2;}
-   if(part==='af'){if(k==='fissure')return edu&&grade>=2;if(k==='cluster')return edu&&grade>=3;}
+   if(part==='af'){if(k==='fissure')return edu&&grade>=2;if(['cluster','ingrowth'].includes(k))return edu&&grade>=3;}
    if(part==='ep'){if(['ingrowth','immune'].includes(k))return grade>=3;if(k==='mineral')return edu&&grade>=1;if(k==='defect')return edu&&grade>=3;}
    return true;
   });
@@ -167,4 +167,16 @@ test('education references and stress markers are tissue-specific and bounded',(
 });
 test('all thirty teaching plates are activated with the matching render projections',()=>{
  for(const part of ['np','af','ep'])for(let g=0;g<5;g++)for(const exploded of [false,true])assert.match(microPath(part,g,exploded),/disc-micro-edu/);
+});
+
+test('AF refinement labels the regional cell phenotype and actual interlamellar architecture',()=>{
+ for(let grade=0;grade<5;grade++){
+  const m=MICRO_GEOMETRY.af[grade];
+  for(const k of ['lamella','innercell','cells','fibers','bridges','matrix']){
+   const [x,y]=m.labels[k];assert.ok(x>0&&x<800&&y>0&&y<600);
+  }
+  assert.equal(Boolean(m.labels.ingrowth),grade>=3);
+  assert.ok(m.labels.innercell[0]<m.labels.cells[0]);
+ }
+ assert.ok(CHANGES.af[0].includes('fibrocartilage'));assert.ok(CHANGES.af[4].includes('not as an inevitable feature'));
 });
