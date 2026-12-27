@@ -40,3 +40,12 @@ test('reduced motion skips both snapshot allocation and animation',t=>{
  assert.equal(transition.blend(0),false);
  assert.deepEqual(copies,[]);
 });
+
+test('custom transition duration and aligned snapshot callback use the same easing',t=>{
+ const {transition,canvas}=setup(t);transition.capture();
+ assert.equal(transition.progress(10),0);
+ assert.equal(transition.progress(335),.5);
+ let warped=false;assert.equal(transition.blend(335,(snapshot,ctx)=>{warped=true;assert.equal(snapshot.width,canvas.width);assert.equal(ctx.globalAlpha,.5)}),true);
+ assert.ok(warped);
+ assert.equal(transition.blend(660),false);
+});

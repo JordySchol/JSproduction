@@ -181,7 +181,7 @@ test('compression stays within the interactive strip budget without seams',()=>{
  for(const h of [300,450,900,1800]){
   const bands=anatomyBands('cutaway',.83,{x:0,y:0,w:h*4/3,h},1200,900);
   assert.ok(bands.length<=76);
-  for(let i=1;i<bands.length;i++)assert.equal(bands[i-1].y+bands[i-1].h,bands[i].y);
+  for(let i=1;i<bands.length;i++)assert.ok(bands[i-1].y+bands[i-1].h===bands[i].y);
  }
 });
 
@@ -198,4 +198,32 @@ test('all healthy motion atlases and detail frames are finished transparent WebP
   for(const index of DETAIL_FRAMES[view]||[]){const f=detailFrame(view,index);assert.equal(f.finished,true);inspect(f.path,1200,900)}
  }
  for(let g=0;g<3;g++)inspect(atlasPath('assemble',g),1800,900);
+});
+
+test('motion atlases contain three evenly spaced samples per rendered angle, including wraparound',()=>{
+ const {motionFrame,motionBracket,snapMotionAngle,motionPath,MOTION_FACTOR}=require('../assets/js/disc-experience.js'),fs=require('node:fs'),path=require('node:path');
+ assert.equal(MOTION_FACTOR,3);
+ for(const [view,m] of Object.entries(MODES)){
+  const n=m.count*MOTION_FACTOR,step=2*Math.PI/n;
+  for(let i=0;i<n;i++){
+   const f=motionFrame(view,i*step);assert.equal(f.index,i);assert.equal(f.group,Math.floor(i/18));assert.equal(f.x,i%6*600);assert.equal(f.y,Math.floor(i%18/6)*450);
+   const b=motionBracket(view,(i+.5)*step);assert.equal(b.a.index,i);assert.equal(b.b.index,(i+1)%n);assert.ok(Math.abs(b.mix-.5)<1e-8);
+   assert.ok(Math.abs(snapMotionAngle(view,(i+.2)*step)-i*step)<1e-8);
+  }
+  for(let g=0;g<m.count/6;g++){
+   const b=fs.readFileSync(path.join(__dirname,'..',motionPath(view,g)));
+   assert.equal(b.subarray(8,12).toString(),'WEBP');assert.ok(b.length>50000);
+  }
+ }
+});
+test('grade deformation is smooth and tiles without gaps during loading',()=>{
+ const {gradeWarpY,gradeWarpBands}=require('../assets/js/disc-experience.js');
+ for(const view of Object.keys(MODES))for(const d of [-4,-1,0,1,4])for(const strain of [0,.6]){
+  assert.ok(gradeWarpY(view,d,.1)<gradeWarpY(view,d,.9));
+  const bands=gradeWarpBands(view,d,{x:20,y:-15,w:800,h:600},600,450,40,strain);
+  assert.equal(bands.length,40);
+  for(let i=1;i<bands.length;i++)assert.ok(bands[i-1].y+bands[i-1].h===bands[i].y);
+ }
+ assert.ok(gradeWarpY('cutaway',4,.2)>.2);
+ assert.ok(gradeWarpY('idd4',-4,.8)>.8);
 });

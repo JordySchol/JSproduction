@@ -33,6 +33,42 @@ function atlasAssetFrame(view,angle){
 function atlasPath(view,group){
  return MODES[view]?.grade?"assets/home/disc-model-idd-hd/"+(isExploded(view)?"exploded-":"turntable-")+MODES[view].grade+"-"+group+".webp":"assets/home/disc-model-healthy-finished/"+view+"-"+group+".webp";
 }
+const MOTION_FACTOR=3,MOTION_PER=PER*MOTION_FACTOR;
+function motionFrameAt(view,index){
+ const n=MODES[view].count*MOTION_FACTOR;
+ index=wrap(index,n);const slot=index%MOTION_PER;
+ return {index,group:Math.floor(index/MOTION_PER),x:slot%6*W,y:Math.floor(slot/6)*H,w:W,h:H,angle:index/n*TAU,motion:true,finished:true};
+}
+function motionFrame(view,angle){return motionFrameAt(view,Math.round(angle/TAU*MODES[view].count*MOTION_FACTOR))}
+function motionBracket(view,angle){
+ const n=MODES[view].count*MOTION_FACTOR,p=angle/TAU*n,i=Math.floor(p);
+ return {a:motionFrameAt(view,i),b:motionFrameAt(view,i+1),mix:p-i};
+}
+function snapMotionAngle(view,angle){const step=TAU/(MODES[view].count*MOTION_FACTOR);return Math.round(angle/step)*step}
+function motionPath(view,group){return "assets/home/disc-model-motion/"+view+"-"+group+".webp"}
+function motionDetailFrame(view,index){
+ const grade=MODES[view]?.grade;
+ if(grade&&index===0)return {index,x:0,y:0,w:HD_W,h:HD_H,finished:true,path:"assets/home/disc-model-motion-detail/"+view+"-"+index+".webp"};
+ const base=detailFrame(view,index);
+ return base?{...base,path:"assets/home/disc-model-motion-detail/"+view+"-"+index+".webp"}:null;
+}
+function gradeWarpY(view,delta,y){
+ // The source Blender geometry loses axial height with degeneration.
+ // Align vertebrae, CEP and IVD to a shared intermediate vertical pose.
+ const m=MODES[view],projection=Math.cos(Math.atan2(m.elevation,6)),amount=.27*.37/4*projection/(m.scale*H/W);
+ return y-delta*amount*Math.tanh((y-.5)/.12);
+}
+function gradeWarpBands(view,delta,rect,sw,sh,count=40,strain=0){
+ const bands=[];
+ for(let i=0;i<count;i++){
+  const y=i/count,next=(i+1)/count,top=anatomyDeform(view,strain,0,y),bottom=anatomyDeform(view,strain,1,next);
+  const left=anatomyDeform(view,strain,0,(y+next)/2),right=anatomyDeform(view,strain,1,(y+next)/2);
+  const dy=Math.round(rect.y+gradeWarpY(view,delta,top.y)*rect.h),ey=Math.round(rect.y+gradeWarpY(view,delta,bottom.y)*rect.h);
+  const dx=Math.round(rect.x+left.x*rect.w),ex=Math.round(rect.x+right.x*rect.w);
+  if(ey>dy&&ex>dx)bands.push({srcY:y*sh,srcH:sh/count,x:dx,y:dy,w:ex-dx,h:ey-dy});
+ }
+ return bands;
+}
 function assemblyFrame(progress){
  const t=clamp(progress,0,1),eased=t*t*(3-2*t),position=eased*(ASSEMBLY_COUNT-1);
  const slot=i=>({index:i,group:Math.floor(i/PER),x:i%3*W,y:Math.floor(i%PER/3)*H,finished:true});
@@ -400,6 +436,56 @@ function projection(view,angle,part){
   }
   return p;
  }
+ // Offline-only anisotropic optical texture: keep cell profiles and vessels
+ // intact while adding fine matrix organization to the anatomical surfaces.
+ function enhanceTissueTextures(p,w,h,view,angle,assembly=null){
+  const m=anatomyMaterials(w,h,view,angle,assembly),{step,cols,field,radial,axial,arc,cut}=m;
+  const grade=(MODES[view].grade||0)/4;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const k=(y*w+x)*4;if(p[k+3]<235)continue;
+   const gx=x/step,gy=y/step,ix=Math.floor(gx),iy=Math.floor(gy),u=gx-ix,v=gy-iy,i=iy*cols+ix;
+   const ids=[i,i+1,i+cols,i+cols+1],weights=[(1-u)*(1-v),u*(1-v),(1-u)*v,u*v];
+   let np=0,af=0;for(let j=0;j<4;j++){if(field[ids[j]]===3)np+=weights[j];if(field[ids[j]]===1)af+=weights[j]}
+   if(Math.max(np,af)<.68)continue;
+   const r=p[k],g=p[k+1],b=p[k+2],L=.27*r+.55*g+.18*b;
+   // Vessel branches and the labelled violet/green cell bodies retain their
+   // original hues and internal nuclear contrast.
+   const red=clamp((r-g-16)/22,0,1)*clamp((r-b-13)/28,0,1);
+   const cell=clamp((b-g-2)/12,0,1)*clamp((r-g+7)/13,0,1)+clamp((g-b-10)/20,0,1)*clamp((g-r-12)/24,0,1);
+   const mix=arr=>weights.reduce((n,a,j)=>n+a*arr[ids[j]],0);
+   const rho=mix(radial),z=mix(axial),phi=mix(arc),face=mix(cut);
+   let value=0,wr=0,wg=0,wb=0;
+   if(np>.68&&view!=="intact"){
+    const q=(x/w-.5)*MODES[view].scale, t=(y/h-.5)*MODES[view].scale*H/W;
+    // Translucent hydrated gel shows soft, low-frequency variations in
+    // matrix density; later stages reveal delicate disorganized fibrils.
+    const broad=Math.sin(q*9+t*5+.7*Math.sin(t*12))*Math.cos(t*11-q*4);
+    const ripple=Math.sin(q*34+t*22+1.6*Math.sin(q*10-t*8));
+    const fine=Math.sin(t*115+q*38+2.1*Math.sin(q*16+t*8))*Math.sin(q*39-t*13);
+    const weight=clamp((np-.68)/.25,0,1)*(1-clamp(cell,0,1))*(1-red);
+    value+=(3.9*broad+1.6*ripple+(1.1+2.5*grade)*fine)*weight;
+    // Soft subsurface light gives the hydrated material less of a flat,
+    // painted appearance without making it glassy or transparent at the edge.
+    const moisture=(1-grade)*Math.exp(-(((q+.20)/.49)**2+((t+.03)/.18)**2))*weight;
+    value+=3.6*moisture;wr-=.8*moisture;wg+=1.4*moisture;wb+=2.1*moisture;
+   }
+   if(af>.68){
+    const lam=clamp(Math.floor((rho-.53)/.47*11),0,10),slope=lam%2===0?.61:-.61;
+    const along=face>.23?rho*1.35:phi*.96;
+    const crimp=.39*Math.sin(along*22+z*6)+.19*Math.sin(along*47-z*13);
+    const phase=(z+slope*(1-grade*.38)*along)*TAU*23+crimp+grade*.8*Math.sin(along*31+z*19);
+    const bundles=.68*Math.sin(phase)+.32*Math.sin(phase*.41+.6*Math.sin(along*11));
+    const striae=Math.sin(phase*1.87+.5*Math.sin(along*29));
+    const weight=clamp((af-.68)/.25,0,1)*(1-red)*(1-clamp(cell,0,1));
+    value+=(4.1*bundles+1.6*striae)*(1-.27*grade)*weight;
+    // Slightly warmer collagen at the outer annulus, softer near the core.
+    wr+=weight*(1.9+1.1*rho);wg+=weight*.62;wb-=weight*.7;
+   }
+   const dark=clamp((L-42)/60,0,1),light=clamp((245-L)/42,0,1),a=dark*light;
+   p[k]+=a*(value+wr);p[k+1]+=a*(value+wg);p[k+2]+=a*(value+wb);
+  }
+  return p;
+ }
  function renderAnatomyFrame(p,w,h,view,angle,assembly=null,precleaned=false){
   const state={};
   refineNpFrame(p,w,h,view,angle,assembly,state);
@@ -426,8 +512,8 @@ function anatomyUndeform(view,strain,x,y){
  const sy=(low+high)/2,scale=(anatomyDeform(view,strain,1,sy).x-.5)*2;
  return {x:.5+(x-.5)/scale,y:sy};
 }
-function anatomyBands(view,strain,rect,sw,sh){
- const strips=Math.max(28,Math.min(76,Math.round(rect.h/12))),bands=[];
+function anatomyBands(view,strain,rect,sw,sh,budget=76){
+ const strips=Math.max(18,Math.min(budget,Math.round(rect.h/12))),bands=[];
  for(let i=0;i<strips;i++){
   const y=i/strips,next=(i+1)/strips,top=anatomyDeform(view,strain,0,y),bottom=anatomyDeform(view,strain,1,next);
   const left=anatomyDeform(view,strain,0,(y+next)/2),right=anatomyDeform(view,strain,1,(y+next)/2);
@@ -444,29 +530,31 @@ function init(){
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const lowPower=(root.navigator?.hardwareConcurrency||8)<=4||(root.navigator?.deviceMemory||8)<=4;
  const skipIntro=reduced||lowPower;
- const gradeBlend=root.createDiscGradeBlend?.(canvas,ctx,reduced);
+ const gradeBlend=root.createDiscGradeBlend?.(canvas,ctx,reduced,800);
  const loadButton=panel.querySelector("#disc-load"),loadPhase=panel.querySelector("#disc-load-phase");
- const state={loading:!reduced,loadTime:0,strain:0,view:skipIntro?"cutaway":"exploded",part:"np",angle:0,zoom:1,spin:false,selected:false,phase:0};
+ const state={loading:!reduced,loadTime:0,strain:0,view:skipIntro?"cutaway":"exploded",part:"np",angle:0,pose:0,zoom:1,spin:false,selected:false,phase:0,spinStart:0};
+ let virtualGrade=0,morph=null;
  let pendingView=null,preferExploded=false,requestedGrade=0;
  let intro=skipIntro?"done":"waiting",introAssets=false,introVisible=false,introElapsed=0,booting=false;
  const atlases=new Map(),details=new Map();let active=false,visible=false,ready=false,failed=false,frame=0,last=0,drag=null,dirty=true,requestedView=0,currentFrameKey="",fadeStart=0,fadeFrom=null,lastDraw=null,lastPaint=0,detailTimer=0;
- function load(v,g){
-  const key=v+":"+g;if(atlases.has(key)){const cached=atlases.get(key);atlases.delete(key);atlases.set(key,cached);return cached}
-  const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=atlasPath(v,g)});
+ function load(v,g,native=false){
+  const key=v+":"+g+(native?":native":"");if(atlases.has(key)){const cached=atlases.get(key);atlases.delete(key);atlases.set(key,cached);return cached}
+  const item={image:null,promise:null};item.promise=new Promise((resolve,reject)=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>{atlases.delete(key);reject(Error("Unable to load anatomical frame"))};im.src=v==="assemble"||native?atlasPath(v,g):motionPath(v,g)});
   // Every caller handles failures (including background prefetch).
   atlases.set(key,item);
   // Decoded 3600 x 1800 sheets are large. Keep only nearby pathological
   // groups in memory, particularly on mobile, rather than all four.
-  if(MODES[v]?.grade){
-   const limit=canvas.clientWidth<640?2:3,keys=[...atlases.keys()].filter(k=>k.startsWith(v+":")&&k!==key);
+  if(v!=="assemble"){
+   const limit=native?1:canvas.clientWidth<640?2:3,keys=[...atlases.keys()].filter(k=>k.startsWith(v+":")&&k!==key&&k.endsWith(":native")===native);
    while(keys.length>=limit){const victim=keys.shift();atlases.delete(victim)}
   }
   return item;
  }
  function pixelRatio(){return Math.min(root.devicePixelRatio||1,canvas.clientWidth<640?1.75:2)}
- function wantDetail(){return !drag&&!state.spin&&canvas.clientWidth*pixelRatio()*state.zoom>W}
+ function moving(){return !!drag||state.spin||Math.abs(state.angle-state.pose)>.003}
+ function wantDetail(){return !moving()&&!gradeBlend?.active&&canvas.clientWidth*pixelRatio()*state.zoom>W}
  function loadDetail(v,index){
-  const d=detailFrame(v,index);if(!d)return null;
+  const d=motionDetailFrame(v,index);if(!d)return null;
   const key=v+":"+index;if(details.has(key))return details.get(key);
   const item={...d,image:null,promise:null};
   item.promise=new Promise(resolve=>{const im=new Image();im.decoding="async";im.onload=()=>{item.image=im;resolve(im);request()};im.onerror=()=>resolve(null);im.src=d.path});
@@ -478,18 +566,22 @@ function init(){
  // high-resolution angle concurrently with homepage content or while dragging.
  function prefetchDetail(v){
   root.clearTimeout(detailTimer);
-  if(!wantDetail()||!DETAIL_FRAMES[v])return;
-  detailTimer=root.setTimeout(()=>{if(active&&state.view===v&&intro==="done"&&wantDetail()){loadDetail(v,atlasFrame(v,state.angle).index);request()}},140);
+  if(!wantDetail())return;
+  detailTimer=root.setTimeout(()=>{
+   if(!active||state.view!==v||intro!=="done"||!wantDetail())return;
+   const f=motionFrame(v,state.pose);
+   if(f.index%MOTION_FACTOR!==0)return; // preserve the exact in-between camera angle
+   const index=f.index/MOTION_FACTOR;
+   if(motionDetailFrame(v,index))loadDetail(v,index);
+   else if(MODES[v].grade)load(v,Math.floor(index/PER),true).promise.catch(()=>{});
+   request();
+  },180);
  }
  let prefetchId=0;
  function prefetch(v){
    const id=++prefetchId;
-   let groups=MODES[v].count/PER,center=atlasFrame(v,state.angle).group,order=[center,wrap(center-1,groups),wrap(center+1,groups)];
-   if(MODES[v]?.grade){
-    if(canvas.clientWidth<640)return Promise.resolve();
-   }else if(!lowPower){
-    order=[...new Set([...order,...Array.from({length:groups},(_,i)=>wrap(center+i,groups))])];
-   }
+   let groups=MODES[v].count/PER,center=motionFrame(v,state.pose).group,order=[center,wrap(center-1,groups),wrap(center+1,groups)];
+   if(canvas.clientWidth<640)order=order.slice(0,2);
    return order.reduce((p,g)=>p.then(()=>active&&state.view===v&&id===prefetchId?load(v,g).promise:undefined).catch(()=>{}),Promise.resolve())
  }
  function updateSpin(){spinButton.setAttribute("aria-pressed",String(state.spin));spinButton.setAttribute("aria-label",state.spin?"Pause automatic rotation":"Resume automatic rotation");spinButton.firstElementChild.textContent=state.spin?"Ⅱ":"▷"}
@@ -500,7 +592,7 @@ function init(){
  }
  function finishIntro(){
   if(intro==="done")return;
-  intro="done";state.view="cutaway";state.angle=0;state.phase=0;state.selected=false;
+  intro="done";state.view="cutaway";state.angle=state.pose=0;state.phase=0;state.selected=false;
   currentFrameKey="";lastDraw=null;fadeFrom=null;
   displayState("cutaway");hint.textContent="Drag to rotate · Click a tissue to zoom in";
   for(const key of atlases.keys())if(key.startsWith("assemble:"))atlases.delete(key);
@@ -515,14 +607,14 @@ function init(){
  }
  function changeView(v,focus=false,preserve=false){
   if(!MODES[v])return;finishIntro();preferExploded=isExploded(v);requestedGrade=MODES[v].grade||0;if(!ready){pendingView={v,focus,preserve};return}const id=++requestedView;if(!preserve)stop();state.selected=focus;hint.textContent="Loading "+MODES[v].label.toLowerCase()+"…";
-  const angle=preserve?state.angle:0;
+  const angle=preserve?state.pose:0;
   // Commit the new severity only once its current view is decoded.
-  load(v,atlasFrame(v,angle).group).promise.then(()=>{
+  load(v,motionFrame(v,angle).group).promise.then(()=>{
    if(id!==requestedView)return;
    if(preserve&&lastDraw&&v!==state.view&&!stage.classList.contains?.("disc-tissue-open")){
-    gradeBlend?.capture();
-   }else if(!preserve)gradeBlend?.cancel();
-   state.view=v;state.angle=angle;if(!preserve)state.phase=0;
+    gradeBlend?.capture();morph={from:virtualGrade,to:MODES[v].grade||0,view:state.view};
+   }else if(!preserve){gradeBlend?.cancel();morph=null;virtualGrade=MODES[v].grade||0}
+   state.view=v;state.angle=state.pose=angle;if(!preserve)state.phase=0;
    if(v==="intact"&&state.part==="np")selection("af",false);
    if(loadButton)loadButton.disabled=isExploded(v);displayState(v);hint.textContent="Drag to rotate · Hover over a tissue · Click a tissue to zoom in";
    stage.dataset.discGrade=String(MODES[v].grade||0);
@@ -536,14 +628,16 @@ function init(){
   const factor=Math.min(canvas.width/W,canvas.height/H)*state.zoom*1.035;
   return{x:(canvas.width-W*factor)/2,y:(canvas.height-H*factor)/2,w:W*factor,h:H*factor}
  }
- function drawFrame(desc,alpha,rect){
+ function drawFrame(desc,alpha,rect,gradeDelta=0){
   if(!desc)return;ctx.globalAlpha=alpha;
   const sw=desc.w||W,sh=desc.h||H,strain=desc.view?state.strain:0;
-  if(!strain||isExploded(desc.view))ctx.drawImage(desc.image,desc.x,desc.y,sw,sh,rect.x,rect.y,rect.w,rect.h);
+  if(gradeDelta){
+   for(const band of gradeWarpBands(desc.view,gradeDelta,rect,sw,sh,40,strain))ctx.drawImage(desc.image,desc.x,desc.y+band.srcY,sw,band.srcH,band.x,band.y,band.w,band.h);
+  }else if(!strain||isExploded(desc.view))ctx.drawImage(desc.image,desc.x,desc.y,sw,sh,rect.x,rect.y,rect.w,rect.h);
   else{
    // Thin horizontal strips share a smooth strain field; tissue interiors,
    // including the rendered NP cells and AF lamellae, move with that field.
-   for(const band of anatomyBands(desc.view,strain,rect,sw,sh))
+   for(const band of anatomyBands(desc.view,strain,rect,sw,sh,moving()?28:76))
     ctx.drawImage(desc.image,desc.x,desc.y+band.srcY,sw,band.srcH,band.x,band.y,band.w,band.h);
   }
   ctx.globalAlpha=1;
@@ -567,7 +661,7 @@ function init(){
   const r={x:rect.x*w/canvas.width,y:rect.y*h/canvas.height,w:rect.w*w/canvas.width,h:rect.h*h/canvas.height};
   for(const button of parts){
    const host=button.parentElement;if(!host)continue;
-   const part=button.dataset.discPart,p=calloutProjection(view,actualAngle,part,{assembly});
+   const part=button.dataset.discPart,p=calloutProjection(view,actualAngle,part,{assembly,grade:assembly===null&&morph?virtualGrade:MODES[view]?.grade||0});
    const point=assembly===null?{...p,...anatomyDeform(view,state.strain,p.x,p.y)}:p;
    const g=leaderGeometry(point,r,w,h,part);
    host.style.setProperty("--anchor-x",g.x+"px");host.style.setProperty("--anchor-y",g.y+"px");
@@ -578,33 +672,61 @@ function init(){
  }
  let waitingForFrame=false;
  function draw(ts){
-  resize();const d=atlasAssetFrame(state.view,state.angle),item=load(state.view,d.group),detail=wantDetail()?details.get(state.view+":"+d.index):null,rect=frameRect();
-  const hd=Boolean(detail&&detail.image);
+  resize();
+  const f=motionFrame(state.view,state.pose),item=load(state.view,f.group),rect=frameRect();
+  const angle=f.angle,original=f.index/MOTION_FACTOR;
+  let detail=null,native=null;
+  if(wantDetail()&&Number.isInteger(original)){
+   detail=details.get(state.view+":"+original);
+   if(!detail?.image&&MODES[state.view].grade){
+    const d=atlasAssetFrame(state.view,angle),sheet=atlases.get(state.view+":"+d.group+":native");
+    if(sheet?.image)native={...d,image:sheet.image,angle,view:state.view};
+   }
+  }
   if(!item.image)item.promise.catch(()=>{});
-  const source=hd?{...detail,view:state.view}:item.image?{...d,image:item.image,view:state.view}:null;
-  const desc=source;
+  const desc=detail?.image?{...detail,angle,view:state.view}:native|| (item.image?{...f,image:item.image,view:state.view}:null);
   waitingForFrame=!desc;
   if(!desc){
-   // Retain the processed image and its matching callout positions while
-   // decoding, including after a cache eviction or a change in resolution.
    if(lastDraw&&!gradeBlend?.active){
     ctx.clearRect(0,0,canvas.width,canvas.height);
     drawFrame(lastDraw,1,rect);
-    positionCallouts(rect,lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view);
+    positionCallouts(rect,lastDraw.angle??0,null,lastDraw.view);
    }
    return;
   }
-  const key=desc.view+":"+desc.index+(desc.w===HD_W?":hd":":base");
-  if(key!==currentFrameKey){fadeFrom=lastDraw&&lastDraw.view===desc.view&&lastDraw.index!==desc.index?lastDraw:null;fadeStart=ts;currentFrameKey=key;lastDraw=desc}
-  const t=reduced||drag||!state.spin?1:clamp((ts-fadeStart)/110,0,1);
-  canvas.dataset.quality=desc.w===HD_W||MODES[desc.view]?.grade?"detail":"base";
+  const key=desc.view+":"+f.index+(desc.w===HD_W?":hd":":motion");
+  if(key!==currentFrameKey){currentFrameKey=key;lastDraw=desc}
+  const t=gradeBlend?.progress?.(ts)??1,grade=MODES[state.view].grade||0;
+  virtualGrade=morph&&gradeBlend?.active?morph.from+(morph.to-morph.from)*t:grade;
+  const gradeDelta=virtualGrade-grade;
+  canvas.dataset.quality=desc.w===HD_W?"detail":"motion";
   ctx.clearRect(0,0,canvas.width,canvas.height);
   stage.classList.add("disc-drawn");
-  // Crossfade camera views for a short transition; manual dragging stays immediate.
-  if(fadeFrom&&t<1){drawFrame(fadeFrom,1-t,rect);ctx.globalCompositeOperation="lighter";drawFrame(desc,t,rect);ctx.globalCompositeOperation="source-over"}else{drawFrame(desc,1,rect);fadeFrom=null}
-  gradeBlend?.blend(ts);
-  positionCallouts(rect,d.index/MODES[state.view].count*TAU);
-
+  if(moving()&&!gradeBlend?.active&&!reduced&&!lowPower){
+   const bracket=motionBracket(state.view,state.pose),left=load(state.view,bracket.a.group),right=load(state.view,bracket.b.group);
+   if(left.image&&right.image&&bracket.mix>.035&&bracket.mix<.965){
+    drawFrame({...bracket.a,image:left.image,view:state.view},1-bracket.mix,rect);
+    ctx.globalCompositeOperation="lighter";
+    drawFrame({...bracket.b,image:right.image,view:state.view},bracket.mix,rect);
+    ctx.globalCompositeOperation="source-over";
+   }else{
+    if(!left.image)left.promise.catch(()=>{});if(!right.image)right.promise.catch(()=>{});
+    drawFrame(desc,1,rect,gradeDelta);
+   }
+  }else drawFrame(desc,1,rect,gradeDelta);
+  if(gradeBlend?.active&&morph){
+   const previousDelta=virtualGrade-morph.from;
+   gradeBlend.blend(ts,(snapshot,context)=>{
+    if(Math.abs(previousDelta)<.001){context.drawImage(snapshot,0,0);return}
+    // Warp the previous composite in the same vertical coordinate space.
+    const warp=y=>Math.round(rect.y+gradeWarpY(morph.view,previousDelta,(y-rect.y)/rect.h)*rect.h);
+    for(let i=0;i<40;i++){const y=canvas.height*i/40,next=canvas.height*(i+1)/40,dy=warp(y),ey=warp(next);
+     if(ey>dy)context.drawImage(snapshot,0,y,canvas.width,next-y,0,dy,canvas.width,ey-dy);
+    }
+   });
+  }else gradeBlend?.blend(ts);
+  if(!gradeBlend?.active&&morph){morph=null;prefetchDetail(state.view)}
+  positionCallouts(rect,moving()?state.pose:angle,null,state.view);
  }
  function tick(ts){
   frame=0;if(!active||!ready)return;const dt=last?Math.min(.08,(ts-last)/1000):0;last=ts;
@@ -619,18 +741,25 @@ function init(){
    }else {drawAssembly(0);last=0}
    return;
   }
-  const loadActive=visible&&state.loading&&!isExploded(state.view)&&!stage.classList.contains?.("disc-tissue-open")&&!drag;
+  const wasMoving=moving();
+  const loadActive=visible&&state.loading&&!isExploded(state.view)&&!stage.classList.contains?.("disc-tissue-open")&&!wasMoving&&!gradeBlend?.active;
   if(loadActive){state.loadTime=(state.loadTime+dt)%12;state.strain=anatomyStrain(state.loadTime);dirty=true}
   if(loadPhase){const label=isExploded(state.view)?"":!state.loading?"Loading paused":state.loadTime<1||state.loadTime>=11?"Resting":state.loadTime<6?"Gentle compression · AF tension":"Relaxation · NP rehydration";if(loadPhase.textContent!==label)loadPhase.textContent=label}
-  if(visible&&state.spin&&!drag&&!waitingForFrame){state.phase+=dt*.40;state.angle=.62*Math.sin(state.phase);state.selected=false;dirty=true}
+  if(visible&&state.spin&&!drag&&!waitingForFrame&&!gradeBlend?.active){state.phase+=dt*.40;state.angle=state.spinStart+.62*Math.sin(state.phase);state.selected=false;dirty=true}
+  if(Math.abs(state.angle-state.pose)>.003){
+   state.pose=reduced?state.angle:state.pose+(state.angle-state.pose)*(1-Math.exp(-Math.max(dt,.012)/(drag?.038:.055)));
+   if(Math.abs(state.angle-state.pose)<.003)state.pose=state.angle;
+   dirty=true;
+  }
+  if(wasMoving&&!moving())prefetchDetail(state.view);
   if(dirty||fadeFrom||gradeBlend?.active){
    // Interactive pointer input is immediate; passive loading uses a 30 fps budget.
-   if(drag||state.spin||gradeBlend?.active||!loadActive||ts-lastPaint>=30){draw(ts);dirty=false;lastPaint=ts}
+   if(moving()||(!loadActive&&!gradeBlend?.active)||ts-lastPaint>=30){draw(ts);dirty=false;lastPaint=ts}
   }
-  if(visible&&((state.spin&&!waitingForFrame)||fadeFrom||loadActive||gradeBlend?.active))frame=root.requestAnimationFrame(tick);else last=0;
+  if(visible&&((state.spin&&!waitingForFrame)||Math.abs(state.angle-state.pose)>.003||loadActive||gradeBlend?.active))frame=root.requestAnimationFrame(tick);else last=0;
  }
  function zoom(n){finishIntro();stop();state.zoom=clamp(state.zoom*n,.72,1.55);request();prefetchDetail(state.view)}
- function reset(){finishIntro();state.loadTime=0;state.strain=0;state.angle=0;state.phase=0;state.zoom=1;state.selected=false;request();prefetchDetail(state.view)}
+ function reset(){finishIntro();state.loadTime=0;state.strain=0;state.angle=state.pose=0;state.phase=0;state.zoom=1;state.selected=false;request();prefetchDetail(state.view)}
  function start(){
   if(ready||failed||booting)return;booting=true;
   if(!ctx){failed=true;hint.textContent="Static anatomical illustration";views.forEach(b=>b.disabled=true);return}
@@ -653,7 +782,7 @@ function init(){
  panel.addEventListener?.("disc:pause",()=>{gradeBlend?.cancel();hideTooltip();finishIntro();stop();request()});
  panel.addEventListener?.("disc:grade",e=>changeView(gradeView(e.detail.grade,preferExploded),false,true));
  views.forEach(b=>b.addEventListener("click",()=>changeView(b.dataset.discView==="intact"?"intact":gradeView(requestedGrade,b.dataset.discView==="exploded"),false,false)));
- spinButton.addEventListener("click",()=>{finishIntro();state.spin=!state.spin;state.phase=0;state.selected=false;updateSpin();request();if(!state.spin)prefetchDetail(state.view)});updateSpin();
+ spinButton.addEventListener("click",()=>{finishIntro();state.spin=!state.spin;state.phase=0;state.spinStart=state.pose;state.selected=false;updateSpin();request();if(!state.spin){state.angle=snapMotionAngle(state.view,state.pose);prefetchDetail(state.view)}});updateSpin();
  panel.querySelector("#disc-zoom-in").addEventListener("click",()=>zoom(1.14));panel.querySelector("#disc-zoom-out").addEventListener("click",()=>zoom(1/1.14));panel.querySelector("#disc-reset").addEventListener("click",reset);
  const tooltip=panel.querySelector("#disc-tissue-tooltip");
  let hoverEvent=null,hoverFrame=0;
@@ -669,7 +798,7 @@ function init(){
   if(!ready||intro!=="done"||!lastDraw)return null;
   const b=canvas.getBoundingClientRect(),r=frameRect(),x=((e.clientX-b.left)/b.width*canvas.width-r.x)/r.w,y=((e.clientY-b.top)/b.height*canvas.height-r.y)/r.h;
   if(x<0||x>1||y<0||y>1)return null;
-  const p=anatomyUndeform(lastDraw.view,state.strain,x,y);return tissueAt(lastDraw.view,lastDraw.index/MODES[lastDraw.view].count*TAU,p.x,p.y);
+  const p=anatomyUndeform(lastDraw.view,state.strain,x,y);return tissueAt(lastDraw.view,lastDraw.angle??0,p.x,p.y);
  }
  function hoverCanvas(e){hoverEvent=e;const part=hitAt(e);if(!part){if(tooltip)tooltip.hidden=true;return}const b=stage.getBoundingClientRect();showTooltip(part,e.clientX-b.left,e.clientY-b.top)}
  if(loadButton){
@@ -685,12 +814,12 @@ function init(){
  function turn(sign){finishIntro();hideTooltip();stop();state.angle+=sign*TAU/MODES[state.view].count;request();prefetch(state.view);prefetchDetail(state.view)}
  panel.querySelector("#disc-turn-left")?.addEventListener("click",()=>turn(-1));
  panel.querySelector("#disc-turn-right")?.addEventListener("click",()=>turn(1));
- canvas.addEventListener("pointerdown",e=>{hideTooltip();if(e.button!==0)return;finishIntro();drag={id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY};stop();state.selected=false;canvas.setPointerCapture(e.pointerId);request()});
- canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId){if(e.pointerType!=="touch"){hoverEvent=e;if(!hoverFrame)hoverFrame=root.requestAnimationFrame(()=>{hoverFrame=0;if(hoverEvent)hoverCanvas(hoverEvent)})}return;}state.angle+=(e.clientX-drag.x)*.011;drag.x=e.clientX;request()});
+ canvas.addEventListener("pointerdown",e=>{hideTooltip();if(e.button!==0)return;finishIntro();gradeBlend?.cancel();morph=null;drag={id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY};stop();state.selected=false;canvas.setPointerCapture(e.pointerId);request()});
+ canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId){if(e.pointerType!=="touch"){hoverEvent=e;if(!hoverFrame)hoverFrame=root.requestAnimationFrame(()=>{hoverFrame=0;if(hoverEvent)hoverCanvas(hoverEvent)})}return;}state.angle+=(e.clientX-drag.x)*.010;drag.x=e.clientX;request()});
  function end(e){
   if(!drag||drag.id!==e.pointerId)return;
   const click=e.type==="pointerup"&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<7;
-  drag=null;request();prefetch(state.view);prefetchDetail(state.view);
+  drag=null;state.angle=snapMotionAngle(state.view,state.angle);request();prefetch(state.view);prefetchDetail(state.view);
   if(click&&ready&&state.view!=="intact"){
    const part=hitAt(e);if(part){
     selection(part);panel.dispatchEvent(new CustomEvent("disc:micro",{detail:{part}}));
@@ -705,9 +834,9 @@ function init(){
   // Animation starts only once the model itself, not merely its preloading margin, is visible.
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;introVisible=visible&&entries[0].intersectionRatio>=.24;if(visible){start();request()}},{threshold:[0,.24]}).observe(stage);
  }else {active=true;visible=true;introVisible=true;start()}
- if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready&&lastDraw){resize();positionCallouts(frameRect(),lastDraw.index/MODES[lastDraw.view].count*TAU,null,lastDraw.view)}}).observe(stage);else root.addEventListener("resize",request)
+ if("ResizeObserver" in root)new ResizeObserver(()=>{request();if(ready&&lastDraw){resize();positionCallouts(frameRect(),lastDraw.angle??0,null,lastDraw.view)}}).observe(stage);else root.addEventListener("resize",request)
 }
-if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,atlasAssetFrame,atlasPath,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform,isExploded,gradeView,anatomyBands,NP_STAGES,npCellsAt,npCamera,npProject,npCoverage,refineNpFrame,finishAnatomyFrame,renderAnatomyFrame};
+if(typeof module==="object"&&module.exports)module.exports={MODES,PARTS,atlasFrame,atlasAssetFrame,atlasPath,projection,wrap,assemblyFrame,ASSEMBLY_COUNT,detailFrame,DETAIL_FRAMES,calloutProjection,leaderGeometry,tissueAt,anatomyStrain,anatomyDeform,anatomyUndeform,isExploded,gradeView,anatomyBands,NP_STAGES,npCellsAt,npCamera,npProject,npCoverage,refineNpFrame,finishAnatomyFrame,renderAnatomyFrame,enhanceTissueTextures,MOTION_FACTOR,motionFrame,motionBracket,snapMotionAngle,motionPath,motionDetailFrame,gradeWarpY,gradeWarpBands};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
 
