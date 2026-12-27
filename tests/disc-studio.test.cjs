@@ -22,9 +22,9 @@ test("mechanical highlights stay clipped to existing tissue and are qualitative"
  assert.ok(calls.some(v=>v[0]==="set"&&v[1]==="globalCompositeOperation"&&v[2]==="source-atop"));assert.equal(calls.filter(v=>v[0]==="createRadialGradient").length,3);
  assert.match(notes.mechanics[1],/not calibrated/);assert.match(notes.mri[1],/not an MRI/);assert.match(notes.histology[1],/not a real stained section/);assert.equal(legends.mechanics.length,3);
 });
-test("all atlas studio controls are unique and the extra canvas is initially hidden",()=>{
+test("simplified live atlas retains only anatomy navigation and no optional lenses",()=>{
  const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");
- for(const id of ["atlas-present","atlas-studio-layer","atlas-studio-canvas","atlas-section-depth","atlas-compare-time","atlas-compare-play"])assert.equal(html.split('id="'+id+'"').length,2);
- for(const lens of ["anatomy","mechanics","biology","slice","mri","histology","compare"])assert.equal(html.split('data-atlas-lens="'+lens+'"').length,2);
- assert.match(html,/id="atlas-studio-layer" hidden/);
+ for(const lens of ["atlas-lenses","atlas-studio-layer","atlas-lens-panel","data-atlas-lens","disc-studio.js"])assert.ok(!html.includes(lens),lens);
+ for(const id of ["atlas-labels","atlas-full","disc-idd-slider","atlas-time","disc-micro-explode","disc-canvas","disc-micro-canvas"])assert.equal(html.split('id="'+id+'"').length,2);
+ for(const part of ["disc","np","af","ep"])assert.equal(html.split('data-atlas="'+part+'"').length,2);
 });

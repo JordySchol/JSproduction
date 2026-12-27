@@ -248,12 +248,7 @@
 #interactive-disc .disc-evidence-note{font-size:12px;line-height:1.6;margin:14px 0 0}
 #interactive-disc .disc-evidence-panel a{color:#91e0d3;text-decoration:underline;text-underline-offset:2px}
 
-/* Studio atlas: one clear focal plane, subdued cockpit, optional teaching lenses. */
-#interactive-disc .atlas-lenses{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 12px}
-#interactive-disc .atlas-lenses button,#interactive-disc .atlas-section-axes button,#interactive-disc #atlas-compare-play{font:inherit;font-size:12px;line-height:1.25;color:#b4c9d3;min-height:35px;border:1px solid #54798949;border-radius:7px;background:#11222b;padding:7px 11px;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
-#interactive-disc .atlas-lenses button[aria-pressed="true"],#interactive-disc .atlas-section-axes button[aria-pressed="true"],#interactive-disc #atlas-compare-play[aria-pressed="true"]{background:#1c4747;color:#c5fff1;border-color:#68b4a7}
-#interactive-disc .atlas-lenses button:hover,#interactive-disc .atlas-lenses button:focus-visible{border-color:#9ee2d4;color:#ebfffc}
-#interactive-disc #atlas-present{margin-left:auto}
+/* Refined anatomy stage, material contrast and zoom transitions. */
 #interactive-disc .disc-stage{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 42% 40%,#2849509c 0%,#142a38a8 40%,#09121d00 74%),radial-gradient(ellipse at 58% 88%,#010b1580,transparent 58%)}
 #interactive-disc .disc-canvas,#interactive-disc .disc-tissue-layer canvas{filter:saturate(1.055) contrast(1.035);transition:filter .2s ease}
 #interactive-disc .disc-stage[data-micro-part="np"]{background:radial-gradient(ellipse at 46% 40%,#315a6080,transparent 68%),radial-gradient(ellipse at 60% 82%,#071421,transparent 65%)}
@@ -261,27 +256,6 @@
 #interactive-disc .disc-stage[data-micro-part="ep"]{background:radial-gradient(ellipse at 46% 37%,#33495078,transparent 72%)}
 #interactive-disc .disc-stage.atlas-entering .disc-canvas,#interactive-disc .disc-stage.atlas-entering .disc-fallback{visibility:visible}
 #interactive-disc .disc-stage.atlas-entering .disc-canvas{transition:none}
-#interactive-disc .atlas-studio-layer{position:absolute;inset:0;z-index:9;background:radial-gradient(ellipse at center,#16303c,#08121d 82%);border-radius:inherit;overflow:hidden}
-#interactive-disc .atlas-studio-layer canvas{width:100%;height:100%;display:block}
-#interactive-disc #atlas-studio-status{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:#c7e7e3;font-size:13px;pointer-events:none}
-#interactive-disc:has(.atlas-studio-layer:not([hidden])) .disc-stage-top,#interactive-disc:has(.atlas-studio-layer:not([hidden])) .disc-callouts,#interactive-disc:has(.atlas-studio-layer:not([hidden])) .disc-view-hint{visibility:hidden}
-#interactive-disc:has(.atlas-studio-layer:not([hidden])) .disc-viewbar,#interactive-disc:has(.atlas-studio-layer:not([hidden])) #atlas-study,#interactive-disc:has(.atlas-studio-layer:not([hidden])) #disc-micro-legend{display:none}
-#interactive-disc .atlas-lens-panel{padding:0 0 12px;border-bottom:1px solid #35525e;margin-bottom:10px}
-#interactive-disc .atlas-lens-panel h3{font-size:14px;color:#e7f3fa;margin:0 0 6px}
-#interactive-disc .atlas-lens-panel p{font-size:12px;line-height:1.5;color:#b7cdd5;margin:0 0 10px}
-#interactive-disc #atlas-lens-key{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px;color:#cee0e2}
-#interactive-disc #atlas-lens-key span{display:inline-flex;align-items:center;gap:5px}
-#interactive-disc #atlas-lens-key i{width:9px;height:9px;background:var(--key-color);border-radius:50%}
-#interactive-disc .atlas-section-axes{display:flex;gap:6px;margin:12px 0}
-#interactive-disc #atlas-section-controls label,#interactive-disc #atlas-compare-controls label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#cbe5e5;margin-top:10px}
-#interactive-disc #atlas-section-depth,#interactive-disc #atlas-compare-time{width:100%;accent-color:#80d8c8}
-#interactive-disc #atlas-compare-play{width:100%;margin:6px 0}
-#interactive-disc.atlas-presentation .disc-copy,#interactive-disc.atlas-presentation .disc-controls,#interactive-disc.atlas-presentation .disc-model-note,#interactive-disc.atlas-presentation .disc-evidence-panel,#interactive-disc.atlas-presentation #disc-micro-legend,#interactive-disc.atlas-presentation .disc-stage-top,#interactive-disc.atlas-presentation .disc-callouts,#interactive-disc.atlas-presentation .disc-view-hint{display:none!important}
-#interactive-disc.atlas-presentation .disc-visual{display:block}
-#interactive-disc.atlas-presentation .disc-stage{height:min(76vh,760px);max-height:none}
-#interactive-disc.atlas-presentation:fullscreen .disc-stage{height:calc(100vh - 155px)}
 #interactive-disc [hidden]{display:none!important}
-@media(max-width:600px){#interactive-disc .atlas-lenses{gap:4px;margin-bottom:8px}#interactive-disc .atlas-lenses button{padding:6px 8px;font-size:11px}#interactive-disc #atlas-present{margin-left:0}#interactive-disc:has(.atlas-studio-layer[data-compare="true"]:not([hidden])) .disc-stage{height:clamp(400px,125vw,560px);max-height:none;aspect-ratio:auto}}
-@media(prefers-reduced-motion:reduce){#interactive-disc .atlas-lenses button,#interactive-disc .disc-canvas,#interactive-disc .disc-tissue-layer canvas{transition:none}}
-#interactive-disc #atlas-lens-key a{color:#9ce3d7;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:600px),(prefers-reduced-motion:reduce){#interactive-disc .disc-canvas,#interactive-disc .disc-tissue-layer canvas{filter:none}}
+@media(prefers-reduced-motion:reduce){#interactive-disc .disc-canvas,#interactive-disc .disc-tissue-layer canvas{transition:none}}
