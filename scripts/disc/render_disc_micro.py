@@ -9,6 +9,9 @@ grade=int(sys.argv[sys.argv.index('--')+2]) if len(sys.argv)>sys.argv.index('--'
 assert 0<=grade<=4
 deg=grade/4
 exploded=os.environ.get('MICRO_EXPLODED')=='1'
+af_load=0. if exploded or mode!='af' else float(os.environ.get('MICRO_AF_LOAD','0'))
+assert 0<=af_load<=1
+af_tracks=[]
 out=os.environ.get('MICRO_RENDER_DIR','micro-render-frames')
 os.makedirs(out,exist_ok=True); random.seed({'np':44,'af':45,'ep':46}[mode])
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
@@ -290,7 +293,7 @@ def af_scene():
   primary=[];secondary=[];short=[]
   spacing=.067
   for j in range(-65,66):
-   off=j*spacing;phase=rng.uniform(0,6.28);pts=[];tails=[[],[]]
+   off=j*spacing;phase=rng.uniform(0,6.28);pts=[];tails=[[],[]];track=[];segments=[]
    for k in range(112):
     t=-4.6+9.2*k/111
     p=Vector((cx,0,0))+n*off+d*t
@@ -300,15 +303,27 @@ def af_scene():
     if valid:
      # Spatially correlated healthy crimp; heterogeneous distortion with degeneration.
      amp=.013+.016*deg+(.035*deg if (j//5+i)%3==0 else 0)
-     w=amp*sin(t*14+phase)+(.018+.050*deg)*sin(t*3+j*.12)
-     p+=n*w;pt=point(p.x,p.z,-.115-.007*sin(t*11+phase))
+     # Tensile recruitment straightens collagen crimp. Remaining low-frequency
+     # distortion in degenerated matrix is not presumed to be reversible.
+     def recruited(load):
+      w=amp*(1-load*(.92-.43*deg))*sin(t*14+phase)+(.018*(1-.85*load)+.050*deg*(1-.15*load))*sin(t*3+j*.12)
+      return p+n*w
+     depth=-.115-.007*sin(t*11+phase)
+     if i==4 and j in (-17,-9,0,9,17):
+      a,b=recruited(0),recruited(1)
+      track.append((point(a.x,a.z,depth),point(b.x,b.z,depth)))
+     p=recruited(af_load);pt=point(p.x,p.z,depth)
      pts.append(pt)
      for ri,shift in enumerate((-.018,.018)):
       q=p+n*shift;tails[ri].append(point(q.x,q.z,-.122+.004*sin(t*7+phase)))
     else:
      if len(pts)>2:primary.append(pts);secondary.extend([a for a in tails if len(a)>2])
-     pts=[];tails=[[],[]]
+     if len(track)>8:segments.append(track)
+     pts=[];tails=[[],[]];track=[]
    if len(pts)>2:primary.append(pts);secondary.extend([a for a in tails if len(a)>2])
+   if len(track)>8:segments.append(track)
+   if segments and i==4:
+    seg=max(segments,key=len);af_tracks.append(seg[::2]+([seg[-1]] if len(seg)%2==0 else []))
   paths('Crimped collagen fascicles '+str(i),primary,.014+.002*deg,bundlemat[i],1)
   paths('Fine parallel fibrils '+str(i),secondary,.0045,fine[i],1)
   # Short disorganized fibers near a lesion, rather than uniformly wavy strands.
@@ -560,6 +575,8 @@ for o in S.objects:
  delta=math.sqrt((xx-yy)**2+4*xy*xy)
  metadata['nuclei'].append([*c,round(math.sqrt((xx+yy+delta)/2),2),round(math.sqrt(max(.01,(xx+yy-delta)/2)),2),round(.5*math.atan2(2*xy,xx-yy),4)])
 if mode=='ep':metadata['cepStats']=cep_stats
+if mode=='af' and not exploded:
+ metadata['afTracks']=[{'rest':[project(a) for a,b in row],'loaded':[project(b) for a,b in row]} for row in af_tracks]
 if mode=='np' and not exploded:
  metadata['secretors']=[{'center':project(v['center']),'edgeX':project(v['edgeX']),'edgeZ':project(v['edgeZ']),'tie':v['tie']} for v in secretors]
 with open(os.path.join(out,mode+'-'+str(grade)+'.json'),'w') as f:json.dump(metadata,f,separators=(',',':'))

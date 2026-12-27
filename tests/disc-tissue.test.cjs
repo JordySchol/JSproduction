@@ -180,3 +180,27 @@ test('AF refinement labels the regional cell phenotype and actual interlamellar 
  }
  assert.ok(CHANGES.af[0].includes('fibrocartilage'));assert.ok(CHANGES.af[4].includes('not as an inevitable feature'));
 });
+
+test('AF motion uses bounded atlas draws and follows recruited collagen tracks',()=>{
+ const {afFrameAt,afPhase,afLoadPath,afTensionPaths,drawAFLoadPlate}=require('../assets/js/disc-tissue.js');
+ assert.deepEqual(afFrameAt(0),{first:0,second:1,mix:0});
+ assert.deepEqual(afFrameAt(1),{first:4,second:4,mix:0});
+ assert.deepEqual(afFrameAt(.375),{first:1,second:2,mix:.5});
+ assert.match(afPhase(0),/Relaxed/);assert.match(afPhase(2),/Recruiting/);
+ assert.match(afPhase(5),/Hoop tension/);assert.match(afPhase(8),/recoil/);
+ for(let grade=0;grade<5;grade++){
+  const bytes=fs.readFileSync(path.join(__dirname,'..',afLoadPath(grade).split('?')[0]));
+  assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+  const rest=afTensionPaths(grade,0),loaded=afTensionPaths(grade,5);
+  assert.ok(rest.length>=3);assert.equal(rest.length,loaded.length);
+  assert.ok(rest.every((row,i)=>row.length>=3&&row.length===loaded[i].length&&row.flat().every(Number.isFinite)));
+  assert.notDeepEqual(rest,loaded);
+  for(let t=0;t<=10;t+=.1){
+   const calls=[];const ctx=new Proxy({}, {get(target,k){return (...args)=>calls.push([k,...args])},set(){return true}});
+   drawAFLoadPlate(ctx,{},grade,t);
+   const draws=calls.filter(c=>c[0]==='drawImage');
+   assert.ok(draws.length>=1&&draws.length<=2);
+   for(const [,image,x,y,w,h] of draws)assert.ok(x>=0&&y>=0&&x+w<=2880&&y+h<=1440&&w===960&&h===720);
+  }
+ }
+});

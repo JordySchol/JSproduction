@@ -10,6 +10,8 @@ const GRADES=[
 ];
 const gradePath=n=>"assets/home/disc-model-idd/grade-"+n+".webp";
 const TAU=Math.PI*2;
+const AF_FIBER_TRACKS = [[{"rest":[[517.83,449.57],[532.32,440.81],[545.55,430.7],[559.84,425.77],[574.08,419.59],[587.82,408.08],[602.73,397.14],[615.93,384.58],[629.78,375.47],[644.89,368.36],[657.85,354.16],[664.69,346.53]],"loaded":[[518.39,450.71],[531.86,439.83],[545.67,430.96],[559.25,424.54],[573.21,417.76],[587.73,407.9],[601.99,395.67],[615.85,384.42],[630.3,376.44],[644.86,368.3],[658.73,355.81],[665.75,348.46]]},{"rest":[[413.23,461.58],[425.77,449.95],[437.38,435.88],[452.58,429.19],[466.12,422.55],[479.32,414.2],[494.86,406.47],[508.41,394.43],[522.43,386.47],[537.07,381.98],[550.44,373.56],[565.17,364.56],[578.84,352.25],[592.46,341.48],[607.84,336.42],[620.85,326.91],[634.6,315.18],[649.43,303.5],[661.63,289.76],[668.02,284.65]],"loaded":[[413.79,462.2],[426.1,450.36],[438.92,438.06],[452.86,429.62],[466.47,423.11],[479.83,415.07],[493.98,404.89],[508.14,393.94],[521.86,385.42],[535.95,379.92],[550.5,373.68],[564.8,363.88],[578.84,352.24],[593.42,343.2],[608.01,336.72],[621.66,328.3],[635.36,316.5],[649.17,303.04],[661.94,290.33],[668.18,284.97]]},{"rest":[[353.0,426.5],[369.39,419.81],[384.51,408.33],[398.83,394.16],[415.43,386.16],[429.48,377.87],[443.61,369.99],[459.46,361.98],[472.81,348.33],[487.09,338.88],[501.76,333.13],[515.29,325.43],[530.32,318.04],[544.28,306.38],[558.73,296.56],[574.47,292.5],[587.86,284.94],[602.65,276.46],[617.8,265.76],[630.11,251.64],[643.84,243.08],[656.42,233.96],[666.51,220.03],[672.06,212.95]],"loaded":[[354.33,428.28],[370.0,420.71],[384.93,408.99],[399.9,395.89],[415.1,385.63],[429.37,377.68],[443.45,369.71],[458.18,359.76],[472.52,347.81],[486.53,337.88],[501.1,331.95],[515.92,326.6],[530.38,318.15],[544.83,307.41],[559.84,298.62],[574.53,292.61],[588.48,286.05],[602.81,276.75],[617.02,264.41],[630.05,251.55],[642.86,241.63],[655.43,232.61],[666.6,220.14],[671.74,212.54]]},{"rest":[[347.31,366.81],[361.96,353.87],[378.64,344.66],[392.34,334.37],[407.19,326.8],[422.9,318.09],[435.98,303.07],[450.8,292.29],[465.58,284.6],[479.58,277.27],[495.17,271.21],[509.6,260.11],[524.91,251.07],[540.63,246.79],[553.98,240.35],[568.99,234.79],[582.84,224.77],[593.66,210.82],[606.17,202.85],[611.71,199.11]],"loaded":[[347.52,367.1],[362.4,354.52],[377.57,343.04],[391.94,333.76],[406.61,325.88],[421.73,316.16],[436.14,303.34],[450.57,291.88],[465.65,284.73],[480.68,279.24],[495.39,271.61],[510.36,261.55],[525.65,252.46],[540.23,246.06],[554.21,240.75],[568.41,233.81],[581.69,222.92],[593.49,210.59],[604.98,201.36],[610.45,197.64]]},{"rest":[[336.69,312.85],[352.35,302.09],[365.89,291.63],[381.72,285.16],[395.8,272.94],[409.6,258.22],[425.62,248.53],[440.35,239.64],[455.91,233.89],[471.77,226.67],[486.68,215.19],[502.62,208.44],[509.99,205.78]],"loaded":[[336.06,311.58],[351.33,300.26],[365.82,291.51],[380.9,283.81],[395.75,272.86],[410.29,259.42],[425.63,248.55],[441.31,241.46],[456.56,235.19],[471.79,226.71],[487.29,216.48],[502.21,207.57],[509.19,204.16]]}],[{"rest":[[517.98,450.1],[531.17,437.37],[546.78,432.39],[559.62,425.11],[574.67,422.06],[588.96,411.86],[601.53,393.96],[617.13,385.16],[629.74,375.61],[643.06,366.46],[659.45,357.14],[666.24,347.92]],"loaded":[[518.59,451.35],[531.62,438.33],[545.67,429.99],[559.73,425.34],[573.89,420.43],[587.83,409.5],[601.93,394.77],[616.43,383.78],[629.95,376.0],[644.09,368.49],[659.29,356.83],[666.52,348.47]]},{"rest":[[412.88,462.6],[425.28,449.44],[436.46,433.12],[452.15,427.43],[465.8,422.7],[479.14,415.47],[495.31,407.68],[508.77,393.78],[522.96,386.17],[537.75,383.68],[550.63,375.5],[565.37,365.53],[578.75,350.87],[591.94,339.13],[607.49,336.06],[620.2,327.46],[633.92,315.12],[649.0,302.46],[660.94,288.23],[667.38,283.97]],"loaded":[[413.49,463.28],[425.64,449.9],[438.21,435.61],[452.45,427.87],[466.19,423.34],[479.72,416.46],[494.31,405.85],[508.48,393.25],[522.32,385.0],[536.48,381.36],[550.72,375.67],[564.94,364.72],[578.75,350.86],[593.03,341.07],[607.66,336.36],[621.13,329.04],[634.79,316.61],[648.7,301.93],[661.29,288.91],[667.55,284.35]]},{"rest":[[351.78,426.21],[368.8,421.26],[382.94,406.81],[399.08,393.33],[415.49,384.78],[428.76,376.9],[444.93,373.61],[459.89,363.54],[472.85,347.68],[488.2,339.37],[501.58,332.49],[515.32,327.02],[530.16,319.0],[543.29,303.56],[558.86,295.14],[573.66,290.94],[587.17,285.02],[603.61,279.14],[617.5,264.63],[630.56,250.61],[645.48,244.47],[656.27,234.96],[666.8,222.44],[672.34,214.99]],"loaded":[[353.24,428.1],[368.98,421.52],[384.09,408.68],[399.8,394.52],[415.07,384.11],[429.16,377.56],[444.07,372.16],[458.84,361.7],[472.67,347.36],[487.0,337.24],[501.46,332.29],[515.74,327.8],[530.0,318.7],[544.48,305.82],[559.53,296.39],[573.92,291.41],[588.15,286.79],[603.2,278.39],[617.15,264.02],[630.38,250.32],[643.91,242.27],[655.86,234.45],[666.27,221.81],[671.18,213.63]]},{"rest":[[348.18,368.62],[361.45,352.77],[378.66,343.34],[393.51,335.82],[407.11,328.13],[423.44,320.49],[436.68,303.78],[450.37,289.9],[465.62,284.14],[478.99,277.37],[494.48,271.2],[509.51,259.83],[523.99,247.93],[540.73,245.98],[554.57,242.34],[568.65,235.87],[583.89,226.51],[594.5,210.52],[606.03,201.72],[612.16,199.54]],"loaded":[[347.89,368.23],[362.12,353.69],[377.72,341.99],[392.53,334.34],[406.86,327.74],[422.08,318.23],[436.52,303.51],[450.59,290.29],[465.37,283.71],[480.21,279.52],[495.09,272.32],[509.9,260.58],[525.1,249.99],[540.37,245.33],[554.42,242.07],[568.48,235.58],[582.36,224.03],[594.14,209.99],[605.27,200.76],[610.77,197.9]]},{"rest":[[336.51,311.43],[353.81,302.41],[367.05,292.61],[381.47,285.89],[396.64,275.25],[409.27,256.73],[424.84,245.67],[440.22,239.25],[455.08,233.39],[471.7,227.7],[486.59,214.73],[502.24,205.99],[510.4,205.06]],"loaded":[[336.34,311.03],[352.55,299.91],[366.75,292.09],[381.13,285.34],[396.03,274.23],[410.22,258.38],[425.14,246.22],[440.76,240.26],[456.24,235.71],[471.64,227.58],[486.94,215.49],[502.3,206.12],[509.67,203.6]]}],[{"rest":[[517.01,448.19],[532.9,440.09],[544.96,428.01],[558.03,423.95],[574.58,425.58],[587.51,409.95],[603.75,396.65],[618.8,385.86],[629.66,374.0],[645.45,371.44],[657.94,355.04],[662.99,342.22]],"loaded":[[518.69,451.47],[531.94,438.1],[544.74,427.55],[558.09,424.07],[572.92,421.91],[587.58,410.11],[603.34,395.76],[617.94,384.12],[630.93,376.46],[645.34,371.23],[658.51,356.15],[664.81,345.43]]},{"rest":[[411.6,462.79],[422.72,446.16],[439.3,435.01],[452.48,425.99],[465.73,422.64],[481.74,420.84],[493.57,405.32],[507.59,392.03],[522.73,385.9],[536.13,381.63],[552.16,380.02],[566.39,367.11],[579.73,349.58],[594.51,341.22],[605.35,333.08],[618.43,326.89],[633.2,315.95],[645.12,296.67],[660.26,287.61],[668.0,286.12]],"loaded":[[411.76,462.97],[424.54,448.59],[439.7,435.59],[453.41,427.39],[466.79,424.3],[481.02,419.63],[493.66,405.49],[506.89,390.75],[521.36,383.38],[536.0,381.38],[551.3,378.36],[566.09,366.53],[580.53,351.07],[594.48,341.16],[606.55,335.03],[619.55,328.73],[633.23,316.01],[645.92,298.15],[660.02,287.11],[667.39,284.64]]},{"rest":[[494.3,333.25],[509.91,332.94],[524.42,327.02],[537.01,310.52],[551.95,298.55],[564.1,288.45],[578.07,285.96],[594.83,284.56],[608.63,269.91],[625.01,257.04],[641.16,249.18],[652.31,241.31],[664.51,234.28],[671.73,215.82]],"loaded":[[494.39,333.41],[509.64,332.43],[524.39,326.96],[538.38,313.08],[552.26,299.13],[565.05,290.14],[579.1,287.78],[594.43,283.82],[608.91,270.42],[624.49,256.13],[639.8,247.17],[652.07,241.02],[662.9,232.51],[671.03,215.05]]},{"rest":[[474.26,283.47],[487.22,276.43],[501.1,264.51],[516.25,252.31],[529.34,240.96],[546.33,242.94],[562.21,242.78],[575.92,231.84],[592.17,220.97],[603.33,207.26],[611.77,198.76]],"loaded":[[474.19,283.35],[488.35,278.43],[502.33,266.75],[516.31,252.43],[530.32,242.73],[546.13,242.58],[561.42,241.37],[575.83,231.69],[590.64,218.53],[602.46,206.07],[611.7,198.67]]},{"rest":[[336.55,311.14],[353.23,300.66],[365.86,290.97],[381.27,287.22],[396.92,276.52],[410.16,256.54],[426.47,245.63],[440.8,238.89],[454.6,233.78],[470.53,227.63],[484.54,211.71],[500.93,203.43],[509.56,203.45]],"loaded":[[336.27,310.34],[351.94,297.87],[365.66,290.6],[380.73,286.31],[396.43,275.67],[411.17,258.33],[426.68,245.99],[441.62,240.4],[455.87,236.22],[470.44,227.45],[485.08,212.88],[500.83,203.21],[508.7,201.69]]}],[{"rest":[[518.55,451.11],[530.37,433.79],[546.61,430.99],[556.93,422.64],[573.47,425.23],[589.41,415.87],[602.46,392.72],[620.26,386.36],[631.7,377.22],[642.83,367.54],[659.51,358.54],[665.24,345.32]],"loaded":[[519.49,452.94],[531.09,435.22],[544.93,427.5],[557.25,423.31],[572.56,423.19],[588.16,412.95],[603.06,394.04],[619.32,384.42],[631.98,377.77],[644.32,370.43],[659.12,357.71],[665.55,345.9]]},{"rest":[[486.12,412.58],[501.13,399.43],[515.09,386.83],[528.33,381.57],[545.1,385.29],[559.39,375.52],[574.09,358.55],[588.57,344.88],[598.29,333.22],[611.8,331.81],[624.76,322.72],[636.26,302.35],[652.59,290.94],[666.97,284.38]],"loaded":[[486.67,413.53],[500.09,397.57],[513.94,384.72],[528.03,381.01],[543.88,382.92],[559.22,375.17],[574.42,359.19],[588.4,344.57],[599.81,335.68],[612.71,333.24],[625.24,323.51],[637.36,304.38],[652.27,290.31],[666.82,283.92]]},{"rest":[[503.52,335.55],[517.36,331.78],[531.35,320.66],[545.31,304.66],[555.7,286.97],[570.87,286.7],[585.45,286.61],[599.59,276.14],[618.4,265.33],[633.88,251.13],[647.79,245.04],[662.28,243.71],[667.48,226.83],[669.67,215.17]],"loaded":[[502.62,333.88],[517.75,332.51],[532.17,322.21],[545.55,305.1],[557.4,289.97],[571.51,287.8],[585.59,286.86],[600.21,277.3],[617.54,263.72],[633.24,250.11],[647.17,244.25],[660.05,241.31],[667.32,226.67],[670.0,215.53]]},{"rest":[[488.43,279.84],[500.45,264.28],[513.9,247.02],[530.36,241.94],[544.05,239.96],[561.71,243.63],[578.76,237.34],[591.11,218.2],[605.54,208.6],[614.37,201.48]],"loaded":[[488.79,280.46],[501.61,266.39],[515.2,249.4],[530.09,241.45],[544.48,240.73],[561.25,242.79],[577.49,235.08],[590.82,217.73],[603.99,206.43],[613.47,200.42]]},{"rest":[[336.22,309.82],[353.35,299.71],[366.25,291.42],[380.61,287.53],[397.52,278.45],[410.73,256.15],[426.5,243.44],[441.31,239.14],[453.76,233.47]],"loaded":[[336.09,309.35],[352.11,296.76],[365.74,290.46],[380.39,287.15],[396.84,277.27],[411.68,257.86],[427.07,244.47],[441.89,240.18],[455.31,236.42]]}],[{"rest":[[517.58,449.54],[530.84,433.75],[546.6,429.99],[555.71,421.21],[573.77,428.54],[589.13,416.6],[602.96,392.34],[621.67,387.24],[631.48,376.08],[643.26,369.2],[659.58,359.17],[664.06,342.63]],"loaded":[[519.07,452.38],[531.15,434.36],[544.98,426.66],[556.17,422.13],[572.5,425.63],[588.15,414.23],[603.44,393.43],[620.56,384.87],[632.16,377.42],[644.53,371.66],[659.28,358.5],[664.9,344.13]]},{"rest":[[493.93,407.59],[508.4,391.9],[520.33,380.17],[537.22,385.95],[552.49,383.74],[567.36,368.38],[583.1,352.05],[592.71,334.83],[604.63,332.38],[617.66,329.62],[627.64,310.15],[643.78,294.92],[658.91,285.04],[665.84,282.51]],"loaded":[[493.33,406.54],[506.99,389.35],[519.96,379.49],[535.99,383.61],[551.91,382.55],[567.61,368.88],[582.76,351.42],[593.93,336.85],[605.92,334.37],[618.19,330.44],[629.0,312.57],[643.84,295.04],[658.72,284.54],[665.87,282.64]]},{"rest":[[510.93,335.47],[526.23,332.0],[537.0,309.69],[551.2,293.99],[562.44,283.97],[575.0,283.27],[593.19,286.05],[608.18,270.37],[625.75,255.09],[644.41,249.97],[655.59,245.26],[667.13,240.11],[671.99,219.02]],"loaded":[[510.83,335.29],[526.12,331.79],[538.57,312.59],[551.91,295.26],[563.41,285.62],[576.29,285.5],[592.88,285.47],[608.25,270.52],[625.33,254.36],[642.84,247.71],[655.0,244.62],[665.33,238.41],[670.68,217.76]]},{"rest":[[486.62,277.52],[501.45,266.83],[512.48,244.13],[527.94,236.64],[545.44,242.96],[560.1,242.83],[578.99,238.69],[594.56,222.32],[604.48,205.33],[616.47,203.82]],"loaded":[[488.3,280.42],[501.91,267.65],[513.79,246.5],[528.59,237.79],[544.85,241.89],[560.16,242.94],[577.94,236.75],[593.22,220.09],[604.09,204.8],[614.84,201.86]]},{"rest":[[336.36,309.87],[353.41,298.97],[365.79,290.48],[380.9,289.37],[397.77,279.71],[410.87,255.15],[427.29,242.63],[441.17,238.08],[453.11,233.65]],"loaded":[[336.15,308.95],[352.2,295.78],[365.36,289.63],[380.48,288.64],[397.21,278.72],[411.88,256.96],[427.79,243.5],[442.04,239.61],[454.7,236.64]]}]];
+const afLoadPath=g=>"assets/home/disc-af-loading/af-"+g+".webp?v=recruitment-20261228";
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function scene(){
  const r=rng(729),cells=[{x:252,y:240,rx:66,ry:49,a:-.4},{x:566,y:351,rx:75,ry:57,a:.32},{x:615,y:114,rx:44,ry:35,a:-.25},{x:126,y:457,rx:47,ry:36,a:.45}];
@@ -92,8 +94,8 @@ const CHANGES={
  np:[
   "Water-binding aggrecan and fine type II collagen form a hydrated matrix. Healthy cells maintain the ECM; green identifies the illustrative Tie2+ progenitor subset.",
   "Aggrecan fragmentation and uneven matrix depletion reduce hydration. Cell stress and catabolic activity can increase before obvious structural collapse.",
-  "Reduced aggrecan, disorganized collagen and type I-rich fibrosis accompany matrix heterogeneity. Illustrative cell clusters and a focal cleft emerge amid surviving cells.",
-  "Fibrotic bundles and larger clefts replace portions of hydrated gel. Cell death, senescence and local clusters can coexist; water retention and pressure distribution decline.",
+  "Reduced aggrecan, disorganized collagen and type I-rich fibrosis accompany matrix heterogeneity. Local cell clusters and matrix microfissures or a focal cleft may coexist with surviving cells.",
+  "Fibrotic bundles and matrix clefts may replace portions of hydrated gel. Cell death, senescence and local clusters can coexist; water retention and pressure distribution decline.",
   "Extensive fibrosis and proteoglycan depletion leave a less hydrated, mechanically altered matrix. Surviving cells and clusters may remain; the green subset is not depicted here."
  ],
  af:[
@@ -113,8 +115,8 @@ const CHANGES={
 };
 const EVIDENCE={
  disc:[["Human histopathology","10.1002/jsp2.1167"],["IDD mechanisms","10.1002/jsp2.1076"],["MRI grading","10.1097/00007632-200109010-00011"]],
- np:[["Human histopathology","10.1002/jsp2.1167"],["Sakai et al., 2012","10.1038/ncomms2226"],["Schol et al., 2026","10.1186/s12929-026-01220-7"],["Inflammation","10.1038/nrrheum.2013.160"]],
- af:[["AF structure and repair","10.1002/jsp2.1133"],["AF cell phenotypes","10.1111/nyas.13964"],["Human histopathology","10.1002/jsp2.1167"],["Fournier et al., 2020","10.1002/jsp2.1123"]],
+ np:[["NP lesion scoring","10.1002/jsp2.1167"],["Sakai et al., 2012","10.1038/ncomms2226"],["Schol et al., 2026","10.1186/s12929-026-01220-7"],["Inflammation","10.1038/nrrheum.2013.160"]],
+ af:[["AF structure and repair","10.1002/jsp2.1133"],["AF fiber reorientation","10.1016/j.jbiomech.2005.04.007"],["AF cell phenotypes","10.1111/nyas.13964"],["Human histopathology","10.1002/jsp2.1167"],["Fournier et al., 2020","10.1002/jsp2.1123"]],
  ep:[["Endplate function","10.1007/s40610-018-0105-y"],["Thickness variation","10.1097/BRS.0000000000002432"],["Human histopathology","10.1002/jsp2.1167"]]
 };
 function evidenceFor(part){return EVIDENCE[part]||EVIDENCE.disc}
@@ -144,6 +146,52 @@ function deform(part,grade,t,x,y){
  }
  const a=strain*(1-.23*g),dy=part==="af"?.10:.15,dx=part==="af"?.105:.055;
  return [400+(x-400)*(1+dx*a),300+(y-300)*(1-dy*a)];
+}
+// The atlas contains five real / flow-interpolated recruitment states in a
+// 3-by-2 grid. Only the current AF atlas is decoded; no per-frame pixel work.
+function afFrameAt(strain){
+ const u=Math.max(0,Math.min(1,strain))*4,first=Math.floor(u);
+ return {first,second:Math.min(4,first+1),mix:u-first};
+}
+function afPhase(t){
+ const c=loadCycle(t);
+ if(c.rest)return "Relaxed · collagen crimp";
+ if(c.loading)return c.strain<.52?"Recruiting fibers":"Hoop tension";
+ return c.strain>.60?"Hoop tension":"Elastic recoil";
+}
+function drawAFLoadPlate(ctx,atlas,grade,t){
+ const {first,second,mix}=afFrameAt(loadCycle(t).strain);
+ const a=deform("af",grade,t,0,0),b=deform("af",grade,t,800,600);
+ const draw=(k)=>ctx.drawImage(atlas,(k%3)*960,Math.floor(k/3)*720,960,720,a[0],a[1],b[0]-a[0],b[1]-a[1]);
+ ctx.save();draw(first);
+ if(second!==first&&mix>.001){ctx.globalAlpha=mix;draw(second)}
+ ctx.restore();
+}
+// Highlight actual projected, surviving fascicles rather than cell nuclei.
+// Every track is one continuous real Blender curve, never a bridge across a cleft.
+function afTensionPaths(grade,t,tracks=AF_FIBER_TRACKS[grade]||[]){
+ const {strain}=loadCycle(t);
+ return tracks.map(row=>row.rest.map((p,i)=>deform("af",grade,t,p[0]+(row.loaded[i][0]-p[0])*strain,p[1]+(row.loaded[i][1]-p[1])*strain)));
+}
+function drawAFTension(ctx,grade,t){
+ const c=loadCycle(t);
+ if(c.strain<.035)return;
+ const rows=afTensionPaths(grade,t);
+ ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#ffc477";ctx.fillStyle="#ffdfab";
+ rows.forEach((points,i)=>{
+  if(points.length<3)return;
+  ctx.globalAlpha=.12+.43*c.strain;ctx.lineWidth=1.5+.7*c.strain;
+  ctx.beginPath();points.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+  // Opposing pulls along the axis of a recruited fascicle, not across a tear.
+  if((i===1||i===3)&&points.length>7){
+   ctx.globalAlpha=.22+.65*c.strain;ctx.lineWidth=1.5;
+   const head=(tip,inside)=>{
+    const [x,y]=tip,a=Math.atan2(y-inside[1],x-inside[0]),l=6+3*c.strain;
+    ctx.beginPath();ctx.moveTo(x-l*Math.cos(a-.53),y-l*Math.sin(a-.53));ctx.lineTo(x,y);ctx.lineTo(x-l*Math.cos(a+.53),y-l*Math.sin(a+.53));ctx.stroke();
+   };
+   head(points[0],points[3]);head(points.at(-1),points.at(-4));
+  }
+ });ctx.restore();
 }
 function drawDeformed(ctx,image,part,grade,t){
  const iw=image.naturalWidth||image.width||800,ih=image.naturalHeight||image.height||600;
@@ -235,8 +283,13 @@ function forceArrows(ctx,part,t){
   const a=Math.atan2(y2-y1,x2-x1),head=8;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.moveTo(x2-head*Math.cos(a-.55),y2-head*Math.sin(a-.55));ctx.lineTo(x2,y2);ctx.lineTo(x2-head*Math.cos(a+.55),y2-head*Math.sin(a+.55));ctx.stroke();
  }
  if(part==="af"){
-  ctx.fillText("Circumferential (hoop) tension",400,66);
-  arrow(350,91,288,91);arrow(450,91,512,91);
+  ctx.fillText("Circumferential (hoop) tension",400,52);
+  const length=55+64*c.strain;
+  arrow(350,78,350-length,78);arrow(450,78,450+length,78);
+  if(c.strain>.10){
+   ctx.font="500 11px system-ui, sans-serif";
+   ctx.fillText(c.loading?"Fibers recruit and align under tension":"Collagen recoils as hoop tension falls",400,101);
+  }
  }else{
   const top=part==="np"?82:54;
   ctx.fillText("Axial compression",400,top-14);arrow(400,top,400,top+43);
@@ -293,11 +346,11 @@ function processPlate(img,part){
  }catch{return Promise.resolve(img)}
 }
 const plateWorkerSource=typeof document!=="undefined"?document.currentScript?.src:null;
-function paint3D(ctx,t,part,image,grade=0,exploded=false,annotate=true){
+function paint3D(ctx,t,part,image,grade=0,exploded=false,annotate=true,afAtlas=null){
  ctx.clearRect(0,0,800,600);
  const bg=ctx.createRadialGradient(400,295,50,400,295,480);bg.addColorStop(0,part==="np"?"#19333caa":"#19333c");bg.addColorStop(.64,part==="np"?"#10212d55":"#10212d");bg.addColorStop(1,"#0a142000");ctx.fillStyle=bg;ctx.fillRect(0,0,800,600);
  if(!image)return;
- if(exploded)ctx.drawImage(image,0,0,800,600);else drawDeformed(ctx,image,part,grade,t);
+ if(exploded)ctx.drawImage(image,0,0,800,600);else if(part==="af"&&afAtlas)drawAFLoadPlate(ctx,afAtlas,grade,t);else drawDeformed(ctx,image,part,grade,t);
  const {flows,labels,secretors,nuclei}=(exploded?EXPLODED_GEOMETRY:MICRO_GEOMETRY)[part][grade],cycle=loadCycle(t);
  drawNuclei(ctx,part,grade,exploded?0:t,nuclei);
  if(part==="np"&&!exploded){drawNPSecretion(ctx,t,grade,secretors||[]);drawNPStress(ctx,t,grade,secretors||[])}
@@ -336,25 +389,15 @@ function paint3D(ctx,t,part,image,grade=0,exploded=false,annotate=true){
   });
  }
  ctx.globalAlpha=1;
- // Follow the local fibre axis at projected AF cell locations during loading.
- if(part==="af"&&!exploded&&cycle.strain>0){
-  ctx.save();ctx.lineCap="round";ctx.lineWidth=1.25;
-  for(const [x,y,rx,ry,theta] of nuclei||[]){
-   const distance=rx*1.6,dx=Math.cos(theta)*distance,dy=Math.sin(theta)*distance;
-   const a=deform(part,grade,t,x-dx,y-dy-ry*1.6),b=deform(part,grade,t,x+dx,y+dy-ry*1.6);
-   const sheen=ctx.createLinearGradient(...a,...b);
-   sheen.addColorStop(0,"#ffcc8500");sheen.addColorStop(.5,"#ffe2a3");sheen.addColorStop(1,"#ffcc8500");
-   ctx.strokeStyle=sheen;ctx.globalAlpha=cycle.strain*.8;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();
-  }
-  ctx.restore();
- }
+ // Tensile highlights follow actual collagen fascicles, not cell profiles.
+ if(part==="af"&&!exploded&&annotate&&afAtlas)drawAFTension(ctx,grade,t);
  if(!annotate)return;
  ctx.font="600 14px system-ui, sans-serif";ctx.textBaseline="middle";
  const explodedPositions={np:{tie2:[22,75],cell:[625,102],aggrecan:[590,300],collagen:[21,500]},af:{},ep:{np:[582,75],cep:[580,298],bone:[588,508],capillary:[23,492],ingrowth:[24,106],immune:[24,177]}};
  for(const [key,[original,bx,by,color]] of Object.entries(TISSUES[part].labels)){
   const [x,y]=exploded?(explodedPositions[part][key]||[bx,by]):[bx,by];
   if(!labels[key] || (part==="np"&&key==="tie2"&&grade>=2))continue;
-  const name=part==="np"&&key==="collagen"&&grade>=2?"Fibrotic collagen":part==="ep"&&key==="cep"&&grade>=2?"Fibrotic cartilage":part==="af"&&key==="fibers"&&grade>=2?"Disrupted bundles":original;
+  const name=part==="np"&&key==="collagen"&&grade>=2?"Fibrotic collagen":part==="ep"&&key==="cep"&&grade>=2?"Fibrotic cartilage":part==="af"&&key==="fibers"?(grade>=2?"Disrupted bundles":!exploded&&cycle.strain>.5?"Recruited collagen":original):original;
   const [ax,ay]=exploded?labels[key]:deform(part,grade,t,...labels[key]),width=Math.min(800-x-4,(ctx.measureText?.(name)?.width||name.length*7.1)+22),end=x>400?x:x+width;
   ctx.strokeStyle=color+"bf";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(end,y);ctx.stroke();
   ctx.fillStyle="#0a1b27";ctx.beginPath();ctx.arc(ax,ay,4.5,0,TAU);ctx.fill();ctx.strokeStyle=color;ctx.stroke();
@@ -378,6 +421,18 @@ function init(){
  const gradeBlend=root.createDiscGradeBlend?.(micro,ctx,reduced,800);
  let displayedGrade=0;
  const cache={};
+ let afMotion=null,afMotionGrade=-1,afMotionPending=-1,afMotionToken=0;
+ function requestAFMotion(grade){
+  if(afMotionGrade===grade){if(afMotionPending!==-1){++afMotionToken;afMotionPending=-1}return}
+  if(afMotionPending===grade)return;
+  afMotionPending=grade;const token=++afMotionToken,asset=new Image();asset.decoding="async";
+  asset.onload=()=>{if(token!==afMotionToken)return;afMotionPending=-1;
+   if(asset.naturalWidth!==2880||asset.naturalHeight!==1440)return;
+   afMotion=asset;afMotionGrade=grade;
+   if(mode==="micro"&&activePart==="af"&&!exploded&&displayedGrade===grade)redraw();
+  };
+  asset.onerror=()=>{if(token===afMotionToken)afMotionPending=-1};asset.src=afLoadPath(grade);
+ }
  const study=el("atlas-study"),timeline=el("atlas-time"),speed=el("atlas-rate"),labels=el("atlas-labels"),full=el("atlas-full");
  let rate=1,annotate=true;
  function sync(){
@@ -418,10 +473,10 @@ function init(){
   last=ts;
   // Cap passive microscopy animation at a smooth 30 fps; controls redraw immediately.
   if(playing&&!exploded&&lastPaint&&ts-lastPaint<30&&!gradeBlend?.active){if(visible&&image)frame=root.requestAnimationFrame(render);return}
-  lastPaint=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,displayedGrade,exploded,annotate);
+  lastPaint=ts;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);const vh=activePart==="np"&&!exploded?515:600,y0=activePart==="np"&&!exploded?38:0,scale=Math.min(w/800,h/vh);ctx.setTransform(scale,0,0,scale,(w-800*scale)/2,(h-vh*scale)/2-y0*scale);paint3D(ctx,elapsed,activePart,image,displayedGrade,exploded,annotate,activePart==="af"&&afMotionGrade===displayedGrade?afMotion:null);
   const blending=gradeBlend?.blend(ts);
   if(timeline&&!exploded){
-   const cycle=loadCycle(elapsed),phase=cycle.rest?"Rest":cycle.loading?(activePart==="af"?"Hoop tension":"Compression"):"Recovery";
+   const cycle=loadCycle(elapsed),phase=activePart==="af"?afPhase(elapsed):cycle.rest?"Rest":cycle.loading?"Compression":"Recovery";
    timeline.value=String(Math.round((elapsed%10)*100));
    const output=el("atlas-phase");if(output.textContent!==phase)output.textContent=phase;
   }
@@ -474,6 +529,7 @@ function init(){
   function present(plate){
    if(changingGrade)gradeBlend?.capture();
    image=plate;displayedGrade=grade;status.textContent="";redraw();
+   if(part==="af"&&!exploded)requestAFMotion(grade);
    if(!changingGrade)arrive(first);
   }
   if(cache[key]){present(cache[key]);return}
@@ -503,6 +559,6 @@ function init(){
  if("IntersectionObserver" in root)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible)stop();else if(mode==="micro"&&!frame)render(performance.now())}).observe(stage);
  if("ResizeObserver" in root)new ResizeObserver(()=>{if(mode==="micro"&&!frame)render(performance.now())}).observe(stage);
 }
-if(typeof module==="object"&&module.exports)module.exports={GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud,cepExchange,EXPLODED_GEOMETRY,forceArrows,EVIDENCE,evidenceFor,npStressMarkers};
+if(typeof module==="object"&&module.exports)module.exports={GRADES,gradePath,scene,drawMicro,TISSUES,MICRO_GEOMETRY,microPath,paint3D,loadCycle,deform,CHANGES,secretionCloud,cepExchange,EXPLODED_GEOMETRY,forceArrows,EVIDENCE,evidenceFor,npStressMarkers,afFrameAt,afPhase,afLoadPath,afTensionPaths,drawAFLoadPlate};
 if(typeof document!=="undefined")init();
 })(typeof window==="undefined"?globalThis:window);
