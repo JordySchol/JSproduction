@@ -16,7 +16,7 @@
 .disc-canvas{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:pan-y;outline:none;z-index:2}
 .disc-canvas:active{cursor:grabbing}.disc-canvas:focus-visible{outline:2px solid #81e5d5;outline-offset:-4px}
 .disc-stage.disc-ready .disc-canvas{display:block}.disc-fallback{position:absolute;inset:9% 4%;width:92%;height:82%;object-fit:contain;display:block;mix-blend-mode:screen;opacity:.88;pointer-events:none}
-.disc-stage.disc-ready .disc-fallback{display:none}
+.disc-stage.disc-drawn .disc-fallback{display:none}
 .disc-view-tools{display:none;position:absolute;bottom:10px;left:3px;z-index:4;gap:5px;background:transparent;padding:3px;border:0;border-radius:0}
 .disc-ready .disc-view-tools{display:flex}
 .disc-view-tools button{width:31px;height:31px;display:grid;place-items:center;border:1px solid transparent;background:#142b36;border-radius:7px;color:#cde5e6;font-size:17px;line-height:1;padding:0}
@@ -34,7 +34,9 @@
 @media(max-width:360px){.disc-view-hint{display:none}.disc-view-switch button{padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.disc-experience *, .disc-experience *::before,.disc-experience *::after{transition:none!important;animation:none!important}}
 /* Transparent anatomical rendering and annotated turntable. */
-.disc-canvas,.disc-fallback{filter:drop-shadow(0 13px 18px rgba(2,10,17,.47))}
+.disc-fallback{filter:drop-shadow(0 13px 18px rgba(2,10,17,.47))}
+/* A static ambient shadow avoids re-filtering the entire canvas on every frame. */
+.disc-stage::before{content:"";position:absolute;inset:31% 13% 10%;background:radial-gradient(ellipse at 50% 72%,rgba(2,10,17,.38),transparent 67%);pointer-events:none;z-index:0}
 .disc-fallback{inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;opacity:1}
 .disc-stage-top{letter-spacing:.12em}
 .disc-canvas{touch-action:pan-y}

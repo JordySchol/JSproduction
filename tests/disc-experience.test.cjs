@@ -154,8 +154,8 @@ test('every pathological rotation slot is a finished full-resolution render with
    assert.ok(b.length>50000);
   }
  }
- assert.equal(atlasAssetFrame('cutaway',0).finished,undefined);
- assert.match(atlasPath('cutaway',0),/disc-model-vascular/);
+ assert.equal(atlasAssetFrame('cutaway',0).finished,true);
+ assert.match(atlasPath('cutaway',0),/disc-model-healthy-finished/);
 });
 
 test('whole anatomy finishing preserves transparent silhouette and previously refined NP core',()=>{
@@ -175,3 +175,27 @@ test('whole anatomy finishing preserves transparent silhouette and previously re
  const clean=src.slice();renderAnatomyFrame(clean,w,h,'cutaway',0,null,true);for(let i=3;i<src.length;i+=4)assert.equal(clean[i],src[i]);
 });
 
+
+test('compression stays within the interactive strip budget without seams',()=>{
+ const {anatomyBands}=require('../assets/js/disc-experience.js');
+ for(const h of [300,450,900,1800]){
+  const bands=anatomyBands('cutaway',.83,{x:0,y:0,w:h*4/3,h},1200,900);
+  assert.ok(bands.length<=76);
+  for(let i=1;i<bands.length;i++)assert.equal(bands[i-1].y+bands[i-1].h,bands[i].y);
+ }
+});
+
+test('all healthy motion atlases and detail frames are finished transparent WebP assets',()=>{
+ const {atlasPath,atlasAssetFrame,detailFrame,DETAIL_FRAMES}=require('../assets/js/disc-experience.js'),fs=require('node:fs'),path=require('node:path');
+ const inspect=(file,w,h)=>{
+  const b=fs.readFileSync(path.join(__dirname,'..',file));
+  assert.equal(b.subarray(8,12).toString(),'WEBP');assert.equal(b.subarray(12,16).toString(),'VP8X');
+  assert.ok(b[20]&0x10);assert.equal(b.readUIntLE(24,3)+1,w);assert.equal(b.readUIntLE(27,3)+1,h);
+ };
+ for(const view of ['cutaway','intact','exploded']){
+  for(let g=0;g<MODES[view].count/6;g++)inspect(atlasPath(view,g),1800,900);
+  assert.equal(atlasAssetFrame(view,0).finished,true);
+  for(const index of DETAIL_FRAMES[view]||[]){const f=detailFrame(view,index);assert.equal(f.finished,true);inspect(f.path,1200,900)}
+ }
+ for(let g=0;g<3;g++)inspect(atlasPath('assemble',g),1800,900);
+});
