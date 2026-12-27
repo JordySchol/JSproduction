@@ -29,3 +29,12 @@ test("rendering batches connected vessels with a bounded number of strokes",()=>
  drawLinks(ctx,4,0,{x:0,y:0,w:1200,h:900},{scale:3.90});assert.ok(calls.some(c=>c[0]==="set"&&c[1]==="globalCompositeOperation"&&c[2]==="source-atop"));
  assert.ok(calls.filter(c=>c[0]==="stroke").length<=16);assert.ok(calls.filter(c=>c[0]==="lineTo").length>100);
 });
+test("normal supply calibre narrows progressively, independently of focal ingrowth",()=>{
+ const radius=(grade,kind)=>{const rows=LINKS[grade].filter(r=>r.kind===kind);return rows.reduce((sum,r)=>sum+r.points.reduce((n,p)=>n+p[3],0)/r.points.length,0)/rows.length};
+ for(const kind of ["arterial","venous","capillary"]){
+  for(let i=1;i<5;i++)assert.ok(radius(i,kind)<radius(i-1,kind),kind+" grade "+i);
+ }
+ assert.ok(radius(4,"arterial")/radius(0,"arterial")<.84);
+ assert.ok(radius(4,"capillary")/radius(0,"capillary")<.57);
+ assert.ok(radius(4,"ingrowth")>.004);
+});

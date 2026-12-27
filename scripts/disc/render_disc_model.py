@@ -231,8 +231,15 @@ def tube(name,points,radii,mat,obs,delta):
     cu=bpy.data.curves.new(name,'CURVE');cu.dimensions='3D';cu.resolution_u=7
     cu.bevel_depth=1;cu.bevel_resolution=3;cu.use_fill_caps=True
     sp=cu.splines.new('BEZIER');sp.bezier_points.add(len(points)-1)
+    # Illustrative loss of calibre at the normal vertebral microvascular bed.
+    # Pathological ingrowth is a separate mechanism, not scaled with supply.
+    vascular_scale=1.0
+    if name=='Marrow vessel' or name.startswith(('Connected vascular arterial','Connected vascular venous')):
+        vascular_scale=1-.18*D
+    elif name in ('Terminal branch','Capillary bed loop','Capillary anastomosis') or name.startswith('Connected vascular capillary'):
+        vascular_scale=1-.30*D
     for bp,co,r in zip(sp.bezier_points,points,radii):
-        bp.co=co;bp.radius=r;bp.handle_left_type='AUTO';bp.handle_right_type='AUTO'
+        bp.co=co;bp.radius=r*vascular_scale;bp.handle_left_type='AUTO';bp.handle_right_type='AUTO'
     ob=bpy.data.objects.new(name,cu);bpy.context.collection.objects.link(ob);cu.materials.append(mat)
     obs.append((ob,delta))
     return ob
