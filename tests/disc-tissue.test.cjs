@@ -204,3 +204,33 @@ test('AF motion uses bounded atlas draws and follows recruited collagen tracks',
   }
  }
 });
+
+test('NP fissures are focal progressive separations with tapered openings and retained tissue bridges',()=>{
+ for(let grade=0;grade<5;grade++){
+  const m=MICRO_GEOMETRY.np[grade],e=require('../assets/js/disc-tissue.js').EXPLODED_GEOMETRY.np[grade];
+  if(grade<2){assert.ok(!m.labels.cleft);continue}
+  assert.ok(m.labels.cleft&&e.labels.cleft);assert.deepEqual(m.npFissure,e.npFissure);
+  assert.ok(m.npFissure.maxOpening>0&&m.npFissure.maxOpening<.15);
+  assert.equal(m.npFissure.bridges,grade-2);
+  assert.equal(m.npFissure.branches,Number(grade>=3));
+  if(grade>2)assert.ok(m.npFissure.maxOpening>MICRO_GEOMETRY.np[grade-1].npFissure.maxOpening);
+ }
+});
+test('CEP supply and drainage are joined at fine capillary tips, with decreasing healthy bed coverage',()=>{
+ const {EXPLODED_GEOMETRY}=require('../assets/js/disc-tissue.js');
+ for(let grade=0;grade<5;grade++){
+  const {cepStats,flows}=MICRO_GEOMETRY.ep[grade];
+  assert.equal(cepStats.marrowTrunks,2);
+  assert.equal(cepStats.terminalBuds,cepStats.normalCapillaries*(grade<3?2:1));
+  assert.deepEqual(cepStats,EXPLODED_GEOMETRY.ep[grade].cepStats);
+  assert.equal(flows.bloodIn.length,cepStats.normalCapillaries+cepStats.ingrownVessels);
+  assert.equal(flows.bloodIn.length,flows.bloodOut.length);
+  for(let i=0;i<flows.bloodIn.length;i++){
+   assert.deepEqual(flows.bloodIn[i].at(-1),flows.bloodOut[i][0]);
+   assert.ok(flows.bloodIn[i].length>=20&&flows.bloodOut[i].length>=20);
+  }
+  // Adult native vessels stop before the cartilaginous layer.
+  for(const path of [...flows.bloodIn.slice(0,cepStats.normalCapillaries),...flows.bloodOut.slice(0,cepStats.normalCapillaries)])assert.ok(path.every(p=>p[1]>295));
+  if(grade>0)assert.ok(cepStats.terminalBuds<MICRO_GEOMETRY.ep[grade-1].cepStats.terminalBuds);
+ }
+});

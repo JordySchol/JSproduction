@@ -49,7 +49,7 @@ gel=mat('Water-rich ECM',(.08+.42*deg,.38-.13*deg,.40-.30*deg),.24+.25*deg,.03,.
 fibrotic=mat('Fibrotic collagen I',(.60,.36,.16),.51,.04,0,.16)
 mineral=mat('Focal CEP mineralization',(.81,.73,.48),.58,.03,0,.4)
 scar_pcm=mat('Dense pericellular cluster matrix',(.37,.28,.35),.48,.08,.60,.18)
-cleft_inner=mat('Recessed fibrotic fissure walls',(.19,.115,.08),.75,.02,0,.20)
+cleft_inner=mat('Remodelled fibrotic fissure walls',(.34,.23,.15),.69,.06,0,.26)
 # Matrix density varies spatially rather than changing to a uniformly solid color.
 def heterogeneity(m,base,amount,scale):
  n=m.node_tree.nodes;l=m.node_tree.links;b=n.get('Principled BSDF')
@@ -157,6 +157,7 @@ def np_pg_mesh(points,seed=0):
  paths('Aggrecan protein cores',core,.0025,core_mat,1)
  paths('Aggrecan GAG bottlebrush bristles',gag,.0014,gag_mat,0)
 
+np_fissure_stats={"separations":0,"branches":0,"bridges":0,"maxOpening":0,"depth":0}
 def np_scene():
  centers=[(-1.68,-.55,.12),(.03,.35,.35),(1.50,-.35,-.02),(-.65,1.0,-.70),(1.52,1.03,-.75),(-1.2,-.5,-.93)]
  centers=centers[:[6,6,5,4,3][grade]]
@@ -179,24 +180,52 @@ def np_scene():
  # A slightly less transparent matrix reveals the planar faces of this section.
  mix=next(n for n in gel.node_tree.nodes if n.type=='MIX_SHADER')
  mix.inputs[0].default_value=.70-.25*deg
- # A recessed irregular cleft is a true mesh subtraction, not a line drawn on the image.
+ # A physiological cleft is an irregular, gently tapering matrix separation,
+ # not a rectangular excision. Opposing lips differ, residual bridges remain,
+ # depth varies, and the defect ends within the tissue (no missing slab).
  if grade>=2:
-  cx=-.33; z=-.56; length=.95+.43*deg; gap=.035+.092*deg
-  xs=[cx-length+2*length*i/12 for i in range(13)]
-  profile=[(x,z+.08*sin(i*.81)+.035*sin(i*2.2)) for i,x in enumerate(xs)]
-  polygon=[(x,q+gap*(.50+.50*sin(pi*i/12))) for i,(x,q) in enumerate(profile)]
-  polygon+= [(x,q-gap*(.50+.50*sin(pi*i/12))) for i,(x,q) in reversed(list(enumerate(profile)))]
-  v=[(x,y,q) for y in (-1.62,-.10+.28*deg) for x,q in polygon];n=len(polygon)
-  f=[tuple(reversed(range(n))),tuple(range(n,n*2))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
-  mesh=bpy.data.meshes.new('Irregular NP cleft cutter');mesh.from_pydata(v,[],f);mesh.update()
-  cut=bpy.data.objects.new('NP cleft cutter',mesh);bpy.context.collection.objects.link(cut)
-  # Recalculate face normals to keep the cutter watertight.
   import bmesh
-  bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(mesh);bm.free()
-  cut.data.materials.append(cleft_inner);matrix.data.materials.append(cleft_inner)
-  bpy.context.view_layer.objects.active=matrix;mod=matrix.modifiers.new('Focal intranuclear cleft','BOOLEAN');mod.operation='DIFFERENCE';mod.object=cut;mod.solver='EXACT';mod.material_mode='TRANSFER'
-  bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(cut,do_unlink=True)
-  lab('cleft',(cx,-1.10,z))
+  matrix.data.materials.append(cleft_inner)
+  def fissure(x0,x1,base,slope,seed,width,depth):
+   rng=random.Random(seed);count=25
+   verts=[];rim=[]
+   for i in range(count):
+    t=i/(count-1);x=x0+(x1-x0)*t
+    taper=max(.035,sin(pi*t)**.72)
+    center=base+slope*(t-.5)+.052*sin(t*9+seed*.2)+.021*sin(t*26+seed)
+    upper=center+width*taper*(.77+.22*sin(t*18+.7)+rng.uniform(-.13,.13))
+    lower=center-width*taper*(.61+.25*cos(t*23+.1)+rng.uniform(-.13,.13))
+    back=-1.24+depth*taper*(.74+.22*sin(t*12+seed))
+    # The front ring intersects the cut face; the internal ring narrows and
+    # changes direction independently, avoiding a prismatic saw-cut silhouette.
+    verts.extend([(x,-1.31,lower),(x,-1.31,upper),(x,back,center+width*taper*.22),(x,back,center-width*taper*.16)])
+    rim.append((x,-1.243,center))
+   faces=[(3,2,1,0),tuple(range((count-1)*4,count*4))]
+   for i in range(count-1):
+    for j in range(4):faces.append((i*4+j,i*4+(j+1)%4,(i+1)*4+(j+1)%4,(i+1)*4+j))
+   mesh=bpy.data.meshes.new('Tapered remodelling fissure');mesh.from_pydata(verts,[],faces);mesh.update()
+   bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(mesh);bm.free()
+   obj=bpy.data.objects.new('Focal fissure volume',mesh);bpy.context.collection.objects.link(obj);obj.data.materials.append(cleft_inner)
+   bpy.context.view_layer.objects.active=matrix
+   mod=matrix.modifiers.new('Irregular matrix separation','BOOLEAN');mod.operation='DIFFERENCE';mod.object=obj;mod.solver='EXACT';mod.material_mode='TRANSFER'
+   bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(obj,do_unlink=True)
+   return rim
+  width=.025+.022*(grade-2);depth=.15+.055*(grade-2)
+  # Separate adjacent fissures leave true intact tissue bridges; their tips
+  # vary in orientation and width instead of matching a puzzle-piece edge.
+  spans=[(-1.45,-.12,-.51,.10)] if grade==2 else [(-1.65,-.42,-.52,.10),(-.32,.79,-.49,-.14)]
+  if grade==4:spans.append((.85,1.35,-.55,.19))
+  rims=[fissure(*span,812+i*73,width*(.85+.1*i),depth) for i,span in enumerate(spans)]
+  if grade>=3:rims.append(fissure(-.91,-.48,-.39,.24,291,width*.54,depth*.71))
+  lab('cleft',rims[0][len(rims[0])//2])
+  # Very fine remodelling fibres near the lips; the tissue bridges above are
+  # geometry, not an illustrative line painted across an empty cavity.
+  fine=[]
+  for rim in rims:
+   for k in range(3,len(rim)-3,5):
+    x,y,z=rim[k];fine.append(wave((x-.055,y+.015,z-width*.92),(x+.08,y+.012,z+width*.88),.009,k,9))
+  paths('Hydrated translucent extracellular fissure fibrils',fine,.0048,fibrotic,1)
+  np_fissure_stats.update(separations=len(spans),branches=int(grade>=3),bridges=max(0,len(spans)-1),maxOpening=round(2*width,3),depth=round(depth,3))
  # In degenerate human discs, clusters coexist with fewer healthy isolated cells.
  # The illustrated cluster is a small local example, not a stage-specific cell count.
  if grade>=2:
@@ -440,6 +469,23 @@ def irregular_cep(holes):
   bevel=o.modifiers.new('Soft irregular edges','BEVEL');bevel.width=.018;bevel.segments=2
   o.modifiers.new('Surface normals','WEIGHTED_NORMAL')
 
+def tapered_vessel(name,points,radii,material):
+ # Smooth Catmull-Rom segments with varying calibre, rendered as round
+ # continuous vessel surfaces. Return samples along the same geometry.
+ pts=[Vector(p) for p in points];sampled=[];rs=[]
+ for i in range(len(pts)-1):
+  a=pts[max(0,i-1)];b=pts[i];c=pts[i+1];d=pts[min(len(pts)-1,i+2)]
+  for j in range(5):
+   t=j/5
+   sampled.append(.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t))
+   rs.append(radii[i]+(radii[i+1]-radii[i])*t)
+ sampled.append(pts[-1]);rs.append(radii[-1])
+ cu=bpy.data.curves.new(name,'CURVE');cu.dimensions='3D';cu.bevel_depth=1;cu.bevel_resolution=4;cu.use_fill_caps=True
+ sp=cu.splines.new('POLY');sp.points.add(len(sampled)-1)
+ for bp,q,r in zip(sp.points,sampled,rs):bp.co=(*q,1);bp.radius=r
+ ob=bpy.data.objects.new(name,cu);bpy.context.collection.objects.link(ob);cu.materials.append(material)
+ return sampled
+
 def ep_scene():
  # Reuse the original NP/CEP/bone orientation. Changes represent a plausible
  # sequence, not required histological findings in every patient.
@@ -491,23 +537,51 @@ def ep_scene():
  paths('Trabecular bone lattice',struts,.095+.020*deg,bone,2)
  foreground=[v for v in struts if v[len(v)//2].x>1.15 and v[len(v)//2].y<-.55 and v[len(v)//2].z<-.45]
  lab('bone',foreground[0][len(foreground[0])//2] if foreground else struts[0][len(struts[0])//2])
- # Reduction of the ordinary capillary bed and lumen diameter with IDD,
- # distinct from focal pathological neovascularization at fissures.
+ # Distinct inflow and drainage trunks with smaller branching vessels.
+ # Capillary buds terminate on the bone side of adult cartilage. Their
+ # reduced coverage is an illustrative progression, not a measured grade map.
  normal_x=[[-2,-1,0,1,2],[-2,-.67,.67,2],[-1.9,0,1.9],[-1.8,2.05],[-1.75]][grade]
  radius=[.065,.055,.046,.037,.029][grade]
- cep_stats.update(chondrocytes=len(selected),normalCapillaries=len(normal_x),radius=radius,ingrownVessels=len(holes),immuneCells=len(holes)*(2 if grade==3 else 3))
+ artery_ep=mat('Warm arteriolar vessel wall',(.39,.038,.045),.39,.13,0,.045)
+ vein_ep=mat('Dark venular vessel wall',(.24,.025,.044),.42,.10,0,.05)
+ cap_ep=mat('Fine capillary wall',(.43,.065,.065),.42,.10,0,.04)
+ def trunk(x,venous=False):
+  return (x,-1.045+.075*sin(x*1.7+.8*venous)+.10*venous,-1.31-.22*venous+.055*sin(x*2.1+.6*venous))
+ def connect_trunk(venous):
+  xs=sorted(set([-2.68+i*(5.36/24) for i in range(25)]+[x+(.23 if venous else -.25) for x in normal_x]+[x+(.26 if venous else -.18) for x,w in holes]))
+  radii=[radius*(1.10+.14*cos(x*1.9)+.16*venous) for x in xs]
+  tapered_vessel('Marrow vessels '+('drainage' if venous else 'supply'),[trunk(x,venous) for x in xs],radii,vein_ep if venous else artery_ep)
+ connect_trunk(False);connect_trunk(True)
+ buds=0
  for j,x in enumerate(normal_x):
-  y=-1.055
-  loop=[(x-.20,y,-1.43),(x-.23,y,-.78),(x-.17,y,-.32),(x-.11,y+.02,.02),(x+.03,y+.02,.08),(x+.17,y+.02,.01),(x+.21,y,-.38),(x+.26,y,-.94),(x+.30,y,-1.43)]
-  paths('Terminal nutritive capillary',[loop],radius,artery,3)
-  flow('bloodIn',loop[:5]);flow('bloodOut',loop[4:])
-  if j==0:lab('capillary',loop[4])
+  y=-1.085+.035*sin(j*2.6);offset=.055*sin(j*3.1+grade)
+  # Meandering feeders lead to two short vascular buds instead of identical
+  # large hairpins. All roots and terminal junctions share exact coordinates.
+  a=Vector((x-.14+offset,y,-.47+.035*cos(j*2.1)));v=Vector((x+.16+offset,y+.045,-.46+.04*sin(j*2.2)))
+  ain=[trunk(x-.25),(x-.29,y-.025,-.91),(x-.18+offset,y+.035,-.69),a]
+  vout=[v,(x+.26,y+.01,-.73),(x+.19,y+.025,-1.0),trunk(x+.23,True)]
+  afeed=tapered_vessel('Terminal nutritive capillary arteriolar feeder',ain,[radius*.85,radius*.74,radius*.60,radius*.51],artery_ep)
+  vfeed=tapered_vessel('Terminal nutritive capillary venular return',vout,[radius*.55,radius*.61,radius*.73,radius*.86],vein_ep)
+  for k in range(2 if grade<3 else 1):
+   shift=(-.12 if k==0 else .12);dx=x+offset+shift
+   peak=.025-.027*grade-.012*(j%3)-.025*k
+   tip=Vector((dx+.018,y-.018+.035*k,peak))
+   inc=[a,(dx-.093,y-.035,-.30),(dx-.055,y-.032,peak-.095),tip]
+   out=[tip,(dx+.079,y+.015,peak-.10),(dx+.105,y+.04,-.31),v]
+   inflow=tapered_vessel('Terminal nutritive capillary arterial bud',inc,[radius*.39,radius*.34,radius*.29,radius*.25],cap_ep)
+   outflow=tapered_vessel('Terminal nutritive capillary venous bud',out,[radius*.25,radius*.29,radius*.36,radius*.42],cap_ep)
+   buds+=1
+   # One educational flow pair per vascular bed; both paths follow the actual
+   # vessel centreline and connect at the capillary tip.
+   if k==0:
+    flow('bloodIn',afeed+inflow[1:]);flow('bloodOut',outflow+vfeed[1:])
+    if j==0:lab('capillary',tip)
   for k in range([4,3,2,1,1][grade]):
    xx=x+(k-1)*.12
    flow('nutrient',[(xx,y-.04,.085),(xx+.06,y-.10,.31),(xx-.03,y-.12,.58),(xx+.13,y-.13,1.17-.13*deg)])
    flow('waste',[(xx+.25,y-.14,1.10-.13*deg),(xx+.16,y-.12,.60),(xx+.20,y-.10,.29),(xx+.09,y-.06,.09)])
    flow('water',[(xx+.18,y-.12,1.15-.12*deg),(xx+.12,y-.11,.76),(xx+.08,y-.09,.49),(xx+.06,y-.05,.10)])
- paths('Marrow vessels',[wave((-2.6,-1.05,-1.37),(2.6,-1.05,-1.37),.12,0,40)],.10-.045*deg,vein)
+ cep_stats.update(chondrocytes=len(selected),normalCapillaries=len(normal_x),terminalBuds=buds,radius=radius,ingrownVessels=len(holes),immuneCells=len(holes)*(2 if grade==3 else 3),marrowTrunks=2)
  if grade>=3:
   immat=mat('Macrophage-like immune cell',(.91,.39,.09),.35,.08,.55,.12)
   imnuc=mat('Immune cell nucleus',(.29,.13,.38),.40,.10)
@@ -516,14 +590,17 @@ def ep_scene():
    # Narrow, tortuous vessel grows through a discrete fissure into the NP;
    # a returning limb connects to the marrow, not to the ordinary transport paths.
    top=.91 if grade==3 else 1.03-.05*j
-   inpath=[(x-.18,y,-1.43),(x-.17,y,-.70),(x-.09,y,-.15),(x-.055,y,.19),(x-.04,y+.01,.44),(x-.045,y,.62),(x-.03,y,top-.16),(x+.06,y+.02,top)]
-   outpath=[inpath[-1],(x+.13,y,top-.12),(x+.07,y,.64),(x+.045,y,.44),(x+.065,y,.19),(x+.15,y,-.15),(x+.23,y,-.75),(x+.26,y,-1.43)]
+   inpath=[trunk(x-.18),(x-.17,y,-.70),(x-.09,y,-.15),(x-.055,y,.19),(x-.04,y+.01,.44),(x-.045,y,.62),(x-.03,y,top-.16),(x+.06,y+.02,top)]
+   outpath=[inpath[-1],(x+.13,y,top-.12),(x+.07,y,.64),(x+.045,y,.44),(x+.065,y,.19),(x+.15,y,-.15),(x+.23,y,-.75),trunk(x+.26,True)]
    if exploded:
     # Disconnected vessel sections remain attached to the separated tissue.
     for idx,(a,b) in enumerate([(0,4),(3,6),(5,8)]):
      first=inpath[a:b];second=list(reversed(outpath))[a:b]
-     paths('Exploded pathological vessel '+str(idx),[first,second],radius*.92,artery,3)
-   else:paths('Focal pathological vessel ingrowth',[inpath+outpath[1:]],radius*.92,artery,3)
+     tapered_vessel('Exploded pathological vessel '+str(idx),first,[radius*.62]*len(first),artery_ep)
+     tapered_vessel('Exploded pathological vessel '+str(idx),second,[radius*.58]*len(second),vein_ep)
+   else:
+    inpath=tapered_vessel('Focal pathological vessel ingrowth supply',inpath,[radius*(.80-.40*i/7) for i in range(8)],artery_ep)
+    outpath=tapered_vessel('Focal pathological vessel ingrowth drainage',outpath,[radius*(.40+.40*i/7) for i in range(8)],vein_ep)
    flow('bloodIn',inpath);flow('bloodOut',outpath)
    if j==0:lab('ingrowth',inpath[-1])
    # Macrophage-like cells (orange, larger than molecular transport dots)
@@ -592,6 +669,7 @@ for o in S.objects:
  delta=math.sqrt((xx-yy)**2+4*xy*xy)
  metadata['nuclei'].append([*c,round(math.sqrt((xx+yy+delta)/2),2),round(math.sqrt(max(.01,(xx+yy-delta)/2)),2),round(.5*math.atan2(2*xy,xx-yy),4)])
 if mode=='ep':metadata['cepStats']=cep_stats
+if mode=='np':metadata['npFissure']=np_fissure_stats
 if mode=='af' and not exploded:
  metadata['afTracks']=[{'rest':[project(a) for a,b in row],'loaded':[project(b) for a,b in row]} for row in af_tracks]
 if mode=='np' and not exploded:

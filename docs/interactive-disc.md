@@ -188,3 +188,9 @@ Normal marrow feeders and trunks use an illustrative 18% calibre reduction by gr
 Vessel visibility is precomputed from ray casts against the exact original anatomical mesh surfaces at 3-degree angle intervals, for both assembled and exploded geometry. During the intro, five separation poses are sampled. Adjacent masks are intersected conservatively, and all visibility values are run-length encoded. The browser clips obscured curve segments without per-pixel readback, dynamic depth buffers, or new atlas images.
 
 The NP microscopy view is a rounded rectangular section of hydrated tissue, not a representation of the gross shape of the entire nucleus. All five grades and separated views share the specimen geometry; collagen and HA-aggrecan are sampled inside the matrix, cell nuclei and labels retain exact projected coordinates, and the illustrated fibrosis and focal clefts remain stage dependent.
+
+### Fissure and capillary-bed refinement
+
+The moderate-to-advanced NP plates illustrate focal, tapering matrix separations with independently irregular lips, variable recess depth and intact tissue bridges rather than a large excision. The separation is a possible human IDD finding, not a fixed clinical grade feature (ORS Spine Section histopathology scoring initiative, https://doi.org/10.1002/jsp2.1167).
+
+The CEP close-up uses smoothly tapered, curved feeding arterioles and draining venules connected to distinct intraosseous trunks, with finer terminal capillary buds adjoining the osseous endplate. Native vessel coverage decreases in this illustrative progression, while focal pathological ingrowth can occur in disrupted regions. Animated flow points follow the exported vessel centreline; inflow and return colors are explanatory rather than literal blood colors. The healthy adult cartilage remains avascular (https://doi.org/10.1002/jsp2.1123; https://pmc.ncbi.nlm.nih.gov/articles/PMC8607668/).
