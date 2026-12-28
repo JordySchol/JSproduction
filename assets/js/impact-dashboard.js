@@ -38,8 +38,10 @@ function chart(svg,empty,series) {
  if(!active.length){timeAxis?.hide(svg);return;}
  const all=active.flatMap(s=>s.points).filter(p=>valid(p.value)!==null),height=350,left=90,right=24,top=26,bottom=46;
  let min=Math.min(...all.map(p=>dateNum(p.date))),max=Math.max(...all.map(p=>dateNum(p.date)));
+ const frequency=$('impact-frequency').value;
+ if(timeAxis?.bounds)[min,max]=timeAxis.bounds(min,max,frequency);
  if(min===max){min-=86400000*5;max+=86400000*5}
- const frequency=$('impact-frequency').value,layout=timeAxis?.layout(min,max,left,right,frequency),width=layout?.width||960;
+ const layout=timeAxis?.layout(min,max,left,right,frequency),width=layout?.width||960;
  const ymax=Math.max(1,...all.map(p=>p.value))*1.1, pw=width-left-right,ph=height-top-bottom;
  svg.append(svgNode('text',{x:15,y:height/2,transform:'rotate(-90 15 '+height/2+')',class:'impact-axis','text-anchor':'middle','data-time-y-axis':''},'Citations (n)'));
  const x=p=>left+(dateNum(p.date)-min)/(max-min)*pw,y=v=>top+ph-v/ymax*ph;
@@ -146,7 +148,7 @@ function renderPapersChart() {
  const historicalCount=series.find(item=>item.historical)?.points.filter(p=>valid(p.value)!==null).length||0;
  $('impact-trend-period').textContent=automaticDates.size+' automated observations · '+historicalCount+' historical observations';
  const frequencyNote=$('impact-frequency-note');
- if(frequencyNote){frequencyNote.textContent=$('impact-frequency').value==='daily'?'Daily uses recorded observations; older monthly records retain their original precision.':'Latest available observation per '+($('impact-frequency').value==='yearly'?'calendar year':'calendar month')+' and source. Dates and source precision are preserved.';$('impact-frequency').title=frequencyNote.textContent;}
+ if(frequencyNote){frequencyNote.textContent=$('impact-frequency').value==='daily'?'Daily uses recorded observations; older monthly records retain their original precision.':'Latest available observation per '+($('impact-frequency').value==='yearly'?'calendar year':$('impact-frequency').value==='weekly'?'week (Monday–Sunday)':'calendar month')+' and source. Dates and source precision are preserved.';$('impact-frequency').title=frequencyNote.textContent;}
  $('impact-history-key').hidden=!historicalCount;
  renderObservationTable(series,denom);
 }

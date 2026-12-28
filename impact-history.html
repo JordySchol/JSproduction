@@ -69,7 +69,7 @@
   <div class="impact-kpi impact-kpi-change"><div class="impact-kpi-label">Citations last month <span id="kpi-month-source">Dimensions</span></div><strong id="kpi-month">N/A</strong><small id="kpi-month-note">Awaiting 30-day baseline</small></div>
  </section>
  <section class="impact-card" aria-labelledby="paper-trend-title">
-  <div class="impact-card-header"><div><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency" aria-describedby="impact-frequency-note"><option value="daily">Daily</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label></div>
+  <div class="impact-card-header"><div><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency" aria-describedby="impact-frequency-note"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label></div>
   <label class="impact-paper-picker">Publication<select id="impact-paper"><option value="all">Entire collection (all tracked DOI papers)</option></select></label>
   <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose citation series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="dimensions_history" checked> <span class="impact-dot" style="background:#bba6f6"></span>Dimensions (historical)</label></div>
   <div id="impact-collection-notice" class="impact-hint"></div><p class="impact-time-sr-only" id="impact-frequency-note">Daily uses recorded observations; older monthly records retain their original precision.</p>
@@ -609,12 +609,14 @@ window.addEventListener('pagehide',()=>closeForecast());
  const node=(tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n};
  const svgNode=(tag,attrs)=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
  const states=new WeakMap();
- const mode=value=>value===true?'monthly':value===false?'daily':value==='yearly'?'yearly':value==='monthly'?'monthly':'daily';
+ const mode=value=>value===true?'monthly':value===false?'daily':value==='yearly'?'yearly':value==='monthly'?'monthly':value==='weekly'?'weekly':'daily';
+ const weekStart=t=>{const day=Math.floor(t/DAY)*DAY;return day-((new Date(day).getUTCDay()+6)%7)*DAY};
+ function bounds(min,max,frequency){return mode(frequency)==='weekly'?[weekStart(min),weekStart(max)+6*DAY]:[min,max]}
  function sample(points,frequency){
-  const n=mode(frequency)==='yearly'?4:mode(frequency)==='monthly'?7:10, buckets=new Map();
+  const selected=mode(frequency),n=selected==='yearly'?4:selected==='monthly'?7:10,buckets=new Map();
   for(const point of points.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))){
    if(!Number.isFinite(Date.parse(point.date)))continue;
-   const key=String(point.date).slice(0,n), previous=buckets.get(key);
+   const key=selected==='weekly'?(point.datePrecision==='month'?'month:'+String(point.date).slice(0,7):'week:'+weekStart(Date.parse(point.date))):String(point.date).slice(0,n), previous=buckets.get(key);
    // Prefer the latest available measurement, retaining a null point if none exists.
    if(!previous||Number.isFinite(point.value)||!Number.isFinite(previous.value))buckets.set(key,point);
   }
@@ -629,7 +631,7 @@ window.addEventListener('pagehide',()=>closeForecast());
   const selected=mode(frequency),output=[];
   const fmt=t=>new Date(t).toLocaleDateString('en-US',selected==='yearly'?{year:'numeric',timeZone:'UTC'}:selected==='monthly'?{month:'short',year:'2-digit',timeZone:'UTC'}:{month:'short',day:'numeric',...(new Date(t).getUTCMonth()===0&&new Date(t).getUTCDate()<=7?{year:'2-digit'}:{}),timeZone:'UTC'});
   const d=new Date(max);
-  let cursor=selected==='yearly'?Date.UTC(d.getUTCFullYear(),0,1):selected==='monthly'?Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1):Math.floor(max/DAY)*DAY;
+  let cursor=selected==='yearly'?Date.UTC(d.getUTCFullYear(),0,1):selected==='monthly'?Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1):selected==='weekly'?weekStart(max):Math.floor(max/DAY)*DAY;
   for(let i=0;i<2000&&cursor>=min;i++){
    if(output.length===0||Math.abs(x(cursor)-x(output.at(-1).time))>=78)output.push({time:cursor,label:fmt(cursor)});
    const date=new Date(cursor);
@@ -637,7 +639,7 @@ window.addEventListener('pagehide',()=>closeForecast());
    else if(selected==='monthly')cursor=Date.UTC(date.getUTCFullYear(),date.getUTCMonth()-1,1);
    else cursor-=7*DAY;
   }
-  if(!output.length||Math.abs(x(min)-x(output.at(-1).time))>=90){const label=fmt(min);if(!output.length||label!==output.at(-1).label)output.push({time:min,label})}
+  if(selected!=='weekly'&&(!output.length||Math.abs(x(min)-x(output.at(-1).time))>=90)){const label=fmt(min);if(!output.length||label!==output.at(-1).label)output.push({time:min,label})}
   return output.reverse();
  }
  function mount(svg,parent,{width,height,left,title,frequencyControl}){
@@ -678,13 +680,13 @@ window.addEventListener('pagehide',()=>closeForecast());
   requestAnimationFrame(()=>{if(track.clientWidth){track.scrollLeft=track.scrollWidth;state.pending=false;update()}});
  }
  function hide(svg){const state=states.get(svg);if(state){if(state.frequencyHome&&state.frequencyControl)state.frequencyHome.append(state.frequencyControl);state.wrapper.hidden=true}}
- window.ImpactTimeAxis={layout,ticks,mount,hide,sample};
+ window.ImpactTimeAxis={layout,ticks,mount,hide,sample,bounds};
 })();
 </script>
 <script src="assets/js/impact-reveal.js?v=20261216reveal" defer></script>
 <script src="assets/js/impact-historical.js?v=20261216dimensions" defer></script>
-<script src="assets/js/impact-analytics.js?v=20261226compactfrequency" defer></script>
-<script src="assets/js/impact-dashboard.js?v=20261226compactfrequency" defer></script>
+<script src="assets/js/impact-analytics.js?v=20261228weeklyfrequency" defer></script>
+<script src="assets/js/impact-dashboard.js?v=20261228weeklyfrequency" defer></script>
 <script src="assets/js/impact-benchmarks.js?v=20261216neutralguide" defer></script>
 
 </body>
