@@ -16,11 +16,6 @@
       const node=document.querySelector('[data-home-metric="'+name+'"]');
       if(node&&numeric(value)) node.textContent=value.toLocaleString('en');
     }
-    const coverage=document.getElementById('home-citation-coverage');
-    if(coverage&&numeric(stats.dimensions_measured)&&numeric(stats.dimensions_tracked)) {
-      coverage.textContent=stats.dimensions_measured+'/'+stats.dimensions_tracked+' papers measured';
-      if(validDate(stats.citations_date)) coverage.title='Snapshot: '+formatDate(stats.citations_date);
-    }
   }
   function renderNews(items) {
     if(!Array.isArray(items))return;
