@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2026-12-28T03:21:21+00:00",
+  "updated_at": "2026-12-28T12:08:33+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -56,10 +56,10 @@
   ],
   "collection_works": 50,
   "coverage": {
-    "citing_works": 853,
+    "citing_works": 854,
     "citing_status": "complete",
-    "citing_expected_matches": 911,
-    "citing_fetched_matches": 911,
+    "citing_expected_matches": 912,
+    "citing_fetched_matches": 912,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -79,8 +79,8 @@
       },
       {
         "tracked_works": 9,
-        "expected_matches": 41,
-        "retrieved_matches": 41,
+        "expected_matches": 42,
+        "retrieved_matches": 42,
         "complete": true
       }
     ],
@@ -94,6 +94,30 @@
     "bibliography_status": "partial"
   },
   "citations": [
+    {
+      "openalex_id": "https://openalex.org/W7254776580",
+      "title": "Twelve-Month Outcomes of Intradiscal Nucleus Pulposus Allograft for Chronic Lumbar Discogenic Pain and Reproduction of the Treatment Response Following Sham Crossover: Results of a Randomized Sham-Controlled Trial",
+      "date": "2026-12-26",
+      "year": 2026,
+      "authors": [
+        "Paul Verrills",
+        "Vahid Mohabbati",
+        "James Yu",
+        "Matthew Green",
+        "Marc A. Russo",
+        "D. Bates",
+        "Harrison Mihailidis"
+      ],
+      "journal": "The International Journal of Spine Surgery",
+      "doi": "https://doi.org/10.14444/9022",
+      "url": "https://doi.org/10.14444/9022",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.70187",
+          "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design"
+        }
+      ]
+    },
     {
       "openalex_id": "https://openalex.org/W7253962880",
       "title": "Early cervical disc changes associated with repeated prolonged cervical flexion in rats: a non-surgical model",
@@ -1370,51 +1394,6 @@
         {
           "doi": "10.1002/jsp2.1018",
           "title": "Successful fishing for nucleus pulposus progenitor cells of the intervertebral disc across species"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7214523739",
-      "title": "Persistent Zn 2+ Influx‐Mediated Deacetylation of ANXA2 Regulates the “Zn 2+ ‐Autophagic Flux” and Alleviates Intervertebral Disc Degeneration",
-      "date": "2026-09-27",
-      "year": 2026,
-      "authors": [
-        "Yuxin Jin",
-        "Yongcheng Chen",
-        "Yihao Xie",
-        "Dongyang Hu",
-        "Longhui Gong",
-        "Zhihua Chen",
-        "Linjie Chen",
-        "Minhao Gao",
-        "Qizhu Chen",
-        "Morgan Jones",
-        "Hui Wang",
-        "Xiuling You",
-        "Kenny Yat-Hong Kwan",
-        "S. Weng",
-        "Taidong Lyu",
-        "Xiang Chen",
-        "Yuxiao Zhu",
-        "Yi Wang",
-        "Bin Li",
-        "Xian Wang",
-        "Xiaofeng Jia",
-        "Kailiang Zhou",
-        "Ouqiang Wu",
-        "Aimin Wu"
-      ],
-      "journal": "Advanced Science",
-      "doi": "https://doi.org/10.1002/advs.77870",
-      "url": "https://doi.org/10.1002/advs.77870",
-      "cites": [
-        {
-          "doi": "10.1002/jsp2.1150",
-          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section"
-        },
-        {
-          "doi": "10.1016/j.redox.2024.103091",
-          "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential"
         }
       ]
     }

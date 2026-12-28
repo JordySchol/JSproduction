@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-28T03:21:21+00:00",
-  "last_attempt_at": "2026-12-28T03:21:21+00:00",
+  "updated_at": "2026-12-28T12:08:33+00:00",
+  "last_attempt_at": "2026-12-28T12:08:33+00:00",
   "date": "2026-12-28",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -14,10 +14,10 @@
     "annual_counts_works": 49,
     "open_access_works": 49,
     "altmetric_works": 0,
-    "citing_works": 853,
+    "citing_works": 854,
     "citing_status": "complete",
-    "citing_expected_matches": 911,
-    "citing_fetched_matches": 911,
+    "citing_expected_matches": 912,
+    "citing_fetched_matches": 912,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -37,8 +37,8 @@
       },
       {
         "tracked_works": 9,
-        "expected_matches": 41,
-        "retrieved_matches": 41,
+        "expected_matches": 42,
+        "retrieved_matches": 42,
         "complete": true
       }
     ],
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-28T03:21:21+00:00",
-    "citing_last_attempt_at": "2026-12-28T03:21:21+00:00"
+    "citing_updated_at": "2026-12-28T12:08:33+00:00",
+    "citing_last_attempt_at": "2026-12-28T12:08:33+00:00"
   },
   "works": [
     {
@@ -565,8 +565,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 2,
-      "fwci": 6.076,
-      "percentile": 0.93007462,
+      "fwci": 6.0117,
+      "percentile": 0.92928888,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -832,15 +832,15 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 6,
-      "fwci": 18.228,
-      "percentile": 0.99326247,
+      "citations": 7,
+      "fwci": 21.041,
+      "percentile": 0.99524496,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
         {
           "year": 2026,
-          "cited_by_count": 6
+          "cited_by_count": 7
         }
       ],
       "annual_counts_start": 2012,
@@ -13354,6 +13354,108 @@
     }
   ],
   "citing_works": [
+    {
+      "id": "https://openalex.org/W7254776580",
+      "doi": "10.14444/9022",
+      "title": "Twelve-Month Outcomes of Intradiscal Nucleus Pulposus Allograft for Chronic Lumbar Discogenic Pain and Reproduction of the Treatment Response Following Sham Crossover: Results of a Randomized Sham-Controlled Trial",
+      "date": "2026-12-26",
+      "year": 2026,
+      "journal": "The International Journal of Spine Surgery",
+      "url": "https://doi.org/10.14444/9022",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5011209570",
+          "name": "Paul Verrills",
+          "orcid": "https://orcid.org/0009-0009-4191-7441",
+          "position": "first",
+          "is_corresponding": true,
+          "institutions": [],
+          "countries": [
+            "AU"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5042548107",
+          "name": "Vahid Mohabbati",
+          "orcid": "https://orcid.org/0009-0005-6198-3930",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": [
+            "AU"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5165828477",
+          "name": "James Yu",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4405288394",
+              "name": "Prince of Wales Private Hospital",
+              "country_code": "AU"
+            }
+          ],
+          "countries": [
+            "AU"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5100626528",
+          "name": "Matthew Green",
+          "orcid": "https://orcid.org/0000-0002-2052-2928",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": [
+            "AU"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5047364775",
+          "name": "Marc A. Russo",
+          "orcid": "https://orcid.org/0000-0001-7364-9917",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": [
+            "AU"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5026540073",
+          "name": "D. Bates",
+          "orcid": "https://orcid.org/0000-0003-0964-4892",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": [
+            "AU"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5062679030",
+          "name": "Harrison Mihailidis",
+          "orcid": null,
+          "position": "last",
+          "is_corresponding": false,
+          "institutions": [],
+          "countries": [
+            "AU"
+          ]
+        }
+      ],
+      "countries": [
+        "AU"
+      ],
+      "cites": [
+        "10.1002/jsp2.70187"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
     {
       "id": "https://openalex.org/W7253962880",
       "doi": "10.3389/fmed.2026.2000530",
@@ -32375,7 +32477,7 @@
         {
           "id": "https://openalex.org/A5123862343",
           "name": "H L Wang",
-          "orcid": "https://orcid.org/0000-0001-7632-0607",
+          "orcid": null,
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -98026,7 +98128,7 @@
         {
           "id": "https://openalex.org/A5052599956",
           "name": "Qingcong Zheng",
-          "orcid": "https://orcid.org/0009-0009-3978-7852",
+          "orcid": "https://orcid.org/0000-0002-6895-9993",
           "position": "first",
           "is_corresponding": false,
           "institutions": [
@@ -148193,7 +148295,7 @@
     "name": "Jordy Schol",
     "h_index": 20,
     "i10_index": 38,
-    "citations": 1280,
+    "citations": 1281,
     "status": "measured",
     "scope": "OpenAlex author profile, which can differ from the curated DOI collection"
   },
@@ -148297,5 +148399,5 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-28T03:21:04+00:00"
+  "collection_started_at": "2026-12-28T12:08:04+00:00"
 }

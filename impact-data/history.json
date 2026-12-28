@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T03:21:21+00:00",
+  "updated_at": "2026-12-28T12:08:33+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -13391,8 +13391,8 @@
     },
     {
       "date": "2026-12-28",
-      "collected_at": "2026-12-28T03:21:21+00:00",
-      "collection_started_at": "2026-12-28T03:21:04+00:00",
+      "collected_at": "2026-12-28T12:08:33+00:00",
+      "collection_started_at": "2026-12-28T12:08:04+00:00",
       "new_references": {},
       "reference_comparison": {
         "status": "unavailable",
@@ -13415,7 +13415,7 @@
           "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design",
           "year": 2026,
           "dimensions_citations": 4,
-          "openalex_citations": 6
+          "openalex_citations": 7
         },
         "10.1177/21925682261447888": {
           "title": "Comparative Efficacy and Safety of Osteobiologics in Posterior Lumbar Fusion: A Network Meta-Analysis of Randomized Controlled Trials",
@@ -13704,7 +13704,7 @@
         "google_scholar": null,
         "researchgate": null,
         "scopus": null,
-        "openalex_author": 1280
+        "openalex_author": 1281
       },
       "profile_manual_recorded_on": null,
       "profile_provenance": {
