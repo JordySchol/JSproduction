@@ -292,12 +292,16 @@ def vasculature(obs,sign):
             # Follow the actual proximal stem positions rather than an abstract
             # line across the cut surface. Keep both trunks in cancellous bone.
             level=.76 if vein else .89
-            stations=[co(c+(.038 if vein else -.035),level+.028*sin(i*2.2+side),.006) for i,(c,_) in enumerate(items)]
+            stations=[co(c+(.038 if vein else -.035),level+.065*sin(i*2.2+side+.8*int(vein)),-.002) for i,(c,_) in enumerate(items)]
             for i,((c,r),station) in enumerate(zip(items,stations)):
-                vascular_link(kind+' feeder',[r,r.lerp(station,.48)+outward*.003,station],[.014,.012,.012],mat,obs,sign*.56,side,sign,kind)
+                vascular_link(kind+' feeder',[r,r.lerp(station,.48)-outward*.002,station],[.014,.012,.012],mat,obs,sign*.56,side,sign,kind)
             for i in range(len(stations)-1):
-                mid=(items[i][0]+items[i+1][0])/2
-                vascular_link(kind+' marrow trunk',[stations[i],co(mid,level-.06*sin(i+1),.006),stations[i+1]],[.0135,.0125,.0135],mat,obs,sign*.56,side,sign,kind)
+                left,right=items[i][0],items[i+1][0]
+                # A gently meandering intramedullary path, not parallel
+                # straight pipes. The ends retain exactly shared branch nodes.
+                a1=left+(right-left)*.31;a2=left+(right-left)*.69
+                bend=.066*sin(i*1.8+side+.8*int(vein))
+                vascular_link(kind+' marrow trunk',[stations[i],co(a1,level+bend,-.004),co(a2,level-.055*sin(i+1.1+int(vein)),-.004),stations[i+1]],[.0135,.0117,.0122,.0135],mat,obs,sign*.56,side,sign,kind)
         # Connect neighbouring capillary beds near the osseous interface.
         # In the illustrative late stages, retain sparse fine channels rather
         # than implying a universal increase of normal endplate vascularity.
@@ -305,7 +309,7 @@ def vasculature(obs,sign):
             if GRADE>=3 and i==1:continue
             left,lp=beds[i][-1];right,rp=beds[i+1][0]
             radius=.0042*(1-.24*D)
-            vascular_link('capillary interbed',[lp[3],co((left+right)/2,.095+.015*i,.004),rp[1]],[radius,radius*.85,radius],capillary,obs,sign*.56,side,sign,'capillary')
+            vascular_link('capillary interbed',[lp[3],co((left+right)/2,.095+.015*i,-.001),rp[1]],[radius,radius*.85,radius],capillary,obs,sign*.56,side,sign,'capillary')
         vascular_tips[(sign,side)]=[(middle,pts[4]) for bed in beds for middle,pts in bed]
 
 

@@ -299,7 +299,9 @@ def np_scene():
  # Place a visible real HA aggregate close to the front surface for the label,
  # using its actual 3D center rather than an arbitrary anatomical coordinate.
  pg_anchor=(.74,-1.00,-.69)
- points.append(Vector(pg_anchor));np_pg_mesh(points,109);lab('aggrecan',pg_anchor)
+ if grade<=2:
+  points.append(Vector(pg_anchor));lab('aggrecan',pg_anchor)
+ np_pg_mesh(points,109)
  # Many independently phased fluid trajectories; reduced recruitment with IDD.
  for i in range([48,37,25,14,6][grade]):
   a=i*2*pi/[48,37,25,14,6][grade]+random.uniform(-.065,.065)

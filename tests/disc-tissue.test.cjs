@@ -53,7 +53,7 @@ test('15 distinct 3D anatomy renders have projected callouts and flows',()=>{
   const b=fs.readFileSync(path.join(__dirname,'..',microPath(part,grade)));assert.ok(b.length>20000);assert.equal(b.subarray(8,12).toString(),'WEBP');hashes.add(require('node:crypto').createHash('sha256').update(b).digest('hex'));
   const edu=microPath(part,grade).includes('disc-micro-edu');
   const expected=Object.keys(TISSUES[part].labels).filter(k=>{
-   if(part==='np'){if(k==='tie2')return grade<2;if(['cluster','cleft'].includes(k))return edu&&grade>=2;}
+   if(part==='np'){if(k==='tie2')return grade<2;if(k==='aggrecan')return grade<=2;if(['cluster','cleft'].includes(k))return edu&&grade>=2;}
    if(part==='af'){if(k==='fissure')return edu&&grade>=2;if(['cluster','ingrowth'].includes(k))return edu&&grade>=3;}
    if(part==='ep'){if(['ingrowth','immune'].includes(k))return grade>=3;if(k==='mineral')return edu&&grade>=1;if(k==='defect')return edu&&grade>=3;}
    return true;
@@ -233,4 +233,43 @@ test('CEP supply and drainage are joined at fine capillary tips, with decreasing
   for(const path of [...flows.bloodIn.slice(0,cepStats.normalCapillaries),...flows.bloodOut.slice(0,cepStats.normalCapillaries)])assert.ok(path.every(p=>p[1]>295));
   if(grade>0)assert.ok(cepStats.terminalBuds<MICRO_GEOMETRY.ep[grade-1].cepStats.terminalBuds);
  }
+});
+
+test('NP annotations and leaders use only structures resolved in the current assembled or exploded plate',()=>{
+ const {EXPLODED_GEOMETRY}=require('../assets/js/disc-tissue.js');
+ for(const exploded of [false,true])for(let g=0;g<5;g++){
+  const data=(exploded?EXPLODED_GEOMETRY:MICRO_GEOMETRY).np[g],calls=[];
+  const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return (...args)=>calls.push([k,...args])},set(){return true}});
+  paint3D(ctx,0,'np',{},g,exploded);
+  const labels=calls.filter(c=>c[0]==='fillText').map(c=>c[1]);
+  assert.equal(Boolean(data.labels.aggrecan),g<=2);
+  assert.equal(labels.includes('Aggrecan aggregates'),g<2);
+  assert.equal(labels.includes('Reduced aggrecan'),g===2);
+  assert.equal(labels.includes('Tie2+ progenitor'),g<2);
+  assert.equal(labels.includes('Fibrotic collagen'),g>=2);
+  assert.equal(labels.includes('Fine collagen network'),g<2);
+  assert.equal(labels.includes('Matrix fissure'),g>=2);
+  assert.equal(labels.includes('Cell cluster'),g>=2);
+  if(data.labels.aggrecan){
+   const anchor=exploded?data.labels.aggrecan:deform('np',g,0,...data.labels.aggrecan);
+   assert.ok(calls.some(c=>c[0]==='moveTo'&&Math.abs(c[1]-anchor[0])<1e-6&&Math.abs(c[2]-anchor[1])<1e-6));
+  }
+ }
+});
+
+test('NP water has diffuse curved tracer wakes, reverses with strain, and declines with IDD',()=>{
+ const {npWaterTracers}=require('../assets/js/disc-tissue.js');
+ for(let g=0;g<5;g++){
+  const paths=MICRO_GEOMETRY.np[g].flows.water;
+  assert.deepEqual(npWaterTracers(paths,g,0),[]);
+  assert.deepEqual(npWaterTracers(paths,g,5),[]);
+  const out=npWaterTracers(paths,g,3),back=npWaterTracers(paths,g,7);
+  assert.ok(out.length>0);assert.equal(out.length,back.length);
+  assert.ok(out.every(p=>p.alpha>=0&&p.alpha<=1&&p.width>0&&[p.tail,p.mid,p.head].flat().every(Number.isFinite)));
+  assert.ok(out.some((p,i)=>Math.hypot(p.head[0]-back[i].head[0],p.head[1]-back[i].head[1])<4));
+  assert.ok(out.some((p,i)=>Math.hypot(p.tail[0]-back[i].tail[0],p.tail[1]-back[i].tail[1])>1));
+  if(g)assert.ok(out.length<npWaterTracers(MICRO_GEOMETRY.np[g-1].flows.water,g-1,3).length);
+ }
+ const path=[[[100,100],[150,100],[200,100]]];
+ assert.ok(npWaterTracers(path,0,3).some(p=>Math.abs(p.head[1]-deform('np',0,3,150,100)[1])>1));
 });
