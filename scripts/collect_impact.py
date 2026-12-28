@@ -284,28 +284,39 @@ def read_optional(path, default):
 
 
 def citation_changes(current, previous, history, day):
-    """Compare full OpenAlex crawls against the prior daily endpoint."""
+    """Compare complete OpenAlex crawls, retaining evidence of the compared DOI scope."""
     prior = max((s for s in history.get("snapshots", []) if s["date"] < day),
                 key=lambda s: s["date"], default=None)
+    unavailable = {"status": "unavailable", "source": "OpenAlex"}
     if not prior or not previous or current["coverage"].get("citing_status") != "complete":
-        return {}
+        return {}, unavailable
     baseline = previous.get("citation_baseline", {})
+    def resolved(data):
+        return {w["doi"] for w in data.get("works", []) if w.get("openalex_id")}
     def edges(data):
         for work in data.get("citing_works", []):
             for doi in work["cites"]:
                 yield work["id"].split("/")[-1] + "|" + doi, doi, work
     if previous.get("updated_at") == prior["collected_at"] and previous["coverage"].get("citing_status") == "complete":
-        baseline = {"at": prior["collected_at"], "edges": sorted(k for k, _, _ in edges(previous))}
-    if baseline.get("at") != prior["collected_at"]:
-        return {}
+        baseline = {"at": prior["collected_at"], "edges": sorted(k for k, _, _ in edges(previous)),
+                    "dois": sorted(resolved(previous))}
+    if baseline.get("at") != prior["collected_at"] or not baseline.get("dois"):
+        return {}, unavailable
     current["citation_baseline"] = baseline
     known = set(baseline["edges"])
+    scope = resolved(current)
+    compared = scope.intersection(baseline["dois"])
+    if not compared:
+        return {}, unavailable
     result = {}
     for key, doi, work in edges(current):
-        if key not in known:
-            result.setdefault(doi, []).append({"title": work["title"], "url": work.get("url") or work["id"]})
-    return result
-
+        if doi in compared and key not in known:
+            result.setdefault(doi, []).append({"id": work["id"], "title": work["title"],
+                                               "url": work.get("url") or work["id"]})
+    return result, {"status": "complete" if compared == scope == set(baseline["dois"]) and
+                    len(compared) == current["coverage"].get("tracked_works") else "partial",
+                    "source": "OpenAlex", "from_date": prior["date"],
+                    "compared_dois": sorted(compared)}
 
 def main():
     global FETCH_DEADLINE
@@ -338,7 +349,7 @@ def main():
     analytics["coverage"]["warnings"].extend(sorted(FETCH_WARNINGS))
     analytics["collection_started_at"] = started_at
     analytics["date"] = day
-    new_refs = citation_changes(analytics, previous_analytics, history, day)
+    new_refs, reference_comparison = citation_changes(analytics, previous_analytics, history, day)
     write_json(ANALYTICS, preserve_on_outage(analytics, previous_analytics))
     if coverage["dimensions_citations"] == 0 and coverage["openalex_citations"] == 0:
         # Publish the outage status without manufacturing a new zero-valued sample.
@@ -363,7 +374,7 @@ def main():
         profile_provenance["openalex_author"] = {"source": "OpenAlex author API", "recorded_on": day}
     snapshot = {
         "date": day, "collected_at": collected_at, "collection_started_at": started_at,
-        "new_references": new_refs, "papers": latest, "profile_totals": profiles,
+        "new_references": new_refs, "reference_comparison": reference_comparison, "papers": latest, "profile_totals": profiles,
         "profile_manual_recorded_on": manual.get("recorded_on"), "profile_provenance": profile_provenance,
         "coverage": coverage,
     }

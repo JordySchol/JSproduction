@@ -29,7 +29,67 @@ function svgNode(tag,attrs={},text) {
  if(text!==undefined)node.textContent=String(text);
  return node;
 }
+let citationPopover=null,citationAnchor=null,citationPinned=false,citationHideTimer=0;
+function closeCitationPopover(){
+ clearTimeout(citationHideTimer);citationPopover?.remove();citationPopover=null;citationAnchor=null;citationPinned=false;
+}
+function queueCitationClose(){
+ clearTimeout(citationHideTimer);
+ if(!citationPinned)citationHideTimer=setTimeout(closeCitationPopover,180);
+}
+function placeCitationPopover(){
+ if(!citationPopover||!citationAnchor)return;
+ const r=citationAnchor.getBoundingClientRect(),p=citationPopover.getBoundingClientRect(),margin=12;
+ const left=Math.max(margin,Math.min(r.left+r.width/2-p.width/2,innerWidth-p.width-margin));
+ const top=r.bottom+10+p.height<=innerHeight-margin?r.bottom+10:Math.max(margin,r.top-p.height-10);
+ Object.assign(citationPopover.style,{left:left+'px',top:top+'px'});
+}
+function showCitationPopover(anchor,point,series,frequency,baseLabel,pin=false){
+ clearTimeout(citationHideTimer);
+ if(citationAnchor===anchor&&citationPopover){
+  if(pin){if(citationPinned){closeCitationPopover();return;}citationPinned=true;}return;
+ }
+ closeCitationPopover();citationAnchor=anchor;citationPinned=pin;
+ const result=globalThis.ImpactCitationDetails?.summarize(snaps,point.date,frequency,$('impact-paper').value);
+ const historicalPoint=series.historical||point.datePrecision==='month';
+ const panel=document.createElement('div');panel.className='impact-citation-hover';panel.id='impact-citation-hover';panel.setAttribute('role','region');panel.setAttribute('aria-label','Citation details');
+ const header=document.createElement('div');header.className='impact-citation-hover-head';
+ const title=document.createElement('strong');title.textContent=baseLabel;
+ const close=document.createElement('button');close.type='button';close.setAttribute('aria-label','Close citation details');close.textContent='×';close.addEventListener('click',closeCitationPopover);header.append(title,close);panel.append(header);
+ const text=(tag,content,cls)=>{const e=document.createElement(tag);e.textContent=content;if(cls)e.className=cls;panel.append(e);return e};
+ if(historicalPoint)text('p','Historical monthly readings do not identify individual daily or weekly citing papers.');
+ else if(!result?.available)text('p','No comparable OpenAlex reference crawl recorded for this period. Individual citing papers are not available.');
+ else{
+  const count=result.papers.length;
+  const range=frequency==='weekly'?dateLabel(result.start)+' to '+dateLabel(result.weekEnd)+(result.end!==result.weekEnd?' (through '+dateLabel(result.end)+')':''):dateLabel(result.end);
+  text('p',range,'impact-citation-hover-period');
+  text('strong',count+' '+(result.complete?'':'known ')+(count===1?'newly detected citing paper':'newly detected citing papers')+' · '+result.referenceCount+' '+(result.referenceCount===1?'reference':'references'),'impact-citation-hover-count');
+  if(!result.complete)text('p','Partial comparison: some dates or tracked publications lack matching crawl coverage. Zero known papers does not mean zero new citations.');
+  if(result.legacyDays)text('p','Older reference records do not have verified comparison coverage.');
+  if(count){
+   const list=document.createElement('ul');list.className='impact-citation-hover-list';
+   const titles=new Map(papers.map(p=>[p.doi.toLowerCase(),p.title]));
+   for(const record of result.papers){
+    const item=document.createElement('li'),link=/^https:\/\/(doi\.org|openalex\.org)\//i.test(record.url)?document.createElement('a'):document.createElement('span');
+    link.textContent=record.title;
+    if(link.tagName==='A'){link.href=record.url;link.target='_blank';link.rel='noopener noreferrer';}
+    item.append(link);
+    const cited=document.createElement('small');cited.textContent='Cites: '+record.cited.map(doi=>titles.get(doi)||doi).join(' · ');item.append(cited);list.append(item);
+   }
+   panel.append(list);
+  }
+ }
+ text('p','Source: OpenAlex reference detection, not publication dates or Dimensions count changes.','impact-citation-hover-source');
+ panel.addEventListener('pointerenter',()=>clearTimeout(citationHideTimer));panel.addEventListener('pointerleave',queueCitationClose);
+ panel.addEventListener('focusin',()=>{clearTimeout(citationHideTimer);citationPinned=true;});
+ document.body.append(panel);citationPopover=panel;placeCitationPopover();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&citationPopover)closeCitationPopover()});
+document.addEventListener('pointerdown',e=>{if(citationPopover&&!citationPopover.contains(e.target)&&!citationAnchor?.contains(e.target))closeCitationPopover()});
+window.addEventListener('resize',closeCitationPopover);
+window.addEventListener('scroll',e=>{if(citationPopover&&(!(e.target instanceof Node)||!citationPopover.contains(e.target)))closeCitationPopover();},true);
 function chart(svg,empty,series) {
+ closeCitationPopover();
  globalThis.ImpactReveal?.cancel('impact-plot');
  svg.replaceChildren();
  const active=series.map(s=>({...s,points:s.points.filter(p=>Number.isFinite(dateNum(p.date)))})).filter(s=>s.points.some(p=>valid(p.value)!==null));
@@ -39,6 +99,7 @@ function chart(svg,empty,series) {
  const all=active.flatMap(s=>s.points).filter(p=>valid(p.value)!==null),height=350,left=90,right=24,top=26,bottom=46;
  let min=Math.min(...all.map(p=>dateNum(p.date))),max=Math.max(...all.map(p=>dateNum(p.date)));
  const frequency=$('impact-frequency').value;
+ svg.setAttribute('role',['daily','weekly'].includes(frequency)?'group':'img');
  if(timeAxis?.bounds)[min,max]=timeAxis.bounds(min,max,frequency);
  if(min===max){min-=86400000*5;max+=86400000*5}
  const layout=timeAxis?.layout(min,max,left,right,frequency),width=layout?.width||960;
@@ -71,7 +132,15 @@ function chart(svg,empty,series) {
   if(path&&points.length>1)svg.append(svgNode('path',{d:path,class:'impact-line',stroke:s.color,...(s.historical?{'stroke-dasharray':'6 4'}:{})}));
   points.filter(p=>valid(p.value)!==null).forEach(p=>{
    const circle=svgNode('circle',{cx:x(p),cy:y(p.value),r:points.length>20?3.7:5,fill:s.color,class:'impact-mark',tabindex:'0'});
-   circle.append(svgNode('title',{},s.name+' · '+observationLabel(p)+': '+fmt(p.value)+(p.coverage?' · '+p.coverage+' papers':'')+(p.estimatedCount?' · '+p.estimatedCount+' formula-estimated paper values':'')));
+   const baseLabel=s.name+' · '+observationLabel(p)+': '+fmt(p.value)+(p.coverage?' · '+p.coverage+' papers measured':'')+(p.estimatedCount?' · '+p.estimatedCount+' formula-estimated paper values':'');
+   if(['daily','weekly'].includes(frequency)){
+    circle.setAttribute('role','button');circle.setAttribute('aria-label',baseLabel+'. Show citing papers');
+    const show=(pin=false)=>showCitationPopover(circle,p,s,frequency,baseLabel,pin);
+    circle.addEventListener('pointerenter',()=>show());circle.addEventListener('pointerleave',queueCitationClose);
+    circle.addEventListener('focus',()=>show());circle.addEventListener('blur',queueCitationClose);
+    circle.addEventListener('click',()=>show(true));
+    circle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(true);citationPopover?.querySelector('button')?.focus()}});
+   }else circle.append(svgNode('title',{},baseLabel));
    svg.append(circle);
   });
  });
@@ -150,6 +219,7 @@ function renderPapersChart() {
  const frequencyNote=$('impact-frequency-note');
  if(frequencyNote){frequencyNote.textContent=$('impact-frequency').value==='daily'?'Daily uses recorded observations; older monthly records retain their original precision.':'Latest available observation per '+($('impact-frequency').value==='yearly'?'calendar year':$('impact-frequency').value==='weekly'?'week (Monday–Sunday)':'calendar month')+' and source. Dates and source precision are preserved.';$('impact-frequency').title=frequencyNote.textContent;}
  $('impact-history-key').hidden=!historicalCount;
+ $('impact-citation-hover-hint').hidden=!['daily','weekly'].includes($('impact-frequency').value);
  renderObservationTable(series,denom);
 }
 function renderObservationTable(series,denom){

@@ -75,6 +75,7 @@
   <div id="impact-collection-notice" class="impact-hint"></div><p class="impact-time-sr-only" id="impact-frequency-note">Daily uses recorded observations; older monthly records retain their original precision.</p>
   <div class="impact-graph-area" id="impact-graph-area"><svg id="impact-plot" viewBox="0 0 960 350" role="img" aria-label="Citation history by publication and source"></svg><div class="impact-graph-empty" id="impact-plot-empty">No observations for the selected series.</div></div>
   <div class="impact-chart-foot"><span id="impact-trend-legend">Collection citation totals</span><span id="impact-trend-period">Recorded observations</span></div>
+  <p id="impact-citation-hover-hint" class="impact-hint">Hover, focus or tap a daily or weekly point to see newly detected citing publications.</p>
   <p id="impact-history-key" class="impact-hint" hidden>Dashed lilac: historical monthly Dimensions records. Workbook dates have month precision; estimates and source coverage are indicated in tooltips and the table.</p>
   <button class="impact-action impact-action-secondary" id="impact-download-profile" type="button">Export selected citation comparison CSV ↓</button>
   <details class="ia-details" id="impact-observation-details" hidden><summary>View citation history table</summary><div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Recorded date</th><th>Source</th><th>Citations</th><th>Papers measured</th><th>Value status</th></tr></thead><tbody id="impact-observation-rows"></tbody></table></div></details>
@@ -686,7 +687,14 @@ window.addEventListener('pagehide',()=>closeForecast());
 <script src="assets/js/impact-reveal.js?v=20261216reveal" defer></script>
 <script src="assets/js/impact-historical.js?v=20261216dimensions" defer></script>
 <script src="assets/js/impact-analytics.js?v=20261228weeklyfrequency" defer></script>
-<script src="assets/js/impact-dashboard.js?v=20261228weeklyfrequency" defer></script>
+<style>
+.impact-citation-hover{position:fixed;z-index:10000;width:min(410px,calc(100vw - 24px));max-height:min(490px,calc(100vh - 24px));overflow:auto;overscroll-behavior:contain;background:#122c3b;color:#ddedf3;border:1px solid #487985;border-radius:12px;padding:12px 15px;box-sizing:border-box;box-shadow:0 12px 35px #020910b0;font-size:12px;line-height:1.5}
+.impact-citation-hover-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.impact-citation-hover-head strong{font-size:13px;color:#a2e7dc}.impact-citation-hover-head button{flex:none;cursor:pointer;background:transparent;color:#d7edf1;border:1px solid #466572;border-radius:5px;font-size:17px;line-height:1.1;padding:2px 7px}
+.impact-citation-hover p{margin:7px 0;color:#b2ccd6}.impact-citation-hover-period{font-size:11px}.impact-citation-hover-count{display:block;color:#84e6d6;font-size:14px}.impact-citation-hover-list{padding-left:19px;margin:8px 0}.impact-citation-hover-list li{padding:5px 0;border-bottom:1px solid #35536285}.impact-citation-hover-list a{color:#e0f4f2;text-decoration:underline;text-underline-offset:2px}.impact-citation-hover-list small{display:block;color:#98bdc7;font-size:11px}.impact-citation-hover .impact-citation-hover-source{font-size:10px;color:#9ab5c0}
+#impact-plot .impact-mark[role=button]{cursor:pointer}#impact-plot .impact-mark[role=button]:focus-visible{outline:none;stroke:#e4fff9;stroke-width:2px}
+</style>
+<script src="assets/js/impact-citation-details.js?v=20261228citations" defer></script>
+<script src="assets/js/impact-dashboard.js?v=20261228citations" defer></script>
 <script src="assets/js/impact-benchmarks.js?v=20261216neutralguide" defer></script>
 
 </body>
