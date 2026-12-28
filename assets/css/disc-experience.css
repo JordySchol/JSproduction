@@ -259,3 +259,10 @@
 #interactive-disc [hidden]{display:none!important}
 @media(max-width:600px),(prefers-reduced-motion:reduce){#interactive-disc .disc-canvas,#interactive-disc .disc-tissue-layer canvas{filter:none}}
 @media(prefers-reduced-motion:reduce){#interactive-disc .disc-canvas,#interactive-disc .disc-tissue-layer canvas{transition:none}}
+
+/* Optional magnification preserves the tissue-scale atlas and its controls. */
+#interactive-disc .disc-pg-detail{grid-column:1/-1;border-top:1px solid #29414a;padding-top:9px;margin:4px 0 0;}
+#interactive-disc .disc-pg-detail summary{cursor:pointer;color:#f5aecc;font-size:13px;font-weight:650;}
+#interactive-disc .disc-pg-detail figure{margin:10px 0 4px;max-width:680px;}
+#interactive-disc .disc-pg-detail img{display:block;width:100%;height:auto;max-width:590px;margin:0 auto;}
+#interactive-disc .disc-pg-detail figcaption{font-size:12px;color:#a6bcc8;line-height:1.5;margin-top:7px;}

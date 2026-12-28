@@ -17,7 +17,7 @@ test('homepage has one accessible IDD slider and microenvironment affordances',(
 test('interactive severity updates turntable and micro view pauses and exits',async()=>{
  const vm=require('node:vm'),source=fs.readFileSync(path.join(__dirname,'../assets/js/disc-tissue.js'),'utf8'),ids={},frames=new Map();let frame=0;
  function el(dataset={}){return {dataset,hidden:false,textContent:'',value:'0',attrs:{},events:{},classList:{toggle(){}},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.events[k]=f},click(){this.events.click?.()},focus(){}}}
- for(const k of ['disc-stage','disc-tissue-layer','disc-idd-image','disc-micro-canvas','disc-idd-slider','disc-tissue-back','disc-micro-pause','disc-tissue-status','disc-tissue-title','disc-idd-controls','disc-micro-legend','disc-idd-grade','disc-idd-description','disc-micro-tie2','disc-micro-explode'])ids[k]=el();
+ for(const k of ['disc-stage','disc-tissue-layer','disc-idd-image','disc-micro-canvas','disc-idd-slider','disc-tissue-back','disc-micro-pause','disc-tissue-status','disc-tissue-title','disc-idd-controls','disc-micro-legend','disc-idd-grade','disc-idd-description','disc-micro-tie2','disc-micro-explode','disc-micro-aggrecan','disc-pg-detail','disc-micro-aggrecan-text','disc-micro-collagen-text'])ids[k]=el();
  const ctx=new Proxy({}, {get(t,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return ()=>{}},set(){return true}});
  Object.assign(ids['disc-micro-canvas'],{clientWidth:600,clientHeight:450,getContext:()=>ctx});
  const views=[el({discView:'cutaway'}),el({discView:'exploded'})],parts=[el({discPart:'np'}),el({discPart:'af'}),el({discPart:'ep'})],panel=el(),grades=[];
@@ -29,9 +29,9 @@ test('interactive severity updates turntable and micro view pauses and exits',as
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  ids['disc-idd-slider'].value='2';ids['disc-idd-slider'].events.input();ids['disc-idd-slider'].value='4';ids['disc-idd-slider'].events.input();await flush();
  assert.deepEqual(grades,[2,4]);assert.equal(ids['disc-idd-grade'].textContent,'Advanced');assert.equal(ids['disc-idd-controls'].hidden,false);
- parts[0].click();await flush();assert.match(ids['disc-tissue-title'].textContent,/Advanced/);assert.equal(ids['disc-micro-tie2'].hidden,true);assert.equal(ids['disc-micro-canvas'].hidden,false);assert.equal(ids['disc-idd-controls'].hidden,false);assert.equal(frames.size,1);
- ids['disc-idd-slider'].value='1';ids['disc-idd-slider'].events.input();await flush();assert.match(ids['disc-tissue-title'].textContent,/Mild/);assert.equal(ids['disc-micro-tie2'].hidden,false);assert.equal(ids['disc-tissue-layer'].hidden,false);assert.deepEqual(grades,[2,4]);
- ids['disc-idd-slider'].value='3';ids['disc-idd-slider'].events.input();await flush();assert.match(ids['disc-tissue-title'].textContent,/Severe/);assert.equal(ids['disc-micro-tie2'].hidden,true);
+ parts[0].click();await flush();assert.match(ids['disc-tissue-title'].textContent,/Advanced/);assert.equal(ids['disc-micro-tie2'].hidden,true);assert.equal(ids['disc-pg-detail'].hidden,true);assert.equal(ids['disc-micro-aggrecan'].hidden,true);assert.equal(ids['disc-micro-canvas'].hidden,false);assert.equal(ids['disc-idd-controls'].hidden,false);assert.equal(frames.size,1);
+ ids['disc-idd-slider'].value='1';ids['disc-idd-slider'].events.input();await flush();assert.match(ids['disc-tissue-title'].textContent,/Mild/);assert.equal(ids['disc-micro-tie2'].hidden,false);assert.equal(ids['disc-pg-detail'].hidden,false);assert.equal(ids['disc-micro-aggrecan-text'].textContent,'Aggrecan aggregates');assert.equal(ids['disc-tissue-layer'].hidden,false);assert.deepEqual(grades,[2,4]);
+ ids['disc-pg-detail'].open=true;ids['disc-idd-slider'].value='3';ids['disc-idd-slider'].events.input();await flush();assert.match(ids['disc-tissue-title'].textContent,/Severe/);assert.equal(ids['disc-micro-tie2'].hidden,true);assert.equal(ids['disc-pg-detail'].open,false);assert.equal(ids['disc-pg-detail'].hidden,true);assert.equal(ids['disc-micro-collagen-text'].textContent,'Fibrotic collagen bundles');
  ids['disc-idd-slider'].value='4';ids['disc-idd-slider'].events.input();await flush();assert.match(ids['disc-tissue-title'].textContent,/Advanced/);
  ids['disc-micro-pause'].click();assert.equal(frames.size,0);assert.equal(ids['disc-micro-pause'].attrs['aria-pressed'],'true');
  panel.events.keydown({key:'Escape'});await flush();assert.equal(ids['disc-idd-slider'].value,'4');assert.equal(ids['disc-tissue-layer'].hidden,true);assert.equal(ids['disc-micro-legend'].hidden,true);
@@ -272,4 +272,36 @@ test('NP water has diffuse curved tracer wakes, reverses with strain, and declin
  }
  const path=[[[100,100],[150,100],[200,100]]];
  assert.ok(npWaterTracers(path,0,3).some(p=>Math.abs(p.head[1]-deform('np',0,3,150,100)[1])>1));
+});
+
+test('NP aggregate geometry distinguishes HA, aggrecan cores, link proteins and two GAG types across grades',()=>{
+ const {EXPLODED_GEOMETRY}=require('../assets/js/disc-tissue.js');
+ let previous=Infinity;
+ for(let g=0;g<5;g++){
+  const m=MICRO_GEOMETRY.np[g],e=EXPLODED_GEOMETRY.np[g],s=m.npPGStats;
+  assert.deepEqual(s,e.npPGStats);
+  assert.ok(s.haSegments>0&&s.aggrecanCores>s.haSegments);
+  assert.ok(s.aggrecanCores<previous);previous=s.aggrecanCores;
+  assert.equal(s.linkProteins,s.aggrecanCores);
+  assert.ok(s.globularDomains>=2*s.aggrecanCores&&s.globularDomains<=3*s.aggrecanCores);
+  assert.equal(s.ksChains,2*s.aggrecanCores);
+  assert.ok(s.csChains>3*s.ksChains);
+  assert.equal(s.focalAnchor,g<=2);
+  assert.equal(Boolean(m.labels.aggrecan),s.focalAnchor);
+ }
+});
+test('more visible NP water retains curved wakes and fades at rest',()=>{
+ const {npWaterTracers}=require('../assets/js/disc-tissue.js');
+ const t=npWaterTracers(MICRO_GEOMETRY.np[0].flows.water,0,3);
+ assert.ok(t.length>=150);
+ assert.ok(t.some(p=>p.alpha>.8));
+ assert.ok(t.some(p=>p.width>2.5));
+ assert.ok(t.some(p=>Math.hypot(p.head[0]-p.tail[0],p.head[1]-p.tail[1])>8));
+ assert.deepEqual(npWaterTracers(MICRO_GEOMETRY.np[0].flows.water,0,9.5),[]);
+});
+
+test('NP molecular detail has a locally rendered image and identifies the two GAG types',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),src='assets/home/disc-micro-edu/np-aggrecan-detail.webp';
+ assert.ok(html.includes(src));assert.match(html,/id="disc-pg-detail"/);assert.match(html,/Short KS chains \(blue\).*CS brushes \(pink\)/);
+ const b=fs.readFileSync(path.join(__dirname,'..',src));assert.equal(b.subarray(8,12).toString(),'WEBP');assert.ok(b.length>20000);
 });

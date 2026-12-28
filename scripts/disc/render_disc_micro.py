@@ -9,6 +9,8 @@ grade=int(sys.argv[sys.argv.index('--')+2]) if len(sys.argv)>sys.argv.index('--'
 assert 0<=grade<=4
 deg=grade/4
 exploded=os.environ.get('MICRO_EXPLODED')=='1'
+pg_detail=mode=='np' and os.environ.get('MICRO_PG_DETAIL')=='1'
+assert not (exploded and pg_detail)
 af_load=0. if exploded or mode!='af' else float(os.environ.get('MICRO_AF_LOAD','0'))
 assert 0<=af_load<=1
 af_tracks=[]
@@ -161,38 +163,102 @@ def pg_mesh(points,seed=0):
    q=p+d*((k/6-.5)*length);ang=k*2.4;v=cos(ang)*n+sin(ang)*m
    for sign in (-1,1):branches.append([q,q+v*sign*.012,q+v*sign*.020+d*.004])
  paths('Hyaluronan aggregate axis',cores,.003,pgcore,1);paths('Aggrecan aggregate branches',branches,.0018,pg,1)
-def np_pg_mesh(points,seed=0):
- # Two levels of bottlebrush: curved HA filament, many aggrecan core proteins
- # bound along it, each carrying sulfated GAG side chains. 1 unit ~20 um.
- # Fine molecular widths / some branches enlarged to remain visible in a tissue view.
- r=random.Random(seed);ha=[];core=[];gag=[]
- for p in points:
-  p=Vector(p);d=Vector((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-1,1))).normalized()
+# Aggrecan is itself a bottlebrush, while the aggregate is a second-order
+# bottlebrush on a single, unbranched HA backbone. Structural references:
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC7567978/ (single-molecule HA/aggrecan mechanics)
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC2576360/ (G1/G2/G3 and GAG domains).
+# This scene represents fragments/segments of heterogeneous aggregates, with
+# selected molecular dimensions enlarged for tissue-scale visibility.
+def np_pg_mesh(points,seed=0,anchor=None):
+ r=random.Random(seed);ha=[];core=[];cs=[];ks=[];domains=[];links=[]
+ def orthogonal(d):
   n=d.cross(Vector((0,0,1)))
   if n.length<.1:n=d.cross(Vector((0,1,0)))
-  n.normalize();m=d.cross(n);length=r.uniform(.13,.29)
-  phase=r.random()*2*pi;count=r.randint(10,16)
-  def axis(u):return p+d*((u-.5)*length)+n*(.012*sin(u*pi*2+phase))
-  ha.append([axis(k/16) for k in range(17)])
+  n.normalize()
+  return n,d.cross(n).normalized()
+ for i,point in enumerate(points):
+  p=Vector(point);focal=anchor is not None and (p-Vector(anchor)).length<1e-5
+  # The labelled segment is a little larger and favourably oriented; all
+  # other aggregate segments have independent directions and conformations.
+  d=Vector((1,.12,.31)).normalized() if focal else Vector((r.uniform(-1,1),r.uniform(-1,1),r.uniform(-1,1))).normalized()
+  n,m=orthogonal(d);phase=r.random()*2*pi;phase2=r.random()*2*pi
+  length=r.uniform(.19,.39)*(1-.22*deg)
+  if focal:length=.53
+  scale=2.6 if focal else r.uniform(.86,1.17)
+  amplitude=r.uniform(.012,.047)*(1-.25*deg)
+  def axis(u):
+   return p+d*((u-.5)*length)+n*(amplitude*(sin(u*pi*2+phase)-sin(pi+phase)))+m*(amplitude*.62*(sin(u*pi*2.7+phase2)-sin(pi*1.35+phase2)))
+  ha.append([axis(k/20) for k in range(21)])
+  # Truncated segments, not molecular counts: reduced HA occupancy and
+  # shorter remaining cores illustrate progressive matrix fragmentation.
+  count=max(5,round(length*r.uniform(57,76)*(1-.40*deg)))
+  if focal:count=24
   for k in range(count):
-   q=axis((k+.5)/count);angle=k*2.399+phase;v=cos(angle)*n+sin(angle)*m
-   # Aggrecan core approx 0.4–0.5 um; GAG bristles ~tens of nm.
-   l=r.uniform(.019,.030);end=q+v*l+d*.004
-   core.append([q,q+v*l*.55,end])
-   side=v.cross(d).normalized()
-   for j in range(1,5):
-    w=q+(end-q)*(j/5);a=j*2.4
-    for sign in (-1,1):
-     vside=(side*cos(a)+d*sin(a))*sign
-     gag.append([w,w+vside*.004+v*.002,w+vside*.007+v*.003])
- # Vivid pink-magenta aggregates contrast with warm type I and cool type II collagen.
- ha_mat=mat('HA aggregate filament',(.90,.028,.36),.43,.04)
- core_mat=mat('Aggrecan core protein',(.73,.018,.27),.43,.04)
- gag_mat=mat('Sulfated GAG bristles',(.98,.075,.48),.46,.05)
- paths('Hyaluronan filaments',ha,.0030,ha_mat,1)
- paths('Aggrecan protein cores',core,.0025,core_mat,1)
- paths('Aggrecan GAG bottlebrush bristles',gag,.0014,gag_mat,0)
+   u=(k+.5+r.uniform(-.23,.23))/count
+   if grade>=2 and not focal and r.random()<.10+.13*deg:continue
+   q=axis(u);tangent=(axis(min(1,u+.01))-axis(max(0,u-.01))).normalized()
+   p1,p2=orthogonal(tangent)
+   angle=k*2.399963+phase+r.uniform(-.30,.30)
+   v=(cos(angle)*p1+sin(angle)*p2+tangent*r.uniform(-.22,.22)).normalized()
+   normal,side=orthogonal(v)
+   # The G1 domain binds HA via link protein. G2 follows an un-glycosylated
+   # interglobular region, the KS-rich region precedes the longer CS brush,
+   # and G3 caps the C terminus. Distal domains may be lost by cleavage.
+   l=r.uniform(.020,.031)*scale*(1-.23*deg)
+   if grade>=2 and not focal and r.random()<.22+.18*deg:l*=r.uniform(.48,.82)
+   curve=r.uniform(-.16,.16)
+   def protein(t):return q+v*(l*t)+normal*(curve*l*sin(pi*t))
+   core.append([protein(j/7) for j in range(8)])
+   domains.extend([(protein(.055),.0027*scale),(protein(.25),.0023*scale)])
+   links.append((q+side*.0025*scale,.0021*scale))
+   if l/scale>.017:domains.append((protein(.96),.0019*scale))
+   # Sparse shorter KS chains near the N end, then denser longer CS chains
+   # on the extended region. Curved GAGs radiate in 3D; none branch off HA.
+   count_ks=10 if pg_detail else 2
+   for j in range(count_ks):
+    w=protein(.31+.12*(j+.5)/count_ks if pg_detail else .31+j*.065);a=angle+j*2.43
+    radial=cos(a)*normal+sin(a)*side
+    L=r.uniform(.0032,.0050)*scale
+    ks.append([w,w+radial*L*.52+v*L*.12,w+radial*L+v*L*.28])
+   count_cs=60 if pg_detail else 9 if focal else 7
+   for j in range(count_cs):
+    z=.43+(.47*(j+.5)/count_cs)
+    w=protein(z);a=j*2.399963+angle
+    radial=cos(a)*normal+sin(a)*side;cross=v.cross(radial)
+    L=r.uniform(.0052,.0085)*scale*(.83+.17*sin(pi*(j+.5)/count_cs))
+    cs.append([w,w+radial*L*.48+v*L*.09,w+radial*L*.80+v*L*.25+cross*L*.07,w+radial*L+v*L*.34+cross*L*.16])
+ # Protein globular domains are small rounded 3D beads, all batched in one
+ # mesh per material instead of thousands of Blender objects.
+ def beads(name,items,material):
+  if not items:return
+  import bmesh
+  bm=bmesh.new();bmesh.ops.create_icosphere(bm,subdivisions=2 if pg_detail else 1,radius=1)
+  bm.verts.ensure_lookup_table();template=[v.co.copy() for v in bm.verts]
+  bm.verts.index_update();faces=[tuple(v.index for v in f.verts) for f in bm.faces];bm.free()
+  verts=[];polys=[]
+  for p,radius in items:
+   offset=len(verts);verts.extend(p+v*radius for v in template);polys.extend(tuple(offset+j for j in f) for f in faces)
+  mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],polys);mesh.update()
+  o=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(o);mesh.materials.append(material);smooth(o)
+ # Muted fuchsia and coral tones remain distinguishable from pale type-II
+ # fibrils and golden type-I collagen. Soft highlights rather than neon pink.
+ ha_mat=mat('HA aggregate backbone',(.70,.40,.24) if pg_detail else (.82,.08,.25),.43,.045)
+ core_mat=mat('Aggrecan core protein',(.28,.055,.28) if pg_detail else (.65,.05,.22),.46,.04)
+ domain_mat=mat('Aggrecan globular domains',(.72,.22,.37) if pg_detail else (.86,.19,.34),.39,.04)
+ link_mat=mat('HA link protein',(.85,.54,.12) if pg_detail else (.91,.35,.46),.46,.025)
+ cs_mat=mat('Chondroitin sulfate chains',(.92,.18,.38) if pg_detail else (.96,.14,.45),.52,.035)
+ ks_mat=mat('Keratan sulfate chains',(.20,.37,.73) if pg_detail else (.64,.18,.49),.52,.035)
+ paths('Hyaluronan filaments',ha,.0018 if pg_detail else .0030,ha_mat,1)
+ paths('Aggrecan protein cores',core,.0014 if pg_detail else .00215,core_mat,1)
+ paths('Aggrecan GAG chondroitin sulfate',cs,.00070 if pg_detail else .00165,cs_mat,0)
+ paths('Aggrecan GAG keratan sulfate',ks,.00065 if pg_detail else .00135,ks_mat,0)
+ beads('Aggrecan globular domains G1 G2 G3',domains,domain_mat)
+ beads('Aggrecan link proteins',links,link_mat)
+ return {'haSegments':len(ha),'aggrecanCores':len(core),'csChains':len(cs),'ksChains':len(ks),
+         'globularDomains':len(domains),'linkProteins':len(links),
+         'focalAnchor':anchor is not None}
 
+np_pg_stats={}
 np_fissure_stats={"separations":0,"branches":0,"bridges":0,"maxOpening":0,"depth":0}
 def np_scene():
  centers=[(-1.68,-.55,.12),(.03,.35,.35),(1.50,-.35,-.02),(-.65,1.0,-.70),(1.52,1.03,-.75),(-1.2,-.5,-.93)]
@@ -295,13 +361,13 @@ def np_scene():
  # reduce abundance and hydration along the degeneration continuum.
  for i in range([1100,830,505,265,110][grade]):
   p=Vector((random.uniform(-2.65,2.65),random.uniform(-1.14,1.23),random.uniform(-halfz+.02,halfz-.30)))
-  if all((p-Vector(c)).length>.57 for c in centers) and inside_np(p,.20) and not (grade>=2 and (p.x+.6)**2+(p.z+.42)**2<.16+.35*deg):points.append(p)
+  if i<[650,490,290,140,55][grade] and all((p-Vector(c)).length>.57 for c in centers) and inside_np(p,.28) and not (grade>=2 and (p.x+.6)**2+(p.z+.42)**2<.16+.35*deg):points.append(p)
  # Place a visible real HA aggregate close to the front surface for the label,
  # using its actual 3D center rather than an arbitrary anatomical coordinate.
  pg_anchor=(.74,-1.00,-.69)
  if grade<=2:
   points.append(Vector(pg_anchor));lab('aggrecan',pg_anchor)
- np_pg_mesh(points,109)
+ np_pg_stats.update(np_pg_mesh(points,109,pg_anchor if grade<=2 else None))
  # Many independently phased fluid trajectories; reduced recruitment with IDD.
  for i in range([48,37,25,14,6][grade]):
   a=i*2*pi/[48,37,25,14,6][grade]+random.uniform(-.065,.065)
@@ -649,7 +715,9 @@ def ep_scene():
     if j==0 and k==0:lab('immune',pp)
    flow('immune',[inpath[-3],inpath[-1],(x-.12,y-.04,top+.04),(x-.43,y-.05,top+.10)])
  lab('np',(1.6,-.62,1.20-.13*deg));lab('cep',(1.95,-.99,.43-.035*grade))
-{'np':np_scene,'af':af_scene,'ep':ep_scene}[mode]()
+if pg_detail:
+ np_pg_stats.update(np_pg_mesh([(0,0,0)],109,(0,0,0)))
+else:{'np':np_scene,'af':af_scene,'ep':ep_scene}[mode]()
 if exploded and mode!='af':
  from mathutils import Matrix
  def offset_object(o,scale,shift):
@@ -662,7 +730,7 @@ if exploded and mode!='af':
   bpy.context.view_layer.update()
   for o in list(S.objects):
    if o.name.startswith(('Fine collagen','Fibrotic type')):offset_object(o,collscale,collshift)
-   elif o.name.startswith(('Hydrated translucent extracellular','Hyaluronan filaments','Aggrecan protein','Aggrecan GAG')):offset_object(o,pgscale,pgshift)
+   elif o.name.startswith(('Hydrated translucent extracellular','Hyaluronan filaments','Aggrecan protein','Aggrecan GAG','Aggrecan globular','Aggrecan link')):offset_object(o,pgscale,pgshift)
    else:offset_object(o,cellscale,cellshift)
   for key in labels:
    sc,sh=(collscale,collshift) if key=='collagen' else (pgscale,pgshift) if key in ('aggrecan','cleft') else (cellscale,cellshift)
@@ -690,6 +758,8 @@ light('Lower rim',(-3,2,-4),500,(.47,.71,.9),3)
 camd=bpy.data.cameras.new('Tissue camera');cam=bpy.data.objects.new('Tissue camera',camd);bpy.context.collection.objects.link(cam);S.camera=cam
 cam.location=(-4.0,-11,4.5) if mode=='af' else ((2.6,-12,3.0) if mode=='ep' else (2.5,-11,5.0))
 target=Vector((0,.05,-.04));cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler();camd.type='ORTHO';camd.ortho_scale=(10.9 if mode=='af' else 9.5 if mode=='ep' else 8.7) if exploded else (7.65 if mode=='af' else 7.25)
+if pg_detail:
+ cam.location=(.24,-1.8,.46);cam.rotation_euler=(-cam.location).to_track_quat('-Z','Y').to_euler();camd.ortho_scale=.78
 bpy.context.view_layer.update()
 def project(p):
  q=world_to_camera_view(S,cam,Vector(p));return [round(q.x*800,2),round((1-q.y)*600,2)]
@@ -706,11 +776,14 @@ for o in S.objects:
  delta=math.sqrt((xx-yy)**2+4*xy*xy)
  metadata['nuclei'].append([*c,round(math.sqrt((xx+yy+delta)/2),2),round(math.sqrt(max(.01,(xx+yy-delta)/2)),2),round(.5*math.atan2(2*xy,xx-yy),4)])
 if mode=='ep':metadata['cepStats']=cep_stats
-if mode=='np':metadata['npFissure']=np_fissure_stats
+if mode=='np':
+ metadata['npFissure']=np_fissure_stats
+ metadata['npPGStats']=np_pg_stats
 if mode=='af' and not exploded:
  metadata['afTracks']=[{'rest':[project(a) for a,b in row],'loaded':[project(b) for a,b in row]} for row in af_tracks]
 if mode=='np' and not exploded:
  metadata['secretors']=[{'center':project(v['center']),'edgeX':project(v['edgeX']),'edgeZ':project(v['edgeZ']),'tie':v['tie']} for v in secretors]
-with open(os.path.join(out,mode+'-'+str(grade)+'.json'),'w') as f:json.dump(metadata,f,separators=(',',':'))
+stem='np-aggrecan-detail' if pg_detail else mode+'-'+str(grade)
+with open(os.path.join(out,stem+'.json'),'w') as f:json.dump(metadata,f,separators=(',',':'))
 if not os.environ.get('MICRO_METADATA_ONLY'):
- S.render.filepath=os.path.join(out,mode+'-'+str(grade)+'.png');bpy.ops.render.render(write_still=True)
+ S.render.filepath=os.path.join(out,stem+'.png');bpy.ops.render.render(write_still=True)
