@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-29T04:22:33+00:00",
-  "last_attempt_at": "2026-12-29T04:22:33+00:00",
+  "updated_at": "2026-12-29T12:56:23+00:00",
+  "last_attempt_at": "2026-12-29T12:56:23+00:00",
   "date": "2026-12-29",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-29T04:22:33+00:00",
-    "citing_last_attempt_at": "2026-12-29T04:22:33+00:00"
+    "citing_updated_at": "2026-12-29T12:56:23+00:00",
+    "citing_last_attempt_at": "2026-12-29T12:56:23+00:00"
   },
   "works": [
     {
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.7487,
-      "percentile": 0.61403011,
+      "fwci": 0.7388,
+      "percentile": 0.60910119,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1275,8 +1275,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 5.2411,
-      "percentile": 0.95597842,
+      "fwci": 5.1718,
+      "percentile": 0.955342,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1459,8 +1459,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 6,
-      "fwci": 4.4923,
-      "percentile": 0.9417779,
+      "fwci": 4.433,
+      "percentile": 0.94092708,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1766,8 +1766,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 6.7385,
-      "percentile": 0.97159898,
+      "fwci": 6.6495,
+      "percentile": 0.97088751,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -3012,8 +3012,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 9,
-      "fwci": 2.39,
-      "percentile": 0.87110904,
+      "fwci": 2.3663,
+      "percentile": 0.8694315,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -4324,8 +4324,8 @@
       "author_role": "co_first",
       "author_role_source": "curated",
       "citations": 35,
-      "fwci": 9.2946,
-      "percentile": 0.9898105,
+      "fwci": 9.2023,
+      "percentile": 0.98968624,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -4722,8 +4722,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 60,
-      "fwci": 15.9336,
-      "percentile": 0.99717304,
+      "fwci": 15.7754,
+      "percentile": 0.99695558,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -6230,8 +6230,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 69,
-      "fwci": 12.9029,
-      "percentile": 0.99654248,
+      "fwci": 12.8287,
+      "percentile": 0.99647192,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -7345,8 +7345,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 19,
-      "fwci": 2.8936,
-      "percentile": 0.90505562,
+      "fwci": 2.8889,
+      "percentile": 0.9047721,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -11288,8 +11288,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 26,
-      "fwci": 2.898,
-      "percentile": 0.8879986,
+      "fwci": 2.8928,
+      "percentile": 0.88782365,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -12178,8 +12178,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 66,
-      "fwci": 4.6731,
-      "percentile": 0.95016624,
+      "fwci": 4.669,
+      "percentile": 0.95006279,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -20451,7 +20451,7 @@
         },
         {
           "id": "https://openalex.org/A5071471987",
-          "name": "Ryosuke Kuroda",
+          "name": "Ryosuke R. Kuroda",
           "orcid": "https://orcid.org/0000-0001-5097-7264",
           "position": "middle",
           "is_corresponding": false,
@@ -23702,7 +23702,7 @@
         },
         {
           "id": "https://openalex.org/A5044390650",
-          "name": "Jeffrey C. Wang",
+          "name": "Jeffrey Chun Wang",
           "orcid": "https://orcid.org/0000-0002-6297-7410",
           "position": "middle",
           "is_corresponding": false,
@@ -36950,7 +36950,7 @@
         },
         {
           "id": "https://openalex.org/A5071471987",
-          "name": "Ryosuke Kuroda",
+          "name": "Ryosuke R. Kuroda",
           "orcid": "https://orcid.org/0000-0001-5097-7264",
           "position": "middle",
           "is_corresponding": false,
@@ -48909,7 +48909,7 @@
         },
         {
           "id": "https://openalex.org/A5044390650",
-          "name": "Jeffrey C. Wang",
+          "name": "Jeffrey Chun Wang",
           "orcid": "https://orcid.org/0000-0002-6297-7410",
           "position": "middle",
           "is_corresponding": false,
@@ -82860,7 +82860,7 @@
         },
         {
           "id": "https://openalex.org/A5071471987",
-          "name": "Ryosuke Kuroda",
+          "name": "Ryosuke R. Kuroda",
           "orcid": "https://orcid.org/0000-0001-5097-7264",
           "position": "middle",
           "is_corresponding": false,
@@ -86672,9 +86672,9 @@
           ]
         },
         {
-          "id": "https://openalex.org/A5015922793",
-          "name": "Haifeng Zhai",
-          "orcid": "https://orcid.org/0000-0002-4965-6989",
+          "id": "https://openalex.org/A5032973853",
+          "name": "Hongye Zhai",
+          "orcid": null,
           "position": "last",
           "is_corresponding": true,
           "institutions": [
@@ -97843,7 +97843,7 @@
         },
         {
           "id": "https://openalex.org/A5071471987",
-          "name": "Ryosuke Kuroda",
+          "name": "Ryosuke R. Kuroda",
           "orcid": "https://orcid.org/0000-0001-5097-7264",
           "position": "middle",
           "is_corresponding": false,
@@ -114633,7 +114633,7 @@
         },
         {
           "id": "https://openalex.org/A5071471987",
-          "name": "Ryosuke Kuroda",
+          "name": "Ryosuke R. Kuroda",
           "orcid": "https://orcid.org/0000-0001-5097-7264",
           "position": "middle",
           "is_corresponding": false,
@@ -123528,7 +123528,7 @@
         },
         {
           "id": "https://openalex.org/A5031034301",
-          "name": "Joon Y. Lee",
+          "name": "Joon Yung Lee",
           "orcid": "https://orcid.org/0000-0001-5884-0561",
           "position": "middle",
           "is_corresponding": false,
@@ -125478,7 +125478,7 @@
         },
         {
           "id": "https://openalex.org/A5071471987",
-          "name": "Ryosuke Kuroda",
+          "name": "Ryosuke R. Kuroda",
           "orcid": "https://orcid.org/0000-0001-5097-7264",
           "position": "middle",
           "is_corresponding": false,
@@ -128220,7 +128220,7 @@
         },
         {
           "id": "https://openalex.org/A5071471987",
-          "name": "Ryosuke Kuroda",
+          "name": "Ryosuke R. Kuroda",
           "orcid": "https://orcid.org/0000-0001-5097-7264",
           "position": "middle",
           "is_corresponding": false,
@@ -148399,7 +148399,7 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-29T04:22:01+00:00",
+  "collection_started_at": "2026-12-29T12:56:05+00:00",
   "citation_baseline": {
     "at": "2026-12-28T22:27:44+00:00",
     "edges": [
