@@ -351,7 +351,7 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
 .cv-bio-copy p:not(.cv-bio-role){font-size:.95rem;line-height:1.75;color:#c2d4df;margin:0 0 12px}
 .cv-bio-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.cv-bio-tags span{border:1px solid #315260;border-radius:20px;padding:5px 10px;color:#a8d9d7;font-size:.72rem}
 .cv-portrait{position:relative;aspect-ratio:1;max-width:300px;width:100%;margin:auto;display:grid;place-items:center;isolation:isolate}
-.cv-portrait img{width:74%;height:74%;object-fit:cover;object-position:center 35%;border-radius:50%;z-index:2;border:2px solid #70ded1;background:#102b39}
+.cv-portrait img{width:74%;height:74%;object-fit:cover;object-position:center 35%;border-radius:50%;z-index:2;border:2px solid #70ded1;background:radial-gradient(circle at 45% 24%,#48727c,#183240 64%,#101e2c)}
 .cv-portrait-orbit{position:absolute;inset:5%;border:1px solid #4a9a9b;border-radius:50%;animation:cv-orbit 14s linear infinite}
 .cv-portrait-orbit:after{content:'';position:absolute;top:8%;left:19%;width:9px;height:9px;border-radius:50%;background:#83f1df;box-shadow:0 0 16px #83f1df}
 .cv-portrait-orbit:nth-child(2){inset:0;border-style:dashed;opacity:.55;animation-direction:reverse;animation-duration:22s}
