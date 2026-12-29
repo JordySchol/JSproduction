@@ -12,6 +12,8 @@
   async function json(path) { const r=await fetch(path,{cache:'no-store'});if(!r.ok) throw Error(path+' '+r.status);return r.json(); }
   function renderStats(stats) {
     if(!stats)return;
+    const citationLink=document.querySelector(".home-metric-impact");
+    if(citationLink&&numeric(stats.dimensions_measured)&&numeric(stats.dimensions_tracked)&&validDate(stats.citations_date)) citationLink.title=`Dimensions: ${stats.dimensions_measured} of ${stats.dimensions_tracked} papers measured; snapshot ${formatDate(stats.citations_date)}`;
     for(const [name,value] of Object.entries({papers:stats.papers, citations:stats.dimensions_citations, abstracts:stats.abstracts, grants:stats.grants})) {
       const node=document.querySelector('[data-home-metric="'+name+'"]');
       if(node&&numeric(value)) node.textContent=value.toLocaleString('en');

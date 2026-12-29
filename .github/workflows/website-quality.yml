@@ -8,7 +8,7 @@ permissions:
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +18,7 @@ jobs:
       - name: Audit representative pages
         run: |
           mkdir -p /tmp/site-audit
-          for page in index research publications career; do
+          for page in index about research publications news career contact research-universe impact-history; do
             for mode in mobile desktop; do
               flags=""
               if [ "$mode" = desktop ]; then flags="--preset=desktop"; fi
@@ -43,6 +43,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add website-quality.json
+          git diff --cached --quiet && exit 0
           git commit -m "Update website quality scores"
           git pull --rebase
           git push
