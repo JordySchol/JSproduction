@@ -90,7 +90,11 @@
 .about-hero{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(22px,3vw,44px)}
 
 .about-portrait-scene{--portrait-w:min(53%,330px);display:grid;place-items:center;min-width:0;position:relative;isolation:isolate;width:100%;max-width:100%;margin-inline:auto}
-.about-page .about-portrait-scene img{display:block;width:var(--portrait-w);height:auto;max-height:none;aspect-ratio:518/640;object-fit:cover;object-position:center 35%;position:relative;z-index:2;border-radius:0;filter:drop-shadow(0 6px 14px #0004)}
+.about-portrait-scene .about-portrait-frame{position:relative;z-index:2;width:var(--portrait-w);aspect-ratio:518/640;min-width:0;border-radius:42% 42% 12px 12px / 22% 22% 12px 12px;overflow:hidden;isolation:isolate}
+.about-page .about-portrait-scene .about-portrait-frame img{display:block;width:100%;height:100%;max-height:none;aspect-ratio:518/640;object-fit:cover;object-position:center 35%;position:relative;z-index:1;border-radius:0}
+.about-portrait-frame::after{content:'';position:absolute;inset:0;z-index:3;border:1px solid #68e0d365;border-bottom-color:#68e0d3b0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 -1px 0 #68e0d343,inset 0 0 14px #68e0d309;background:radial-gradient(circle at 13px calc(100% - 2px),#a8f7eb 0 1.6px,transparent 2.2px),radial-gradient(circle at calc(100% - 13px) calc(100% - 2px),#a8f7eb 0 1.6px,transparent 2.2px);animation:about-portrait-frame-pulse 7s ease-in-out infinite}
+@keyframes about-portrait-frame-pulse{0%,100%{opacity:.78}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.about-portrait-frame::after{animation:none}}
 .about-portrait-scene::before{content:'';position:absolute;inset:2% 8% 0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#3b777d55 0%,#29505d33 40%,transparent 73%)}.about-portrait-scene svg{position:absolute;bottom:-12.3%;height:auto;overflow:visible;display:block;pointer-events:none;z-index:1;filter:drop-shadow(0 0 7px #68e0d322)}
 /* Scale the landmarks relative to the portrait, keeping their ground lines aligned.
    The opaque photo masks their inner halves while the blades and petals keep moving. */
@@ -112,7 +116,7 @@
 .portrait-sakura-petal{fill:#efabc0;opacity:0;transform-box:fill-box;transform-origin:center;animation:about-petal-fall var(--duration,10s) linear infinite;animation-delay:var(--delay,0s)}
 @keyframes about-petal-fall{0%{opacity:0;transform:translate(0,0) rotate(-15deg)}12%{opacity:.85}38%{transform:translate(-13px,46px) rotate(105deg)}67%{opacity:.72;transform:translate(13px,96px) rotate(225deg)}100%{opacity:0;transform:translate(3px,160px) rotate(340deg)}}
 @media(max-width:980px){.about-hero{grid-template-columns:1fr;gap:24px}.about-hero h1{font-size:clamp(3.1rem,9vw,5.4rem)}.about-portrait-scene{width:min(100%,680px);margin-inline:auto}}
-@media(max-width:650px){.about-portrait-scene{--portrait-w:min(55%,270px);overflow-x:clip;overflow-y:visible}.about-portrait-scene::before{inset:0 0 0}.about-portrait-scene .portrait-dutch{transform:translateX(-38%)}.about-portrait-scene .portrait-japanese{transform:translateX(-62%)}.about-page .about-portrait-scene img{border-radius:0}}
+@media(max-width:650px){.about-portrait-scene{--portrait-w:min(55%,270px);overflow-x:clip;overflow-y:visible}.about-portrait-scene::before{inset:0 0 0}.about-portrait-scene .portrait-dutch{transform:translateX(-38%)}.about-portrait-scene .portrait-japanese{transform:translateX(-62%)}.about-portrait-frame{border-radius:42% 42% 9px 9px / 22% 22% 9px 9px}}
 @media(prefers-reduced-motion:reduce){.portrait-mill-blades{animation:none}.portrait-sakura-petal{animation:none;opacity:.64}}
 
 /* Keep landmark outlines transparent, but allow both types of falling petals to remain filled. */
@@ -238,7 +242,7 @@
   </g>
   <use href="#about-tulip" transform="translate(26 222) scale(.83)"/><use href="#about-tulip" transform="translate(48 212) scale(1.05)"/><use href="#about-tulip" transform="translate(167 220) scale(.9)"/><use href="#about-tulip" transform="translate(193 228) scale(.73)"/>
   <g class="landmark-soft-node" fill="#68e0d3"><circle cx="18" cy="266" r="1.8"/><circle cx="57" cy="266" r="1.6"/><circle cx="108" cy="266" r="2"/><circle cx="149" cy="266" r="1.6"/><circle cx="207" cy="266" r="1.8"/><circle cx="29" cy="71" r="1.8"/><circle cx="183" cy="63" r="1.7"/><circle cx="194" cy="166" r="1.4"/></g>
-<rect class="portrait-interaction" id="portrait-mill-trigger" x="12" y="27" width="96" height="224" rx="20" role="button" tabindex="0" aria-label="Spin the windmill faster"><title>Spin the windmill faster</title></rect></svg><img src="assets/home-portrait.webp?v=20261229-portrait" alt="Jordy Schol" width="900" height="1272"><svg class="portrait-landmark portrait-japanese" viewBox="0 0 238 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Japanese cherry blossom tree">
+<rect class="portrait-interaction" id="portrait-mill-trigger" x="12" y="27" width="96" height="224" rx="20" role="button" tabindex="0" aria-label="Spin the windmill faster"><title>Spin the windmill faster</title></rect></svg><div class="about-portrait-frame"><img src="assets/home-portrait.webp?v=20261229-portrait" alt="Jordy Schol" width="900" height="1272"></div><svg class="portrait-landmark portrait-japanese" viewBox="0 0 238 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Japanese cherry blossom tree">
   <defs><g id="about-sakura"><circle fill="#f5b3c5" class="landmark-node" r="2.2"/><circle fill="#efa9b9" class="landmark-soft-node" cx="-5" cy="-2" r="2.6"/><circle fill="#efa9b9" class="landmark-soft-node" cx="-1" cy="-6" r="2.2"/><circle fill="#efa9b9" class="landmark-soft-node" cx="5" cy="-3" r="2.4"/><circle fill="#efa9b9" class="landmark-soft-node" cx="4" cy="4" r="2.5"/><circle fill="#efa9b9" class="landmark-soft-node" cx="-3" cy="5" r="2.1"/></g></defs>
   <path fill="none" class="landmark-ground" d="M5 266Q60 263 119 266T234 266"/>
   <g transform="translate(36 0)">
