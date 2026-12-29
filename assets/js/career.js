@@ -48,8 +48,9 @@ function infoItem(item,kind){
  appendEvidenceLinks(card,item);
  if(item.end===null&&item.start&&['position','service'].includes(kind))card.append(E('span','cv-ongoing','Ongoing'));
  if(item.defenceEnd)card.append(defenceStatus(item));
- // Original award photographs enrich only the dynamic timeline.
- const photo=item.photo;
+ // Keep portraits only for award milestones and the birth milestone.
+ const showPhoto=kind==='award'||(kind==='milestone'&&/^Born\b/i.test(item.title||''));
+ const photo=showPhoto?item.photo:null;
  if(photo&&/^assets\/(?:awards|NewsImages)\/(?:[a-z0-9_-]|%20)+\.(?:jpe?g|png|webp)$/i.test(photo.src||'')){
   const figure=E('figure','cv-award-photo');
   const preview=E('a','cv-award-photo-preview');
