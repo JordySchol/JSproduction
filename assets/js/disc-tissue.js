@@ -463,7 +463,7 @@ function init(){
  const reduced=root.matchMedia("(prefers-reduced-motion: reduce)").matches;
  let mode="",visible=true,playing=!reduced,exploded=false,frame=0,elapsed=0,last=0,activePart="np",activeGrade=0,image=null,generation=0,failed=false,lastPaint=0,gradeTimer=0;
  const gradeBlend=root.createDiscGradeBlend?.(micro,ctx,reduced,800);
- let displayedGrade=0;
+ let displayedGrade=0,loadingPlate=false,previousPlate=null;
  const cache={};
  let afMotion=null,afMotionGrade=-1,afMotionPending=-1,afMotionToken=0;
  function requestAFMotion(grade){
@@ -513,6 +513,11 @@ function init(){
  function updatePause(){pause.textContent=playing?"Pause cycle":"Play cycle";pause.setAttribute("aria-pressed",String(!playing));pause.hidden=exploded; if(explodeButton){explodeButton.textContent=exploded?"Assembled view":"Exploded view";explodeButton.setAttribute("aria-pressed",String(exploded))}}
  function render(ts){frame=0;if(mode!=="micro"||!ctx)return;const d=Math.min(root.devicePixelRatio||1,micro.clientWidth<640?1.75:2),w=Math.max(1,Math.round(micro.clientWidth*d)),h=Math.max(1,Math.round(micro.clientHeight*d));
   if(micro.width!==w||micro.height!==h){micro.width=w;micro.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="medium"}
+  if(loadingPlate){
+   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);
+   if(previousPlate){const scale=Math.min(w/previousPlate.width,h/previousPlate.height);const pw=previousPlate.width*scale,ph=previousPlate.height*scale;ctx.drawImage(previousPlate,(w-pw)/2,(h-ph)/2,pw,ph)}
+   return;
+  }
   if(playing&&!exploded&&last)elapsed+=rate*Math.max(0,Math.min(.05,(ts-last)/1000));
   last=ts;
   // Cap passive microscopy animation at a smooth 30 fps; controls redraw immediately.
@@ -556,10 +561,10 @@ function init(){
   if(!ctx||!TISSUES[part])return;
   const first=!mode;const switching=mode==="micro"&&activePart===part;if(!switching)exploded=false;
   const changingGrade=switching&&grade!==activeGrade&&!!image;
-  if(!changingGrade){gradeBlend?.cancel();image=null}
+  if(!changingGrade){gradeBlend?.cancel();if(mode==="micro"&&image&&micro.width&&micro.height){previousPlate=document.createElement("canvas");previousPlate.width=micro.width;previousPlate.height=micro.height;previousPlate.getContext("2d")?.drawImage(micro,0,0)}image=null}
   if(first&&!reduced)stage.classList.toggle("atlas-entering",true);else if(!first)stage.classList.toggle("atlas-entering",false);
   show("micro");activePart=part;stage.dataset.microPart=part;activeGrade=grade;if(!switching)elapsed=0;failed=false;
-  const key=(exploded?"exploded-":"")+part+"-"+grade;
+  const key=(exploded?"exploded-":"")+part+"-"+grade;loadingPlate=false;
   title.textContent=TISSUES[part].title+" · "+GRADES[grade][0]+(exploded?" · Exploded":"");
   micro.setAttribute("aria-label",TISSUES[part].alt+". "+CHANGES[part][grade]);
   el("disc-idd-description").textContent=CHANGES[part][grade];updateEvidence(grade,part);const detail=el("disc-micro-change");if(detail)detail.textContent=TISSUES[part].title+" · Structure and function";
@@ -579,12 +584,12 @@ function init(){
   // the requested grade is ready. A stale decode must never replace it.
   function present(plate){
    if(changingGrade)gradeBlend?.capture();
-   image=plate;displayedGrade=grade;status.textContent="";redraw();
+   loadingPlate=false;previousPlate=null;stage.classList.toggle("atlas-loading",false);image=plate;displayedGrade=grade;status.textContent="";redraw();
    if(part==="af"&&!exploded)requestAFMotion(grade);
    if(!changingGrade)arrive(first);
   }
   if(cache[key]){present(cache[key]);return}
-  status.textContent="Loading tissue close-up…";render(performance.now());
+  loadingPlate=!changingGrade;stage.classList.toggle("atlas-loading",true);if(!previousPlate&&!changingGrade)stage.classList.toggle("atlas-entering",true);status.textContent="Loading tissue close-up…";render(performance.now());
   const img=new Image();img.decoding="async";
   img.onload=()=>{if(token!==generation)return;(EDU_PLATES.has(microKey(part,grade,exploded))?Promise.resolve(img):processPlate(img,part)).then(plate=>{if(token!==generation)return;
    if(Object.keys(cache).length>=7)delete cache[Object.keys(cache)[0]];
@@ -594,10 +599,10 @@ function init(){
     openMicro(part,displayedGrade);
     status.textContent="Stage unavailable. Previous stage retained.";return;
    }
-   stage.classList.toggle("atlas-entering",false);failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
+   stage.classList.toggle("atlas-loading",false);failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
   img.src=microPath(part,grade,exploded)+(part==="af"?"?v=af-architecture-20261227":part==="np"?"?v=np-aggrecan-20261228":"?v=cep-vessels-20261228");
  }
- function backToAnatomy(){stage.classList.toggle("atlas-entering",false);root.clearTimeout?.(gradeTimer);gradeTimer=0;gradeBlend?.cancel();show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus();if(!reduced){el("disc-canvas")?.animate?.([{opacity:.45,transform:"scale(1.045)"},{opacity:1,transform:"scale(1)"}],{duration:330,easing:"ease-out"})}}
+ function backToAnatomy(){loadingPlate=false;previousPlate=null;stage.classList.toggle("atlas-loading",false);stage.classList.toggle("atlas-entering",false);root.clearTimeout?.(gradeTimer);gradeTimer=0;gradeBlend?.cancel();show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus();if(!reduced){el("disc-canvas")?.animate?.([{opacity:.45,transform:"scale(1.045)"},{opacity:1,transform:"scale(1)"}],{duration:330,easing:"ease-out"})}}
  slider.addEventListener("input",severity);updateGrade(Number(slider.value));
  panel.addEventListener("disc:grade-ready",e=>{if(mode==="micro"||gradeTimer)return;slider.value=String(e.detail.grade);updateGrade(e.detail.grade)});
  back.addEventListener("click",backToAnatomy);

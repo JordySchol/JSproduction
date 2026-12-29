@@ -1,5 +1,2577 @@
 {
   "schema_version": 1,
-  "generated_at": null,
-  "records": {}
+  "generated_at": "2026-12-29T04:22:33+00:00",
+  "source": "DOI-matched OpenAlex impact snapshot; authors displayed as indexed, not independently publisher-verified.",
+  "records": {
+    "10.1007/s00586-026-10373-w": {
+      "openalexSnapshot": {
+        "doi": "10.1007/s00586-026-10373-w",
+        "title": "The ISSLS VERTEBRA initiative: establishing reporting standards for regenerative medicine trials in disc degeneration and low back pain",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Clara Ruiz‐Fernández",
+            "orcid": "https://orcid.org/0000-0001-7959-9826"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "VERTEBRA Working Group",
+            "orcid": null
+          },
+          {
+            "name": "Ashish Dhar Diwan",
+            "orcid": "https://orcid.org/0000-0003-1037-8421"
+          },
+          {
+            "name": "Chantal Voskamp",
+            "orcid": "https://orcid.org/0009-0005-8113-2682"
+          },
+          {
+            "name": "Christelle Nguyen",
+            "orcid": "https://orcid.org/0000-0001-7141-3230"
+          },
+          {
+            "name": "Conor W. O’Neill",
+            "orcid": null
+          },
+          {
+            "name": "Cornelia Neidlinger‐Wilke",
+            "orcid": "https://orcid.org/0000-0001-9742-1335"
+          },
+          {
+            "name": "Danilo Menghini",
+            "orcid": "https://orcid.org/0009-0000-7677-9602"
+          },
+          {
+            "name": "Evelyn Linyi Koh",
+            "orcid": "https://orcid.org/0009-0001-6112-2330"
+          },
+          {
+            "name": "Fabrizio Russo",
+            "orcid": "https://orcid.org/0000-0002-8566-8952"
+          },
+          {
+            "name": "Fengdong Zhao",
+            "orcid": null
+          },
+          {
+            "name": "Gyanoday Tripathi",
+            "orcid": "https://orcid.org/0000-0003-3624-3963"
+          },
+          {
+            "name": "Hans-Joerg Meisel",
+            "orcid": "https://orcid.org/0000-0003-3838-1489"
+          },
+          {
+            "name": "Hazuki Soma",
+            "orcid": null
+          },
+          {
+            "name": "Inbo Han",
+            "orcid": null
+          },
+          {
+            "name": "Ioannis Kalli",
+            "orcid": "https://orcid.org/0009-0009-9219-1302"
+          },
+          {
+            "name": "James D. Kang",
+            "orcid": "https://orcid.org/0000-0002-7499-2909"
+          },
+          {
+            "name": "Jon E. Block",
+            "orcid": null
+          },
+          {
+            "name": "Junxuan Ma",
+            "orcid": null
+          },
+          {
+            "name": "Kieran Joyce",
+            "orcid": "https://orcid.org/0000-0002-7752-9784"
+          },
+          {
+            "name": "Luigi Ambrosio",
+            "orcid": null
+          },
+          {
+            "name": "Marcia Mürner",
+            "orcid": "https://orcid.org/0009-0006-5305-2113"
+          },
+          {
+            "name": "Marianna A. Tryfonidou",
+            "orcid": "https://orcid.org/0000-0002-2333-7162"
+          },
+          {
+            "name": "Marinko Rade",
+            "orcid": "https://orcid.org/0000-0001-7753-7736"
+          },
+          {
+            "name": "Matteo Santin",
+            "orcid": "https://orcid.org/0000-0002-5260-7088"
+          },
+          {
+            "name": "Nam Vo",
+            "orcid": null
+          },
+          {
+            "name": "Renaud Sicard",
+            "orcid": null
+          },
+          {
+            "name": "Sathish Muthu",
+            "orcid": "https://orcid.org/0000-0002-7143-4354"
+          },
+          {
+            "name": "翔大 玉川",
+            "orcid": null
+          },
+          {
+            "name": "Stone Sima",
+            "orcid": null
+          },
+          {
+            "name": "Sibylle Grad",
+            "orcid": "https://orcid.org/0000-0001-9552-3653"
+          },
+          {
+            "name": "Takashi Yurube",
+            "orcid": "https://orcid.org/0000-0002-3007-361X"
+          },
+          {
+            "name": "Timothy M. Ganey",
+            "orcid": null
+          },
+          {
+            "name": "Veronica Tilotta",
+            "orcid": "https://orcid.org/0000-0002-2233-8171"
+          },
+          {
+            "name": "Vincenzo Denaro",
+            "orcid": "https://orcid.org/0000-0003-4739-9795"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1038/s41536-026-00491-w": {
+      "openalexSnapshot": {
+        "doi": "10.1038/s41536-026-00491-w",
+        "title": "Tie2-enriched nucleus pulposus cell transplantation enables severity-independent disc repair in a canine model with induced and controlled disc degeneration severity",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "進 高野",
+            "orcid": null
+          },
+          {
+            "name": "Asami Kawachi",
+            "orcid": null
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Shota Ogasawara",
+            "orcid": null
+          },
+          {
+            "name": "Takafumi Konishi",
+            "orcid": null
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.70187": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.70187",
+        "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design",
+        "authors": [
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Clara Ruiz‐Fernández",
+            "orcid": "https://orcid.org/0000-0001-7959-9826"
+          },
+          {
+            "name": "Vincenzo Denaro",
+            "orcid": "https://orcid.org/0000-0003-4739-9795"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1177/21925682261447888": {
+      "openalexSnapshot": {
+        "doi": "10.1177/21925682261447888",
+        "title": "Comparative Efficacy and Safety of Osteobiologics in Posterior Lumbar Fusion: A Network Meta-Analysis of Randomized Controlled Trials",
+        "authors": [
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Sathish Muthu",
+            "orcid": "https://orcid.org/0000-0002-7143-4354"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Vibhu Krishnan Viswanathan",
+            "orcid": "https://orcid.org/0000-0002-3804-1698"
+          },
+          {
+            "name": "Rocco Papalia",
+            "orcid": "https://orcid.org/0000-0001-9566-7243"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Vincenzo Denaro",
+            "orcid": "https://orcid.org/0000-0003-4739-9795"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.14245/ns.26420332.0166": {
+      "openalexSnapshot": {
+        "doi": "10.14245/ns.26420332.0166",
+        "title": "Adapt, Mitigate, and Target: The Role of Oxidative Stress in Intervertebral Disc Homeostasis and Disc Degeneration",
+        "authors": [
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Hidetoshi Nojiri",
+            "orcid": "https://orcid.org/0000-0002-2359-3393"
+          },
+          {
+            "name": "Muneaki Ishijima",
+            "orcid": "https://orcid.org/0000-0002-0920-0805"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1186/s12929-026-01220-7": {
+      "openalexSnapshot": {
+        "doi": "10.1186/s12929-026-01220-7",
+        "title": "TIE2-positive cells in the nucleus pulposus with a purpose: the who, what and why",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Clara Ruiz‐Fernández",
+            "orcid": "https://orcid.org/0000-0001-7959-9826"
+          },
+          {
+            "name": "Leon Schlagenhof",
+            "orcid": "https://orcid.org/0009-0008-8794-8318"
+          },
+          {
+            "name": "Chantal Voskamp",
+            "orcid": "https://orcid.org/0009-0005-8113-2682"
+          },
+          {
+            "name": "Lisanne T. Laagland",
+            "orcid": "https://orcid.org/0000-0002-4456-6167"
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Hazuki Soma",
+            "orcid": null
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Marianna A. Tryfonidou",
+            "orcid": "https://orcid.org/0000-0002-2333-7162"
+          },
+          {
+            "name": "Benjamin Gantenbein",
+            "orcid": "https://orcid.org/0000-0002-9005-0655"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.14245/ns.2551584.792": {
+      "openalexSnapshot": {
+        "doi": "10.14245/ns.2551584.792",
+        "title": "The Gut-Disc Axis: Unraveling the Microbiome’s Role in Lumbar Disc Herniation",
+        "authors": [
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Stone Sima",
+            "orcid": "https://orcid.org/0000-0002-1675-1496"
+          },
+          {
+            "name": "Clara Ruiz‐Fernández",
+            "orcid": "https://orcid.org/0000-0001-7959-9826"
+          },
+          {
+            "name": "Victor Chen",
+            "orcid": "https://orcid.org/0009-0009-4461-4235"
+          },
+          {
+            "name": "Fabrizio Russo",
+            "orcid": "https://orcid.org/0000-0002-8566-8952"
+          },
+          {
+            "name": "In Ho Han",
+            "orcid": "https://orcid.org/0000-0001-7193-6533"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Vincenzo Denaro",
+            "orcid": "https://orcid.org/0000-0003-4739-9795"
+          },
+          {
+            "name": "Ashish Dhar Diwan",
+            "orcid": "https://orcid.org/0000-0003-1037-8421"
+          },
+          {
+            "name": "AO Spine Knowledge Forum Degenerative",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.2106/jbjs.24.01205": {
+      "openalexSnapshot": {
+        "doi": "10.2106/jbjs.24.01205",
+        "title": "Efficacy and Safety of Osteobiologics for Lumbar Spinal Fusion: A Systematic Review and Network Meta-Analysis",
+        "authors": [
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Sathish Muthu",
+            "orcid": "https://orcid.org/0000-0002-7143-4354"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Rocco Papalia",
+            "orcid": "https://orcid.org/0000-0001-9566-7243"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Vincenzo Denaro",
+            "orcid": "https://orcid.org/0000-0003-4739-9795"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/app15126660": {
+      "openalexSnapshot": {
+        "doi": "10.3390/app15126660",
+        "title": "The Vicious Cycle of Obesity and Low Back Pain: A Comprehensive Review",
+        "authors": [
+          {
+            "name": "Clara Ruiz‐Fernández",
+            "orcid": "https://orcid.org/0000-0001-7959-9826"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3389/fsurg.2025.1547829": {
+      "openalexSnapshot": {
+        "doi": "10.3389/fsurg.2025.1547829",
+        "title": "The forgotten spine score: study protocol for a novel patient-centered outcome measure in lumbar spine fusion surgery",
+        "authors": [
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Yuto Otani",
+            "orcid": null
+          },
+          {
+            "name": "Giorgia Petrucci",
+            "orcid": "https://orcid.org/0000-0003-4324-2600"
+          },
+          {
+            "name": "Elisabetta de Rinaldis",
+            "orcid": "https://orcid.org/0009-0008-9535-6582"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Fabrizio Russo",
+            "orcid": "https://orcid.org/0000-0002-8566-8952"
+          },
+          {
+            "name": "Rocco Papalia",
+            "orcid": "https://orcid.org/0000-0001-9566-7243"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Vincenzo Denaro",
+            "orcid": "https://orcid.org/0000-0003-4739-9795"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/cells13231984": {
+      "openalexSnapshot": {
+        "doi": "10.3390/cells13231984",
+        "title": "Alginate vs. Hyaluronic Acid as Carriers for Nucleus Pulposus Cells: A Study on Regenerative Outcomes in Disc Degeneration",
+        "authors": [
+          {
+            "name": "Shota Ogasawara",
+            "orcid": null
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Takano Susumu",
+            "orcid": null
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Hazuki Soma",
+            "orcid": null
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/ijms25158335": {
+      "openalexSnapshot": {
+        "doi": "10.3390/ijms25158335",
+        "title": "Assessment of Tie2-Rejuvenated Nucleus Pulposus Cell Transplants from Young and Old Patient Sources Demonstrates That Age Still Matters",
+        "authors": [
+          {
+            "name": "Yuto Otani",
+            "orcid": null
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Daiki Munesada",
+            "orcid": "https://orcid.org/0009-0008-9659-1904"
+          },
+          {
+            "name": "Shota Ogasawara",
+            "orcid": null
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Asami Kawachi",
+            "orcid": null
+          },
+          {
+            "name": "Mitsuru Naiki",
+            "orcid": null
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/jdb12030018": {
+      "openalexSnapshot": {
+        "doi": "10.3390/jdb12030018",
+        "title": "Getting to the Core: Exploring the Embryonic Development from Notochord to Nucleus Pulposus",
+        "authors": [
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Clara Ruiz‐Fernández",
+            "orcid": "https://orcid.org/0000-0001-7959-9826"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Kieran Joyce",
+            "orcid": "https://orcid.org/0000-0002-7752-9784"
+          },
+          {
+            "name": "Akira Nomura",
+            "orcid": "https://orcid.org/0000-0002-8627-0620"
+          },
+          {
+            "name": "Elisabetta de Rinaldis",
+            "orcid": "https://orcid.org/0009-0008-9535-6582"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Rocco Papalia",
+            "orcid": "https://orcid.org/0000-0001-9566-7243"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Vincenzo Denaro",
+            "orcid": "https://orcid.org/0000-0003-4739-9795"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.4103/isj.isj_17_24": {
+      "openalexSnapshot": {
+        "doi": "10.4103/isj.isj_17_24",
+        "title": "Cell Therapy for Intervertebral Disc Regeneration: Progress and Hurdles in Clinical Translation",
+        "authors": [
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1038/s41598-024-62792-8": {
+      "openalexSnapshot": {
+        "doi": "10.1038/s41598-024-62792-8",
+        "title": "Enzymatic chemonucleolysis for lumbar disc herniation—an assessment of historical and contemporary efficacy and safety: a systematic review and meta-analysis",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Kieran Joyce",
+            "orcid": "https://orcid.org/0000-0002-7752-9784"
+          },
+          {
+            "name": "Clara Ruiz‐Fernández",
+            "orcid": "https://orcid.org/0000-0001-7959-9826"
+          },
+          {
+            "name": "Akira Nomura",
+            "orcid": null
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1348": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1348",
+        "title": "A comprehensive review of cell transplantation and platelet-rich plasma therapy for the treatment of disc degeneration-related back and neck pain: A systematic evidence-based analysis",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Tibo Nico Emmie Volleman",
+            "orcid": "https://orcid.org/0000-0001-7293-4054"
+          },
+          {
+            "name": "Muneaki Ishijima",
+            "orcid": "https://orcid.org/0000-0002-0920-0805"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3928/24748307-20240515-02": {
+      "openalexSnapshot": {
+        "doi": "10.3928/24748307-20240515-02",
+        "title": "Revisiting the Newest Vital Sign Survey: Addressing Concerns About This Health Literacy Assessment Tool",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Yoshiyuki Yamada",
+            "orcid": "https://orcid.org/0000-0001-5040-8723"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1007/s00586-024-08163-3": {
+      "openalexSnapshot": {
+        "doi": "10.1007/s00586-024-08163-3",
+        "title": "ISSLS PRIZE in Basic Science 2024: superiority of nucleus pulposus cell- versus mesenchymal stromal cell-derived extracellular vesicles in attenuating disc degeneration and alleviating pain",
+        "authors": [
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Clara Ruiz‐Fernández",
+            "orcid": "https://orcid.org/0000-0001-7959-9826"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Hazuki Soma",
+            "orcid": null
+          },
+          {
+            "name": "Veronica Tilotta",
+            "orcid": "https://orcid.org/0000-0002-2233-8171"
+          },
+          {
+            "name": "Giuseppina Di Giacomo",
+            "orcid": null
+          },
+          {
+            "name": "Claudia Cicione",
+            "orcid": "https://orcid.org/0000-0003-1351-3641"
+          },
+          {
+            "name": "Shunya Nakayama",
+            "orcid": "https://orcid.org/0000-0001-9664-609X"
+          },
+          {
+            "name": "Kosuke Kamiya",
+            "orcid": "https://orcid.org/0009-0002-8437-6146"
+          },
+          {
+            "name": "Rocco Papalia",
+            "orcid": "https://orcid.org/0000-0001-9566-7243"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          },
+          {
+            "name": "Vincenzo Denaro",
+            "orcid": "https://orcid.org/0000-0003-4739-9795"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1016/j.redox.2024.103091": {
+      "openalexSnapshot": {
+        "doi": "10.1016/j.redox.2024.103091",
+        "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential",
+        "authors": [
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Hidetoshi Nojiri",
+            "orcid": "https://orcid.org/0000-0002-2359-3393"
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Hazuki Soma",
+            "orcid": null
+          },
+          {
+            "name": "Shota Ogasawara",
+            "orcid": null
+          },
+          {
+            "name": "Daiki Munesada",
+            "orcid": "https://orcid.org/0009-0008-9659-1904"
+          },
+          {
+            "name": "Masato Koike",
+            "orcid": "https://orcid.org/0000-0002-3174-5684"
+          },
+          {
+            "name": "Takahiko Shimizu",
+            "orcid": "https://orcid.org/0000-0002-3351-3342"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Muneaki Ishijima",
+            "orcid": "https://orcid.org/0000-0002-0920-0805"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1296": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1296",
+        "title": "Threats and opportunities of using ChatGPT in scientific writing—The risk of getting spineless",
+        "authors": [
+          {
+            "name": "Luca Ambrosio",
+            "orcid": "https://orcid.org/0000-0003-2424-1274"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Vincenzo Amedeo La Pietra",
+            "orcid": null
+          },
+          {
+            "name": "Fabrizio Russo",
+            "orcid": "https://orcid.org/0000-0002-8566-8952"
+          },
+          {
+            "name": "Gianluca Vadalà",
+            "orcid": "https://orcid.org/0000-0001-7142-1660"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/ijms242316713": {
+      "openalexSnapshot": {
+        "doi": "10.3390/ijms242316713",
+        "title": "Recombinant Laminin-511 Fragment (iMatrix-511) Coating Supports Maintenance of Human Nucleus Pulposus Progenitor Cells In Vitro",
+        "authors": [
+          {
+            "name": "Hazuki Soma",
+            "orcid": null
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Mitsuru Naiki",
+            "orcid": null
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/ijms241512289": {
+      "openalexSnapshot": {
+        "doi": "10.3390/ijms241512289",
+        "title": "Investigation of the Mitigation of DMSO-Induced Cytotoxicity by Hyaluronic Acid following Cryopreservation of Human Nucleus Pulposus Cells",
+        "authors": [
+          {
+            "name": "Daiki Munesada",
+            "orcid": "https://orcid.org/0009-0008-9659-1904"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Shota Ogasawara",
+            "orcid": null
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1016/j.wneu.2023.06.144": {
+      "openalexSnapshot": {
+        "doi": "10.1016/j.wneu.2023.06.144",
+        "title": "Adolescent Idiopathic Scoliotic Deformity Correction Surgery Assisted by Smart Glasses Can Enhance Correction Outcomes and Accuracy and Also Improve Surgeon Fatigue",
+        "authors": [
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Asami Kawachi",
+            "orcid": null
+          },
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Akihiko Hiyama",
+            "orcid": "https://orcid.org/0000-0002-2474-9118"
+          },
+          {
+            "name": "Hiroyuki Katoh",
+            "orcid": "https://orcid.org/0000-0003-0046-3008"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1177/21925682221147867": {
+      "openalexSnapshot": {
+        "doi": "10.1177/21925682221147867",
+        "title": "Low Radiation Protocol for Intraoperative Robotic C-Arm Can Enhance Adolescent Idiopathic Scoliosis Deformity Correction Accuracy and Safety",
+        "authors": [
+          {
+            "name": "Masahiro Tanaka",
+            "orcid": "https://orcid.org/0009-0008-9203-8626"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Kazuyuki Yamamoto",
+            "orcid": "https://orcid.org/0009-0004-5371-6325"
+          },
+          {
+            "name": "Kensuke Yanagi",
+            "orcid": "https://orcid.org/0000-0002-5286-4535"
+          },
+          {
+            "name": "Akihiko Hiyama",
+            "orcid": "https://orcid.org/0000-0002-2474-9118"
+          },
+          {
+            "name": "Hiroyuki Katoh",
+            "orcid": "https://orcid.org/0000-0003-0046-3008"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1238": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1238",
+        "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods",
+        "authors": [
+          {
+            "name": "Shaghayegh Basatvat",
+            "orcid": "https://orcid.org/0000-0001-6201-4588"
+          },
+          {
+            "name": "Frances C. Bach",
+            "orcid": "https://orcid.org/0000-0002-4481-0051"
+          },
+          {
+            "name": "Marcos N. Barcellona",
+            "orcid": "https://orcid.org/0000-0003-0694-3555"
+          },
+          {
+            "name": "Abbie L. A. Binch",
+            "orcid": "https://orcid.org/0000-0002-2587-2361"
+          },
+          {
+            "name": "Conor Timothy Buckley",
+            "orcid": "https://orcid.org/0000-0001-7452-4534"
+          },
+          {
+            "name": "Brian T. Bueno",
+            "orcid": "https://orcid.org/0000-0003-1952-6638"
+          },
+          {
+            "name": "Nadeen O. Chahine",
+            "orcid": "https://orcid.org/0000-0002-0478-6042"
+          },
+          {
+            "name": "Ana Chee",
+            "orcid": "https://orcid.org/0000-0002-7977-2737"
+          },
+          {
+            "name": "Laura B. Creemers",
+            "orcid": "https://orcid.org/0000-0002-1585-3052"
+          },
+          {
+            "name": "Stefan Dudli",
+            "orcid": "https://orcid.org/0000-0001-7351-713X"
+          },
+          {
+            "name": "Bailey V. Fearing",
+            "orcid": "https://orcid.org/0000-0002-9784-4693"
+          },
+          {
+            "name": "Stephen John Ferguson",
+            "orcid": "https://orcid.org/0000-0003-0650-5889"
+          },
+          {
+            "name": "Jennifer Gansau",
+            "orcid": "https://orcid.org/0000-0002-1951-2933"
+          },
+          {
+            "name": "Benjamin Gantenbein",
+            "orcid": "https://orcid.org/0000-0002-9005-0655"
+          },
+          {
+            "name": "Rahul Gawri",
+            "orcid": "https://orcid.org/0000-0001-9415-1739"
+          },
+          {
+            "name": "Juliane D. Glaeser",
+            "orcid": "https://orcid.org/0000-0001-6615-4430"
+          },
+          {
+            "name": "Sibylle Grad",
+            "orcid": "https://orcid.org/0000-0001-9552-3653"
+          },
+          {
+            "name": "Julien Guerrero",
+            "orcid": "https://orcid.org/0000-0003-4130-4230"
+          },
+          {
+            "name": "Lisbet Haglund",
+            "orcid": "https://orcid.org/0000-0002-1288-2149"
+          },
+          {
+            "name": "Paula Hernández",
+            "orcid": "https://orcid.org/0000-0002-8785-7351"
+          },
+          {
+            "name": "Judith Alison Hoyland",
+            "orcid": "https://orcid.org/0000-0003-4876-5208"
+          },
+          {
+            "name": "C.‐Y. Charles Huang",
+            "orcid": "https://orcid.org/0000-0002-8848-258X"
+          },
+          {
+            "name": "James C. Iatridis",
+            "orcid": "https://orcid.org/0000-0002-2186-0590"
+          },
+          {
+            "name": "Svenja Illien‐Jünger",
+            "orcid": "https://orcid.org/0000-0001-9895-0693"
+          },
+          {
+            "name": "Liufang Jing",
+            "orcid": null
+          },
+          {
+            "name": "Petra Kraus",
+            "orcid": "https://orcid.org/0000-0002-6716-5550"
+          },
+          {
+            "name": "Lisanne T. Laagland",
+            "orcid": "https://orcid.org/0000-0002-4456-6167"
+          },
+          {
+            "name": "Gernot Michael Lang",
+            "orcid": "https://orcid.org/0000-0003-0685-1909"
+          },
+          {
+            "name": "Vyl Leung",
+            "orcid": "https://orcid.org/0000-0002-3406-7225"
+          },
+          {
+            "name": "Zhen Li",
+            "orcid": "https://orcid.org/0000-0002-9754-6389"
+          },
+          {
+            "name": "Thomas Lufkin",
+            "orcid": "https://orcid.org/0000-0002-7902-4771"
+          },
+          {
+            "name": "Josette C. van Maanen",
+            "orcid": "https://orcid.org/0000-0003-0709-4735"
+          },
+          {
+            "name": "Emily E. McDonnell",
+            "orcid": "https://orcid.org/0000-0002-5064-9591"
+          },
+          {
+            "name": "Christopher J. Panebianco",
+            "orcid": "https://orcid.org/0000-0001-8683-5743"
+          },
+          {
+            "name": "Steven M. Presciutti",
+            "orcid": "https://orcid.org/0000-0001-6547-9495"
+          },
+          {
+            "name": "Sanjna Rao",
+            "orcid": "https://orcid.org/0000-0002-9784-0262"
+          },
+          {
+            "name": "Stephen M. Richardson",
+            "orcid": "https://orcid.org/0000-0002-7637-4135"
+          },
+          {
+            "name": "Sarah M. Romereim",
+            "orcid": "https://orcid.org/0000-0002-4951-5051"
+          },
+          {
+            "name": "Tara C. Schmitz",
+            "orcid": "https://orcid.org/0000-0003-4247-1620"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Lori A. Setton",
+            "orcid": "https://orcid.org/0000-0001-5992-4206"
+          },
+          {
+            "name": "Dmitriy Sheyn",
+            "orcid": "https://orcid.org/0000-0002-3333-1485"
+          },
+          {
+            "name": "Joseph Snuggs",
+            "orcid": "https://orcid.org/0000-0002-0200-4596"
+          },
+          {
+            "name": "Yi Sun",
+            "orcid": "https://orcid.org/0000-0002-9728-2205"
+          },
+          {
+            "name": "Xiaohong Tan",
+            "orcid": "https://orcid.org/0000-0001-8857-3871"
+          },
+          {
+            "name": "Marianna A. Tryfonidou",
+            "orcid": "https://orcid.org/0000-0002-2333-7162"
+          },
+          {
+            "name": "Nam N. Vo",
+            "orcid": "https://orcid.org/0000-0002-1265-8921"
+          },
+          {
+            "name": "Dong Wang",
+            "orcid": "https://orcid.org/0000-0002-8380-3858"
+          },
+          {
+            "name": "Brandon Williams",
+            "orcid": null
+          },
+          {
+            "name": "R. Williams",
+            "orcid": "https://orcid.org/0000-0002-3760-4890"
+          },
+          {
+            "name": "Sangwook Tim Yoon",
+            "orcid": "https://orcid.org/0000-0003-1010-6952"
+          },
+          {
+            "name": "Christine Lyn Le Maitre",
+            "orcid": "https://orcid.org/0000-0003-4489-7107"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1016/j.xnsj.2022.100195": {
+      "openalexSnapshot": {
+        "doi": "10.1016/j.xnsj.2022.100195",
+        "title": "Comprehensive narrative review on the analysis of outcomes from cell transplantation clinical trials for discogenic low back pain",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1228": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1228",
+        "title": "Homing of vertebral-delivered mesenchymal stromal cells for degenerative intervertebral discs repair – an in vivo proof-of-concept study",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Tadashi Nukaga",
+            "orcid": null
+          },
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Sebastian Wangler",
+            "orcid": "https://orcid.org/0000-0003-0166-5525"
+          },
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Stephan Zeiter",
+            "orcid": "https://orcid.org/0000-0002-8155-4202"
+          },
+          {
+            "name": "Mauro Alini",
+            "orcid": "https://orcid.org/0000-0002-0262-1412"
+          },
+          {
+            "name": "Sibylle Grad",
+            "orcid": "https://orcid.org/0000-0001-9552-3653"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1223": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1223",
+        "title": "N-acetylcysteine attenuates oxidative stress-mediated cell viability loss induced by dimethyl sulfoxide in cryopreservation of human nucleus pulposus cells: A potential solution for mass production",
+        "authors": [
+          {
+            "name": "Shota Tamagawa",
+            "orcid": "https://orcid.org/0000-0002-5384-8158"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Hazuki Soma",
+            "orcid": null
+          },
+          {
+            "name": "Hidetoshi Nojiri",
+            "orcid": "https://orcid.org/0000-0002-2359-3393"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Muneaki Ishijima",
+            "orcid": "https://orcid.org/0000-0002-0920-0805"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/medicina58091284": {
+      "openalexSnapshot": {
+        "doi": "10.3390/medicina58091284",
+        "title": "Multicenter Retrospective Analysis of Intradiscal Condoliase Injection Therapy for Lumbar Disc Herniation",
+        "authors": [
+          {
+            "name": "Yusuke Oshita",
+            "orcid": "https://orcid.org/0000-0003-1908-2803"
+          },
+          {
+            "name": "Daisuke Matsuyama",
+            "orcid": null
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Eiki Shirasawa",
+            "orcid": "https://orcid.org/0000-0002-6983-6522"
+          },
+          {
+            "name": "Haruka Emori",
+            "orcid": "https://orcid.org/0000-0002-3451-5809"
+          },
+          {
+            "name": "Kazuyuki Segami",
+            "orcid": "https://orcid.org/0000-0002-1742-4980"
+          },
+          {
+            "name": "Shu Takahashi",
+            "orcid": "https://orcid.org/0000-0002-5609-7548"
+          },
+          {
+            "name": "Kazumichi Yagura",
+            "orcid": "https://orcid.org/0009-0003-4525-9809"
+          },
+          {
+            "name": "Masayuki Miyagi",
+            "orcid": "https://orcid.org/0000-0002-3082-9739"
+          },
+          {
+            "name": "Wataru Saito",
+            "orcid": "https://orcid.org/0000-0001-9460-3408"
+          },
+          {
+            "name": "Takayuki Imura",
+            "orcid": "https://orcid.org/0000-0002-4853-8040"
+          },
+          {
+            "name": "Toshiyuki Nakazawa",
+            "orcid": "https://orcid.org/0000-0001-7499-7008"
+          },
+          {
+            "name": "Gen Inoue",
+            "orcid": "https://orcid.org/0000-0001-6500-9004"
+          },
+          {
+            "name": "Akihiko Hiyama",
+            "orcid": "https://orcid.org/0000-0002-2474-9118"
+          },
+          {
+            "name": "Hiroyuki Katoh",
+            "orcid": "https://orcid.org/0000-0003-0046-3008"
+          },
+          {
+            "name": "Tsutomu Akazawa",
+            "orcid": "https://orcid.org/0000-0003-2348-0994"
+          },
+          {
+            "name": "Koji Kanzaki",
+            "orcid": "https://orcid.org/0009-0007-2015-7231"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masashi Takaso",
+            "orcid": "https://orcid.org/0000-0003-2407-9123"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/diagnostics12020551": {
+      "openalexSnapshot": {
+        "doi": "10.3390/diagnostics12020551",
+        "title": "Predictive Factors for Successful Treatment of Deep Incisional Surgical Site Infections following Instrumented Spinal Surgeries: Retrospective Review of 1832 Cases",
+        "authors": [
+          {
+            "name": "Masahiro Kuroiwa",
+            "orcid": null
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Natsumi Horikita",
+            "orcid": null
+          },
+          {
+            "name": "Akihiko Hiyama",
+            "orcid": "https://orcid.org/0000-0002-2474-9118"
+          },
+          {
+            "name": "Hiroyuki Katoh",
+            "orcid": "https://orcid.org/0000-0003-0046-3008"
+          },
+          {
+            "name": "Yukihiro Yamamoto",
+            "orcid": null
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/medicina58020267": {
+      "openalexSnapshot": {
+        "doi": "10.3390/medicina58020267",
+        "title": "Clinical Development of Regenerative Medicine Targeted for Intervertebral Disc Disease",
+        "authors": [
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1147": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1147",
+        "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration and regeneration in rabbit models-An initiative of the ORSspine section",
+        "authors": [
+          {
+            "name": "Sarah E. Gullbrand",
+            "orcid": "https://orcid.org/0000-0001-7806-6606"
+          },
+          {
+            "name": "Beth G. Ashinsky",
+            "orcid": "https://orcid.org/0000-0001-8934-8801"
+          },
+          {
+            "name": "Alon Lai",
+            "orcid": "https://orcid.org/0000-0002-0163-4588"
+          },
+          {
+            "name": "Jennifer Gansau",
+            "orcid": "https://orcid.org/0000-0002-1951-2933"
+          },
+          {
+            "name": "James Douglas Crowley",
+            "orcid": "https://orcid.org/0000-0001-7884-4199"
+          },
+          {
+            "name": "Carla Cunha",
+            "orcid": "https://orcid.org/0000-0002-9096-5644"
+          },
+          {
+            "name": "Julie B. Engiles",
+            "orcid": "https://orcid.org/0000-0001-9057-2093"
+          },
+          {
+            "name": "Marion Fusellier",
+            "orcid": "https://orcid.org/0000-0001-5336-9352"
+          },
+          {
+            "name": "Carol Muehleman",
+            "orcid": null
+          },
+          {
+            "name": "Matthew Henry Pelletier",
+            "orcid": "https://orcid.org/0000-0003-1643-6696"
+          },
+          {
+            "name": "Steven M. Presciutti",
+            "orcid": "https://orcid.org/0000-0001-6547-9495"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Yoshiki Takeoka",
+            "orcid": "https://orcid.org/0000-0001-5360-5618"
+          },
+          {
+            "name": "Takashi Yurube",
+            "orcid": "https://orcid.org/0000-0002-3007-361X"
+          },
+          {
+            "name": "Yejia Zhang",
+            "orcid": "https://orcid.org/0000-0002-7484-8800"
+          },
+          {
+            "name": "Koichi Masuda",
+            "orcid": "https://orcid.org/0000-0002-5361-4415"
+          },
+          {
+            "name": "James C. Iatridis",
+            "orcid": "https://orcid.org/0000-0002-2186-0590"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1150": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1150",
+        "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section",
+        "authors": [
+          {
+            "name": "Alon Lai",
+            "orcid": "https://orcid.org/0000-0002-0163-4588"
+          },
+          {
+            "name": "Jennifer Gansau",
+            "orcid": "https://orcid.org/0000-0002-1951-2933"
+          },
+          {
+            "name": "Sarah E. Gullbrand",
+            "orcid": "https://orcid.org/0000-0001-7806-6606"
+          },
+          {
+            "name": "James Douglas Crowley",
+            "orcid": "https://orcid.org/0000-0001-7884-4199"
+          },
+          {
+            "name": "Carla Cunha",
+            "orcid": "https://orcid.org/0000-0002-9096-5644"
+          },
+          {
+            "name": "Stefan Dudli",
+            "orcid": "https://orcid.org/0000-0001-7351-713X"
+          },
+          {
+            "name": "Julie B. Engiles",
+            "orcid": "https://orcid.org/0000-0001-9057-2093"
+          },
+          {
+            "name": "Marion Fusellier",
+            "orcid": "https://orcid.org/0000-0001-5336-9352"
+          },
+          {
+            "name": "Raquel Madeira Gonçalves",
+            "orcid": "https://orcid.org/0000-0003-2841-0485"
+          },
+          {
+            "name": "Daisuke Nakashima",
+            "orcid": "https://orcid.org/0000-0003-1105-2669"
+          },
+          {
+            "name": "Jeffrey O. Okewunmi",
+            "orcid": "https://orcid.org/0000-0001-9246-1186"
+          },
+          {
+            "name": "Matthew Henry Pelletier",
+            "orcid": "https://orcid.org/0000-0003-1643-6696"
+          },
+          {
+            "name": "Steven M. Presciutti",
+            "orcid": "https://orcid.org/0000-0001-6547-9495"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Yoshiki Takeoka",
+            "orcid": "https://orcid.org/0000-0001-5360-5618"
+          },
+          {
+            "name": "Sidong Yang",
+            "orcid": "https://orcid.org/0000-0003-2342-4714"
+          },
+          {
+            "name": "Takashi Yurube",
+            "orcid": "https://orcid.org/0000-0002-3007-361X"
+          },
+          {
+            "name": "Yejia Zhang",
+            "orcid": "https://orcid.org/0000-0002-7484-8800"
+          },
+          {
+            "name": "James C. Iatridis",
+            "orcid": "https://orcid.org/0000-0002-2186-0590"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/ijms22094723": {
+      "openalexSnapshot": {
+        "doi": "10.3390/ijms22094723",
+        "title": "Effect of Whole Tissue Culture and Basic Fibroblast Growth Factor on Maintenance of Tie2 Molecule Expression in Human Nucleus Pulposus Cells",
+        "authors": [
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Natsumi Horikita",
+            "orcid": null
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/app11083673": {
+      "openalexSnapshot": {
+        "doi": "10.3390/app11083673",
+        "title": "Screening for Growth-Factor Combinations Enabling Synergistic Differentiation of Human MSC to Nucleus Pulposus Cell-Like Cells",
+        "authors": [
+          {
+            "name": "Kosuke Morita",
+            "orcid": null
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Tibo Nico Emmie Volleman",
+            "orcid": "https://orcid.org/0000-0001-7293-4054"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3390/app11083309": {
+      "openalexSnapshot": {
+        "doi": "10.3390/app11083309",
+        "title": "Optimization of Spheroid Colony Culture and Cryopreservation of Nucleus Pulposus Cells for the Development of Intervertebral Disc Regenerative Therapeutics",
+        "authors": [
+          {
+            "name": "Kosuke Sako",
+            "orcid": "https://orcid.org/0000-0002-4305-7774"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Erika Matsushita",
+            "orcid": null
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Takayuki Warita",
+            "orcid": null
+          },
+          {
+            "name": "Natsumi Horikita",
+            "orcid": null
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3171/2020.9.spine201486": {
+      "openalexSnapshot": {
+        "doi": "10.3171/2020.9.spine201486",
+        "title": "Cobalt-chromium versus titanium alloy rods for correction of adolescent idiopathic scoliosis based on 1-year follow-up: a multicenter randomized controlled clinical trial",
+        "authors": [
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Masato Tanaka",
+            "orcid": "https://orcid.org/0000-0001-6685-7451"
+          },
+          {
+            "name": "Jun Takahashi",
+            "orcid": "https://orcid.org/0000-0002-5227-2900"
+          },
+          {
+            "name": "Yuki Taniguchi",
+            "orcid": "https://orcid.org/0000-0002-2329-123X"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Akihiko Hiyama",
+            "orcid": "https://orcid.org/0000-0002-2474-9118"
+          },
+          {
+            "name": "Haruo Misawa",
+            "orcid": null
+          },
+          {
+            "name": "Shugo Kuraishi",
+            "orcid": "https://orcid.org/0000-0002-9239-1023"
+          },
+          {
+            "name": "Hiroki Oba",
+            "orcid": "https://orcid.org/0000-0002-8064-6607"
+          },
+          {
+            "name": "Yoshitaka Matsubayashi",
+            "orcid": "https://orcid.org/0000-0002-2087-5774"
+          },
+          {
+            "name": "So Kato",
+            "orcid": "https://orcid.org/0000-0003-0835-2724"
+          },
+          {
+            "name": "Ryo Sugawara",
+            "orcid": "https://orcid.org/0000-0003-3824-6682"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          },
+          {
+            "name": "Katsushi Takeshita",
+            "orcid": "https://orcid.org/0000-0001-8470-4555"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3171/case20110": {
+      "openalexSnapshot": {
+        "doi": "10.3171/case20110",
+        "title": "Rubinstein-Taybi syndrome with scoliosis treated with single-stage posterior spinal fusion: illustrative case",
+        "authors": [
+          {
+            "name": "Takeshi Imai",
+            "orcid": "https://orcid.org/0000-0003-1218-249X"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Toshihiro Nagai",
+            "orcid": null
+          },
+          {
+            "name": "Akihiko Hiyama",
+            "orcid": "https://orcid.org/0000-0002-2474-9118"
+          },
+          {
+            "name": "Hiroyuki Katoh",
+            "orcid": "https://orcid.org/0000-0003-0046-3008"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.3171/2020.8.spine201232": {
+      "openalexSnapshot": {
+        "doi": "10.3171/2020.8.spine201232",
+        "title": "Simultaneous translation on two rods improves the correction and apex translocation in adolescent patients with hypokyphotic scoliosis",
+        "authors": [
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Akihiko Hiyama",
+            "orcid": "https://orcid.org/0000-0002-2474-9118"
+          },
+          {
+            "name": "Hiroyuki Katoh",
+            "orcid": "https://orcid.org/0000-0003-0046-3008"
+          },
+          {
+            "name": "Masahiro Tanaka",
+            "orcid": "https://orcid.org/0009-0008-9203-8626"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.14245/ns.2040040.020": {
+      "openalexSnapshot": {
+        "doi": "10.14245/ns.2040040.020",
+        "title": "Wnt3a and wnt5a as Potential Chondrogenic Stimulators for Nucleus Pulposus Cell Induction: A Comprehensive Review",
+        "authors": [
+          {
+            "name": "Tibo Nico Emmie Volleman",
+            "orcid": "https://orcid.org/0000-0001-7293-4054"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Kosuke Morita",
+            "orcid": null
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0002-9436-7553"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1089/ten.tec.2018.0375": {
+      "openalexSnapshot": {
+        "doi": "10.1089/ten.tec.2018.0375",
+        "title": "Fluorescence-Activated Cell Sorting Is More Potent to Fish Intervertebral Disk Progenitor Cells Than Magnetic and Beads-Based Methods",
+        "authors": [
+          {
+            "name": "Daniela Angelika Frauchiger",
+            "orcid": "https://orcid.org/0000-0003-2583-9702"
+          },
+          {
+            "name": "Adel Tekari",
+            "orcid": "https://orcid.org/0000-0003-1676-0920"
+          },
+          {
+            "name": "Rahel Deborah May",
+            "orcid": "https://orcid.org/0000-0002-6742-003X"
+          },
+          {
+            "name": "Emina Džafo",
+            "orcid": "https://orcid.org/0000-0001-8276-858X"
+          },
+          {
+            "name": "Samantha C. W. Chan",
+            "orcid": "https://orcid.org/0000-0001-7174-2659"
+          },
+          {
+            "name": "Jivko V. Stoyanov",
+            "orcid": "https://orcid.org/0000-0001-6842-6284"
+          },
+          {
+            "name": "Alessandro Bertolo",
+            "orcid": "https://orcid.org/0000-0001-5059-5071"
+          },
+          {
+            "name": "Xingshuo Zhang",
+            "orcid": null
+          },
+          {
+            "name": "Julien Guerrero",
+            "orcid": "https://orcid.org/0000-0003-4130-4230"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Sibylle Grad",
+            "orcid": "https://orcid.org/0000-0001-9552-3653"
+          },
+          {
+            "name": "Marianna A. Tryfonidou",
+            "orcid": "https://orcid.org/0000-0002-2333-7162"
+          },
+          {
+            "name": "Lorin Michael Benneker",
+            "orcid": "https://orcid.org/0000-0002-5320-5638"
+          },
+          {
+            "name": "Benjamin Gantenbein",
+            "orcid": "https://orcid.org/0000-0002-9005-0655"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.22603/ssrr.2019-0019": {
+      "openalexSnapshot": {
+        "doi": "10.22603/ssrr.2019-0019",
+        "title": "Minimal Sustainability of Dedifferentiation by ROCK Inhibitor on Rat Nucleus Pulposus Cells In Vitro",
+        "authors": [
+          {
+            "name": "Tadashi Nukaga",
+            "orcid": null
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Kaori Suyama",
+            "orcid": "https://orcid.org/0000-0001-5532-2216"
+          },
+          {
+            "name": "Tomoko Nakai",
+            "orcid": "https://orcid.org/0000-0003-2800-8568"
+          },
+          {
+            "name": "Akihiko Hiyama",
+            "orcid": "https://orcid.org/0000-0002-2474-9118"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1050": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1050",
+        "title": "Annulus fibrosus cell sheets limit disc degeneration in a rat annulus fibrosus injury model",
+        "authors": [
+          {
+            "name": "Tadashi Nukaga",
+            "orcid": null
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1007/s00264-018-4223-1": {
+      "openalexSnapshot": {
+        "doi": "10.1007/s00264-018-4223-1",
+        "title": "Cell therapy for intervertebral disc herniation and degenerative disc disease: clinical trials",
+        "authors": [
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          }
+        ],
+        "openAccess": false,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1018": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1018",
+        "title": "Successful fishing for nucleus pulposus progenitor cells of the intervertebral disc across species",
+        "authors": [
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Frances C. Bach",
+            "orcid": "https://orcid.org/0000-0002-4481-0051"
+          },
+          {
+            "name": "Adel Tekari",
+            "orcid": "https://orcid.org/0000-0003-1676-0920"
+          },
+          {
+            "name": "Nobuho Sagawa",
+            "orcid": "https://orcid.org/0000-0002-2212-0228"
+          },
+          {
+            "name": "Yoshihiko Nakamura",
+            "orcid": "https://orcid.org/0000-0002-2297-2885"
+          },
+          {
+            "name": "Samantha C. W. Chan",
+            "orcid": "https://orcid.org/0000-0001-7174-2659"
+          },
+          {
+            "name": "Tomoko Nakai",
+            "orcid": "https://orcid.org/0000-0003-2800-8568"
+          },
+          {
+            "name": "Laura B. Creemers",
+            "orcid": "https://orcid.org/0000-0002-1585-3052"
+          },
+          {
+            "name": "Daniela Angelika Frauchiger",
+            "orcid": "https://orcid.org/0000-0003-2583-9702"
+          },
+          {
+            "name": "Rahel Deborah May",
+            "orcid": "https://orcid.org/0000-0002-6742-003X"
+          },
+          {
+            "name": "Sibylle Grad",
+            "orcid": "https://orcid.org/0000-0001-9552-3653"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          },
+          {
+            "name": "Marianna A. Tryfonidou",
+            "orcid": "https://orcid.org/0000-0002-2333-7162"
+          },
+          {
+            "name": "Benjamin Gantenbein",
+            "orcid": "https://orcid.org/0000-0002-9005-0655"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1002/jsp2.1013": {
+      "openalexSnapshot": {
+        "doi": "10.1002/jsp2.1013",
+        "title": "Discogenic cell transplantation directly from a cryopreserved state in an induced intervertebral disc degeneration canine model",
+        "authors": [
+          {
+            "name": "Syunsuke Hiraishi",
+            "orcid": null
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Tadashi Nukaga",
+            "orcid": null
+          },
+          {
+            "name": "Isaac E. Erickson",
+            "orcid": null
+          },
+          {
+            "name": "Lara Ionescu Silverman",
+            "orcid": "https://orcid.org/0000-0002-7497-847X"
+          },
+          {
+            "name": "Kevin T. Foley",
+            "orcid": "https://orcid.org/0000-0002-3111-3943"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.2217/rme-2016-0168": {
+      "openalexSnapshot": {
+        "doi": "10.2217/rme-2016-0168",
+        "title": "Sciatic Nerve Regeneration by Transplantation of in Vitro Differentiated Nucleus Pulposus Progenitor Cells",
+        "authors": [
+          {
+            "name": "Takayuki Ishii",
+            "orcid": "https://orcid.org/0000-0002-1494-2141"
+          },
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Tomoko Nakai",
+            "orcid": "https://orcid.org/0000-0003-2800-8568"
+          },
+          {
+            "name": "Kaori Suyama",
+            "orcid": "https://orcid.org/0000-0001-5532-2216"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": false,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1016/j.jot.2017.02.001": {
+      "openalexSnapshot": {
+        "doi": "10.1016/j.jot.2017.02.001",
+        "title": "Regenerative technologies to bed side: Evolving the regulatory framework",
+        "authors": [
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          },
+          {
+            "name": "Casper Bindzus Foldager",
+            "orcid": "https://orcid.org/0000-0001-8729-0810"
+          },
+          {
+            "name": "Masato Sato",
+            "orcid": "https://orcid.org/0000-0003-4049-7325"
+          },
+          {
+            "name": "Masahiko Watanabe",
+            "orcid": null
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    },
+    "10.1016/j.jot.2017.02.002": {
+      "openalexSnapshot": {
+        "doi": "10.1016/j.jot.2017.02.002",
+        "title": "Cell therapy for intervertebral disc repair: Clinical perspective",
+        "authors": [
+          {
+            "name": "Daisuke Sakai",
+            "orcid": "https://orcid.org/0000-0003-4189-9270"
+          },
+          {
+            "name": "Jordy Schol",
+            "orcid": "https://orcid.org/0000-0001-5489-2591"
+          }
+        ],
+        "openAccess": true,
+        "date": "2026-12-29"
+      }
+    }
+  }
 }

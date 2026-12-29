@@ -271,3 +271,7 @@
 #interactive-disc .disc-pg-detail figure{margin:10px 0 4px;max-width:680px;}
 #interactive-disc .disc-pg-detail img{display:block;width:100%;height:auto;max-width:590px;margin:0 auto;}
 #interactive-disc .disc-pg-detail figcaption{font-size:12px;color:#a6bcc8;line-height:1.5;margin-top:7px;}
+
+/* Preserve visual context while a new anatomical plate decodes. */
+#interactive-disc .disc-stage.atlas-loading .disc-tissue-status{left:50%;bottom:12px;transform:translateX(-50%);max-width:90%;font-size:13px;text-align:center;padding:8px 13px;box-shadow:0 2px 18px #0006}
+@media(max-width:600px){#interactive-disc .atlas-nav button{min-height:44px}#interactive-disc .disc-idd-references a{font-size:11px;padding:6px 8px}#interactive-disc .disc-tissue-actions button,#interactive-disc .cycle-actions button{min-height:44px}}

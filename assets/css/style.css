@@ -1130,3 +1130,7 @@ button.pub-award-indicator:focus-visible{outline:2px solid #edc38a;outline-offse
 @media(max-width:820px){:is(#home-title,#about-title){font-size:clamp(3.5rem,10vw,5.2rem);margin-bottom:14px}}
 @media(max-width:600px){:is(#home-title,#about-title){font-size:clamp(3.15rem,11vw,4.3rem)}}
 @media(forced-colors:active){:is(#home-title,#about-title),:is(#home-title,#about-title)>span{color:CanvasText}}
+
+/* Launch polish: long journal titles and control labels must wrap cleanly. */
+.pub-title-row,.pub-journal,.pub-authors{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){.pub-title,.pub-journal,.pub-authors{overflow-wrap:break-word}.pub-disclosure-button,.pub-share-toggle{min-height:40px}.navlinks a,.nav-toggle{min-height:44px}.home-metric{min-width:0}}

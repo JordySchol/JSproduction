@@ -119,7 +119,7 @@ test('insufficient scope and expired token never reveal private reports',async()
 test('public portfolio pages link to visitor statistics without publishing report data',()=>{
  const root=path.join(__dirname,'..');
  for(const file of fs.readdirSync(root).filter(p=>p.endsWith('.html')&&p!=='visitor-statistics.html')){
-  assert.match(fs.readFileSync(path.join(root,file),'utf8'),/<a[^>]*href="visitor-statistics\.html"[^>]*>Visitor statistics<\/a>/,file);
+  assert.match(fs.readFileSync(path.join(root,file),'utf8'),/<a[^>]*href="\/?visitor-statistics\.html"[^>]*>Visitor statistics<\/a>/,file);
  }
  const visitor=fs.readFileSync(path.join(root,'visitor-statistics.html'),'utf8');
  assert.match(visitor,/id="vd-reports" hidden/);assert.doesNotMatch(visitor,/GTM-|accounts\.google\.com\/gsi\/client|analyticsdata\.googleapis\.com/);

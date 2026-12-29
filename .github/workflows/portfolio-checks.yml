@@ -2,7 +2,7 @@ name: Portfolio regression checks
 on:
   pull_request:
   push:
-    branches: [refactor/portfolio-layout]
+    branches: [main, refactor/portfolio-layout]
 permissions:
   contents: read
 jobs:
