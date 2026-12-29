@@ -12,6 +12,38 @@
 .home-paper-figure:hover .home-paper-figure-view,.home-paper-figure:focus-visible .home-paper-figure-view{text-decoration:underline}
 @media(max-width:420px){.home-paper-scientific-art .home-paper-art-label{left:10px;font-size:.65rem}.home-paper-figure-view{right:10px;font-size:.65rem}}
 </style>
+<style id="featured-publication-dialog-style">
+.home-paper-scientific-art{aspect-ratio:16/9}
+.home-paper-scientific-art .home-paper-figure img{inset:0 0 auto;width:100%;height:calc(100% - 32px);max-width:none;object-fit:contain;object-position:center;opacity:1;transform:none;border-radius:0}
+.home-paper-title-link{color:inherit;text-decoration:none}
+.home-paper-title-link:hover,.home-paper-title-link:focus-visible{color:#8ce8dc;text-decoration:underline;text-underline-offset:4px}
+.home-paper-figure:focus-visible,.home-paper-title-link:focus-visible{outline:2px solid #8ce8dc;outline-offset:-3px}
+.home-featured-dialog{position:fixed;inset:0;margin:auto;width:min(1180px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid #73d3cb66;border-radius:18px;background:#102532;color:#edf6fa;box-shadow:0 22px 90px #000a;overflow:auto;overscroll-behavior:contain}
+.home-featured-dialog::backdrop{background:#030b12cf;backdrop-filter:blur(6px)}
+.home-featured-dialog-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch;min-width:0}
+.home-featured-dialog-close{position:absolute;z-index:3;top:12px;right:12px;width:38px;height:38px;display:grid;place-items:center;border:1px solid #b3d9d64d;border-radius:50%;background:#0d1e2d;color:#eef7fa;font:inherit;font-size:1.4rem;cursor:pointer}
+.home-featured-dialog-close:hover,.home-featured-dialog-close:focus-visible{background:#224654;outline:2px solid #8ce8dc;outline-offset:2px}
+.home-featured-dialog-media{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;gap:12px;background:#091925;padding:20px}
+.home-featured-dialog-media img{display:block;width:100%;height:auto;max-height:calc(100dvh - 120px);object-fit:contain}
+.home-featured-dialog-media a{font-size:.78rem;color:#8ce8dc}
+.home-featured-dialog-copy{min-width:0;padding:56px 28px 28px;display:flex;flex-direction:column;gap:16px}
+.home-featured-dialog-meta{margin:0;color:#a0dcd8;font-size:.8rem;font-weight:700;letter-spacing:.02em}
+.home-featured-dialog-copy h2{font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.3;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere;color:#f2f8fb}
+.home-featured-dialog-description{font-size:.95rem;line-height:1.65;margin:0;color:#b9ced7}
+.home-featured-dialog-metrics{border-top:1px solid #73d3cb30;padding-top:16px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.home-featured-metric{min-width:110px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem;color:#9de3dc;text-decoration:none}
+.home-featured-metric-icon{display:grid;place-items:center;min-width:48px;min-height:48px}
+html:not([data-external-services="allowed"]) .home-featured-metric-icon{display:none}
+html[data-external-services="allowed"] .home-featured-metrics-consent{display:none}
+.home-featured-metrics-consent{font-size:.75rem;color:#b9ced7;margin:0;line-height:1.45}
+.home-featured-metrics-consent button{border:0;background:none;color:#8ce8dc;text-decoration:underline;font:inherit;padding:0;cursor:pointer}
+.home-featured-dialog-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:4px}
+.home-featured-dialog-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 15px;border:1px solid #6bd9d26b;border-radius:9px;color:#d6efed;text-decoration:none;font-size:.83rem;font-weight:700}
+.home-featured-dialog-actions a:last-child{background:#6bd9d2;color:#09222e;border-color:#6bd9d2}
+.home-featured-dialog-actions a:hover,.home-featured-dialog-actions a:focus-visible{outline:2px solid #a0f4ec;outline-offset:2px}
+.home-page:has(.home-featured-dialog[open]){overflow:hidden}
+@media(max-width:760px){.home-featured-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:14px}.home-featured-dialog-inner{grid-template-columns:1fr}.home-featured-dialog-media{padding:50px 12px 14px}.home-featured-dialog-media img{max-height:50dvh}.home-featured-dialog-copy{padding:20px;gap:13px}.home-featured-dialog-copy h2{font-size:1.25rem}.home-featured-dialog-actions a{flex:1 1 130px}}
+</style>
 </head><body class="home-page"><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage">Jordy<span>.</span>Schol</a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><aside id="site-construction-notice" aria-label="Website status" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem 1rem;font-size:.76rem;line-height:1.4;text-align:center;background:rgba(128,128,128,.07);border-bottom:1px solid rgba(128,128,128,.16);color:inherit"><span aria-hidden="true" style="display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#c99a4b"></span><span>Website under construction · Content and features are still being refined.</span></aside><main id="content" class="home-main">
   <section class="home-hero shell" aria-labelledby="home-title">
     <div class="home-hero-copy">
@@ -172,15 +204,15 @@
     <div class="home-paper-grid">
       <article class="home-paper home-paper-lead reveal">
         <div class="home-paper-art home-paper-scientific-art">
-          <a class="home-paper-figure" href="assets/images/featured-2026-tie2-transplantation.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size Tie2-enriched cell transplantation illustration">
-            <img src="assets/images/featured-2026-tie2-transplantation-wide.webp" alt="Simplified scientific schematic of donor nucleus pulposus tissue, Tie2-enriched cell manufacturing, cryopreservation, intradiscal transplantation and potential disc repair" width="1600" height="900" loading="lazy" decoding="async">
+          <a class="home-paper-figure" href="assets/images/featured-2026-tie2-transplantation.png" data-featured-paper-open aria-haspopup="dialog" aria-label="Open featured Tie2 publication and illustration">
+            <img src="assets/images/featured-2026-tie2-transplantation.png" alt="Scientific illustration of Tie2-enriched nucleus pulposus cell preparation and transplantation" loading="lazy" decoding="async">
             <span class="home-paper-art-label">Preclinical disc regeneration</span>
-            <span class="home-paper-figure-view" aria-hidden="true">View figure ↗</span>
+            <span class="home-paper-figure-view" aria-hidden="true">View study ↗</span>
           </a>
         </div>
         <div class="home-paper-body">
           <div class="home-paper-meta"><span>npj Regenerative Medicine</span><time datetime="2026">2026</time></div>
-          <h3>Tie2-enriched cell transplantation supports disc repair across degeneration severity</h3>
+          <h3><a class="home-paper-title-link" href="https://doi.org/10.1038/s41536-026-00491-w" data-featured-paper-open aria-haspopup="dialog">Tie2-enriched cell transplantation supports disc repair across degeneration severity</a></h3>
           <p>Controlled canine models demonstrate preclinical evidence of repair following transplantation of enriched nucleus pulposus cells, including improvements in disc height and histological outcomes.</p>
           <div class="home-paper-bottom"><span>First-author research</span><a class="home-inline-link" href="https://doi.org/10.1038/s41536-026-00491-w" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a></div>
         </div>
@@ -267,6 +299,42 @@
     </div>
   </section>
 </main>
+<dialog id="featured-tie2-study" class="home-featured-dialog" aria-labelledby="featured-tie2-title" aria-describedby="featured-tie2-description">
+  <div class="home-featured-dialog-inner">
+    <button type="button" class="home-featured-dialog-close" data-featured-paper-close aria-label="Close publication details" autofocus>×</button>
+    <div class="home-featured-dialog-media">
+      <img src="assets/images/featured-2026-tie2-transplantation.png" alt="Scientific illustration of Tie2-enriched nucleus pulposus cell preparation and transplantation" loading="lazy" decoding="async">
+      <a href="assets/images/featured-2026-tie2-transplantation.png" target="_blank" rel="noopener noreferrer">Open full-resolution figure ↗</a>
+    </div>
+    <div class="home-featured-dialog-copy">
+      <p class="home-featured-dialog-meta">npj Regenerative Medicine · 2026 · First-author research</p>
+      <h2 id="featured-tie2-title">Tie2-enriched nucleus pulposus cell transplantation enables severity-independent disc repair in a canine model with induced and controlled disc degeneration severity</h2>
+      <p class="home-featured-dialog-description" id="featured-tie2-description">This preclinical study assessed transplantation of Tie2-enriched nucleus pulposus cells in canine models with controlled severities of intervertebral disc degeneration. The results support disc repair across degeneration severity, including improvements in disc height and histological outcomes. These findings support further investigation of the regenerative strategy; they do not establish clinical efficacy in humans.</p>
+      <div class="home-featured-dialog-metrics" aria-label="Research impact">
+        <div class="home-featured-metric"><span class="home-featured-metric-icon"><span class="__dimensions_badge_embed__" data-doi="10.1038/s41536-026-00491-w" data-style="small_circle" data-legend="never"></span></span><a href="https://badge.dimensions.ai/details/doi/10.1038/s41536-026-00491-w" target="_blank" rel="noopener noreferrer">Dimensions ↗</a></div>
+        <div class="home-featured-metric"><span class="home-featured-metric-icon"><span class="altmetric-embed" data-doi="10.1038/s41536-026-00491-w" data-badge-type="donut"></span></span><a href="https://www.altmetric.com/details/doi/10.1038/s41536-026-00491-w" target="_blank" rel="noopener noreferrer">Altmetric ↗</a></div>
+        <p class="home-featured-metrics-consent">Enable external research services in <button type="button" data-featured-metrics-settings>cookie settings</button> to display live badges.</p>
+      </div>
+      <div class="home-featured-dialog-actions">
+        <a href="publications.html#pub-10-1038-s41536-026-00491-w">Publications page</a>
+        <a href="https://doi.org/10.1038/s41536-026-00491-w" target="_blank" rel="noopener noreferrer">Publisher page ↗</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script id="featured-publication-dialog-script">
+(()=>{const dialog=document.getElementById('featured-tie2-study');if(!dialog||typeof dialog.showModal!=='function')return;
+let trigger=null;
+document.querySelectorAll('[data-featured-paper-open]').forEach(link=>link.addEventListener('click',event=>{
+ if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();trigger=link;if(!dialog.open)dialog.showModal();
+}));
+dialog.querySelector('[data-featured-paper-close]').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+dialog.addEventListener('close',()=>{if(trigger){trigger.focus({preventScroll:true});trigger=null}});
+dialog.querySelector('[data-featured-metrics-settings]').addEventListener('click',()=>{trigger=null;dialog.close();window.SitePrivacy?.openSettings()});
+})();
+</script>
 <footer class="footer"><div class="shell"><div class="footer-inner"><div class="footer-identity"><a class="brand" href="index.html">Jordy<span>.</span>Schol</a></div><nav class="footer-link-group" aria-label="Explore the website"><h2>Explore</h2><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html">Contact</a></nav><nav class="footer-link-group footer-external" aria-label="Academic and professional profiles"><h2>Research profiles</h2><a href="https://orcid.org/0000-0001-5489-2591" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a><a href="https://scholar.google.com/citations?user=pTY0sZIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a><a href="https://www.researchgate.net/profile/Jordy-Schol" target="_blank" rel="noopener noreferrer">ResearchGate <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/jordyschol/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></nav></div><div class="footer-bottom"><span>© 2026 Jordy Schol <span class="footer-bottom-separator">·</span> Biomedical research and regenerative medicine</span><span class="footer-legal"><a href="visitor-statistics.html">Visitor statistics</a><span aria-hidden="true"> · </span><a href="privacy.html">Privacy</a></span></div></div></footer><script defer src="assets/js/app.js?v=profile-20261223"></script><script defer src="assets/js/home.js?v=20261228metrics"></script><script defer src="assets/js/home-intro.js?v=20261217reconstruction"></script><script defer src="assets/js/disc-transition.js?v=flow-atlas-2"></script><script defer src="assets/js/disc-vascular-links.js?v=vascular-mesh-20261228"></script><script defer src="assets/js/disc-experience.js?v=vascular-occlusion-20261228"></script><script defer src="assets/js/disc-tissue.js?v=np-aggrecan-20261228"></script></body></html>
 
 
