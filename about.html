@@ -112,7 +112,7 @@
 .portrait-sakura-petal{fill:#efabc0;opacity:0;transform-box:fill-box;transform-origin:center;animation:about-petal-fall var(--duration,10s) linear infinite;animation-delay:var(--delay,0s)}
 @keyframes about-petal-fall{0%{opacity:0;transform:translate(0,0) rotate(-15deg)}12%{opacity:.85}38%{transform:translate(-13px,46px) rotate(105deg)}67%{opacity:.72;transform:translate(13px,96px) rotate(225deg)}100%{opacity:0;transform:translate(3px,160px) rotate(340deg)}}
 @media(max-width:980px){.about-hero{grid-template-columns:1fr;gap:24px}.about-hero h1{font-size:clamp(3.1rem,9vw,5.4rem)}.about-portrait-scene{width:min(100%,680px);margin-inline:auto}}
-@media(max-width:650px){.about-portrait-scene{--portrait-w:min(55%,270px)}.about-portrait-scene::before{inset:0 0 0}.about-page .about-portrait-scene img{border-radius:0}}
+@media(max-width:650px){.about-portrait-scene{--portrait-w:min(55%,270px);overflow-x:clip;overflow-y:visible}.about-portrait-scene::before{inset:0 0 0}.about-portrait-scene .portrait-dutch{transform:translateX(-38%)}.about-portrait-scene .portrait-japanese{transform:translateX(-62%)}.about-page .about-portrait-scene img{border-radius:0}}
 @media(prefers-reduced-motion:reduce){.portrait-mill-blades{animation:none}.portrait-sakura-petal{animation:none;opacity:.64}}
 
 /* Keep landmark outlines transparent, but allow both types of falling petals to remain filled. */
