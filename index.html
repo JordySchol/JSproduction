@@ -50,6 +50,18 @@ html[data-external-services="allowed"] .home-featured-metrics-consent{display:no
 .home-social-body>a:last-child{margin-top:auto;padding-top:12px;font-size:.78rem;font-weight:700;line-height:1.4;color:#8ce8dc}
 .home-social-body>a:last-child:hover,.home-social-body>a:last-child:focus-visible{text-decoration:underline;text-underline-offset:3px}
 </style>
+<style id="research-illustration-layout">
+.home-research-grid .home-research-card{display:flex;flex-direction:column}
+.home-research-grid .home-research-media{width:100%;height:auto;min-height:0;aspect-ratio:16/9;flex:0 0 auto;background:#fff}
+.home-research-grid .home-research-media img{width:100%;height:100%;object-fit:contain;opacity:1;display:block}
+.home-research-grid .home-research-card:nth-child(1) .home-research-media{background:#050a09}
+.home-research-grid .home-research-card:nth-child(2) .home-research-media{background:#e6d2d2}
+.home-research-grid .home-research-card:nth-child(3) .home-research-media img{width:100%;height:100%;padding:clamp(12px,2vw,26px);box-sizing:border-box}
+.home-research-grid .home-research-media::after{display:none}
+.home-research-grid .home-research-card:hover .home-research-media img{transform:none}
+.home-research-grid .home-research-content{flex:1}
+.home-research-grid .home-research-code{position:static;display:block;color:#a6dcd6;font-size:.7rem;margin:0 0 6px;font-weight:700}
+</style>
 </head><body class="home-page"><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage">Jordy<span>.</span>Schol</a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><aside id="site-construction-notice" aria-label="Website status" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem 1rem;font-size:.76rem;line-height:1.4;text-align:center;background:rgba(128,128,128,.07);border-bottom:1px solid rgba(128,128,128,.16);color:inherit"><span aria-hidden="true" style="display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#c99a4b"></span><span>Website under construction · Content and features are still being refined.</span></aside><main id="content" class="home-main">
   <section class="home-hero shell" aria-labelledby="home-title">
     <div class="home-hero-copy">
@@ -97,16 +109,16 @@ html[data-external-services="allowed"] .home-featured-metrics-consent{display:no
     </div>
     <div class="home-research-grid">
       <a class="home-research-card reveal" href="research.html?project=tie2#project-tie2">
-        <div class="home-research-media"><img src="news-images/tie2.svg" alt="" loading="lazy" decoding="async"><span class="home-research-code">Disc biology</span></div>
-        <div class="home-research-content"><h3>Understanding the cells</h3><p>Tie2-positive progenitors, cell identity, ageing and the molecular mechanisms of degeneration.</p><span class="home-card-link">Nucleus pulposus biology <span aria-hidden="true">↗</span></span></div>
+        <div class="home-research-media"><img src="assets/images/research/research-cell-biology.webp" alt="Fluorescence microscopy showing F-actin, Tie2 and DAPI staining" width="1920" height="1067" loading="lazy" decoding="async"></div>
+        <div class="home-research-content"><span class="home-research-code">Disc biology</span><h3>Understanding the cells</h3><p>Tie2-positive progenitors, cell identity, ageing and the molecular mechanisms of degeneration.</p><span class="home-card-link">Nucleus pulposus biology <span aria-hidden="true">↗</span></span></div>
       </a>
       <a class="home-research-card reveal" href="research.html?project=cells#project-cells">
-        <div class="home-research-media"><img src="news-images/vesicle.svg" alt="" loading="lazy" decoding="async"><span class="home-research-code">Regenerative medicine</span></div>
-        <div class="home-research-content"><h3>Developing therapies</h3><p>Cell transplantation, extracellular vesicles, biomaterials and preclinical models of disc repair.</p><span class="home-card-link">Regenerative therapeutics <span aria-hidden="true">↗</span></span></div>
+        <div class="home-research-media"><img src="assets/images/research/research-regenerative-medicine.webp" alt="Histological section of an intervertebral disc" width="1920" height="1080" loading="lazy" decoding="async"></div>
+        <div class="home-research-content"><span class="home-research-code">Regenerative medicine</span><h3>Developing therapies</h3><p>Cell transplantation, extracellular vesicles, biomaterials and preclinical models of disc repair.</p><span class="home-card-link">Regenerative therapeutics <span aria-hidden="true">↗</span></span></div>
       </a>
       <a class="home-research-card reveal" href="research.html?project=standards#project-standards">
-        <div class="home-research-media"><img src="news-images/score.svg" alt="" loading="lazy" decoding="async"><span class="home-research-code">Clinical translation</span></div>
-        <div class="home-research-content"><h3>Measuring what matters</h3><p>Imaging biomarkers, patient-reported outcomes and rigorous reporting of regenerative medicine trials.</p><span class="home-card-link">Outcomes &amp; standards <span aria-hidden="true">↗</span></span></div>
+        <div class="home-research-media"><img src="assets/images/research/research-clinical-translation.webp" alt="Forgotten Spine Score logo" width="667" height="494" loading="lazy" decoding="async"></div>
+        <div class="home-research-content"><span class="home-research-code">Clinical translation</span><h3>Measuring what matters</h3><p>Imaging biomarkers, patient-reported outcomes and rigorous reporting of regenerative medicine trials.</p><span class="home-card-link">Outcomes &amp; standards <span aria-hidden="true">↗</span></span></div>
       </a>
     </div>
   </section>
@@ -210,8 +222,8 @@ html[data-external-services="allowed"] .home-featured-metrics-consent{display:no
     <div class="home-paper-grid">
       <article class="home-paper home-paper-lead reveal">
         <div class="home-paper-art home-paper-scientific-art">
-          <a class="home-paper-figure" href="assets/images/featured-2026-tie2-transplantation_2.png" data-featured-paper-open aria-haspopup="dialog" aria-label="Open featured Tie2 publication and illustration">
-            <img src="assets/images/featured-2026-tie2-transplantation_2.png" alt="Scientific illustration of Tie2-enriched nucleus pulposus cell preparation and transplantation" width="8019" height="4501" loading="lazy" decoding="async">
+          <a class="home-paper-figure" href="assets/images/featured-publications/featured-2026-tie2-transplantation_2.png" data-featured-paper-open aria-haspopup="dialog" aria-label="Open featured Tie2 publication and illustration">
+            <img src="assets/images/featured-publications/featured-2026-tie2-transplantation-preview.webp" alt="Scientific illustration of Tie2-enriched nucleus pulposus cell preparation and transplantation" width="1920" height="1078" loading="lazy" decoding="async">
           </a>
         </div>
         <div class="home-paper-body">
@@ -307,8 +319,8 @@ html[data-external-services="allowed"] .home-featured-metrics-consent{display:no
   <div class="home-featured-dialog-inner">
     <button type="button" class="home-featured-dialog-close" data-featured-paper-close aria-label="Close publication details" autofocus>×</button>
     <div class="home-featured-dialog-media">
-      <img src="assets/images/featured-2026-tie2-transplantation_2.png" alt="Scientific illustration of Tie2-enriched nucleus pulposus cell preparation and transplantation" width="8019" height="4501" loading="lazy" decoding="async">
-      <a href="assets/images/featured-2026-tie2-transplantation_2.png" target="_blank" rel="noopener noreferrer">Open full-resolution figure ↗</a>
+      <img src="assets/images/featured-publications/featured-2026-tie2-transplantation_2.png" alt="Scientific illustration of Tie2-enriched nucleus pulposus cell preparation and transplantation" width="8019" height="4501" loading="lazy" decoding="async">
+      <a href="assets/images/featured-publications/featured-2026-tie2-transplantation_2.png" target="_blank" rel="noopener noreferrer">Open full-resolution figure ↗</a>
     </div>
     <div class="home-featured-dialog-copy">
       <p class="home-featured-dialog-meta">npj Regenerative Medicine · 2026 · First-author research</p>
