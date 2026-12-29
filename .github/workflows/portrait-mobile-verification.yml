@@ -25,15 +25,16 @@ jobs:
             for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1366,height:900}]){
               const page=await browser.newPage({viewport,deviceScaleFactor:1, reducedMotion:'reduce',isMobile:viewport.width===390,hasTouch:viewport.width===390});
               for(const [path,selector] of [['index.html','.home-portrait img'],['about.html','.about-portrait-scene img'],['career.html','.cv-portrait img']]){
-                await page.goto('https://jordyschol.com/'+path+'?portrait-check=641ef8e', {waitUntil:'domcontentloaded',timeout:45000});
+                await page.goto('https://jordyschol.com/'+path+'?portrait-check=207a1b5', {waitUntil:'domcontentloaded',timeout:45000});
                 await page.waitForFunction(s=>document.querySelector(s)?.naturalWidth===900,selector,{timeout:30000});
+                if(path==='career.html') await page.waitForFunction(()=>getComputedStyle(document.querySelector('.cv-portrait img')).backgroundImage==='none',null,{timeout:30000});
                 const data=await page.locator(selector).evaluate(i=>{
                    const r=i.getBoundingClientRect(),s=getComputedStyle(i);
                    return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,src:i.currentSrc,natural:[i.naturalWidth,i.naturalHeight],x:r.x,y:r.y,width:r.width,height:r.height,background:s.backgroundImage,fit:s.objectFit,opacity:s.opacity};
                 });
                 console.log(path,JSON.stringify(data));
                 if(data.x<0||data.x+data.width>data.viewport+1||data.width<60||data.height<60)throw Error('Portrait outside screen: '+JSON.stringify(data));
-                if(data.documentWidth>data.viewport+2)throw Error('Horizontal page overflow: '+JSON.stringify(data));
+                if(data.viewport>viewport.width+2||data.documentWidth>viewport.width+2)throw Error('Horizontal page overflow: '+JSON.stringify(data));
                 await page.screenshot({path:'portrait-screenshots/'+path+'-'+viewport.width+'.png'});
               }
               await page.close();
