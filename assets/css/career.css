@@ -679,3 +679,8 @@ a.cv-conference-abstract-title:hover{color:#f0f6fa;text-decoration:underline;tex
  #cv-profiles .cv-profile-link:hover,#cv-profiles .cv-profile-link:focus-visible{background:#193546}
  #cv-profiles .cv-profile-logo{width:29px;height:29px;object-fit:contain;border-radius:5px}
 }
+
+/* The photographic cutout floats over the living neural field, with no opaque circular plate. */
+.cv-portrait .cv-portrait-stage img{background:transparent;border-color:transparent;box-shadow:none}
+.cv-portrait .cv-portrait-stage:after{background:none}
+.cv-portrait .cv-neural-field{z-index:1;opacity:.85}
