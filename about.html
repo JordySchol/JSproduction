@@ -226,8 +226,8 @@
 }
 </style>
 <style id="team-self-portrait-alignment">
-.about-team .team-self .team-avatar{width:48px;height:48px;flex:0 0 48px}
-.about-team .team-self .team-avatar img{display:block;object-fit:cover;object-position:center 31%;transform:scale(1.35);transform-origin:center top}
+.about-team .team-self .team-avatar{position:relative;width:48px;height:48px;flex:0 0 48px}
+.about-team .team-self .team-avatar img{position:absolute;display:block;max-width:none;width:135%;height:auto;left:50%;top:50%;object-fit:contain;object-position:center;transform:translate(-48%,-34%);transform-origin:center}
 .about-team .team-self .team-person{align-items:center;gap:10px;text-align:left}
 @media(max-width:760px){
 .about-team .team-self .team-avatar{width:36px;height:36px;flex-basis:36px}
