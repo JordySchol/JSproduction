@@ -25,7 +25,7 @@ test('interactive severity updates turntable and micro view pauses and exits',as
  class Image{set src(v){this.url=v;queueMicrotask(()=>this.onload())}get src(){return this.url}}
  class CustomEvent{constructor(type,opts={}){this.type=type;this.detail=opts.detail}}
  const window={devicePixelRatio:1,matchMedia:()=>({matches:false}),requestAnimationFrame(f){frames.set(++frame,f);return frame},cancelAnimationFrame(i){frames.delete(i)}};
- vm.runInNewContext(source,{document:{getElementById:id=>ids[id],querySelector:()=>panel},window,Image,CustomEvent,performance:{now:()=>100}});
+ vm.runInNewContext(source,{document:{getElementById:id=>ids[id],querySelector:()=>panel,createElement:tag=>{assert.equal(tag,'canvas');return {width:0,height:0,getContext:()=>ctx}}},window,Image,CustomEvent,performance:{now:()=>100}});
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
  ids['disc-idd-slider'].value='2';ids['disc-idd-slider'].events.input();ids['disc-idd-slider'].value='4';ids['disc-idd-slider'].events.input();await flush();
  assert.deepEqual(grades,[2,4]);assert.equal(ids['disc-idd-grade'].textContent,'Advanced');assert.equal(ids['disc-idd-controls'].hidden,false);

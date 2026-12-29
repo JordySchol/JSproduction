@@ -584,12 +584,12 @@ function init(){
   // the requested grade is ready. A stale decode must never replace it.
   function present(plate){
    if(changingGrade)gradeBlend?.capture();
-   loadingPlate=false;previousPlate=null;stage.classList.remove("atlas-loading");image=plate;displayedGrade=grade;status.textContent="";redraw();
+   loadingPlate=false;previousPlate=null;stage.classList.toggle("atlas-loading",false);image=plate;displayedGrade=grade;status.textContent="";redraw();
    if(part==="af"&&!exploded)requestAFMotion(grade);
    if(!changingGrade)arrive(first);
   }
   if(cache[key]){present(cache[key]);return}
-  loadingPlate=!changingGrade;stage.classList.add("atlas-loading");if(!previousPlate&&!changingGrade)stage.classList.add("atlas-entering");status.textContent="Loading tissue close-up…";render(performance.now());
+  loadingPlate=!changingGrade;stage.classList.toggle("atlas-loading",true);if(!previousPlate&&!changingGrade)stage.classList.toggle("atlas-entering",true);status.textContent="Loading tissue close-up…";render(performance.now());
   const img=new Image();img.decoding="async";
   img.onload=()=>{if(token!==generation)return;(EDU_PLATES.has(microKey(part,grade,exploded))?Promise.resolve(img):processPlate(img,part)).then(plate=>{if(token!==generation)return;
    if(Object.keys(cache).length>=7)delete cache[Object.keys(cache)[0]];
@@ -599,10 +599,10 @@ function init(){
     openMicro(part,displayedGrade);
     status.textContent="Stage unavailable. Previous stage retained.";return;
    }
-   stage.classList.remove("atlas-loading");failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
+   stage.classList.toggle("atlas-loading",false);failed=true;status.textContent="Tissue render unavailable. Adjust the severity to retry.";stop();render(performance.now())};
   img.src=microPath(part,grade,exploded)+(part==="af"?"?v=af-architecture-20261227":part==="np"?"?v=np-aggrecan-20261228":"?v=cep-vessels-20261228");
  }
- function backToAnatomy(){loadingPlate=false;previousPlate=null;stage.classList.remove("atlas-loading");stage.classList.toggle("atlas-entering",false);root.clearTimeout?.(gradeTimer);gradeTimer=0;gradeBlend?.cancel();show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus();if(!reduced){el("disc-canvas")?.animate?.([{opacity:.45,transform:"scale(1.045)"},{opacity:1,transform:"scale(1)"}],{duration:330,easing:"ease-out"})}}
+ function backToAnatomy(){loadingPlate=false;previousPlate=null;stage.classList.toggle("atlas-loading",false);stage.classList.toggle("atlas-entering",false);root.clearTimeout?.(gradeTimer);gradeTimer=0;gradeBlend?.cancel();show("");updateGrade(Number(slider.value));panel.dispatchEvent(new CustomEvent("disc:grade",{detail:{grade:Number(slider.value)}}));panel.querySelector('[data-disc-part="'+activePart+'"]').focus();if(!reduced){el("disc-canvas")?.animate?.([{opacity:.45,transform:"scale(1.045)"},{opacity:1,transform:"scale(1)"}],{duration:330,easing:"ease-out"})}}
  slider.addEventListener("input",severity);updateGrade(Number(slider.value));
  panel.addEventListener("disc:grade-ready",e=>{if(mode==="micro"||gradeTimer)return;slider.value=String(e.detail.grade);updateGrade(e.detail.grade)});
  back.addEventListener("click",backToAnatomy);
