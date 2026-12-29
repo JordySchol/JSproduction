@@ -9,7 +9,8 @@ test('DOI publication records have unique pages, canonical links and citation id
   const filename='papers/pub-'+doi.replace(/[^a-z0-9]+/g,'-')+'.html';
   const html=read(filename);
   assert.ok(html.includes('https://jordyschol.com/'+filename),filename);
-  assert.ok(html.includes('name="citation_doi" content="'+doi+'"'),doi);
+  const citation=html.match(/name="citation_doi" content="([^"]+)"/i);
+  assert.equal(citation?.[1].toLowerCase(),doi);
  }
 });
 test('configured local PDF references point to actual PDF files',()=>{
