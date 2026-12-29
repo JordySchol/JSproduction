@@ -298,7 +298,7 @@
     }catch(_){/* Live DOI lookup remains available. */}
   }
   const ready=loadLocalMetadata();
-  const isSchol=author=>/^\s*Schol\s*$/i.test(author?.family||'')&&/^\s*J(?:ordy)?\b/i.test(author?.given||'J');
+  const isSchol=author=>author?.name==='Jordy Schol'||author?.orcid?.includes('0000-0001-5489-2591')||/^\s*Schol\s*$/i.test(author?.family||'')&&/^\s*J(?:ordy)?\b/i.test(author?.given||'J');
   const displayName=a=>[a.given,a.family].filter(Boolean).join(' ').trim()||a.name||'';
   /* Co-first authorship curated from the published papers' explicit author notes.
      Keep names and order together. Unverified equal contributions are not tagged. */
@@ -336,7 +336,7 @@
     const distinction=row.querySelector('.pub-contribution');
     if(distinction)distinction.remove();
   });
-  function fillAuthors(row,work){
+  function fillAuthors(row,work,source='Crossref'){
     if(String(row.dataset.doi||'').toLowerCase()===replyDoi)return;
     const target=row.querySelector('.pub-authors');
     if(!target||!work||!Array.isArray(work.author)||!work.author.length)return;
@@ -374,7 +374,7 @@
       names(people,full);
       addAuthorDisclosure(row,target,full,people.length);
     }
-    target.dataset.source='Crossref';
+    target.dataset.source=source;target.title='Author names from '+source;
     target.hidden=false;
   }
   function oaLocation(item,doi){
@@ -410,6 +410,20 @@
     holder.classList.add('pub-tag','pub-tag-oa');
     document.dispatchEvent(new CustomEvent('archive:oa-updated'));
   }
+  ready.then(()=>{
+    for(const row of rows){
+      const doi=doiNorm(row.dataset.doi),local=localMetadata[doi]?.openalexSnapshot;
+      const title=row.querySelector('.pub-title')?.textContent||'';
+      if(local&&doiNorm(local.doi)===doi&&similar(local.title,title)){
+        fillAuthors(row,{author:local.authors},'OpenAlex snapshot');
+        // Local PDF availability is a separate fact from open-access licensing.
+        if(local.openAccess&&localPdfs[doi]){
+          const tags=new Set((row.dataset.tags||'').split('|').filter(Boolean));tags.add('Open-access PDF');row.dataset.tags=[...tags].join('|');
+        }
+      }
+    }
+    document.dispatchEvent(new CustomEvent('archive:oa-updated'));
+  });
   let oaScanStarted=false;
   async function scanOpenAccess(){
     if(oaScanStarted||!window.SitePrivacy?.allows('external'))return;

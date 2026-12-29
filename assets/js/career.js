@@ -467,14 +467,14 @@ async function init(){
  let data,publications,outputs,analytics;
  try{
   const urls=['career-data.json','publications.json','scholarly-outputs.json'];
-  const responses=await Promise.all(urls.map(path=>fetch(path,{cache:'no-store'})));
+  const responses=await Promise.all(urls.map(path=>fetch(path,{cache:'default'})));
   if(responses.some(r=>!r.ok))throw Error('Unable to load career data');
   [data,publications,outputs]=await Promise.all(responses.map(r=>r.json()));
   ({publications,outputs}=prepareCareerArchive(publications,outputs));
   // Existing publication dates are stored locally; the large citation snapshot is only
   // needed if a newly added publication has no month in the career metadata.
   const needsDates=!!$('cv-dynamic-track')&&publications.some(p=>!validDate(data.timelinePublicationDates?.[normalizeDoi(p.doi)]?.date)&&!publicationArchiveDate(p)&&!p.month);
-  const extra=needsDates?await fetch('impact-data/analytics.json',{cache:'no-store'}).catch(()=>null):null;
+  const extra=needsDates?await fetch('impact-data/analytics.json',{cache:'default'}).catch(()=>null):null;
   analytics=extra?.ok?await extra.json().catch(()=>null):null;
  }catch(e){const el=$('cv-data-status');if(el)el.textContent='Career details unavailable. Please refresh the page.';return;}
  if($('cv-profiles'))renderProfiles(data.profile);

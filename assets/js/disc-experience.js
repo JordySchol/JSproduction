@@ -565,9 +565,9 @@ function init(){
  // Request only the stationary view's detail image. Avoid downloading every
  // high-resolution angle concurrently with homepage content or while dragging.
  function prefetchDetail(v){
-  root.clearTimeout(detailTimer);
+  root.clearTimeout?.(detailTimer);
   if(!wantDetail())return;
-  detailTimer=root.setTimeout(()=>{
+  const preload=()=>{
    if(!active||state.view!==v||intro!=="done"||!wantDetail())return;
    const f=motionFrame(v,state.pose);
    if(f.index%MOTION_FACTOR!==0)return; // preserve the exact in-between camera angle
@@ -575,7 +575,8 @@ function init(){
    if(motionDetailFrame(v,index))loadDetail(v,index);
    else if(MODES[v].grade)load(v,Math.floor(index/PER),true).promise.catch(()=>{});
    request();
-  },180);
+  };
+  if(root.setTimeout)detailTimer=root.setTimeout(preload,180);else preload();
  }
  let prefetchId=0;
  function prefetch(v){

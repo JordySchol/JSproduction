@@ -64,7 +64,7 @@ test('unconnected deployment never sends analytics; accept all changes only exte
 test('every portfolio HTML page uses the local consent gate and has no eager external scripts, styles, preconnects or images',()=>{
  for(const p of fs.readdirSync(root).filter(p=>p.endsWith('.html'))){
   const html=fs.readFileSync(path.join(root,p),'utf8');
-  assert.match(html,/<script src="assets\/js\/site-privacy\.js\?/i,p);
+  assert.match(html,/<script src="\/?assets\/js\/site-privacy\.js\?/i,p);
   for(const m of html.matchAll(/<(script|img|iframe|link|source|embed|object|video|audio)\b[^>]*>/gi)){
    const tag=m[0];if(/^<link\b/i.test(tag)&&/rel="canonical"/i.test(tag))continue;
    assert.doesNotMatch(tag,/(?:\s)(?:src|srcset|href|data|poster)\s*=\s*["'](?:https?:)?\/\//i,p+' '+tag.slice(0,150));
