@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T17:41:35+09:00",
+  "updated_at": "2026-12-31T01:35:14+09:00",
   "snapshots": [
     {
       "date": "2026-12-16",
@@ -257,6 +257,24 @@
     {
       "date": "2026-12-30",
       "collected_at": "2026-12-30T17:41:35+09:00",
+      "status": "no_verified_source_data",
+      "tracked_publications": 50,
+      "verified_records": 0,
+      "coverage": {
+        "views": 0,
+        "downloads": 0,
+        "readers": 0
+      },
+      "totals": {
+        "views": null,
+        "downloads": null,
+        "readers": null
+      },
+      "note": "No verified readership source data available. Null is not zero."
+    },
+    {
+      "date": "2026-12-31",
+      "collected_at": "2026-12-31T01:35:14+09:00",
       "status": "no_verified_source_data",
       "tracked_publications": 50,
       "verified_records": 0,
