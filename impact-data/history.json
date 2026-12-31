@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T03:00:09+00:00",
+  "updated_at": "2026-12-31T10:32:28+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -14482,9 +14482,17 @@
     },
     {
       "date": "2026-12-31",
-      "collected_at": "2026-12-31T03:00:09+00:00",
-      "collection_started_at": "2026-12-31T02:59:38+00:00",
-      "new_references": {},
+      "collected_at": "2026-12-31T10:32:28+00:00",
+      "collection_started_at": "2026-12-31T10:31:56+00:00",
+      "new_references": {
+        "10.1002/jsp2.1238": [
+          {
+            "id": "https://openalex.org/W7255242931",
+            "title": "Serum-Free 3D Culture and Single-Cell Analysis Platform Reveals Lactic Acid Driven Cell State Changes in Nucleus Pulposus Cells",
+            "url": "https://doi.org/10.64898/2026.12.20.775608"
+          }
+        ]
+      },
       "reference_comparison": {
         "status": "partial",
         "source": "OpenAlex",
@@ -14690,7 +14698,7 @@
           "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods",
           "year": 2023,
           "dimensions_citations": 66,
-          "openalex_citations": 69
+          "openalex_citations": 70
         },
         "10.1016/j.xnsj.2022.100195": {
           "title": "Comprehensive narrative review on the analysis of outcomes from cell transplantation clinical trials for discogenic low back pain",
@@ -14847,7 +14855,7 @@
         "google_scholar": null,
         "researchgate": null,
         "scopus": null,
-        "openalex_author": 1281
+        "openalex_author": 1282
       },
       "profile_manual_recorded_on": null,
       "profile_provenance": {

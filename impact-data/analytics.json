@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-31T03:00:09+00:00",
-  "last_attempt_at": "2026-12-31T03:00:09+00:00",
+  "updated_at": "2026-12-31T10:32:28+00:00",
+  "last_attempt_at": "2026-12-31T10:32:28+00:00",
   "date": "2026-12-31",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -14,10 +14,10 @@
     "annual_counts_works": 49,
     "open_access_works": 49,
     "altmetric_works": 0,
-    "citing_works": 854,
+    "citing_works": 855,
     "citing_status": "complete",
-    "citing_expected_matches": 912,
-    "citing_fetched_matches": 912,
+    "citing_expected_matches": 913,
+    "citing_fetched_matches": 913,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -31,8 +31,8 @@
       },
       {
         "tracked_works": 20,
-        "expected_matches": 345,
-        "retrieved_matches": 345,
+        "expected_matches": 346,
+        "retrieved_matches": 346,
         "complete": true
       },
       {
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-31T03:00:09+00:00",
-    "citing_last_attempt_at": "2026-12-31T03:00:09+00:00"
+    "citing_updated_at": "2026-12-31T10:32:28+00:00",
+    "citing_last_attempt_at": "2026-12-31T10:32:28+00:00"
   },
   "works": [
     {
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.7388,
-      "percentile": 0.60910119,
+      "fwci": 0.7288,
+      "percentile": 0.60622197,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1275,8 +1275,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 5.1718,
-      "percentile": 0.955342,
+      "fwci": 5.1017,
+      "percentile": 0.95347534,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1459,8 +1459,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 6,
-      "fwci": 4.433,
-      "percentile": 0.94092708,
+      "fwci": 4.3729,
+      "percentile": 0.93946188,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1766,8 +1766,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 6.6495,
-      "percentile": 0.97088751,
+      "fwci": 6.5593,
+      "percentile": 0.97029148,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -2058,8 +2058,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 13,
-      "fwci": 1.6574,
-      "percentile": 0.82596061,
+      "fwci": 1.6344,
+      "percentile": 0.82208589,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -2304,8 +2304,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 30,
-      "fwci": 3.8248,
-      "percentile": 0.95350339,
+      "fwci": 3.7718,
+      "percentile": 0.95221182,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -2458,8 +2458,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 2,
-      "fwci": 0.9998,
-      "percentile": 0.68176661,
+      "fwci": 0.9866,
+      "percentile": 0.67881536,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3355,8 +3355,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 17,
-      "fwci": 1.0933,
-      "percentile": 0.71000405,
+      "fwci": 1.0807,
+      "percentile": 0.70764254,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3642,8 +3642,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 4,
-      "fwci": 1.0558,
-      "percentile": 0.70600112,
+      "fwci": 1.0472,
+      "percentile": 0.70449253,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -3777,8 +3777,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 27,
-      "fwci": 1.7364,
-      "percentile": 0.8290806,
+      "fwci": 1.7163,
+      "percentile": 0.82693085,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -4006,8 +4006,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 42,
-      "fwci": 2.6971,
-      "percentile": 0.91666667,
+      "fwci": 2.6699,
+      "percentile": 0.916296,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -4199,8 +4199,8 @@
       "author_role": "first",
       "author_role_source": "openalex_identity",
       "citations": 3,
-      "fwci": 0.7699,
-      "percentile": 0.65780832,
+      "fwci": 0.7601,
+      "percentile": 0.65597025,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -5262,8 +5262,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.8722,
-      "percentile": 0.82540579,
+      "fwci": 1.8521,
+      "percentile": 0.82369952,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -5977,8 +5977,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 16,
-      "fwci": 2.6967,
-      "percentile": 0.90870592,
+      "fwci": 2.6685,
+      "percentile": 0.90727813,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -6229,9 +6229,9 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 69,
-      "fwci": 12.8287,
-      "percentile": 0.99647192,
+      "citations": 70,
+      "fwci": 12.9645,
+      "percentile": 0.99654382,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -6249,7 +6249,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 21
+          "cited_by_count": 22
         }
       ],
       "annual_counts_start": 2012,
@@ -11656,8 +11656,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 1.1147,
-      "percentile": 0.72957559,
+      "fwci": 1.111,
+      "percentile": 0.72924832,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -13457,6 +13457,110 @@
       "authors_truncated": false
     },
     {
+      "id": "https://openalex.org/W7255242931",
+      "doi": "10.64898/2026.12.20.775608",
+      "title": "Serum-Free 3D Culture and Single-Cell Analysis Platform Reveals Lactic Acid Driven Cell State Changes in Nucleus Pulposus Cells",
+      "date": "2026-12-22",
+      "year": 2026,
+      "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "url": "https://doi.org/10.64898/2026.12.20.775608",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5143745627",
+          "name": "Michele Bou Khalil",
+          "orcid": null,
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I16944753",
+              "name": "Clarkson University",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5136601745",
+          "name": "Austin Boie",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I16944753",
+              "name": "Clarkson University",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5067970571",
+          "name": "Arthur J. Michalek",
+          "orcid": "https://orcid.org/0000-0001-9417-9344",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I16944753",
+              "name": "Clarkson University",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5047314122",
+          "name": "Thomas Lufkin",
+          "orcid": "https://orcid.org/0000-0002-7902-4771",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I16944753",
+              "name": "Clarkson University",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5019771794",
+          "name": "Petra Kraus",
+          "orcid": "https://orcid.org/0000-0002-6716-5550",
+          "position": "last",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I16944753",
+              "name": "Clarkson University",
+              "country_code": "US"
+            }
+          ],
+          "countries": [
+            "US"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "cites": [
+        "10.1002/jsp2.1238"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
       "id": "https://openalex.org/W7253962880",
       "doi": "10.3389/fmed.2026.2000530",
       "title": "Early cervical disc changes associated with repeated prolonged cervical flexion in rats: a non-surgical model",
@@ -14924,11 +15028,6 @@
               "id": "https://openalex.org/I4210153274",
               "name": "Shandong Provincial QianFoShan Hospital",
               "country_code": "CN"
-            },
-            {
-              "id": "https://openalex.org/I4210163399",
-              "name": "Shandong First Medical University",
-              "country_code": "CN"
             }
           ],
           "countries": [
@@ -14963,11 +15062,6 @@
               "id": "https://openalex.org/I4210153274",
               "name": "Shandong Provincial QianFoShan Hospital",
               "country_code": "CN"
-            },
-            {
-              "id": "https://openalex.org/I4210163399",
-              "name": "Shandong First Medical University",
-              "country_code": "CN"
             }
           ],
           "countries": [
@@ -14984,11 +15078,6 @@
             {
               "id": "https://openalex.org/I4210153274",
               "name": "Shandong Provincial QianFoShan Hospital",
-              "country_code": "CN"
-            },
-            {
-              "id": "https://openalex.org/I4210163399",
-              "name": "Shandong First Medical University",
               "country_code": "CN"
             }
           ],
@@ -24534,7 +24623,7 @@
         {
           "id": "https://openalex.org/A5109509172",
           "name": "Zhaojie Yang",
-          "orcid": null,
+          "orcid": "https://orcid.org/0009-0008-2939-4628",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -148295,7 +148384,7 @@
     "name": "Jordy Schol",
     "h_index": 20,
     "i10_index": 38,
-    "citations": 1281,
+    "citations": 1282,
     "status": "measured",
     "scope": "OpenAlex author profile, which can differ from the curated DOI collection"
   },
@@ -148399,7 +148488,7 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-31T02:59:38+00:00",
+  "collection_started_at": "2026-12-31T10:31:56+00:00",
   "citation_baseline": {
     "at": "2026-12-30T22:31:01+00:00",
     "edges": [

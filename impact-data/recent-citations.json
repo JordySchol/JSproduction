@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2026-12-31T03:00:09+00:00",
+  "updated_at": "2026-12-31T10:32:28+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -56,10 +56,10 @@
   ],
   "collection_works": 50,
   "coverage": {
-    "citing_works": 854,
+    "citing_works": 855,
     "citing_status": "complete",
-    "citing_expected_matches": 912,
-    "citing_fetched_matches": 912,
+    "citing_expected_matches": 913,
+    "citing_fetched_matches": 913,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -73,8 +73,8 @@
       },
       {
         "tracked_works": 20,
-        "expected_matches": 345,
-        "retrieved_matches": 345,
+        "expected_matches": 346,
+        "retrieved_matches": 346,
         "complete": true
       },
       {
@@ -115,6 +115,28 @@
         {
           "doi": "10.1002/jsp2.70187",
           "title": "Lost in Translation: Why Biologic Therapies for Intervertebral Disc Degeneration and Low Back Pain Have Not Reached the Clinic (Yet): Bridging Biology, Pain Phenotyping, and Trial Design"
+        }
+      ]
+    },
+    {
+      "openalex_id": "https://openalex.org/W7255242931",
+      "title": "Serum-Free 3D Culture and Single-Cell Analysis Platform Reveals Lactic Acid Driven Cell State Changes in Nucleus Pulposus Cells",
+      "date": "2026-12-22",
+      "year": 2026,
+      "authors": [
+        "Michele Bou Khalil",
+        "Austin Boie",
+        "Arthur J. Michalek",
+        "Thomas Lufkin",
+        "Petra Kraus"
+      ],
+      "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "doi": "https://doi.org/10.64898/2026.12.20.775608",
+      "url": "https://doi.org/10.64898/2026.12.20.775608",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1238",
+          "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods"
         }
       ]
     },
@@ -1365,35 +1387,6 @@
         {
           "doi": "10.14245/ns.26420332.0166",
           "title": "Adapt, Mitigate, and Target: The Role of Oxidative Stress in Intervertebral Disc Homeostasis and Disc Degeneration"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7214680402",
-      "title": "Enhancing the hyaline cartilage regenerative potential of induced pluripotent stem cell-derived chondrocyte cell sheets",
-      "date": "2026-09-28",
-      "year": 2026,
-      "authors": [
-        "Takumi Takahashi",
-        "Ryoka Uchiyama",
-        "Eriko Toyoda",
-        "Miki Maehara",
-        "Yoshiko Takahashi",
-        "Shiho Wasai",
-        "Haruka Omura",
-        "Makoto Ogawa",
-        "Akihiro Yamashita",
-        "Masahiko Watanabe",
-        "Noriyuki Tsumaki",
-        "Masato Sato"
-      ],
-      "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
-      "doi": "https://doi.org/10.64898/2026.09.25.754531",
-      "url": "https://doi.org/10.64898/2026.09.25.754531",
-      "cites": [
-        {
-          "doi": "10.1002/jsp2.1018",
-          "title": "Successful fishing for nucleus pulposus progenitor cells of the intervertebral disc across species"
         }
       ]
     }
