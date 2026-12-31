@@ -84,6 +84,7 @@
     if(outputs.status==='fulfilled'&&Array.isArray(outputs.value.abstracts))stats.abstracts=outputs.value.abstracts.length;
     if(career.status==='fulfilled'&&Array.isArray(career.value.grants))stats.grants=career.value.grants.length;renderStats(stats);
   });
+  json('impact-data/analytics.json').then(d=>{const node=document.querySelector('[data-home-metric="hindex"]');if(node&&numeric(d.author?.h_index))node.textContent=d.author.h_index.toLocaleString('en');}).catch(()=>{});
   json('updates.json').then(renderNews).catch(()=>{});
   animateScene();
 })();
