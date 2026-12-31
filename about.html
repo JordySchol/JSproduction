@@ -257,11 +257,24 @@
   background:repeating-linear-gradient(90deg,#68e0d34d 0 2px,transparent 2px 8px);
   mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)
 }
-</style><style>@media(prefers-reduced-motion:no-preference){body #home-title>span,body #about-title>span{background-image:linear-gradient(110deg,#54bdb6 0%,#79e4d6 30%,#eaffff 48%,#45aaa8 65%,#79e4d6 100%);background-size:240% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:personal-name-shimmer 5s ease-in-out infinite}}</style></head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage"><img class="brand-signature" src="favicon-js-20261227.svg" alt="" width="38" height="38"><span class="brand-expanded" aria-hidden="true">Jordy Schol</span></a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" class="active" aria-current="page">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><aside id="site-construction-notice" aria-label="Website status" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem 1rem;font-size:.76rem;line-height:1.4;text-align:center;background:rgba(128,128,128,.07);border-bottom:1px solid rgba(128,128,128,.16);color:inherit"><span aria-hidden="true" style="display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#c99a4b"></span><span>Website under construction · Content and features are still being refined.</span></aside><main id="content" class="about-page">
+</style><style>
+/* One continuous, seamlessly repeating gradient across the complete name. */
+@keyframes full-name-gradient{from{background-position:0% 50%}to{background-position:100% 50%}}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+body #home-title>span,body #about-title>span{
+  background-image:linear-gradient(90deg,#a7f3df 0%,#f1ffff 12.5%,#55c7bb 32%,#a7f3df 50%,#f1ffff 62.5%,#55c7bb 82%,#a7f3df 100%);
+  background-size:200% 100%;background-position:0% 50%;
+  background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:full-name-gradient 6s linear infinite;
+}
+}
+@media(prefers-reduced-motion:reduce){body #home-title>span,body #about-title>span{animation:none}}
+@media(forced-colors:active){body #home-title>span,body #about-title>span{background:none;color:CanvasText;-webkit-text-fill-color:currentColor;animation:none}}
+</style></head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage"><img class="brand-signature" src="favicon-js-20261227.svg" alt="" width="38" height="38"><span class="brand-expanded" aria-hidden="true">Jordy Schol</span></a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" class="active" aria-current="page">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><aside id="site-construction-notice" aria-label="Website status" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem 1rem;font-size:.76rem;line-height:1.4;text-align:center;background:rgba(128,128,128,.07);border-bottom:1px solid rgba(128,128,128,.16);color:inherit"><span aria-hidden="true" style="display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#c99a4b"></span><span>Website under construction · Content and features are still being refined.</span></aside><main id="content" class="about-page">
   <section class="shell page-intro about-hero" aria-labelledby="about-title">
     <div class="about-intro">
       <div class="kicker">Biomedical researcher · Translational spine regeneration</div>
-      <h1 id="about-title">Jordy <span>Schol.</span></h1>
+      <h1 id="about-title"><span>Jordy Schol.</span></h1>
       <div class="about-purpose" style="margin-bottom:18px"><strong>Research Fellow</strong><span style="display:block;font-size:0.48em;font-weight:400;line-height:1.5;letter-spacing:normal;margin-top:6px">Department of Orthopaedic Surgery, Tokai University School of Medicine · Isehara, Japan</span></div>
       <p class="about-lead">I am a Dutch biomedical researcher based in Japan, studying why the intervertebral disc loses its capacity for repair, how we can restore it, and how regenerative medicine may improve the lives of people living with back pain.</p>
       
