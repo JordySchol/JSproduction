@@ -62,6 +62,23 @@ html[data-external-services="allowed"] .home-featured-metrics-consent{display:no
 .home-research-grid .home-research-content{flex:1}
 .home-research-grid .home-research-code{position:static;display:block;color:#a6dcd6;font-size:.7rem;margin:0 0 6px;font-weight:700}
 </style>
+<style id="home-hero-heading-refinement">
+.home-page .home-portrait img{background:radial-gradient(circle at 45% 24%,#48727c,#183240 64%,#101e2c);background-color:#183240;transition:background-color .3s,box-shadow .3s}
+.home-page .home-portrait:is(:hover,:focus-visible) img{background:radial-gradient(circle at 45% 24%,#82c9c4,#387b80 64%,#214653);box-shadow:inset 0 0 24px #a6f4ec35}
+.home-page .home-portrait:is(:hover,:focus-visible){background:linear-gradient(140deg,#d0fff5,#62bcbf)}
+@media(min-width:821px){
+.home-page .home-hero{align-items:stretch}
+.home-page .home-hero-copy{display:flex;flex-direction:column;justify-content:center}
+.home-page .home-hero-scene{aspect-ratio:auto;min-height:0;align-self:stretch;grid-template-rows:minmax(0,1fr)}
+.home-page .home-science-art{position:absolute;inset:0;transform:none}
+}
+.home-page #interactive-disc .disc-copy{align-items:flex-start;text-align:left;padding:0;margin:0 0 2px}
+.home-page #interactive-disc .disc-copy h2{font-size:clamp(2rem,4.2vw,3.75rem);margin:0;line-height:1.13;letter-spacing:-.045em;text-wrap:initial;font-weight:inherit}
+.home-page #interactive-disc .disc-copy h2 span{color:var(--home-accent)}
+.home-page #interactive-disc .disc-copy h2 span::before{content:none}
+@media(max-width:600px){.home-page #interactive-disc .disc-copy h2{font-size:2.15rem}}
+@media(prefers-reduced-motion:reduce){.home-page .home-portrait img{transition:none}}
+</style>
 </head><body class="home-page"><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage">Jordy<span>.</span>Schol</a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><aside id="site-construction-notice" aria-label="Website status" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem 1rem;font-size:.76rem;line-height:1.4;text-align:center;background:rgba(128,128,128,.07);border-bottom:1px solid rgba(128,128,128,.16);color:inherit"><span aria-hidden="true" style="display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#c99a4b"></span><span>Website under construction · Content and features are still being refined.</span></aside><main id="content" class="home-main">
   <section class="home-hero shell" aria-labelledby="home-title">
     <div class="home-hero-copy">
