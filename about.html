@@ -315,7 +315,7 @@ body #home-title>span,body #about-title>span{
   const canvas=frame.querySelector('.portrait-fabric'), label=frame.querySelector('.portrait-caption');
   const ctx=canvas.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
   if(!ctx)return;
-  const flags=['nl','jp','eu','ps','ua'], captions={ps:'Free Palestine',ua:'Slava Ukraini'};
+  const flags=['nl','jp','eu','ps','ua'], captions={ps:'Free Palestine',ua:'Stand with Ukraine'};
   const tau=2*Math.PI, h=640/518;
   function paint(flag,t){
     const width=Math.round(frame.clientWidth*Math.min(3,Math.max(2,devicePixelRatio)));
