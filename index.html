@@ -79,6 +79,12 @@ html[data-external-services="allowed"] .home-featured-metrics-consent{display:no
 @media(max-width:600px){.home-page #interactive-disc .disc-copy h2{font-size:2.15rem}}
 @media(prefers-reduced-motion:reduce){.home-page .home-portrait img{transition:none}}
 </style>
+<style id="portrait-recurring-pulse">
+@media(prefers-reduced-motion:no-preference){
+.home-page .home-hero-scene .home-portrait::before{content:'';position:absolute;inset:-6px;pointer-events:none;border:1px solid #9ff9e9;border-radius:50%;opacity:0;animation:home-portrait-recurring-pulse 4s 1.85s ease-out infinite}
+}
+@keyframes home-portrait-recurring-pulse{0%{opacity:0;scale:.97}5%{opacity:.85}25%,100%{opacity:0;scale:1.22}}
+</style>
 </head><body class="home-page"><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage">Jordy<span>.</span>Schol</a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><aside id="site-construction-notice" aria-label="Website status" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem 1rem;font-size:.76rem;line-height:1.4;text-align:center;background:rgba(128,128,128,.07);border-bottom:1px solid rgba(128,128,128,.16);color:inherit"><span aria-hidden="true" style="display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#c99a4b"></span><span>Website under construction · Content and features are still being refined.</span></aside><main id="content" class="home-main">
   <section class="home-hero shell" aria-labelledby="home-title">
     <div class="home-hero-copy">
