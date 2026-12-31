@@ -68,9 +68,9 @@ html[data-external-services="allowed"] .home-featured-metrics-consent{display:no
 .home-page .home-portrait:is(:hover,:focus-visible){background:linear-gradient(140deg,#d0fff5,#62bcbf)}
 @media(min-width:821px){
 .home-page .home-hero{align-items:stretch}
-.home-page .home-hero-copy{display:flex;flex-direction:column;justify-content:center}
-.home-page .home-hero-scene{aspect-ratio:auto;min-height:0;align-self:stretch;grid-template-rows:minmax(0,1fr)}
-.home-page .home-science-art{position:absolute;inset:0;transform:none}
+.home-page .home-hero-copy{display:flex;flex-direction:column;justify-content:flex-start;align-self:stretch}
+.home-page .home-hero-scene{aspect-ratio:auto;min-height:0;align-self:stretch;grid-template-rows:minmax(0,1fr);width:100%;height:auto;margin:0;place-items:stretch}
+.home-page .home-hero-scene .home-science-art{position:absolute;inset:0;width:auto;height:auto;min-height:0;max-height:none;max-width:none;transform:none;box-sizing:border-box}.home-page .home-hero-scene .home-science-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 }
 .home-page #interactive-disc .disc-copy{align-items:flex-start;text-align:left;padding:0;margin:0 0 2px}
 .home-page #interactive-disc .disc-copy h2{font-size:clamp(2rem,4.2vw,3.75rem);margin:0;line-height:1.13;letter-spacing:-.045em;text-wrap:initial;font-family:Manrope,'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;color:inherit}
