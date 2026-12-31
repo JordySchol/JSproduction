@@ -272,7 +272,7 @@ body #home-title>span,body #about-title>span{
 @media(forced-colors:active){body #home-title>span,body #about-title>span{background:none;color:CanvasText;-webkit-text-fill-color:currentColor;animation:none}}
 </style><style id="journey-heading-wrap">#journey-title .text-accent{display:inline-block;white-space:nowrap} .about-journey .about-heading-split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)} @media(max-width:760px){#journey-title .text-accent{white-space:normal}.about-journey .about-heading-split{grid-template-columns:1fr}}</style><style id="portrait-flag-cycle">
 .portrait-flags{position:absolute;inset:0;z-index:0;pointer-events:none}
-.portrait-flag-slide{position:absolute;inset:0;opacity:0;animation:portrait-flag-cycle 40s linear infinite;animation-delay:var(--delay)}
+.portrait-flag-slide{position:absolute;inset:0;opacity:0;animation:portrait-flag-cycle 75s linear infinite;animation-delay:calc(10s + var(--delay) * 1.875)}
 .portrait-flag-art{position:absolute;inset:0;opacity:.27;filter:saturate(.7);mask-image:linear-gradient(#000 0%,#000 55%,transparent 95%)}
 .flag-nl{background:linear-gradient(#ae1c28 33.33%,#fff 33.33% 66.66%,#21468b 66.66%)}
 .flag-jp{background:radial-gradient(circle at center,#bc002d 0 23%,transparent 23.5%),#fff}
@@ -282,8 +282,9 @@ body #home-title>span,body #about-title>span{
 .portrait-flag-slide span{position:absolute;bottom:4%;left:0;right:0;text-align:center;color:#e0faf6;font-size:clamp(10px,1.15vw,14px);font-weight:600;letter-spacing:.08em;text-shadow:0 1px 5px #07131c}
 .about-portrait-scene .portrait-flags{z-index:0}.about-portrait-scene .about-portrait-frame .portrait-flag-slide span{display:none}
 .portrait-flag-labels{position:absolute;inset:0;z-index:4;pointer-events:none}.portrait-flag-labels .portrait-flag-slide{display:block}
-@keyframes portrait-flag-cycle{0%,20%,100%{opacity:0} 3%,17%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.portrait-flag-slide{animation:none}.portrait-flag-slide:first-child{opacity:1}}
+@keyframes portrait-flag-cycle{0%,6.6667%,100%{opacity:0} 1.3333%,5.3333%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.portrait-flag-slide{animation:none} .portrait-flag-slide{opacity:0}}
+.portrait-flag-labels .portrait-flag-slide:nth-child(-n+3){display:none}
 </style></head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="Jordy Schol, homepage"><img class="brand-signature" src="favicon-js-20261227.svg" alt="" width="38" height="38"><span class="brand-expanded" aria-hidden="true">Jordy Schol</span></a><button class="nav-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-links" class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" class="active" aria-current="page">About</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="career.html">Career</a><a href="contact.html" class="nav-contact">Contact</a></nav></div></header><aside id="site-construction-notice" aria-label="Website status" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem 1rem;font-size:.76rem;line-height:1.4;text-align:center;background:rgba(128,128,128,.07);border-bottom:1px solid rgba(128,128,128,.16);color:inherit"><span aria-hidden="true" style="display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#c99a4b"></span><span>Website under construction · Content and features are still being refined.</span></aside><main id="content" class="about-page">
   <section class="shell page-intro about-hero" aria-labelledby="about-title">
     <div class="about-intro">
