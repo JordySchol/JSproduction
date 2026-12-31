@@ -1,6 +1,13 @@
 /* Site interaction and atmospheric motion. All content remains readable without JS. */
 (()=>{
  'use strict';
+ // Reuse the existing signature artwork across all navigation headers.
+ document.querySelectorAll('.site-header a.brand').forEach(link=>{
+  const logo=document.createElement('img');logo.className='brand-signature';logo.src=new URL('favicon-js-20261227.svg',document.baseURI).href;logo.alt='';logo.width=38;logo.height=38;
+  const name=document.createElement('span');name.className='brand-expanded';name.textContent='Jordy Schol';name.setAttribute('aria-hidden','true');
+  link.setAttribute('aria-label','Jordy Schol, homepage');link.replaceChildren(logo,name);
+ });
+
  /* Keep the portfolio in the current tab. Every outbound HTTP(S) link,
     including links inserted later by a third-party script, opens separately.
     Normal on-site navigation and page anchors stay in this tab. */
