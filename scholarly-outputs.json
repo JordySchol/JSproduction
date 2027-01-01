@@ -1066,7 +1066,7 @@
       "year": 2025,
       "month": 5,
       "title": "Assessment of Tie2-Rejuvenated Nucleus Pulposus Cell Transplants: Age-Related Efficacy for Attenuating Disc Degeneration",
-      "conference": "Conference not verified",
+      "conference": "ISSLS",
       "authorsKnown": [
         "Yuto Otani",
         "Jordy Schol",
@@ -1082,7 +1082,11 @@
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.researchgate.net/lab/Daisuke-Sakais-lab-Daisuke-Sakai",
       "sourceLabel": "ResearchGate profile",
-      "datePrecision": "month"
+      "datePrecision": "meeting",
+      "country": "USA",
+      "conferenceStart": "2025-05-12",
+      "conferenceEnd": "2025-05-16",
+      "conferenceDateSource": "https://www.issls.org/abstracts-and-program-books-2010-2026"
     },
     {
       "year": 2025,
