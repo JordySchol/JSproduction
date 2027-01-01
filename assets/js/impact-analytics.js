@@ -533,10 +533,10 @@
         rows.some(row => sortValue(row[index]).type==='number') &&
         rows.every(row => sortValue(row[index]).type!=='string') ||
         /^(?:citations|growth|net change|change \/ day|matched papers|annual \/ growth coverage|citation \/ fwci coverage|field percentile|measured papers|approximate ages)/i.test(heading));
-      const pinned = options.pinnedRows || [];
+      const pinned = options.pinnedRows || [], aggregates = options.aggregateRows || [];
       let orderColumn=-1, orderDirection=-1;
       const draw = data => {body.replaceChildren();[...pinned,...data].forEach(row => {
-        const line = el('tr', pinned.includes(row) ? 'ia-aggregate-row' : '');row.forEach((value,index) => {const cell=el('td',centered[index]?'ia-numeric':'');if(value?.nodeType)cell.append(value);else cell.textContent=String(value??'N/A');line.append(cell);});body.append(line);
+        const line = el('tr', (pinned.includes(row) || aggregates.includes(row)) ? 'ia-aggregate-row' : '');row.forEach((value,index) => {const cell=el('td',centered[index]?'ia-numeric':'');if(value?.nodeType)cell.append(value);else cell.textContent=String(value??'N/A');line.append(cell);});body.append(line);
       });};
       headings.forEach((heading,index) => {
         const th=el('th',centered[index]?'ia-numeric':'');th.scope='col';const button=el('button','ia-sort-header',heading+' ↕');button.type='button';button.title='Sort by '+heading;
@@ -1399,9 +1399,10 @@
       if (selected.length) {
         worldMap(mapBody, countries.rows);
         const geoRow=(row,label)=>[label,row.count,formatPercent(row.count/selected.length*100),rateLabel(row.perMillion)];
+        const euRow = geoRow(countries.eu,'European Union (EU-27)');
         table(mapBody, ['Affiliation country / region', 'Citing publications', 'Share of citing works', 'Per million residents'],
-          countries.rows.map(row=>geoRow(row,countryName(row.code)+' ('+row.code+')')),
-          {label:'Citation affiliation countries',centered:[1,2,3],className:'ia-geography-table',pinnedRows:[geoRow(countries.eu,'European Union (EU-27)')]});
+          [euRow, ...countries.rows.map(row=>geoRow(row,countryName(row.code)+' ('+row.code+')'))],
+          {label:'Citation affiliation countries',centered:[1,2,3],className:'ia-geography-table',aggregateRows:[euRow]});
         const attribution=note('Population normalization: citing publications ÷ total resident population × 1,000,000. Denominators are 2025 estimates, not citizenship or researcher counts. Sources: ');
         attribution.append(link('World Bank WDI','https://data.worldbank.org/indicator/SP.POP.TOTL'),document.createTextNode(' · '),link('Taiwan MOI (June 2025)','https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2025.pdf#page=52'),document.createTextNode('. The EU-27 row uses the combined population and unique papers with any member-state affiliation; it overlaps the country rows and is not mapped.'));
         mapBody.append(attribution);
