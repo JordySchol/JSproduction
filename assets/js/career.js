@@ -38,7 +38,7 @@ function infoItem(item,kind){
   grantIcon.setAttribute('aria-hidden','true');
   typeLabel.prepend(grantIcon);
  }
- top.append(typeLabel,timelineDateElement('span','cv-date',item,item.dateLabel||null));
+ top.append(typeLabel,timelineDateElement('span','cv-date',item,null));
  card.append(top);
  const heading=E('h3','',item.title);
  if(item.url)card.append(link(item.title,item.url,'cv-title-link'));else card.append(heading);
@@ -285,6 +285,7 @@ function renderDynamic(data,pubs,outputs,analytics){
    const left=E('div','cv-side cv-life'),right=E('div','cv-side cv-science');
    if(bucket.left.length){
     left.append(E('h3','cv-side-title','Career & milestones'));
+    bucket.left.sort((a,b)=>Number(Boolean(b.item.defenceEnd))-Number(Boolean(a.item.defenceEnd))||chronologyKey(b).localeCompare(chronologyKey(a)));
     left.append(detailList(bucket.left,mode==='full'?Infinity:5,x=>infoItem(x.item,x.type),'milestones'));
    }
    if(bucket.right.length){
@@ -350,10 +351,10 @@ function appendEvidenceLinks(parent,item){
 function defenceStatus(item){
  const node=E('p','cv-resume-status');
  const remaining=Date.parse(item.defenceEnd)-Date.now();
- const finish=()=>node.textContent='Thesis presented on 24 December 2026.';
+ const finish=()=>node.textContent='Thesis defended in December 2026.';
  if(remaining<=0)finish();
  else{
-  node.textContent='Scheduled for 24 December 2026 at 18:00 JST.';
+  node.textContent='Scheduled for December 2026.';
   if(remaining<2147483647)setTimeout(finish,remaining);
  }
  return node;
