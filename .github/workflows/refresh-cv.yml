@@ -1,0 +1,45 @@
+name: Refresh downloadable CV
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'career-print.html'
+      - 'career-data.json'
+      - 'publications.json'
+      - 'scholarly-outputs.json'
+      - 'assets/**'
+      - 'impact-data/analytics.json'
+      - 'scripts/render-cv.cjs'
+      - '.github/workflows/refresh-cv.yml'
+  schedule:
+    - cron: '35 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: refresh-downloadable-cv
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/render-cv.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: printable-cv
+          path: Jordy-Schol-CV.pdf
+      - name: Publish refreshed PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Jordy-Schol-CV.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh printable CV PDF"
+          git pull --rebase origin main
+          git push origin HEAD:main
