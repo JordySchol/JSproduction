@@ -191,3 +191,36 @@
  document.addEventListener('visibilitychange',refresh);
 })();
 
+
+
+/* Collapsible research bibliographies; preserve direct citation navigation. */
+(()=>{
+ const sections=[...document.querySelectorAll('div.research-references')];
+ if(!sections.length)return;
+ const style=document.createElement('style');
+ style.textContent='.research-references>summary{cursor:pointer;color:var(--accent,#83e4d5);font-weight:650;padding:10px 0;line-height:1.5}.research-references>summary:focus-visible{outline:2px solid var(--accent,#83e4d5);outline-offset:4px}.research-references:not([open])>ol{display:none}';
+ document.head.append(style);
+ sections.forEach(section=>{
+  const heading=section.querySelector('h2,h3'),list=section.querySelector('ol');
+  if(!heading||!list)return;
+  const details=document.createElement('details');
+  for(const attr of section.attributes)details.setAttribute(attr.name,attr.value);
+  const summary=document.createElement('summary');
+  summary.textContent=heading.textContent+' ('+list.children.length+')';
+  details.append(summary);
+  while(section.firstChild){const child=section.firstChild;if(child===heading)child.remove();else details.append(child)}
+  section.replaceWith(details);
+ });
+ function reveal(hash){
+  if(!hash||!hash.startsWith('#ref-')&&!hash.startsWith('#references-'))return;
+  const target=document.getElementById(hash.slice(1));
+  const details=target?.closest('details.research-references');
+  if(details)details.open=true;
+ }
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#ref-"],a[href^="#references-"]');
+  if(link)reveal(link.hash);
+ });
+ window.addEventListener('hashchange',()=>reveal(location.hash));
+ reveal(location.hash);
+})();
