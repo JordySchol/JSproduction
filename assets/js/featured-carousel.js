@@ -1,115 +1,79 @@
-/* Accessible single-card publication carousel with gentle, pause-on-interaction autoplay. */
+/* Manual editorial carousel: preserve reading time, switch slides without layout jumps. */
 (() => {
   'use strict';
-  const carousel=document.querySelector('.featured-carousel');
-  if(!carousel)return;
-  const slides=[...carousel.querySelectorAll('.featured-slide')];
-  const dots=[...document.querySelectorAll('.featured-carousel-dots button')];
-  const prev=document.querySelector('.featured-carousel-prev');
-  const next=document.querySelector('.featured-carousel-next');
-  const count=document.querySelector('.featured-carousel-counter');
-  const region=carousel.closest('.featured-publications')||carousel.parentElement;
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const DELAY=9000;
-  let index=0,timer=0,hovered=false,focused=false,visible=true;
-  const clamp=n=>Math.max(0,Math.min(slides.length-1,n));
-  function update(i){
-    index=clamp(i);
-    dots.forEach((dot,n)=>dot.setAttribute('aria-current',n===index?'true':'false'));
-    if(count)count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
-    if(prev)prev.disabled=index===0;
-    if(next)next.disabled=index===slides.length-1;
-  }
-  function go(i){
-    const n=clamp(i);
-    carousel.scrollTo({left:slides[n].offsetLeft-slides[0].offsetLeft,behavior:reduce.matches?'auto':'smooth'});
-    update(n);
-  }
-  function pause(){if(timer){clearInterval(timer);timer=0}}
-  function mayPlay(){
-    return slides.length>1&&!reduce.matches&&!hovered&&!focused&&visible&&
-      !document.hidden&&!region.hidden;
-  }
-  function sync(){
-    pause();
-    if(mayPlay())timer=window.setInterval(()=>{
-      if(!mayPlay()){pause();return}
-      go((index+1)%slides.length);
-    },DELAY);
-  }
-  function manual(i){go(i);sync()}
-  prev?.addEventListener('click',()=>manual(index-1));
-  next?.addEventListener('click',()=>manual(index+1));
-  dots.forEach((dot,i)=>dot.addEventListener('click',()=>manual(i)));
-  carousel.addEventListener('keydown',event=>{
-    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
-      event.preventDefault();manual(index+(event.key==='ArrowRight'?1:-1));
-    }else if(event.key==='Home'){event.preventDefault();manual(0)}
-    else if(event.key==='End'){event.preventDefault();manual(slides.length-1)}
-  });
-  region.addEventListener('pointerenter',()=>{hovered=true;sync()});
-  region.addEventListener('pointerleave',()=>{hovered=false;sync()});
-  region.addEventListener('focusin',()=>{focused=true;sync()});
-  region.addEventListener('focusout',event=>{
-    if(!event.relatedTarget||!region.contains(event.relatedTarget)){focused=false;sync()}
-  });
-  region.addEventListener('touchstart',()=>{hovered=true;sync()},{passive:true});
-  region.addEventListener('touchend',()=>{hovered=false;sync()},{passive:true});
-  document.addEventListener('visibilitychange',sync);
-  reduce.addEventListener?.('change',sync);
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(entries=>{
-      visible=entries[0]?.isIntersecting??true;sync();
-    },{threshold:0.1});
-    io.observe(region);
-  }
-  let scheduled=false;
-  carousel.addEventListener('scroll',()=>{
-    if(scheduled)return;
-    scheduled=true;
-    requestAnimationFrame(()=>{
-      scheduled=false;
-      let closest=0,dist=Infinity;
-      slides.forEach((slide,i)=>{
-        const delta=Math.abs((slide.offsetLeft-slides[0].offsetLeft)-carousel.scrollLeft);
-        if(delta<dist){closest=i;dist=delta}
-      });
-      update(closest);
+  const section=document.querySelector('.editorial-features');
+  if(!section)return;
+  const stage=section.querySelector('.feature-stage');
+  const slides=[...stage.querySelectorAll('.feature-card')];
+  const dots=[...section.querySelectorAll('.feature-indicators button')];
+  const count=section.querySelector('.feature-count');
+  let index=0;
+  const wrap=i=>(i+slides.length)%slides.length;
+  function show(i){
+    index=wrap(i);
+    slides.forEach((slide,n)=>{
+      const active=n===index;
+      slide.classList.toggle('is-active',active);
+      slide.inert=!active;
+      slide.setAttribute('aria-hidden',String(!active));
     });
-  },{passive:true});
-  carousel.querySelectorAll('.featured-figure img').forEach(img=>{
-    const frame=img.closest('.featured-figure');
-    const remoteAllowed=window.SitePrivacy?.allows('external');
-    if(!remoteAllowed && img.dataset.externalSrc){
-      frame.classList.add('figure-local-fallback');
-      const caption=frame.querySelector('.featured-figure-caption');
-      if(caption)caption.textContent='Study illustration · Open the original paper ↗';
-    }
-    const showFallback=()=>{
-      const frame=img.closest('.featured-figure');
-      if(!frame.classList.contains('figure-local-fallback')&&img.dataset.localFallback){
-        frame.classList.add('figure-local-fallback');
-        img.alt='Conceptual illustration associated with the featured publication';
-        img.src=img.dataset.localFallback;
-        const caption=frame.querySelector('.featured-figure-caption');
-        if(caption)caption.textContent='Study illustration · Open the original paper ↗';
-        return;
-      }
-      img.style.display='none';
-      img.setAttribute('aria-hidden','true');
-      const fallback=frame.querySelector('.featured-figure-fallback');
-      if(fallback){fallback.hidden=false;fallback.style.display='grid'}
-      frame.classList.add('figure-unavailable');
-    };
-    img.addEventListener('error',showFallback);
-    if(remoteAllowed && img.dataset.externalSrc){
-      img.referrerPolicy='no-referrer';
-      img.alt=img.dataset.externalAlt||img.alt;
-      const caption=frame.querySelector('.featured-figure-caption');
-      if(caption?.dataset.externalCaption) caption.textContent=caption.dataset.externalCaption+' ↗';
-      img.src=img.dataset.externalSrc;
-    }
-    if(img.complete&&!img.naturalWidth)showFallback();
+    dots.forEach((dot,n)=>dot.setAttribute('aria-current',String(n===index)));
+    count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  }
+  section.querySelector('.feature-prev').addEventListener('click',()=>show(index-1));
+  section.querySelector('.feature-next').addEventListener('click',()=>show(index+1));
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
+  stage.addEventListener('keydown',event=>{
+    if(event.target!==stage)return;
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();show(index+(event.key==='ArrowRight'?1:-1))}
+    else if(event.key==='Home'){event.preventDefault();show(0)}
+    else if(event.key==='End'){event.preventDefault();show(slides.length-1)}
   });
-  update(0);sync();
+  let touch=null;
+  stage.addEventListener('touchstart',event=>{if(event.touches.length===1)touch=[event.touches[0].clientX,event.touches[0].clientY]},{passive:true});
+  stage.addEventListener('touchend',event=>{
+    if(!touch)return;
+    const end=event.changedTouches[0],dx=end.clientX-touch[0],dy=end.clientY-touch[1];touch=null;
+    if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)show(index+(dx<0?1:-1));
+  },{passive:true});
+  stage.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+  let dialog,returnFocus;
+  function enlarge(button){
+    if(!('HTMLDialogElement' in window)||typeof HTMLDialogElement.prototype.showModal!=='function'){
+      window.open(button.closest('figure').querySelector('figcaption a').href,'_blank','noopener,noreferrer');return;
+    }
+    if(!dialog){
+      dialog=document.createElement('dialog');dialog.className='feature-image-dialog';dialog.setAttribute('aria-labelledby','feature-dialog-title');
+      dialog.innerHTML='<div class="feature-dialog-bar"><h2 id="feature-dialog-title"></h2><button class="feature-dialog-close" aria-label="Close figure" type="button">×</button></div><img alt=""><div class="feature-dialog-footer"><a target="_blank" rel="noopener noreferrer">Open original figure source ↗</a></div>';
+      document.body.append(dialog);
+      dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+      dialog.addEventListener('close',()=>returnFocus?.focus());
+    }
+    const frame=button.closest('figure'),image=button.querySelector('img');
+    returnFocus=button;
+    dialog.classList.toggle('is-illustration',frame.classList.contains('is-illustration'));
+    dialog.querySelector('h2').textContent=frame.querySelector('.feature-caption').textContent;
+    const enlarged=dialog.querySelector('img');enlarged.src=image.currentSrc||image.src;enlarged.alt=image.alt;
+    dialog.querySelector('a').href=frame.querySelector('figcaption a').href;
+    dialog.showModal();
+  }
+  slides.forEach(slide=>{
+    const frame=slide.querySelector('figure'),button=frame.querySelector('button'),img=button.querySelector('img'),caption=frame.querySelector('.feature-caption');
+    const local=img.dataset.localFallback;
+    frame.classList.add('is-illustration');
+    function fallback(){
+      if(!frame.classList.contains('is-illustration')){
+        frame.classList.add('is-illustration');img.alt='Conceptual illustration associated with the featured publication';caption.textContent='Study illustration';img.src=local;
+      }else{button.hidden=true;caption.textContent='Figure available from the original source'}
+    }
+    img.addEventListener('error',fallback);
+    if(window.SitePrivacy?.allows('external')&&img.dataset.externalSrc){
+      frame.classList.remove('is-illustration');img.referrerPolicy='no-referrer';img.alt=img.dataset.externalAlt||img.alt;caption.textContent=caption.dataset.originalCaption;img.src=img.dataset.externalSrc;
+    }
+    if(img.complete&&!img.naturalWidth)fallback();
+    button.addEventListener('click',()=>enlarge(button));
+  });
+  show(0);
+  section.classList.add('is-ready');
 })();
