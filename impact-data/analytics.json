@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-31T23:41:30+00:00",
-  "last_attempt_at": "2026-12-31T23:41:30+00:00",
-  "date": "2026-12-31",
+  "updated_at": "2027-01-01T04:04:28+00:00",
+  "last_attempt_at": "2027-01-01T04:04:28+00:00",
+  "date": "2027-01-01",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
   "coverage": {
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2026-12-31T23:41:30+00:00",
-    "citing_last_attempt_at": "2026-12-31T23:41:30+00:00"
+    "citing_updated_at": "2027-01-01T04:04:28+00:00",
+    "citing_last_attempt_at": "2027-01-01T04:04:28+00:00"
   },
   "works": [
     {
@@ -78,7 +78,7 @@
       "top_10_percent": false,
       "counts_by_year": [],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -576,7 +576,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -844,7 +844,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -1033,7 +1033,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -1286,7 +1286,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -1470,7 +1470,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -1777,7 +1777,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 1,
       "authors": [
@@ -2073,7 +2073,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -2319,7 +2319,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -2473,7 +2473,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -2766,7 +2766,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -3031,7 +3031,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -3374,7 +3374,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -3661,7 +3661,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -3796,7 +3796,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -4025,7 +4025,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -4218,7 +4218,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -4343,7 +4343,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -4741,7 +4741,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -5079,7 +5079,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -5281,7 +5281,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -5524,7 +5524,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -5781,7 +5781,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -6000,7 +6000,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -6253,7 +6253,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -7251,7 +7251,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -7368,7 +7368,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -7624,7 +7624,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -7960,7 +7960,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -8408,7 +8408,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -8663,7 +8663,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -8805,7 +8805,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -9207,7 +9207,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -9656,7 +9656,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -9900,7 +9900,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -10093,7 +10093,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -10332,7 +10332,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -10661,7 +10661,7 @@
       "top_10_percent": false,
       "counts_by_year": [],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -10884,7 +10884,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -11073,7 +11073,7 @@
       "top_10_percent": null,
       "counts_by_year": [],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": false,
       "annual_counts_unallocated": null,
       "authors": [],
@@ -11143,7 +11143,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -11327,7 +11327,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -11687,7 +11687,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -11901,7 +11901,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -12085,7 +12085,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -12221,7 +12221,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -12625,7 +12625,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -12883,7 +12883,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -13087,7 +13087,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -13279,7 +13279,7 @@
         }
       ],
       "annual_counts_start": 2012,
-      "annual_counts_end": 2026,
+      "annual_counts_end": 2027,
       "annual_counts_available": true,
       "annual_counts_unallocated": 0,
       "authors": [
@@ -148488,9 +148488,9 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2026-12-31T23:41:11+00:00",
+  "collection_started_at": "2027-01-01T04:03:56+00:00",
   "citation_baseline": {
-    "at": "2026-12-30T22:31:01+00:00",
+    "at": "2026-12-31T23:41:30+00:00",
     "edges": [
       "W2600019305|10.1002/jsp2.1150",
       "W2624450472|10.1016/j.jot.2017.02.001",
@@ -149727,7 +149727,8 @@
       "W7253931045|10.1002/jsp2.1150",
       "W7253956421|10.1002/jsp2.70187",
       "W7253962880|10.1002/jsp2.1150",
-      "W7254776580|10.1002/jsp2.70187"
+      "W7254776580|10.1002/jsp2.70187",
+      "W7255242931|10.1002/jsp2.1238"
     ],
     "dois": [
       "10.1002/jsp2.1013",
