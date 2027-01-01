@@ -68,3 +68,7 @@
 .editorial-features .feature-enlarge:hover img{transform:none}
 @media(min-width:651px){.editorial-features .feature-enlarge{height:100%;min-height:0}}
 @media(max-width:650px){.editorial-features .feature-enlarge{height:auto;min-height:0;aspect-ratio:4/3}}
+
+/* Locally supplied scientific figures have a white canvas, matching their paper backgrounds. */
+.editorial-features .feature-visual.has-supplied-figure:not(.is-illustration) .feature-enlarge{background:#fff}
+.feature-image-dialog:not(.is-illustration) img{background:#fff}

@@ -56,19 +56,21 @@
     dialog.querySelector('h2').textContent=frame.querySelector('.feature-caption').textContent;
     const enlarged=dialog.querySelector('img');enlarged.src=image.currentSrc||image.src;enlarged.alt=image.alt;
     dialog.querySelector('a').href=frame.querySelector('figcaption a').href;
+    dialog.querySelector('a').textContent=frame.classList.contains('has-supplied-figure')?'Open study source ↗':'Open original figure source ↗';
     dialog.showModal();
   }
   slides.forEach(slide=>{
     const frame=slide.querySelector('figure'),button=frame.querySelector('button'),img=button.querySelector('img'),caption=frame.querySelector('.feature-caption');
     const local=img.dataset.localFallback;
-    frame.classList.add('is-illustration');
+    const supplied=img.hasAttribute('data-featured-local');
+    frame.classList.toggle('is-illustration',!supplied);
     function fallback(){
       if(!frame.classList.contains('is-illustration')){
         frame.classList.add('is-illustration');img.alt='Conceptual illustration associated with the featured publication';caption.textContent='Study illustration';img.src=local;
       }else{button.hidden=true;caption.textContent='Figure available from the original source'}
     }
     img.addEventListener('error',fallback);
-    if(window.SitePrivacy?.allows('external')&&img.dataset.externalSrc){
+    if(!supplied&&window.SitePrivacy?.allows('external')&&img.dataset.externalSrc){
       frame.classList.remove('is-illustration');img.referrerPolicy='no-referrer';img.alt=img.dataset.externalAlt||img.alt;caption.textContent=caption.dataset.originalCaption;img.src=img.dataset.externalSrc;
     }
     if(img.complete&&!img.naturalWidth)fallback();
