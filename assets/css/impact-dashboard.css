@@ -270,3 +270,46 @@
 .ia-two{gap:16px;margin-top:18px}
 .ia-endnote{padding-bottom:12px}
 @media(max-width:600px){.impact-main{padding-top:24px;padding-bottom:15px}.impact-intro{margin-bottom:18px}.impact-card{padding:14px;margin-bottom:12px}.impact-card-header{margin-bottom:12px}.ia-quicknav{margin-bottom:12px}.ia-tabs{margin-bottom:12px}.ia-tab{padding:9px}}
+
+/* Compact citation tables and uniform heatmap rows. */
+.impact-table th,.impact-table td{vertical-align:middle}
+.impact-table th{font-size:.75rem;letter-spacing:.015em;text-transform:none}
+.impact-table .ia-numeric{text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums}
+.impact-table th.ia-numeric .ia-sort-header{justify-content:center;text-align:center;width:100%}
+.impact-paper-table{table-layout:fixed;min-width:560px;font-size:.86rem}
+.impact-paper-table .impact-publication-col{width:67%}
+.impact-paper-table .impact-year-col{width:9%}
+.impact-paper-table .impact-count-col{width:12%}
+.impact-paper-table td:first-child{width:auto;max-width:none;overflow-wrap:anywhere}
+.impact-paper-table td:not(:first-child){font-size:.86rem;font-weight:600}
+.impact-paper-table th,.impact-paper-table td{padding:12px 13px}
+.impact-paper-table th .ia-sort-header{font-size:.78rem}
+.impact-observation-table td:first-child{width:auto;max-width:none}
+.ia-table .ia-numeric{white-space:normal;line-height:1.45}
+.ia-table th{font-size:.73rem}
+.ia-table td{vertical-align:middle}
+.ia-compact-numbers{table-layout:fixed;min-width:460px;font-size:.84rem}
+.ia-compact-numbers td:first-child{width:28%;min-width:0;max-width:none}
+.ia-compact-numbers th:first-child{width:28%}
+.ia-compact-numbers th,.ia-compact-numbers td{padding:12px 9px}
+.ia-history-toggle{display:inline-flex;align-items:center;gap:8px;align-self:end;min-height:38px;font-size:.78rem;color:#a8c6cf;padding:0 5px;cursor:pointer}
+.ia-history-toggle input{accent-color:#65ded4;width:15px;height:15px}
+.ia-history-toggle:has(input:disabled){opacity:.45;cursor:default}
+.ia-root .impact-heatmap{table-layout:fixed;min-width:max(750px,calc(306px + var(--heatmap-years,10) * 52px));width:100%}
+.ia-root .impact-heatmap thead th:first-child,.ia-root .impact-heatmap tbody th{width:300px;min-width:300px;max-width:300px}
+.ia-root .impact-heatmap tbody tr{height:50px}
+.ia-root .impact-heatmap tbody th,.ia-root .impact-heatmap tbody td{height:50px;padding:6px 8px;box-sizing:border-box;vertical-align:middle}
+.ia-root .impact-heatmap tbody td{width:48px;min-width:48px}
+.ia-root .impact-heatmap .ia-heatmap-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;line-height:1.45;max-height:2.9em;overflow-wrap:anywhere;color:inherit}
+.ia-geography-table{min-width:650px;font-size:.81rem}
+.ia-geography-table td:first-child{min-width:180px}
+.ia-geography-table .ia-aggregate-row td{background:rgba(77,135,226,.15);color:#b2d3ff;border-top:1px solid rgba(119,168,244,.48);border-bottom:1px solid rgba(119,168,244,.48);font-weight:700}
+.ia-map-key{margin-top:6px}
+@media(max-width:620px){
+ .impact-paper-table{font-size:.77rem;min-width:540px}
+ .impact-paper-table td:not(:first-child),.impact-paper-table th .ia-sort-header{font-size:.73rem}
+ .impact-paper-table th,.impact-paper-table td{padding:10px 8px}
+ .ia-root .impact-heatmap{min-width:max(650px,calc(216px + var(--heatmap-years,10) * 52px))}
+ .ia-root .impact-heatmap thead th:first-child,.ia-root .impact-heatmap tbody th{width:210px;min-width:210px;max-width:210px}
+ .ia-compact-numbers,.ia-geography-table{font-size:.76rem}
+}

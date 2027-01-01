@@ -384,5 +384,24 @@ test('overview stays compact with four cards and initializes the shared analytic
   assert(css.includes('#impact-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}'));
   assert(css.includes('@media(max-width:950px){.impact-page #impact-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}'));
   assert(!js.includes(" $('kpi-papers')"));
-  assert(js.includes("renderCitationChanges();renderPapersChart();renderTable();"));
+  assert(js.includes("renderCitationChanges();renderPapersChart();"));
+});
+
+test('population-normalized geography deduplicates EU citing papers, includes all 27 populations, and never invents missing denominators',()=>{
+ const members='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
+ const pop=Object.fromEntries(members.map(c=>[c,1e6]));pop.US=2e6;
+ const a={id:'W1',countries:['DE','IT','DE','US']},b={id:'W2',countries:['FR','US']},c={id:'W3',countries:['GB','XX']};
+ const g=metrics.populationGeography([a,a,b,c],pop);
+ assert.equal(g.eu.count,2);assert.equal(g.eu.residents,27e6);
+ assert.equal(g.eu.perMillion,2/27);
+ assert.equal(g.rows.find(x=>x.code==='DE').perMillion,1);
+ assert.equal(g.rows.find(x=>x.code==='US').perMillion,1);
+ assert.equal(g.rows.find(x=>x.code==='XX').perMillion,null);
+ delete pop.FR;assert.equal(metrics.populationGeography([a,b],pop).eu.perMillion,null);
+});
+test('population file has every EU denominator and covers all principal cited countries',()=>{
+ const {year,population}=require('../impact-data/country-population.json');
+ assert.equal(year,2025);assert.equal(Object.keys(population).length,218);
+ const eu=metrics.populationGeography([],population).eu;assert.equal(eu.residents,452018246);
+ for(const c of ['CN','US','JP','CH','GB','IT','IN','NL','TW'])assert.ok(population[c]>0);
 });

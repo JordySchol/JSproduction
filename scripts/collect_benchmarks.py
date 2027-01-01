@@ -1,4 +1,4 @@
-"""Monthly OpenAlex author-level comparison, independent of DOI citation history.
+"""Weekly OpenAlex author-level comparison, independent of DOI citation history.
 
 The only saved output is aggregate measurements. Missing or partial data never
 become zeroes. All APIs use the existing OPENALEX_API_KEY if configured.
@@ -38,7 +38,7 @@ NETWORK_LIMIT = 5000
 SEED = 2017
 MIN_SAMPLE = 30
 MIN_DEBUT_SAMPLE = 200
-METHODOLOGY_VERSION = 2
+METHODOLOGY_VERSION = 3
 
 
 def number(v):
@@ -243,8 +243,10 @@ def build_group(profile, peers, year, method, population=None, requested=None):
 
 def exact_ranks(client, group, profile, annual_year, filters=""):
     """Population counts for directly filterable author metrics, excluding target."""
-    n = client.total(filters)
-    # The target is always an eligible, nonempty profile and matches its own topics.
+    cond = lambda f: ",".join(x for x in (filters, f) if x)
+    eligible = cond("works_count:>0")
+    n = client.total(eligible)
+    # The target has at least one indexed work and matches the requested topics.
     if n < 2:
         return
     group["population"] = n - 1
@@ -252,11 +254,22 @@ def exact_ranks(client, group, profile, annual_year, filters=""):
         value = metric(profile, key, annual_year)
         if field is None or value is None or value != int(value):
             continue
-        cond = lambda f: ",".join(x for x in (filters, f) if x)
-        less = client.total(cond(f"{field}:<{int(value)}")) if value else 0
-        equal = client.total(cond(f"{field}:{int(value)}")) - 1
-        greater = n - 1 - less - equal
-        if min(less, equal, greater) < 0:
+        # Query all three buckets independently; missing metric values must not
+        # be silently assigned to the higher-than-target group. Avoid repeated
+        # works_count filters by excluding zero-work profiles explicitly there.
+        if field == "works_count":
+            zero = client.total(cond("works_count:0"))
+            less = client.total(cond(f"{field}:<{int(value)}")) - zero if value > 1 else 0
+            equal = client.total(cond(f"{field}:{int(value)}")) - 1
+            greater = client.total(cond(f"{field}:>{int(value)}"))
+        else:
+            scoped = lambda f: eligible + "," + f
+            less = client.total(scoped(f"{field}:<{int(value)}")) if value else 0
+            equal = client.total(scoped(f"{field}:{int(value)}")) - 1
+            greater = client.total(scoped(f"{field}:>{int(value)}"))
+        if min(less, equal, greater) < 0 or less + equal + greater != n - 1:
+            # An unsupported filter, missing metrics, or concurrent index
+            # updates can produce inconsistent counts. Keep the sampled rank.
             continue
         result = rank(value, less, equal, greater)
         if result:
@@ -280,8 +293,8 @@ def collect(client, analytics, prior, now):
     # If profile classifications change, do not assume the target remains
     # in the fixed topic population. Keep sampled methods if it is not.
     topic_filter = "topics.id:" + "|".join(t["id"] for t in topics)
-    global_sample = client.sample(GLOBAL_SAMPLE)
-    field_sample = client.sample(FIELD_SAMPLE, topic_filter)
+    global_sample = client.sample(GLOBAL_SAMPLE, "works_count:>0")
+    field_sample = client.sample(FIELD_SAMPLE, topic_filter + ",works_count:>0")
     debut_year = 2017
     global_debut = [p for p in global_sample if verified_initial_year(p) == debut_year]
     field_debut = [p for p in field_sample if verified_initial_year(p) == debut_year]

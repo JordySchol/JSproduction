@@ -237,8 +237,8 @@ function renderObservationTable(series,denom){
  const sources=series.map(item=>item.name).filter(name=>entries.some(p=>p.source===name));
  const header=body.closest('table').tHead.rows[0];
  header.replaceChildren();
- for(const title of ['Recorded date',...sources,'Papers measured','Value status']){
-  const th=document.createElement('th');th.textContent=title;th.scope='col';header.append(th);
+ for(const title of ['Recorded date',...sources,'Papers measured']){
+  const th=document.createElement('th');th.textContent=title;th.scope='col';th.classList.add('ia-numeric');header.append(th);
  }
  body.replaceChildren();
  for(const [label,row] of rows){
@@ -248,9 +248,10 @@ function renderObservationTable(series,denom){
   };
   const tr=document.createElement('tr');
   const counts=sources.map(name=>row.has(name)?fmt(row.get(name).value):'–');
-  for(const value of [label,...counts,summary(p=>p.coverage+'/'+denom),summary(p=>p.estimatedCount?p.estimatedCount+' estimated':'Recorded')]){
-   const td=document.createElement('td');td.textContent=value;td.style.whiteSpace='nowrap';tr.append(td);
+  for(const value of [label,...counts,summary(p=>p.coverage+'/'+denom)]){
+   const td=document.createElement('td');td.textContent=value;td.classList.add('ia-numeric');td.style.whiteSpace='nowrap';tr.append(td);
   }
+  tr.title=[...row].map(([name,p])=>name+': '+p.coverage+'/'+denom+' measured'+(p.estimatedCount?' · '+p.estimatedCount+' approximate values':'')).join(' · ');
   body.append(tr);
  }
  details.hidden=!rows.size;
@@ -259,9 +260,7 @@ let paperSortColumn='dimensions_citations',paperSortDescending=true,paperExpande
 function renderTable() {
  const body=$('impact-paper-rows');body.replaceChildren();
  const snap=current();
- const month=$('impact-history-month')?.value||'';
- const hist=p=>historical?.observation(p.doi,month)||null;
- const value=(p,k)=>k==='title'?(p.title||''):k==='year'?p.year:k==='historical_dimensions'?hist(p)?.value??null:valid(snap?.papers?.[p.doi.toLowerCase()]?.[k]);
+ const value=(p,k)=>k==='title'?(p.title||''):k==='year'?p.year:valid(snap?.papers?.[p.doi.toLowerCase()]?.[k]);
  const sorted=papers.slice().sort((a,b)=>{
   const x=value(a,paperSortColumn),y=value(b,paperSortColumn);
   if(x===null||x===undefined)return y===null||y===undefined?0:1;
@@ -274,23 +273,21 @@ function renderTable() {
  $('impact-expand-papers').setAttribute('aria-expanded',String(paperExpanded));
  (paperExpanded?sorted:sorted.slice(0,15)).forEach(p=>{
   const tr=document.createElement('tr'),data=snap?.papers?.[p.doi.toLowerCase()]||{};
-  function td(val){const c=document.createElement('td');c.textContent=String(val);tr.append(c);return c}
+  function td(val){const c=document.createElement('td');c.textContent=String(val);c.className='ia-numeric';tr.append(c);return c}
   const first=document.createElement('td'),link=document.createElement('a');
   link.href=p.url||'https://doi.org/'+p.doi;link.target='_blank';link.rel='noopener noreferrer';link.textContent=p.title;
   const meta=document.createElement('span');meta.className='impact-doi';meta.textContent=p.journal+' · '+p.doi;
   first.append(link,meta);tr.append(first);
   td(p.year);['dimensions_citations','openalex_citations'].forEach(k=>td(fmt(valid(data[k]))));
-  const historic=hist(p);const historicTd=td(historic?fmt(historic.value)+(historic.estimated?' (est.)':''):'N/A');
-  if(historic?.estimated)historicTd.setAttribute('title','Formula-derived workbook estimate');
   body.append(tr);
  });
 }
 function makePaperTableSortable(){
  $('impact-expand-papers').addEventListener('click',()=>{paperExpanded=!paperExpanded;renderTable();});
  const heads=document.querySelectorAll('.impact-table:has(#impact-paper-rows) thead th');
- const keys=['title','year','dimensions_citations','openalex_citations','historical_dimensions'];
+ const keys=['title','year','dimensions_citations','openalex_citations'];
  heads.forEach((th,index)=>{
-  const label=th.textContent.trim(),btn=document.createElement('button');btn.type='button';btn.className='ia-sort-header';btn.textContent=label+' ↕';th.replaceChildren(btn);
+  const label=th.textContent.trim(),btn=document.createElement('button');btn.type='button';btn.className='ia-sort-header';btn.textContent=label+(keys[index]===paperSortColumn?' ↓':' ↕');if(keys[index]===paperSortColumn)th.setAttribute('aria-sort','descending');th.replaceChildren(btn);
   btn.addEventListener('click',()=>{
    paperSortDescending=paperSortColumn===keys[index]?!paperSortDescending:true;
    paperSortColumn=keys[index];
@@ -379,9 +376,8 @@ async function init() {
   ready=true;renderKpis();renderPapersChart();renderTable();makePaperTableSortable();
   monthlyPromise.then(monthlyResult=>{
    try{if(monthlyResult&&globalThis.ImpactHistorical){historical=globalThis.ImpactHistorical.prepare(monthlyResult,papers.map(p=>p.doi));
-    const month=$('impact-history-month');if(month){month.replaceChildren();for(const value of historical.months.slice().reverse()){const option=document.createElement('option');option.value=value;option.textContent=observationLabel({date:value+'-01',datePrecision:'month'});month.append(option);}month.value=historical.months.at(-1)||'';month.disabled=!historical.months.length;}
-    renderCitationChanges();renderPapersChart();renderTable();}else{const month=$('impact-history-month');if(month?.options?.length)month.options[0].textContent='Historical data unavailable';}}
-   catch(error){const month=$('impact-history-month');if(month?.options?.length)month.options[0].textContent='Historical data unavailable';console.warn('Optional workbook history could not be read',error)}
+    renderCitationChanges();renderPapersChart();}}
+   catch(error){console.warn('Optional workbook history could not be read',error)}
   });
  }catch(error){
   $('impact-status').textContent='Unable to read history files. Check GitHub Pages deployment.';
@@ -390,7 +386,6 @@ async function init() {
  }
 }
 ['impact-frequency','impact-paper'].forEach(id=>$(id).addEventListener('change',renderPapersChart));
-$('impact-history-month')?.addEventListener('change',renderTable);
 document.querySelectorAll('#impact-provider-switches input').forEach(el=>el.addEventListener('change',renderPapersChart));
 $('impact-download-papers').addEventListener('click',()=>{if(ready)downloadPapers()});
 $('impact-download-profile').addEventListener('click',()=>{if(ready)downloadProfiles()});

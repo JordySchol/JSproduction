@@ -9,7 +9,7 @@
 <meta name="description" content="Unlisted, historical bibliography impact monitoring dashboard.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-js-20261227.png"><link rel="icon" type="image/svg+xml" href="/favicon-js-20261227.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-js-20261227.png">
 <link rel="stylesheet" href="assets/css/style.css?v=20261218clean">
-<link rel="stylesheet" href="assets/css/impact-dashboard.css?v=20261218clean">
+<link rel="stylesheet" href="assets/css/impact-dashboard.css?v=20270101stats">
 <link rel="stylesheet" href="assets/css/impact-benchmarks.css?v=20261216guide">
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="assets/css/site-privacy.css?v=20261216dashboard"><script src="assets/js/site-privacy.js?v=20261216dashboard"></script><link rel="canonical" href="https://jordyschol.com/impact-history.html"><meta property="og:type" content="website"><meta property="og:title" content="Research impact history | Jordy Schol"><meta property="og:description" content="Explore publication citations, research impact and bibliometric trends over time."><meta property="og:url" content="https://jordyschol.com/impact-history.html"><link rel="stylesheet" href="assets/css/site-search.css"><script src="assets/js/site-search.js" defer></script></head>
 <body class="impact-page">
@@ -71,14 +71,14 @@
  <section class="impact-card" aria-labelledby="paper-trend-title">
   <div class="impact-card-header"><div><h2 id="paper-trend-title">Citation history</h2><p>Compare Dimensions and OpenAlex for the entire curated publication collection or any individual publication.</p></div><label class="impact-frequency-label">Frequency<select id="impact-frequency" aria-describedby="impact-frequency-note"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label></div>
   <label class="impact-paper-picker">Publication<select id="impact-paper"><option value="all">Entire collection (all tracked DOI papers)</option></select></label>
-  <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose citation series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="dimensions_history" checked> <span class="impact-dot" style="background:#bba6f6"></span>Dimensions (historical)</label></div>
+  <div class="impact-provider-switches" id="impact-provider-switches" aria-label="Choose citation series"><label><input type="checkbox" value="dimensions" checked> <span class="impact-dot dim"></span>Dimensions</label><label><input type="checkbox" value="openalex" checked> <span class="impact-dot open"></span>OpenAlex</label><label><input type="checkbox" value="dimensions_history"> <span class="impact-dot" style="background:#bba6f6"></span>Dimensions (historical)</label></div>
   <div id="impact-collection-notice" class="impact-hint"></div><p class="impact-time-sr-only" id="impact-frequency-note">Daily uses recorded observations; older monthly records retain their original precision.</p>
   <div class="impact-graph-area" id="impact-graph-area"><svg id="impact-plot" viewBox="0 0 960 350" role="img" aria-label="Citation history by publication and source"></svg><div class="impact-graph-empty" id="impact-plot-empty">No observations for the selected series.</div></div>
   <div class="impact-chart-foot"><span id="impact-trend-legend">Collection citation totals</span><span id="impact-trend-period">Recorded observations</span></div>
   <p id="impact-citation-hover-hint" class="impact-hint">Hover, focus or tap a daily or weekly point to see newly detected citing publications.</p>
-  <p id="impact-history-key" class="impact-hint" hidden>Dashed lilac: historical monthly Dimensions records. Workbook dates have month precision; estimates and source coverage are indicated in tooltips and the table.</p>
+  <p id="impact-history-key" class="impact-hint" hidden>Dashed lilac: historical monthly Dimensions records. Earlier observations have month precision; coverage and approximate values are indicated in tooltips.</p>
   <button class="impact-action impact-action-secondary" id="impact-download-profile" type="button">Export selected citation comparison CSV ↓</button>
-  <details class="ia-details" id="impact-observation-details" hidden><summary>View citation history table</summary><div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Recorded date</th><th>Source</th><th>Citations</th><th>Papers measured</th><th>Value status</th></tr></thead><tbody id="impact-observation-rows"></tbody></table></div></details>
+  <details class="ia-details" id="impact-observation-details" hidden><summary>View citation history table</summary><div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table impact-observation-table"><thead><tr><th>Recorded date</th><th>Citations</th><th>Papers measured</th></tr></thead><tbody id="impact-observation-rows"></tbody></table></div></details>
  </section>
  <section class="impact-card bench-section" id="impact-benchmarks" aria-labelledby="bench-title">
   <div class="impact-card-header"><div><h2 id="bench-title">Researcher benchmarks</h2><p>Compare research indicators across OpenAlex author cohorts. Select a comparison group and metric to explore relative standing.</p></div></div>
@@ -96,7 +96,7 @@
    </div>
    <div class="bench-panel bench-trend"><h3>Percentile history</h3><svg id="bench-line" viewBox="0 0 620 260" role="img" aria-label="Monthly percentile history, 0 to 100 percent"></svg><p class="impact-hint" id="bench-chart-note">Rank history begins with the first successful comparison.</p></div>
   </div>
-  <div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Comparison group</th><th>Percentile</th><th>Peer median</th><th>Peer mean</th><th>Peers ranked</th><th>Method</th></tr></thead><tbody id="bench-rows"><tr><td colspan="6">Awaiting measured comparisons.</td></tr></tbody></table></div>
+  <div class="impact-table-scroll ia-table-scroll"><table class="impact-table ia-table"><thead><tr><th>Comparison group</th><th class="ia-numeric">Percentile</th><th class="ia-numeric">Peer median</th><th class="ia-numeric">Peer mean</th><th class="ia-numeric">Peers ranked</th><th>Method</th></tr></thead><tbody id="bench-rows"><tr><td colspan="6">Awaiting measured comparisons.</td></tr></tbody></table></div>
   <details class="ia-details bench-explainer">
    <summary>How to interpret the benchmarks</summary>
    <div class="bench-guide">
@@ -124,10 +124,10 @@
     <p>All benchmarks use <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a> author-profile data, with the reference profile matched through a verified ORCID. These data have a different scope from the Dimensions citation counts and curated publication collection elsewhere on this page.</p>
     <ul>
      <li><strong>Index population:</strong> direct OpenAlex index counts for global and topic-based comparisons, where the selected metric supports them.</li>
-     <li><strong>Sample estimate:</strong> reproducible seeded samples of up to 10,000 authors for global and topical comparisons. The 2017 groups are eligible subsets of those samples; at least 200 valid peers are required to display a debut-cohort rank.</li>
+     <li><strong>Sample estimate:</strong> reproducible seeded samples of up to 10,000 authors for global and topical comparisons. The 2017 groups are eligible subsets of those samples; at least 200 valid peers are required to display a debut-cohort rank. These smaller, conditional samples give approximate ranks, not exact population rankings.</li>
      <li><strong>Retrieved network:</strong> matched OpenAlex profiles from co-author and citing-author records; larger networks are sampled (up to 5,000 author IDs). Incomplete source coverage can affect these comparisons.</li>
     </ul>
-    <p>The peer mean and median describe the measured sample or retrieved profiles, even when the percentile is calculated from index-wide counts. The number of peers ranked is therefore not always the total size of the comparison group.</p>
+    <p>The peer mean and median describe the measured sample or retrieved profiles, even when the percentile is calculated from index-wide counts. The number of peers ranked is therefore not always the number used to calculate descriptive statistics.</p>
     <h3>How should changes over time be interpreted?</h3>
     <p>Benchmarks are refreshed weekly, with the latest observation saved for each month. The history chart uses recorded peer comparisons only; no past rankings are reconstructed from citation totals. Changes can reflect research activity, new indexing, author-profile corrections or sampling differences, not necessarily a change in research quality. Gaps indicate missing or non-comparable data, and the annual citation metric changes its reference year each January.</p>
    </div>
@@ -135,10 +135,9 @@
  </section>
 
  <section class="impact-card" aria-labelledby="paper-table-title">
-  <div class="impact-card-header"><div><h2 id="paper-table-title">Paper citations</h2><p>Current citation counts alongside a selectable historical Dimensions month.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
-  <div class="ia-controls"><label class="ia-control" for="impact-history-month">Historical Dimensions month<select id="impact-history-month" disabled><option value="">Historical data loading…</option></select></label></div>
+  <div class="impact-card-header"><div><h2 id="paper-table-title">Paper citations</h2><p>Latest indexed citation counts for each publication.</p></div><button class="impact-action" id="impact-download-papers" type="button">Export paper history CSV ↓</button></div>
   <div class="ia-table-toggle"><button class="impact-action impact-action-secondary" type="button" id="impact-expand-papers" aria-expanded="false">Show all papers</button><span id="impact-paper-visible-count"></span></div>
-  <div class="impact-table-scroll impact-bibliography-scroll"><table class="impact-table"><thead><tr><th>Publication</th><th>Year</th><th>Dimensions (latest)</th><th>OpenAlex (latest)</th><th>Dimensions (historical)</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="5">Loading bibliography…</td></tr></tbody></table></div>
+  <div class="impact-table-scroll impact-bibliography-scroll"><table class="impact-table impact-paper-table"><colgroup><col class="impact-publication-col"><col class="impact-year-col"><col class="impact-count-col"><col class="impact-count-col"></colgroup><thead><tr><th>Publication</th><th class="ia-numeric">Year</th><th class="ia-numeric">Dimensions</th><th class="ia-numeric">OpenAlex</th></tr></thead><tbody id="impact-paper-rows"><tr><td colspan="4">Loading bibliography…</td></tr></tbody></table></div>
  </section>
  <section class="impact-card" aria-labelledby="recent-citations-title">
   <div class="impact-card-header"><div><h2 id="recent-citations-title">Recent citations</h2><p>Latest 10 citing papers by publication date. Expand to view up to 50.</p></div><span class="impact-recent-source" id="impact-recent-date">OpenAlex · loading</span></div>
@@ -686,7 +685,7 @@ window.addEventListener('pagehide',()=>closeForecast());
 </script>
 <script src="assets/js/impact-reveal.js?v=20261216reveal" defer></script>
 <script src="assets/js/impact-historical.js?v=20261216dimensions" defer></script>
-<script src="assets/js/impact-analytics.js?v=20261228weeklyfrequency" defer></script>
+<script src="assets/js/impact-analytics.js?v=20270101stats" defer></script>
 <style>
 .impact-citation-hover{position:fixed;z-index:10000;width:min(410px,calc(100vw - 24px));max-height:min(490px,calc(100vh - 24px));overflow:auto;overscroll-behavior:contain;background:#122c3b;color:#ddedf3;border:1px solid #487985;border-radius:12px;padding:12px 15px;box-sizing:border-box;box-shadow:0 12px 35px #020910b0;font-size:12px;line-height:1.5}
 .impact-citation-hover-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.impact-citation-hover-head strong{font-size:13px;color:#a2e7dc}.impact-citation-hover-head button{flex:none;cursor:pointer;background:transparent;color:#d7edf1;border:1px solid #466572;border-radius:5px;font-size:17px;line-height:1.1;padding:2px 7px}
@@ -694,8 +693,8 @@ window.addEventListener('pagehide',()=>closeForecast());
 #impact-plot .impact-mark[role=button]{cursor:pointer}#impact-plot .impact-mark[role=button]:focus-visible{outline:none;stroke:#e4fff9;stroke-width:2px}
 </style>
 <script src="assets/js/impact-citation-details.js?v=20261228citations" defer></script>
-<script src="assets/js/impact-dashboard.js?v=20261228citations" defer></script>
-<script src="assets/js/impact-benchmarks.js?v=20261216neutralguide" defer></script>
+<script src="assets/js/impact-dashboard.js?v=20270101stats" defer></script>
+<script src="assets/js/impact-benchmarks.js?v=20270101stats" defer></script>
 
 </body>
 </html>

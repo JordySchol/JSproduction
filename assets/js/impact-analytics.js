@@ -370,6 +370,21 @@
     return {rows: [...countries].map(([code, count]) => ({code, count})).sort((a, b) => b.count - a.count || a.code.localeCompare(b.code)), unknown};
   }
 
+  const EU27 = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];
+  function populationGeography(works, populations = {}) {
+    const unique = uniqueCitingWorks(works), countries = countryRows(unique);
+    const members = new Set(EU27);
+    const population = code => valid(populations[code]) > 0 ? populations[code] : null;
+    const rate = (count, residents) => residents > 0 ? count * 1e6 / residents : null;
+    const rows = countries.rows.map(row => {
+      const residents = population(row.code);
+      return {...row, residents, perMillion: rate(row.count, residents)};
+    });
+    const euCount = unique.filter(work => (work.countries || []).some(code => members.has(code))).length;
+    const euPopulation = EU27.every(code => population(code) !== null) ? sum(EU27.map(population)) : null;
+    return {...countries, rows, eu: {code:'EU',count:euCount,residents:euPopulation,perMillion:rate(euCount,euPopulation)}};
+  }
+
   function frequentResearchers(works) {
     const researchers = new Map();
     uniqueCitingWorks(works).forEach(work => {
@@ -512,13 +527,19 @@
       if (!rows.length) {empty(parent, options.empty || 'No data available for this selection.'); return;}
       const wrapper = el('div', 'impact-table-scroll ia-table-scroll');
       if (options.label) {wrapper.setAttribute('role', 'region'); wrapper.setAttribute('aria-label', options.label); wrapper.tabIndex = 0;}
-      const result = el('table', 'impact-table ia-table'), head = el('thead'), tr = el('tr'), body = el('tbody');
+      const result = el('table', 'impact-table ia-table' + (options.className ? ' '+options.className : '')), head = el('thead'), tr = el('tr'), body = el('tbody');
+      const centered = headings.map((heading,index) => options.centered?.includes(index) ||
+        /^(?:citation year|publication age|age in years|collection rank|interval ending|month ending|observed date)$/i.test(heading) ||
+        rows.some(row => sortValue(row[index]).type==='number') &&
+        rows.every(row => sortValue(row[index]).type!=='string') ||
+        /^(?:citations|growth|net change|change \/ day|matched papers|annual \/ growth coverage|citation \/ fwci coverage|field percentile|measured papers|approximate ages)/i.test(heading));
+      const pinned = options.pinnedRows || [];
       let orderColumn=-1, orderDirection=-1;
-      const draw = data => {body.replaceChildren();data.forEach(row => {
-        const line = el('tr');row.forEach(value => {const cell=el('td');if(value?.nodeType)cell.append(value);else cell.textContent=String(value??'N/A');line.append(cell);});body.append(line);
+      const draw = data => {body.replaceChildren();[...pinned,...data].forEach(row => {
+        const line = el('tr', pinned.includes(row) ? 'ia-aggregate-row' : '');row.forEach((value,index) => {const cell=el('td',centered[index]?'ia-numeric':'');if(value?.nodeType)cell.append(value);else cell.textContent=String(value??'N/A');line.append(cell);});body.append(line);
       });};
       headings.forEach((heading,index) => {
-        const th=el('th');th.scope='col';const button=el('button','ia-sort-header',heading+' ↕');button.type='button';button.title='Sort by '+heading;
+        const th=el('th',centered[index]?'ia-numeric':'');th.scope='col';const button=el('button','ia-sort-header',heading+' ↕');button.type='button';button.title='Sort by '+heading;
         button.addEventListener('click',()=>{
           orderDirection=orderColumn===index?-orderDirection:-1;orderColumn=index;
           tr.querySelectorAll('th').forEach(cell=>cell.removeAttribute('aria-sort'));
@@ -544,6 +565,12 @@
       select.value = initial; label.append(select); parent.append(label);
       if (onChange) select.addEventListener('change', () => onChange(select.value));
       return select;
+    };
+    const historyToggle = (parent,id,onChange) => {
+      const label=el('label','ia-history-toggle'), input=el('input');
+      input.id=id;input.type='checkbox';input.checked=false;input.disabled=!workbook.length;
+      label.append(input,el('span','','Dimensions (historical)'));
+      parent.append(label);input.addEventListener('change',()=>onChange(input.checked));return input;
     };
     const section = (parent, id, numberLabel, title, description, badges) => {
       const card = el('section', 'impact-card impact-analytics-card'); card.id = id;
@@ -682,7 +709,7 @@
     }
 
     const responses = await Promise.allSettled([
-      json('impact-data/analytics.json'), json('impact-data/history.json'), json('publications.json'), json('impact-data/world-map.json'), json('scholarly-outputs.json'), json('impact-data/imported-monthly-history.json'), json('impact-data/author-portraits.json')
+      json('impact-data/analytics.json'), json('impact-data/history.json'), json('publications.json'), json('impact-data/world-map.json'), json('scholarly-outputs.json'), json('impact-data/imported-monthly-history.json'), json('impact-data/author-portraits.json'), json('impact-data/country-population.json')
     ]);
     const read = (index, fallback) => responses[index].status === 'fulfilled' ? responses[index].value : fallback;
     const history = read(1, {snapshots: []}), bibliography = read(2, []), world = read(3, null), otherOutputs = read(4, {});
@@ -856,7 +883,8 @@
       return button;
     }
     let velocityMetric = 'openalex_citations', indexMetric = workbook.length ? 'dimensions_citations' : 'openalex_citations', rankMetric = 'citations', rankLimit = 10;
-    let excludeSelf = true, topicField = 'tags', heatmapLimit = 20;
+    let excludeSelf = true, topicField = 'tags', heatmapLimit = 20, geographyMode='rate';
+    let velocityHistorical=false, indexHistorical=false, growthHistorical=false;
     const focus = data.author || {orcid: '0000-0001-5489-2591'};
     root.replaceChildren();
     root.classList.add('ia-root');
@@ -965,35 +993,36 @@
       'Net indexed citation change between saved observations, using only papers measured at both dates.', ['measured', 'calculated']);
     const velocityControls = el('div', 'ia-controls'); velocity.append(velocityControls);
     control(velocityControls, 'Citation source', 'ia-velocity-provider', Object.entries(METRICS), velocityMetric, value => {velocityMetric = value; renderVelocity();});
+    const velocityHistoryToggle=historyToggle(velocityControls,'ia-velocity-history',checked=>{velocityHistorical=checked;renderVelocity();});
     const velocityBody = el('div'); velocity.append(velocityBody);
     function renderVelocity() {
       closeDetails?.();
       velocityBody.replaceChildren();
       const rows = velocityRows(history.snapshots, velocityMetric), last = rows.at(-1);
-      const imported = velocityMetric === 'dimensions_citations' ? workbookVelocityRows(workbook) : [];
+      velocityHistoryToggle.disabled=velocityMetric!=='dimensions_citations'||!workbook.length;
+      const imported = velocityMetric === 'dimensions_citations' && velocityHistorical ? workbookVelocityRows(workbook) : [];
       const latestRow = last || imported.at(-1);
       if (!latestRow) {
         empty(velocityBody, 'Two observations with matched papers are needed to measure citation velocity.');
       } else {
         const approximate = latestRow.approximateDays;
         const labelDate = approximate ? monthLabel : dateLabel;
-        stats(velocityBody, [['Net count change', signed(latestRow.change), latestRow.count + ' papers measured at both dates' + (approximate ? ' · workbook' : ' · automated')],
+        stats(velocityBody, [['Net count change', signed(latestRow.change), latestRow.count + ' papers measured at both dates'],
           ['Average daily change', signed(latestRow.perDay), 'Calculated over ' + (approximate ? 'approximately ' : '') + fmt(latestRow.days, 1) + ' days'],
           ['Change from baseline', latestRow.percent === null ? 'N/A' : formatPercent(latestRow.percent, true), labelDate(latestRow.from) + ' to ' + labelDate(latestRow.date)]]);
         const series = [];
-        if (rows.length) series.push({name: METRICS[velocityMetric] + ' automated daily change', points: rows.map(row => ({...row, value: row.perDay, source: 'Automated'}))});
-        if (imported.length) series.push({name: 'Dimensions workbook daily average (approx.)', color: '#bba6f6', historical: true,
+        if (rows.length) series.push({name: METRICS[velocityMetric] + ' daily change', points: rows.map(row => ({...row, value: row.perDay, source: 'Automated'}))});
+        if (imported.length) series.push({name: 'Dimensions (historical) daily average (approx.)', color: '#bba6f6', historical: true,
           points: imported.map(row => ({...row, value: row.perDay}))});
         lineChart(velocityBody, series, 'Average daily change in cumulative indexed citations',
           (dot,row) => gainCell(row,velocityMetric,row.approximateDays ? workbook : snapshots,dot));
         const intervals = [...rows.map(row => ({...row, source: 'Automated'})), ...imported].sort((a,b) => b.date.localeCompare(a.date));
-        table(velocityBody, ['Interval ending', 'Source', 'Net change', 'Change / day', 'Matched papers', 'Estimate'], intervals.map(row => [
-          row.approximateDays ? monthLabel(row.date) : dateLabel(row.date), row.source, gainCell(row, velocityMetric, row.approximateDays ? workbook : snapshots),
-          signed(row.perDay), row.count,
-          row.estimatedCount ? row.estimatedCount + ' estimated papers' : row.approximateDays ? 'Month precision' : 'Recorded'
-        ]), {label: 'Citation velocity intervals'});
+        table(velocityBody, ['Interval ending', 'Net change', 'Change / day', 'Matched papers'], intervals.map(row => [
+          row.approximateDays ? monthLabel(row.date) : dateLabel(row.date), gainCell(row, velocityMetric, row.approximateDays ? workbook : snapshots),
+          signed(row.perDay), row.count
+        ]), {label: 'Citation velocity intervals', centered:[0,1,2,3],className:'ia-compact-numbers'});
         velocityBody.append(note('Latest interval: '+latestRow.added+' newly measured and '+latestRow.dropped+' unmatched papers excluded. Each rate compares only papers with counts at both endpoints.'));
-        if (imported.length) velocityBody.append(note('Dashed purple: historical monthly averages, using the distance between calendar-month start anchors because exact observation days are unknown. Formula-derived counts are identified in the observation tooltips. Automated intervals retain their actual elapsed days; no cross-source daily interval is calculated.'));
+        if (imported.length) velocityBody.append(note('Dashed purple: earlier monthly averages use calendar-month start anchors because exact observation days are unknown. Formula-derived counts are identified in observation tooltips. Daily observations retain their actual elapsed days.'));
       }
       velocityBody.append(note('Changes reflect source-index updates and may include corrections.'));
     }
@@ -1006,20 +1035,21 @@
       annual.append(growthControls, growthBody);
       function renderDimensionsGrowth(lag) {
         growthBody.replaceChildren();
-        const rows = monthlyGrowthRows(workbook, snapshots, Number(lag)), last = rows.at(-1);
+        const rows = monthlyGrowthRows(growthHistorical ? workbook : [], snapshots, Number(lag)), last = rows.at(-1);
         if (last) {
           stats(growthBody, [['Cumulative citation growth', last.percent === null ? 'N/A' : formatPercent(last.percent, true), monthLabel(last.from) + ' to ' + monthLabel(last.date)],
-            ['Net citation change', signed(last.change), last.count + ' matched papers · ' + last.source]]);
+            ['Net citation change', signed(last.change), last.count + ' matched papers']]);
           lineChart(growthBody, [{name: Number(lag) === 12 ? 'Same-month year-on-year growth (%)' : 'Month-on-month growth (%)',
             color: '#bba6f6', points: rows.map(row => ({...row, value: row.percent, approximateDays: false}))}], 'Dimensions cumulative citation growth percentage');
-          table(growthBody, ['Month ending', 'Growth', 'Net change', 'Matched papers', 'Source', 'Estimated papers'], rows.slice().reverse().map(row => [
-            monthLabel(row.date), row.percent === null ? 'N/A' : formatPercent(row.percent, true), signed(row.change), row.count, row.source, row.estimatedCount || 'None'
-          ]), {label: 'Dimensions cumulative citation growth'});
-        } else empty(growthBody, 'No matching monthly observations for this comparison period yet.');
-        growthBody.append(note('Growth compares cumulative counts for the same papers in both months, not citations attributed to a citing-publication year. The latest available automated observation within a month takes priority if it overlaps the workbook; monthly dates are approximate and a zero baseline has no percentage. Formula-derived estimates are identified in tooltips and tables.'));
+          table(growthBody, ['Month ending', 'Growth', 'Net change', 'Matched papers'], rows.slice().reverse().map(row => [
+            monthLabel(row.date), row.percent === null ? 'N/A' : formatPercent(row.percent, true), signed(row.change), row.count
+          ]), {label: 'Dimensions cumulative citation growth',centered:[0,1,2,3],className:'ia-compact-numbers'});
+        } else empty(growthBody, 'No matching monthly observations for this comparison period. Enable historical Dimensions to include earlier records.');
+        growthBody.append(note('Growth compares cumulative counts for the same papers in both months, not citations attributed to a citing-publication year. The latest recorded observation within a month takes priority over earlier monthly records; monthly dates are approximate and a zero baseline has no percentage. Historical values may include approximate counts.'));
       }
-      control(growthControls, 'Growth period', 'ia-dimensions-growth-lag', [['12', 'Year-on-year (same month)'], ['1', 'Month-on-month']], '12', renderDimensionsGrowth);
-      renderDimensionsGrowth('12');
+      const growthPeriod=control(growthControls, 'Growth period', 'ia-dimensions-growth-lag', [['12', 'Year-on-year (same month)'], ['1', 'Month-on-month']], '1', renderDimensionsGrowth);
+      historyToggle(growthControls,'ia-growth-history',checked=>{growthHistorical=checked;renderDimensionsGrowth(growthPeriod.value);});
+      renderDimensionsGrowth('1');
     }
     annual.append(el('h3', '', 'OpenAlex citation-year growth'));
     const yearRows = annualRows(works, asOfYear), completed = yearRows.filter(row => !row.partialYear), lastFullYear = completed.at(-1), currentYear = yearRows.find(row => row.year === asOfYear);
@@ -1036,6 +1066,7 @@
       'Collection indices calculated independently for each citation provider.', ['measured', 'calculated']);
     const indexControls = el('div', 'ia-controls'); indexCard.append(indexControls);
     control(indexControls, 'Citation source', 'ia-index-provider', Object.entries(METRICS), indexMetric, value => {indexMetric = value; renderIndices();});
+    const indexHistoryToggle=historyToggle(indexControls,'ia-index-history',checked=>{indexHistorical=checked;renderIndices();});
     const indexBody = el('div'); indexCard.append(indexBody);
     function renderIndices() {
       indexBody.replaceChildren();
@@ -1044,18 +1075,19 @@
         ['Collection i10-index', current.measured ? fmt(current.i10) : 'N/A', 'Papers with at least 10 citations'],
         ['Papers with 100+ citations', current.measured ? fmt(current.hundred) : 'N/A', METRICS[indexMetric] + ' current collection']]);
       const days = snapshots.map(snapshot => ({date: snapshot.date, ...snapshotIndices(snapshot, indexMetric)}));
-      const historical = indexMetric === 'dimensions_citations' ? workbookIndexRows(workbook) : [];
+      indexHistoryToggle.disabled=indexMetric!=='dimensions_citations'||!workbook.length;
+      const historical = indexMetric === 'dimensions_citations' && indexHistorical ? workbookIndexRows(workbook) : [];
       const series = [];
       if (days.some(row => row.measured)) series.push(
-        {name: 'Automated h-index', color: '#69ded1', points: days.map(row => ({date: row.date, value: row.measured ? row.h : null, count: row.measured}))},
-        {name: 'Automated i10-index', color: '#79a9f5', points: days.map(row => ({date: row.date, value: row.measured ? row.i10 : null, count: row.measured}))}
+        {name: 'H-index', color: '#69ded1', points: days.map(row => ({date: row.date, value: row.measured ? row.h : null, count: row.measured}))},
+        {name: 'i10-index', color: '#79a9f5', points: days.map(row => ({date: row.date, value: row.measured ? row.i10 : null, count: row.measured}))}
       );
       if (historical.length) series.push(
-        {name: 'Workbook h-index', color: '#bba6f6', historical: true, points: historical.map(row => ({...row, value: row.measured ? row.h : null, count: row.measured}))},
-        {name: 'Workbook i10-index', color: '#d7bdfb', historical: true, points: historical.map(row => ({...row, value: row.measured ? row.i10 : null, count: row.measured}))}
+        {name: 'Historical h-index', color: '#bba6f6', historical: true, points: historical.map(row => ({...row, value: row.measured ? row.h : null, count: row.measured}))},
+        {name: 'Historical i10-index', color: '#d7bdfb', historical: true, points: historical.map(row => ({...row, value: row.measured ? row.i10 : null, count: row.measured}))}
       );
       if (series.length) lineChart(indexBody, series, 'Observed collection h-index and i10-index history');
-      if (historical.length) indexBody.append(note('Dashed lines are monthly workbook-derived collection indices; solid lines use automated observations. Formula-derived counts are identified in the observation tooltips. Each point uses the papers with counts at that date, so earlier coverage can be smaller and missing papers may make the index a lower bound. Current indices above remain automated.'));
+      if (historical.length) indexBody.append(note('Dashed lines represent earlier monthly collection indices; solid lines represent daily observations. Formula-derived counts are identified in the observation tooltips. Each point uses the papers with counts at that date, so earlier coverage can be smaller and missing papers may make the index a lower bound. Current indices above remain automated.'));
       if (current.measured && current.measured < current.expected) indexBody.append(note('Incomplete coverage: these indices are lower bounds for the curated collection, calculated from available papers.'));
       const milestones = milestoneRows(history.snapshots, indexMetric);
       const next = [100, 250, 500, 1000, 1500, 2000, 2500, 5000, 10000, 25000, 50000].find(value => current.total !== null && value > current.total);
@@ -1239,11 +1271,12 @@
       const max = Math.max(1, ...selected.flatMap(work => years.map(year => annualValue(work, year, asOfYear)).filter(value => value !== null)));
       const scroll = el('div', 'impact-heatmap-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', 'Publication citation heatmap, horizontally scrollable');
       const grid = el('table', 'impact-heatmap'), head = el('thead'), top = el('tr'), body = el('tbody');
+      grid.style.setProperty('--heatmap-years',String(years.length));
       let sortYear=null, sortDescending=true;
       const renderHeatRows = publications => {
         body.replaceChildren();
         publications.forEach(work => {
-          const row=el('tr'),label=el('th');label.scope='row';label.append(link(work.title||work.doi,'https://doi.org/'+encodeURI(work.doi)));row.append(label);
+          const row=el('tr'),label=el('th');label.scope='row';const title=link(work.title||work.doi,'https://doi.org/'+encodeURI(work.doi));title.className='ia-heatmap-title';title.title=work.title||work.doi;label.append(title);row.append(label);
           years.forEach(year=>{
             const value=annualValue(work,year,asOfYear),unpublished=(number(work.openalex_year)??number(work.year))>year;
             const cell=el('td',value===null?'ia-heatmap-missing':'',value===null?(unpublished?'':'N/A'):fmt(value));
@@ -1315,45 +1348,63 @@
 
     const mapCard = section(networks, 'ia-geography', '14 / GLOBAL CITATION MAP', 'Citation geography',
       'Countries attached to the institutional affiliations of authors of citing publications.', ['measured', 'calculated']);
+    const geoControls=el('div','ia-controls');mapCard.append(geoControls);
+    const populationData=read(7,{}), populations=populationData.population || {};
+    control(geoControls,'Map metric','ia-geography-metric',[['rate','Citing publications per million residents'],['count','Citing publications (total)']],geographyMode,value=>{geographyMode=value;renderGeography();});
     const mapBody = el('div'); mapCard.append(mapBody);
     let displayNames;
     try {displayNames = new Intl.DisplayNames(['en'], {type: 'region'});} catch (_) {displayNames = null;}
     const countryName = code => {try {return displayNames?.of(code) || code;} catch (_) {return code;}};
+    const rateLabel = value => value===null ? 'N/A' : value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4});
     function worldMap(parent, countries) {
       if (!Array.isArray(world?.features)) {empty(parent, 'Geographic basemap unavailable. All measured countries remain in the table below.'); return;}
-      const map = svgNode('svg', {viewBox: '0 0 960 480', role: 'img', 'aria-label': 'World map of citing author affiliation countries', class: 'impact-world-map'});
-      map.append(svgNode('title', {}, 'Citing-publication affiliation countries. Each work counts at most once per country.'));
+      const isRate=geographyMode==='rate', metric=row=>isRate?row.perMillion:row.count;
+      const metricLabel=isRate?'Citing publications per million residents':'Citing publications';
+      const map = svgNode('svg', {viewBox: '0 0 960 480', role: 'img', 'aria-label': 'World map: '+metricLabel, class: 'impact-world-map'});
+      map.append(svgNode('title', {}, metricLabel+'. Each citing work counts at most once per country.'));
       const project = point => [(point[0] + 180) / 360 * 960, (90 - point[1]) / 180 * 480];
       const pathFor = coordinates => coordinates.map(ring => ring.map((point, index) => (index ? 'L' : 'M') + project(point).join(',')).join(' ') + 'Z').join(' ');
-      const counts = new Map(countries.map(row => [row.code, row.count])), max = Math.max(1, ...countries.map(row => row.count));
+      const records=new Map(countries.map(row=>[row.code,row]));
+      const max=Math.max(0,...countries.map(row=>metric(row)??0)), scale=max||1;
+      const description=(code,name)=>{
+        const row=records.get(code), count=row?.count||0, rate=row?.perMillion??(populations[code]>0?0:null);
+        return name+': '+plural(count,'citing paper')+' · '+rateLabel(rate)+' per million residents';
+      };
       for (let lon = -150; lon < 180; lon += 30) {const x = project([lon, 0])[0]; map.append(svgNode('line', {x1: x, y1: 0, x2: x, y2: 480, class: 'ia-map-grid'}));}
       for (let lat = -60; lat <= 60; lat += 30) {const y = project([0, lat])[1]; map.append(svgNode('line', {x1: 0, y1: y, x2: 960, y2: y, class: 'ia-map-grid'}));}
       const points = [];
       world.features.forEach(feature => {
         const geometry = feature.geometry; if (!geometry) return;
         const polys = geometry.type === 'MultiPolygon' ? geometry.coordinates : geometry.type === 'Polygon' ? [geometry.coordinates] : [];
-        const code = feature.properties?.code, count = counts.get(code) || 0;
+        const code = feature.properties?.code, row=records.get(code), value=row?metric(row):0, name=feature.properties?.name||code||'Country';
         const path = svgNode('path', {d: polys.map(pathFor).join(' '), class: 'ia-country',
-          fill: count ? 'rgba(91,211,198,' + (.17 + .5 * Math.sqrt(count / max)) + ')' : '#163244'});
-        path.append(svgNode('title', {}, (feature.properties?.name || code || 'Country') + ': ' + (count ? count + ' citing publications' : 'No mapped citing publications in this selection')));
+          fill: value>0 ? 'rgba(91,211,198,' + (.17 + .5 * Math.sqrt(value / scale)) + ')' : '#163244'});
+        path.append(svgNode('title', {}, description(code,name)));
         map.append(path);
-        if (count && Array.isArray(feature.properties?.centroid)) points.push({code, count, name: feature.properties.name, point: project(feature.properties.centroid)});
+        if (value>0 && Array.isArray(feature.properties?.centroid)) points.push({code, value, name, point: project(feature.properties.centroid)});
       });
-      points.sort((a, b) => b.count - a.count).forEach(item => {
-        const circle = svgNode('circle', {cx: item.point[0], cy: item.point[1], r: 3.5 + 20 * Math.sqrt(item.count / max), class: 'ia-map-bubble', tabindex: 0});
-        circle.append(svgNode('title', {}, item.name + ': ' + plural(item.count, 'citing paper'))); map.append(circle);
+      points.sort((a, b) => b.value - a.value).forEach(item => {
+        const circle = svgNode('circle', {cx: item.point[0], cy: item.point[1], r: Math.max(2,22*Math.sqrt(item.value/scale)), class: 'ia-map-bubble', tabindex: 0,'aria-label':description(item.code,item.name)});
+        circle.append(svgNode('title', {}, description(item.code,item.name))); map.append(circle);
       });
       parent.append(map);
+      const key=el('div','ia-heatmap-key ia-map-key');key.append(el('span','','0'),el('i'),el('span','',isRate?rateLabel(max)+' / million':fmt(max)+' papers'),el('span','','Dark = no mapped papers or no denominator'));parent.append(key);
       globalThis.ImpactReveal?.register(map, 'citation-geography-map', 'map');
     }
     function renderGeography() {
-      mapBody.replaceChildren(); const selected = citingSelection(), countries = countryRows(selected);
+      mapBody.replaceChildren(); const selected = citingSelection(), countries = populationGeography(selected,populations);
       stats(mapBody, [['Citing publications', selected.length ? fmt(selected.length) : coverage.citing_status === 'complete' ? '0' : 'N/A', 'Unique indexed works in the current selection'],
         ['Affiliation countries', selected.length ? fmt(countries.rows.length) : 'N/A', 'Distinct reported country codes'],
         ['Country unavailable', selected.length ? fmt(countries.unknown) : 'N/A', 'Citing works without a usable affiliation country']]);
       if (selected.length) {
         worldMap(mapBody, countries.rows);
-        table(mapBody, ['Affiliation country', 'Citing publications', 'Share of selected citing works'], countries.rows.map(row => [countryName(row.code) + ' (' + row.code + ')', row.count, formatPercent(row.count / selected.length * 100)]), {label: 'Citation affiliation countries'});
+        const geoRow=(row,label)=>[label,row.count,formatPercent(row.count/selected.length*100),row.residents===null?'N/A':fmt(row.residents),rateLabel(row.perMillion)];
+        table(mapBody, ['Affiliation country / region', 'Citing publications', 'Share of citing works', 'Population (2025)', 'Per million residents'],
+          countries.rows.map(row=>geoRow(row,countryName(row.code)+' ('+row.code+')')),
+          {label:'Citation affiliation countries',centered:[1,2,3,4],className:'ia-geography-table',pinnedRows:[geoRow(countries.eu,'European Union (EU-27)')]});
+        const attribution=note('Population normalization: citing publications ÷ total resident population × 1,000,000. Denominators are 2025 estimates, not citizenship or researcher counts. Sources: ');
+        attribution.append(link('World Bank WDI','https://data.worldbank.org/indicator/SP.POP.TOTL'),document.createTextNode(' · '),link('Taiwan MOI (June 2025)','https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2025.pdf#page=52'),document.createTextNode('. The EU-27 row uses the combined population and unique papers with any member-state affiliation; it overlaps the country rows and is not mapped.'));
+        mapBody.append(attribution);
         const institutions = new Map();
         selected.forEach(work => {
           const ids = new Map(); (work.authors || []).forEach(author => (author.institutions || []).forEach(item => {if (item.id) ids.set(item.id, item);}));
@@ -1404,7 +1455,7 @@
   }
 
   return {valid, dailySnapshots, compareSnapshots, velocityRows, overviewCitationChange, workbookSnapshots, compareMonthly, workbookVelocityRows, monthlyGrowthRows, workbookIndexRows, indices, snapshotIndices, hIndexGoals, milestoneRows,
-    annualValue, annualRows, publicationAge, topicRows, uniqueCitingWorks, countryRows, frequentResearchers,
+    annualValue, annualRows, publicationAge, topicRows, uniqueCitingWorks, countryRows, populationGeography, frequentResearchers,
     networkData, authorshipRows, observedSeries, sortRows, concentration, citationIndependence, topicTrajectory, impactCohorts, init};
 });
 

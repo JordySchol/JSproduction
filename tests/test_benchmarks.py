@@ -49,12 +49,27 @@ class Benchmarks(unittest.TestCase):
     def test_exact_population_excludes_target_and_midrank(self):
         class Client:
             def total(self,f):
-                return 2 if ":<" in f else 3 if ":" in f else 10
+                field=f.split(",")[-1]
+                if f=="works_count:>0": return 10
+                if field=="works_count:0": return 0
+                if ":<" in field: return 2
+                if ":>" in field: return 5
+                return 3
         group=b.build_group(profile(5,20),[profile(1,2,"A20")],2025,"sample")
         b.exact_ranks(Client(),group,profile(5,20),2025)
         res=group["metrics"]["citations"]
         self.assertEqual((res["below"],res["equal"],res["above"],res["n"]),(2,2,5,9))
         self.assertEqual(res["method"],"population")
         self.assertAlmostEqual(res["percentile"],33.333,places=3)
+
+    def test_inconsistent_population_buckets_do_not_replace_sample(self):
+        class Client:
+            def total(self, f):
+                if f=="works_count:>0": return 100
+                return 2
+        subject=profile(5,20)
+        group=b.build_group(subject,[profile(1,2,"A"+str(i+20)) for i in range(40)],2025,"sample")
+        b.exact_ranks(Client(),group,subject,2025)
+        self.assertEqual(group["metrics"]["citations"]["method"],"sample")
 
 if __name__=="__main__":unittest.main()

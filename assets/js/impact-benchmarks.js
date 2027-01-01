@@ -11,7 +11,8 @@ const finite=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
 const fmt=v=>finite(v)?v.toLocaleString('en-US',{maximumFractionDigits:2}):'N/A';
 const pct=v=>finite(v)?v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'N/A';
 const method=r=>r?.method==='population'?'Index population':r?.method==='network'?'Retrieved network':'Sample estimate';
-function valid(r){return r&&finite(r.percentile)&&r.percentile<=100&&finite(r.n)&&r.n>0&&[r.below,r.equal,r.above].every(finite)&&r.below+r.equal+r.above===r.n}
+function valid(r){return r&&finite(r.percentile)&&r.percentile<=100&&Number.isInteger(r.n)&&r.n>0&&[r.below,r.equal,r.above].every(v=>Number.isInteger(v)&&v>=0)&&r.below+r.equal+r.above===r.n&&Math.abs(r.percentile-100*(r.below+r.equal/2)/r.n)<=.00051}
+function rankLabel(r){return r?pct(r.percentile):'N/A'}
 function getMeasurement(snapshot,cohort,metric){if(['debut2017','field2017'].includes(cohort)&&(snapshot?.methodology_version||0)<2)return null;const r=snapshot?.cohorts?.[cohort]?.metrics?.[metric];return valid(r)?r:null}
 function history(data,cohort,metric){
  const ordered=(data?.snapshots||[]).filter(s=>/^\d{4}-(0[1-9]|1[0-2])$/.test(s.month)).sort((a,b)=>a.month.localeCompare(b.month));
@@ -67,9 +68,9 @@ function mount(doc,data){
   const rows=history(data,c,m);
   by('bench-target').textContent=fmt(latest.target?.[m]);
   by('bench-metric-label').textContent=METRICS.find(v=>v[0]===m)?.[1]+(m==='annual_citations'?' ('+latest.annual_year+')':'');
-  by('bench-rank').textContent=r?pct(r.percentile):'N/A';
+  by('bench-rank').textContent=rankLabel(r);
   by('bench-method').textContent=r?method(r)+' · '+fmt(r.n)+' peers':'Insufficient comparable records';
-  by('bench-peer-note').textContent=group?.source_status==='verified year bins; conditional sample'?'Verified publication-year records':group?.source_status&&group.source_status!=='complete'?group.source_status:'';
+  by('bench-peer-note').textContent=[group?.source_status==='verified year bins; conditional sample'?'Verified publication-year records; conditional sample, not a census':group?.source_status&&group.source_status!=='complete'?group.source_status:'',r?.method==='sample'&&r.n<1000?'Extreme percentiles are sensitive to a few peers.':'',r?.method==='sample'&&r.percentile===100?'No sampled peer ranked higher; this is not a population maximum.':''].filter(Boolean).join(' · ');
   const ring=by('bench-ring');globalThis.ImpactReveal?.cancel('bench-ring');if(r){
    const a=100*r.below/r.n,b=a+100*r.equal/r.n;
    ring.style.background='conic-gradient(#65d9cf 0 '+a+'%, #bba6f6 '+a+'% '+b+'%, #345367 '+b+'% 100%)';
@@ -86,8 +87,8 @@ function mount(doc,data){
   for(const [id,label] of COHORTS){
    const x=getMeasurement(latest,id,m),g=latest.cohorts?.[id];const tr=doc.createElement('tr');
    if(id===c)tr.className='bench-selected';
-   const cells=[label,pct(x?.percentile),fmt(x?.median),fmt(x?.mean),fmt(x?.n),x?method(x):'Unavailable'];
-   cells.forEach((v,i)=>{const td=doc.createElement('td');td.textContent=v;if(i===0)td.scope='row';tr.append(td)});
+   const cells=[label,rankLabel(x),fmt(x?.median),fmt(x?.mean),fmt(x?.n),x?method(x):'Unavailable'];
+   cells.forEach((v,i)=>{const td=doc.createElement('td');td.textContent=v;if(i===0)td.scope='row';if(i>=1&&i<=4)td.className='ia-numeric';tr.append(td)});
    if(x?.summary_n&&x?.summary_n!==x.n)tr.lastElementChild.textContent+=' · mean/median sample n='+fmt(x.summary_n);
    if(g?.source_status&&g.source_status!=='complete')tr.lastElementChild.textContent+=' · '+g.source_status+' source';
    tbody.append(tr);
@@ -100,6 +101,6 @@ async function init(doc){
  try{const response=await root.fetch('impact-data/benchmarks.json',{cache:'no-cache'});if(!response.ok)throw Error();const data=await response.json();if(data.schema_version!==1)throw Error();mount(doc,data)}
  catch{doc.getElementById('bench-status').textContent='Awaiting an available monthly benchmark snapshot. Existing publication metrics are unaffected.'}
 }
-if(typeof module==='object'&&module.exports)module.exports={valid,getMeasurement,history,monthLabel};
+if(typeof module==='object'&&module.exports)module.exports={valid,getMeasurement,history,monthLabel,rankLabel};
 if(root.document)init(root.document);
 })(typeof window!=='undefined'?window:globalThis);
