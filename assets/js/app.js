@@ -129,13 +129,26 @@
 (()=>{
  const identity=document.querySelector('.footer-identity');
  if(identity){
-   const tools=document.createElement('div');
-   tools.style.cssText='display:grid;justify-items:start;gap:8px;margin-top:14px;font-size:.85rem;color:var(--muted)';
-   tools.innerHTML=`
-    <details><summary style="cursor:pointer;color:var(--accent);padding:5px 0">Share profile via QR</summary>
-    <a href="jordy-schol-qr.png" download style="display:grid;gap:6px">
-    <img src="jordy-schol-qr.png" loading="lazy" width="198" height="198" style="max-width:100%;height:auto;border-radius:10px" alt="Scan to open jordyschol.com">Download QR code ↓</a></details>`;
-   identity.append(tools);
+   const share=document.createElement('button');
+   share.type='button';share.className='footer-qr-trigger';
+   share.setAttribute('aria-haspopup','dialog');share.setAttribute('aria-controls','profile-share-dialog');
+   share.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h4m-7 4v-3m7-4v1m0 6h-3"/></svg><span>Share profile</span>';
+   const script=document.currentScript;
+   const qr=new URL('../../jordy-schol-qr.png',script?.src||new URL('assets/js/app.js',document.baseURI)).href;
+   const modal=document.createElement('dialog');modal.id='profile-share-dialog';
+   modal.className='footer-qr-dialog';modal.setAttribute('aria-labelledby','profile-share-title');
+   modal.innerHTML='<div class="footer-qr-head"><div><h2 id="profile-share-title">Share profile</h2><p>Scan with your phone to visit JordySchol.com.</p></div><button type="button" class="footer-qr-close" aria-label="Close sharing dialog" autofocus>×</button></div><img width="198" height="198" alt="QR code for JordySchol.com"><div class="footer-qr-actions"><a download="JordySchol-QR.png">Download QR code <span aria-hidden="true">↓</span></a><button type="button" class="footer-qr-copy">Copy website link</button></div><div class="footer-qr-feedback" role="status" aria-live="polite"></div>';
+   modal.querySelector('img').src=qr;modal.querySelector('a').href=qr;
+   identity.append(share);document.body.append(modal);
+   const feedback=modal.querySelector('.footer-qr-feedback');
+   const copy=modal.querySelector('.footer-qr-copy');
+   share.addEventListener('click',()=>{feedback.textContent='';if(modal.showModal)modal.showModal();else window.open(qr,'_blank','noopener')});
+   modal.querySelector('.footer-qr-close').addEventListener('click',()=>modal.close());
+   modal.addEventListener('click',ev=>{if(ev.target===modal)modal.close()});
+   copy.addEventListener('click',async()=>{
+     try{await navigator.clipboard.writeText('https://jordyschol.com/');feedback.textContent='Website link copied.'}
+     catch(_){feedback.textContent='Website: https://jordyschol.com/'}
+   });
  }
  const footer=document.querySelector('.footer-bottom,.impact-footer');
  if(footer){
@@ -186,3 +199,4 @@
  addEventListener('pageshow',refresh);
  document.addEventListener('visibilitychange',refresh);
 })();
+
