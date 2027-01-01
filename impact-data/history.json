@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:18:33+00:00",
+  "updated_at": "2027-01-01T09:52:08+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -14871,9 +14871,17 @@
     },
     {
       "date": "2027-01-01",
-      "collected_at": "2027-01-01T07:18:33+00:00",
-      "collection_started_at": "2027-01-01T07:18:17+00:00",
-      "new_references": {},
+      "collected_at": "2027-01-01T09:52:08+00:00",
+      "collection_started_at": "2027-01-01T09:51:46+00:00",
+      "new_references": {
+        "10.1002/jsp2.1238": [
+          {
+            "id": "https://openalex.org/W7255421335",
+            "title": "From Surgery to Cell Culture: Neurosurgical Approaches to Intervertebral Disc Tissue Harvesting",
+            "url": "https://doi.org/10.3390/bioengineering0004784745"
+          }
+        ]
+      },
       "reference_comparison": {
         "status": "partial",
         "source": "OpenAlex",
@@ -15079,7 +15087,7 @@
           "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods",
           "year": 2023,
           "dimensions_citations": 66,
-          "openalex_citations": 70
+          "openalex_citations": 71
         },
         "10.1016/j.xnsj.2022.100195": {
           "title": "Comprehensive narrative review on the analysis of outcomes from cell transplantation clinical trials for discogenic low back pain",
@@ -15236,7 +15244,7 @@
         "google_scholar": null,
         "researchgate": null,
         "scopus": null,
-        "openalex_author": 1282
+        "openalex_author": 1283
       },
       "profile_manual_recorded_on": null,
       "profile_provenance": {

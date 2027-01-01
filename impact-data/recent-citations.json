@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2027-01-01T07:18:33+00:00",
+  "updated_at": "2027-01-01T09:52:08+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -56,10 +56,10 @@
   ],
   "collection_works": 50,
   "coverage": {
-    "citing_works": 855,
+    "citing_works": 856,
     "citing_status": "complete",
-    "citing_expected_matches": 913,
-    "citing_fetched_matches": 913,
+    "citing_expected_matches": 914,
+    "citing_fetched_matches": 914,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -73,8 +73,8 @@
       },
       {
         "tracked_works": 20,
-        "expected_matches": 346,
-        "retrieved_matches": 346,
+        "expected_matches": 347,
+        "retrieved_matches": 347,
         "complete": true
       },
       {
@@ -94,6 +94,38 @@
     "bibliography_status": "partial"
   },
   "citations": [
+    {
+      "openalex_id": "https://openalex.org/W7255421335",
+      "title": "From Surgery to Cell Culture: Neurosurgical Approaches to Intervertebral Disc Tissue Harvesting",
+      "date": "2026-12-26",
+      "year": 2026,
+      "authors": [
+        "Lidija Gradišnik",
+        "Borut Prestor",
+        "Uroš Maver",
+        "Róman Boŝnjak",
+        "Nina Kocivnik",
+        "Tilen Žele",
+        "Mitja Benedičič",
+        "Boštjan Matos",
+        "Klemen Krašovec",
+        "Said Al Mawed",
+        "Peter Spazzapan",
+        "Gorazd Bunc",
+        "Tomaž Šmigoc",
+        "Janez Ravnik",
+        "Tomaž Velnar"
+      ],
+      "journal": "Bioengineering",
+      "doi": "https://doi.org/10.3390/bioengineering0004784745",
+      "url": "https://doi.org/10.3390/bioengineering0004784745",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1238",
+          "title": "Harmonization and standardization of nucleus pulposus cell extraction and culture methods"
+        }
+      ]
+    },
     {
       "openalex_id": "https://openalex.org/W7254776580",
       "title": "Twelve-Month Outcomes of Intradiscal Nucleus Pulposus Allograft for Chronic Lumbar Discogenic Pain and Reproduction of the Treatment Response Following Sham Crossover: Results of a Randomized Sham-Controlled Trial",
@@ -1364,29 +1396,6 @@
         {
           "doi": "10.3390/diagnostics12020551",
           "title": "Predictive Factors for Successful Treatment of Deep Incisional Surgical Site Infections following Instrumented Spinal Surgeries: Retrospective Review of 1832 Cases"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7214750981",
-      "title": "Dual-functional nanozymatic microspheres reverse intervertebral disc degeneration via ferroptosis inhibition and targeted saRNA-mediated microenvironment regeneration",
-      "date": "2026-09-29",
-      "year": 2026,
-      "authors": [
-        "Zhen Zhao",
-        "Yu Wang",
-        "Dengbo Yao",
-        "Qingyu Dou",
-        "Chuan Guo",
-        "Qi Kong"
-      ],
-      "journal": "Chemical Engineering Journal",
-      "doi": "https://doi.org/10.1016/j.cej.2026.182533",
-      "url": "https://doi.org/10.1016/j.cej.2026.182533",
-      "cites": [
-        {
-          "doi": "10.14245/ns.26420332.0166",
-          "title": "Adapt, Mitigate, and Target: The Role of Oxidative Stress in Intervertebral Disc Homeostasis and Disc Degeneration"
         }
       ]
     }

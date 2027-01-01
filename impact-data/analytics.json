@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-01T07:18:33+00:00",
-  "last_attempt_at": "2027-01-01T07:18:33+00:00",
+  "updated_at": "2027-01-01T09:52:08+00:00",
+  "last_attempt_at": "2027-01-01T09:52:08+00:00",
   "date": "2027-01-01",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -14,10 +14,10 @@
     "annual_counts_works": 49,
     "open_access_works": 49,
     "altmetric_works": 0,
-    "citing_works": 855,
+    "citing_works": 856,
     "citing_status": "complete",
-    "citing_expected_matches": 913,
-    "citing_fetched_matches": 913,
+    "citing_expected_matches": 914,
+    "citing_fetched_matches": 914,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -31,8 +31,8 @@
       },
       {
         "tracked_works": 20,
-        "expected_matches": 346,
-        "retrieved_matches": 346,
+        "expected_matches": 347,
+        "retrieved_matches": 347,
         "complete": true
       },
       {
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2027-01-01T07:18:33+00:00",
-    "citing_last_attempt_at": "2027-01-01T07:18:33+00:00"
+    "citing_updated_at": "2027-01-01T09:52:08+00:00",
+    "citing_last_attempt_at": "2027-01-01T09:52:08+00:00"
   },
   "works": [
     {
@@ -565,8 +565,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 2,
-      "fwci": 5.9396,
-      "percentile": 0.92832945,
+      "fwci": 5.8169,
+      "percentile": 0.92674617,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -833,8 +833,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 20.7887,
-      "percentile": 0.99505082,
+      "fwci": 20.3592,
+      "percentile": 0.99494169,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1022,8 +1022,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 1,
-      "fwci": 0.7288,
-      "percentile": 0.60622197,
+      "fwci": 0.7198,
+      "percentile": 0.60529986,
       "top_1_percent": false,
       "top_10_percent": false,
       "counts_by_year": [
@@ -1275,8 +1275,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 7,
-      "fwci": 5.1017,
-      "percentile": 0.95347534,
+      "fwci": 5.0385,
+      "percentile": 0.95230126,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1459,8 +1459,8 @@
       "author_role": "first",
       "author_role_source": "curated",
       "citations": 6,
-      "fwci": 4.3729,
-      "percentile": 0.93946188,
+      "fwci": 4.3187,
+      "percentile": 0.93891213,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -1766,8 +1766,8 @@
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
       "citations": 10,
-      "fwci": 6.5593,
-      "percentile": 0.97029148,
+      "fwci": 6.4781,
+      "percentile": 0.96959554,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -6229,9 +6229,9 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 70,
-      "fwci": 12.9645,
-      "percentile": 0.99654382,
+      "citations": 71,
+      "fwci": 13.1281,
+      "percentile": 0.99661471,
       "top_1_percent": true,
       "top_10_percent": true,
       "counts_by_year": [
@@ -6249,7 +6249,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 22
+          "cited_by_count": 23
         }
       ],
       "annual_counts_start": 2012,
@@ -13355,6 +13355,295 @@
   ],
   "citing_works": [
     {
+      "id": "https://openalex.org/W7255421335",
+      "doi": "10.3390/bioengineering0004784745",
+      "title": "From Surgery to Cell Culture: Neurosurgical Approaches to Intervertebral Disc Tissue Harvesting",
+      "date": "2026-12-26",
+      "year": 2026,
+      "journal": "Bioengineering",
+      "url": "https://doi.org/10.3390/bioengineering0004784745",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5062955708",
+          "name": "Lidija Gradišnik",
+          "orcid": "https://orcid.org/0000-0003-3492-0297",
+          "position": "first",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I37696226",
+              "name": "University of Maribor",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5032638030",
+          "name": "Borut Prestor",
+          "orcid": "https://orcid.org/0000-0002-5464-5424",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5087562562",
+          "name": "Uroš Maver",
+          "orcid": "https://orcid.org/0000-0002-2237-3786",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I37696226",
+              "name": "University of Maribor",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5082178604",
+          "name": "Róman Boŝnjak",
+          "orcid": "https://orcid.org/0000-0001-9622-2529",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5088227886",
+          "name": "Nina Kocivnik",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I37696226",
+              "name": "University of Maribor",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5011363692",
+          "name": "Tilen Žele",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5073245049",
+          "name": "Mitja Benedičič",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5103743667",
+          "name": "Boštjan Matos",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5008240209",
+          "name": "Klemen Krašovec",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5077388968",
+          "name": "Said Al Mawed",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5069185723",
+          "name": "Peter Spazzapan",
+          "orcid": "https://orcid.org/0000-0002-5278-7947",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5049274211",
+          "name": "Gorazd Bunc",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210130844",
+              "name": "University Clinical Centre Maribor",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5077898161",
+          "name": "Tomaž Šmigoc",
+          "orcid": "https://orcid.org/0000-0001-8988-855X",
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210130844",
+              "name": "University Clinical Centre Maribor",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5055080562",
+          "name": "Janez Ravnik",
+          "orcid": null,
+          "position": "middle",
+          "is_corresponding": false,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210130844",
+              "name": "University Clinical Centre Maribor",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        },
+        {
+          "id": "https://openalex.org/A5079708135",
+          "name": "Tomaž Velnar",
+          "orcid": "https://orcid.org/0000-0002-6283-4348",
+          "position": "last",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I153976015",
+              "name": "University of Ljubljana",
+              "country_code": "SI"
+            },
+            {
+              "id": "https://openalex.org/I2799787213",
+              "name": "Alma Mater Europaea",
+              "country_code": "SI"
+            },
+            {
+              "id": "https://openalex.org/I2801323708",
+              "name": "Ljubljana University Medical Centre",
+              "country_code": "SI"
+            },
+            {
+              "id": "https://openalex.org/I37696226",
+              "name": "University of Maribor",
+              "country_code": "SI"
+            }
+          ],
+          "countries": [
+            "SI"
+          ]
+        }
+      ],
+      "countries": [
+        "SI"
+      ],
+      "cites": [
+        "10.1002/jsp2.1238"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
       "id": "https://openalex.org/W7254776580",
       "doi": "10.14444/9022",
       "title": "Twelve-Month Outcomes of Intradiscal Nucleus Pulposus Allograft for Chronic Lumbar Discogenic Pain and Reproduction of the Treatment Response Following Sham Crossover: Results of a Randomized Sham-Controlled Trial",
@@ -13485,7 +13774,7 @@
         {
           "id": "https://openalex.org/A5136601745",
           "name": "Austin Boie",
-          "orcid": null,
+          "orcid": "https://orcid.org/0009-0001-2363-9822",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -148384,7 +148673,7 @@
     "name": "Jordy Schol",
     "h_index": 20,
     "i10_index": 38,
-    "citations": 1282,
+    "citations": 1283,
     "status": "measured",
     "scope": "OpenAlex author profile, which can differ from the curated DOI collection"
   },
@@ -148488,7 +148777,7 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2027-01-01T07:18:17+00:00",
+  "collection_started_at": "2027-01-01T09:51:46+00:00",
   "citation_baseline": {
     "at": "2026-12-31T23:41:30+00:00",
     "edges": [
