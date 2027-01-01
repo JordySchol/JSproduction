@@ -1198,7 +1198,12 @@
     const typeBox = el('div'), designBox = el('div');
     typeBox.append(el('h3', '', 'Indexed document types'));
     table(typeBox, ['OpenAlex type', 'Papers'], [...kinds].sort((a, b) => b[1] - a[1]));
-    designBox.append(el('h3', '', 'Research study designs'), badge('estimated', 'Model classification'));
+    const designHeading = el('h3', '', 'Research study designs');
+    designHeading.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px';
+    const classificationBadge = badge('estimated', 'Model classification');
+    classificationBadge.style.cssText = 'margin:0;font-size:.72rem;line-height:1.2;padding:2px 7px';
+    designHeading.append(classificationBadge);
+    designBox.append(designHeading);
     table(designBox, ['Study design', 'Papers'], [...designs].sort((a, b) => b[1] - a[1]).concat([['Unclassified / unavailable', unknownDesign]]));
     designBox.append(note('OpenAlex study designs are model classifications. A paper can have several labels. Unclassified does not mean non-research.'));
     outputSplit.append(typeBox, designBox); output.append(outputSplit);
