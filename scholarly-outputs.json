@@ -794,8 +794,8 @@
       "year": 2025,
       "month": 10,
       "title": "ラミニン511 はMYC/p38 シグナルを介して培養ヒト髄核細胞を制御する",
-      "country": "Aomori, Japan",
-      "conference": "40th Annual Research Meeting of the Japanese Orthopaedic Association",
+      "country": "Japan",
+      "conference": "JOA",
       "authorsKnown": [
         "Hazuki Soma",
         "Daisuke Sakai",
@@ -811,7 +811,11 @@
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.researchgate.net/profile/Jordy-Schol",
       "sourceLabel": "ResearchGate profile",
-      "datePrecision": "month"
+      "datePrecision": "meeting",
+      "conferenceStart": "2025-10-16",
+      "conferenceEnd": "2025-10-17",
+      "conferenceDateSource": "https://www.ors.org/icors-upcoming-events/",
+      "conferenceLocation": "Aomori, Japan"
     },
     {
       "year": 2025,
