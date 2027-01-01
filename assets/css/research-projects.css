@@ -26,7 +26,7 @@
 #project-explorer .project-depth>div+div{border:0;border-top:1px solid var(--research-rule);padding:15px 0 0}
 #project-explorer .project-depth p,#project-explorer .project-intro .lede{font-size:.97rem;line-height:1.72}
 #project-explorer .project-depth h3{font-size:1.03rem}
-#project-explorer .project-panel a:not(.project-art):not(.project-paper):not(.project-page-link),.topic-page .lede a{
+#project-explorer .project-panel a:not(.project-art):not(.project-paper):not(.project-page-link):not(.standards-action),.topic-page .lede a{
   text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--project-accent) 50%,transparent);text-underline-offset:3px;
 }
 #project-explorer .research-citation,.topic-page .research-citation{
@@ -144,3 +144,26 @@
  #project-explorer .project-art img,.topic-page .project-art img,.topic-paper-card{transition:none}
  #project-explorer .project-art:hover img,.topic-page .project-art:hover img{transform:none;filter:none}
 }
+
+/* Direct article and worksheet links within each reporting-standards section. */
+.standards-actions{
+ display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin:15px 0 3px;
+}
+#project-explorer .project-panel .standards-actions .standards-action,
+.topic-page .standards-actions .standards-action{
+ display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:42px;
+ padding:8px 13px;max-width:100%;border-radius:7px;border:1px solid color-mix(in srgb,var(--project-accent) 44%,transparent);
+ background:color-mix(in srgb,var(--project-accent) 8%,transparent);color:var(--project-accent);
+ font-size:.84rem;font-weight:600;line-height:1.4;text-align:center;text-decoration:none;
+ transition:background .18s,border-color .18s,color .18s;
+}
+#project-explorer .project-panel .standards-actions .standards-action.is-muted,
+.topic-page .standards-actions .standards-action.is-muted{
+ background:#91cdd708;border-color:#a3c4d53a;color:#b3c7d1;font-weight:500;
+}
+#project-explorer .project-panel .standards-actions .standards-action:hover,
+.topic-page .standards-actions .standards-action:hover{
+ color:var(--project-accent);border-color:var(--project-accent);background:color-mix(in srgb,var(--project-accent) 13%,transparent);
+}
+.standards-action:focus-visible{outline:2px solid var(--project-accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.standards-action{transition:none!important}}
