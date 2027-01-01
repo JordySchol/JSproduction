@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "profile": {
     "name": "Jordy Schol",
     "role": "Biomedical researcher · Translational spine regeneration",
@@ -191,12 +191,13 @@
       "description": "Retail operations and team leadership.",
       "endMonth": 8,
       "dateSource": "Public professional profile",
-      "startNote": "Exact starting month is not available.",
+      "startNote": "Approximate month supplied by Jordy.",
       "photo": {
         "src": "assets/NewsImages/2007-albert-heijn.jpg",
         "alt": "Team Leader and Department Manager · Albert Heijn",
         "caption": "Team Leader and Department Manager · Albert Heijn"
-      }
+      },
+      "startMonth": 6
     }
   ],
   "education": [
@@ -287,6 +288,19 @@
   ],
   "service": [
     {
+      "year": 2025,
+      "month": 11,
+      "title": "Presentation award judge",
+      "place": "BioSpine Japan",
+      "description": "Accepted an invitation to evaluate scientific presentations."
+    },
+    {
+      "year": 2025,
+      "title": "Peer reviewer",
+      "place": "Scientific journals",
+      "description": "Documented completed reviews for JOR Spine, Regenerative Therapy, MedComm and Cell Proliferation during 2024–2025."
+    },
+    {
       "year": 2024,
       "start": 2024,
       "end": null,
@@ -294,6 +308,13 @@
       "place": "Orthopaedic Research Society",
       "startMonth": 4,
       "dateNote": "Committee invitation received in April 2024."
+    },
+    {
+      "year": 2024,
+      "month": 4,
+      "title": "Spine Section Internship",
+      "place": "Orthopaedic Research Society",
+      "description": "Appointment announced in the April 2024 Spinal Column newsletter."
     },
     {
       "year": 2023,
@@ -304,7 +325,7 @@
       "startMonth": 9,
       "datePrecision": "documented",
       "dateNote": "Committee activity documented by September 2023; exact appointment date is unverified.",
-      "description": "Co-founded the ISSLS Social Media Committee and helped establish the society's social media presence on LinkedIn, Instagram and other platforms to promote spine research and international scientific engagement."
+      "description": "Co-founded the ISSLS Social Media Committee and helped establish the society's social media presence on LinkedIn, Instagram and other platforms to promote spine research and international scientific engagement. The ISSLS LinkedIn community reached 2,000 followers in November 2026."
     },
     {
       "year": 2021,
@@ -314,7 +335,7 @@
       "place": "JOR Spine",
       "startMonth": 6,
       "datePrecision": "documented",
-      "dateNote": "Board activity documented by June 2021; exact appointment date is unverified."
+      "dateNote": "Board activity documented by June 2021; earlier news chronology suggests October 2020, but appointment date remains unverified."
     }
   ],
   "awards": [
@@ -349,6 +370,29 @@
     },
     {
       "year": 2026,
+      "month": 4,
+      "title": "JSSR English Presentation Award, Gold Prize (Luca Ambrosio)",
+      "place": "Japanese Society for Spine Surgery and Related Research",
+      "description": "Collaborative FSS research recognition reported by Luca; exact award-to-abstract association pending confirmation.",
+      "url": "https://it.linkedin.com/in/lucambrosio/en"
+    },
+    {
+      "year": 2026,
+      "month": 4,
+      "title": "JOR Spine top-ten most-cited article recognition (2026)",
+      "place": "Wiley / JOR Spine",
+      "description": "Systematic evidence-based analysis of cell transplantation and platelet-rich plasma therapy for back and neck pain; among the ten most-cited papers published in 2024."
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "title": "ORS Spine Section Best Poster Award (presented by Luca Ambrosio)",
+      "place": "Orthopaedic Research Society",
+      "description": "Collaborative Forgotten Spine Score research; Luca Ambrosio was the recipient and Jordy Schol the second author.",
+      "url": "https://www.ors.org/spine-awards/"
+    },
+    {
+      "year": 2026,
       "title": "Top Reviewer recognition (2025 review year)",
       "place": "JOR Spine",
       "month": 2,
@@ -379,6 +423,13 @@
     },
     {
       "year": 2024,
+      "month": 4,
+      "title": "JOR Spine top-ten most-cited article recognition (2024)",
+      "place": "Wiley / JOR Spine",
+      "description": "Harmonizing and standardizing nucleus pulposus cell extraction and culture methods; among the ten most-cited articles published during 2022–2023."
+    },
+    {
+      "year": 2024,
       "title": "Spine Section Best Poster Award",
       "place": "Orthopaedic Research Society",
       "month": 2,
@@ -390,6 +441,13 @@
       "place": "Orthopaedic Research Society",
       "month": 2,
       "dateSource": "https://www.ors.org/spine-awards-2/"
+    },
+    {
+      "year": 2023,
+      "month": 12,
+      "title": "Spine Section Member Spotlight",
+      "place": "Orthopaedic Research Society",
+      "description": "Featured in the Spinal Column newsletter."
     },
     {
       "year": 2020,
@@ -421,28 +479,13 @@
       "year": 2014,
       "title": "Partner of the Quarter",
       "place": "Starbucks",
-      "dateNote": "Award year recorded; exact month is not available.",
+      "dateNote": "Approximate month supplied by Jordy.",
       "photo": {
         "src": "assets/NewsImages/2014-starbucks-partner-of-the-quarter.jpg",
         "alt": "Partner of the Quarter",
         "caption": "Partner of the Quarter"
-      }
-    },
-    {
-      "year": 2026,
-      "month": 3,
-      "title": "ORS Spine Section Best Poster Award (presented by Luca Ambrosio)",
-      "place": "Orthopaedic Research Society",
-      "description": "Collaborative Forgotten Spine Score research; Luca Ambrosio was the recipient and Jordy Schol the second author.",
-      "url": "https://www.ors.org/spine-awards/"
-    },
-    {
-      "year": 2026,
-      "month": 4,
-      "title": "JSSR English Presentation Award, Gold Prize (Luca Ambrosio)",
-      "place": "Japanese Society for Spine Surgery and Related Research",
-      "description": "Collaborative FSS research recognition reported by Luca; exact award-to-abstract association pending confirmation.",
-      "url": "https://it.linkedin.com/in/lucambrosio/en"
+      },
+      "month": 6
     }
   ],
   "grants": [
@@ -484,7 +527,7 @@
       "title": "Clinical Science Research Grant",
       "place": "ISSLS",
       "role": "Joint award recipient",
-      "description": "Forgotten Spine Score, a patient-centered outcome measure after lumbar fusion.",
+      "description": "Forgotten Spine Score, a patient-centered outcome measure after lumbar fusion. Sponsored by Medtronic; US$20,000 total, allocated equally to the Japanese and Italian teams.",
       "month": 5,
       "links": [
         {
@@ -502,7 +545,7 @@
       "title": "Basic Science Research Grant",
       "place": "ISSLS",
       "role": "Joint award recipient",
-      "description": "Adipose dysfunction and inflammatory mechanisms of disc degeneration.",
+      "description": "Adipose dysfunction and inflammatory mechanisms of disc degeneration. Sponsored by Kaken Pharmaceutical and Seikagaku Corporation.",
       "month": 5,
       "links": [
         {
