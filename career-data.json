@@ -718,6 +718,21 @@
   ],
   "earlyLife": [
     {
+      "year": 2027,
+      "month": 1,
+      "date": "2027-01-01",
+      "title": "Launch of JordySchol.com",
+      "place": "Personal academic website",
+      "description": "Launched my self-developed academic website, built over the winter holidays to bring together my research, publications, ongoing projects and educational resources, and to encourage scientific exchange and collaboration.",
+      "kind": "milestone",
+      "url": "https://JordySchol.com",
+      "photo": {
+        "src": "favicon-js-20261227.svg",
+        "alt": "JordySchol.com signature logo",
+        "caption": "Launch of JordySchol.com, January 2027."
+      }
+    },
+    {
       "title": "Secondary education",
       "place": "Johannes Fontanus College (JFC)",
       "location": "Barneveld, Netherlands",
