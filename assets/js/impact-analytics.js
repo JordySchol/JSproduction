@@ -1355,7 +1355,7 @@
     let displayNames;
     try {displayNames = new Intl.DisplayNames(['en'], {type: 'region'});} catch (_) {displayNames = null;}
     const countryName = code => {try {return displayNames?.of(code) || code;} catch (_) {return code;}};
-    const rateLabel = value => value===null ? 'N/A' : value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4});
+    const rateLabel = value => value===null ? 'N/A' : value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
     function worldMap(parent, countries) {
       if (!Array.isArray(world?.features)) {empty(parent, 'Geographic basemap unavailable. All measured countries remain in the table below.'); return;}
       const isRate=geographyMode==='rate', metric=row=>isRate?row.perMillion:row.count;
