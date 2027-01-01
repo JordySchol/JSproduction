@@ -1680,7 +1680,7 @@
       "year": 2022,
       "month": 10,
       "title": "Homing of vertebral-delivered mesenchymal stem cells for degenerative intervertebral disc repair",
-      "conference": "Conference not verified",
+      "conference": "JOA",
       "authorsKnown": [
         "Daisuke Sakai",
         "Jordy Schol",
@@ -1696,7 +1696,9 @@
       "authorSourceType": "ResearchGate visible authors preview",
       "sourceUrl": "https://www.researchgate.net/profile/Jordy-Schol/2",
       "sourceLabel": "ResearchGate profile",
-      "datePrecision": "month"
+      "datePrecision": "month",
+      "country": "Japan",
+      "conferenceLocation": "Miyazaki, Japan"
     },
     {
       "year": 2022,
