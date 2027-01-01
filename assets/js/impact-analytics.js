@@ -1388,7 +1388,25 @@
         circle.append(svgNode('title', {}, description(item.code,item.name))); map.append(circle);
       });
       parent.append(map);
-      const key=el('div','ia-heatmap-key ia-map-key');key.append(el('span','','0'),el('i'),el('span','',isRate?rateLabel(max)+' / million':fmt(max)+' papers'),el('span','','Dark = no mapped papers or no denominator'));parent.append(key);
+      const key=el('div','ia-heatmap-key ia-map-key');
+      key.setAttribute('role','group');
+      key.setAttribute('aria-label','Map legend: '+metricLabel);
+      key.style.gap='8px 18px';
+      const legendTitle=el('strong','',metricLabel);
+      legendTitle.style.color='#d7edf0';
+      const scaleKey=el('span');
+      scaleKey.style.cssText='display:inline-flex;align-items:center;gap:8px;white-space:nowrap';
+      const ramp=el('i');
+      ramp.style.cssText='display:inline-block;background:linear-gradient(90deg,rgba(91,211,198,.17),rgba(91,211,198,.67))';
+      ramp.setAttribute('aria-hidden','true');
+      scaleKey.append(el('span','','0'),ramp,el('span','',isRate?rateLabel(max):fmt(max)));
+      const missingKey=el('span');
+      missingKey.style.cssText='display:inline-flex;align-items:center;gap:7px';
+      const swatch=el('span');
+      swatch.style.cssText='display:inline-block;flex:none;width:12px;height:12px;border-radius:3px;background:#163244;border:1px solid #476576';
+      swatch.setAttribute('aria-hidden','true');
+      missingKey.append(swatch,el('span','',isRate?'No citing papers or population data unavailable':'No citing papers'));
+      key.append(legendTitle,scaleKey,missingKey);parent.append(key);
       globalThis.ImpactReveal?.register(map, 'citation-geography-map', 'map');
     }
     function renderGeography() {
