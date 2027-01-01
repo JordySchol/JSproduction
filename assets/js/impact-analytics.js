@@ -1398,10 +1398,10 @@
         ['Country unavailable', selected.length ? fmt(countries.unknown) : 'N/A', 'Citing works without a usable affiliation country']]);
       if (selected.length) {
         worldMap(mapBody, countries.rows);
-        const geoRow=(row,label)=>[label,row.count,formatPercent(row.count/selected.length*100),row.residents===null?'N/A':fmt(row.residents),rateLabel(row.perMillion)];
-        table(mapBody, ['Affiliation country / region', 'Citing publications', 'Share of citing works', 'Population (2025)', 'Per million residents'],
+        const geoRow=(row,label)=>[label,row.count,formatPercent(row.count/selected.length*100),rateLabel(row.perMillion)];
+        table(mapBody, ['Affiliation country / region', 'Citing publications', 'Share of citing works', 'Per million residents'],
           countries.rows.map(row=>geoRow(row,countryName(row.code)+' ('+row.code+')')),
-          {label:'Citation affiliation countries',centered:[1,2,3,4],className:'ia-geography-table',pinnedRows:[geoRow(countries.eu,'European Union (EU-27)')]});
+          {label:'Citation affiliation countries',centered:[1,2,3],className:'ia-geography-table',pinnedRows:[geoRow(countries.eu,'European Union (EU-27)')]});
         const attribution=note('Population normalization: citing publications ÷ total resident population × 1,000,000. Denominators are 2025 estimates, not citizenship or researcher counts. Sources: ');
         attribution.append(link('World Bank WDI','https://data.worldbank.org/indicator/SP.POP.TOTL'),document.createTextNode(' · '),link('Taiwan MOI (June 2025)','https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2025.pdf#page=52'),document.createTextNode('. The EU-27 row uses the combined population and unique papers with any member-state affiliation; it overlaps the country rows and is not mapped.'));
         mapBody.append(attribution);
@@ -1410,8 +1410,31 @@
           const ids = new Map(); (work.authors || []).forEach(author => (author.institutions || []).forEach(item => {if (item.id) ids.set(item.id, item);}));
           ids.forEach((item, id) => {const row = institutions.get(id) || {name: item.name, count: 0}; row.count++; institutions.set(id, row);});
         });
-        const details = el('details', 'ia-details'); details.append(el('summary', '', 'Most frequent citing institutions'));
-        table(details, ['Citing institution', 'Unique citing publications'], [...institutions.values()].sort((a, b) => b.count - a.count).slice(0, 20).map(item => [item.name, item.count])); mapBody.append(details);
+        const institutionRows = [...institutions.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 20);
+        const institutionSection = el('section', 'ia-institution-ranking');
+        const institutionHeading = el('h3', '', 'Most frequent citing institutions');
+        institutionHeading.id = 'ia-institution-ranking-title';
+        institutionSection.setAttribute('aria-labelledby', institutionHeading.id);
+        institutionSection.append(institutionHeading);
+        institutionSection.append(note('Top ' + institutionRows.length + ' institutions by unique citing publications in the current selection.'));
+        if (institutionRows.length) {
+          const chart = el('div', 'impact-bars');
+          chart.setAttribute('role', 'list');
+          chart.setAttribute('aria-label', 'Citing institutions ranked by unique citing publications');
+          const maxCount = institutionRows[0].count;
+          institutionRows.forEach(item => {
+            const row = el('div', 'impact-bar-row');
+            row.setAttribute('role', 'listitem');
+            const track = el('div', 'impact-bar-track'), fill = el('div', 'impact-bar-fill');
+            track.setAttribute('aria-hidden', 'true');
+            fill.style.width = (item.count / maxCount * 100) + '%';
+            track.append(fill);
+            row.append(el('span', '', item.name || 'Unnamed institution'), el('strong', '', fmt(item.count)), track);
+            chart.append(row);
+          });
+          institutionSection.append(chart);
+        } else empty(institutionSection, 'Citing institution metadata is unavailable for this selection.');
+        mapBody.append(institutionSection);
       } else empty(mapBody, 'Citing-publication metadata is unavailable for this selection. Counts will appear after a successful collection.');
       mapBody.append(note('This is affiliation geography, not readership, nationality or audience location. A multinational paper counts once in each represented country, so percentages can sum above 100%. Small territories absent from the basemap remain in the table. Retrieval status: ' + (coverage.citing_status || 'unavailable') + '; unindexed or unresolved works remain outside coverage.'));
     }
