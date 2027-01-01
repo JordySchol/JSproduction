@@ -55,3 +55,9 @@
 @media(prefers-reduced-motion:reduce){.editorial-features *, .feature-image-dialog *{transition:none!important;animation:none!important}}
 
 .feature-enlarge[hidden]{display:none!important}
+
+/* Override broad site figure styling so the visual and caption fill the showcase panel. */
+.editorial-features .feature-visual{align-items:stretch;justify-items:stretch;border:0;border-right:1px solid rgba(145,213,222,.17);border-radius:0;overflow:hidden}
+.editorial-features .feature-visual figcaption{width:100%;max-width:none;box-sizing:border-box;text-align:left}
+@media(min-width:651px){.editorial-features .feature-enlarge{height:100%;min-height:245px}}
+@media(max-width:650px){.editorial-features .feature-visual{border-right:0;border-bottom:1px solid rgba(145,213,222,.17)}}
