@@ -165,7 +165,7 @@
     };
     analyticsInput = row('Visitor analytics' + (configured ? '' : ' (not connected yet)'),
       'Google Analytics 4: approximate country, referral source, page views, sessions and device type. No advertising tracking.',!configured);
-    externalInput = row('External services','Dimensions and Altmetric badges, live DOI metadata and abstracts, publisher figures, fonts, profile icons, embedded YouTube playback and requested Google sign-in for private visitor reports.',false);
+    externalInput = row('External services','Dimensions and Altmetric badges, live DOI metadata and abstracts, publisher figures, fonts, profile icons, Google Maps, embedded YouTube playback and requested Google sign-in for private visitor reports.',false);
     options.append(button('Save preferences','site-privacy-action site-privacy-primary',()=>commit(analyticsInput.checked,externalInput.checked)));
     status = el('p','site-privacy-status'); status.setAttribute('role','status');
     banner.append(headline,description,actions,options,status);
@@ -186,6 +186,16 @@
     if (next.analytics !== choice.analytics || next.external !== choice.external || next.decided !== choice.decided) {
       choice=next;reflect();if(!allows('analytics'))eraseAnalyticsCookies();location.reload();
     }
+  });
+  // Recheck consent when returning from the browser back/forward cache.
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    const next = read();
+    if (next.analytics === choice.analytics && next.external === choice.external && next.decided === choice.decided) return;
+    choice = next;
+    reflect();
+    if (!allows('analytics')) eraseAnalyticsCookies();
+    location.reload();
   });
   const ready = () => { installControls(); loadExternal(); loadAnalytics(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',ready,{once:true}); else ready();
