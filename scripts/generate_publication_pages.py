@@ -31,6 +31,7 @@ parser=Archive();parser.feed(html)
 rows=[r for r in parser.rows if r['doi'] and r['title'] and re.fullmatch(r'pub-[a-zA-Z0-9-]+',r['id'])]
 if not rows or len({r['id'] for r in rows})!=len(rows): raise ValueError('Invalid archive records')
 out=ROOT/'papers';out.mkdir(exist_ok=True)
+works={w['doi'].lower():w for w in json.loads((ROOT/'impact-data/analytics.json').read_text())['works'] if w.get('doi')}
 urls=[]
 for r in rows:
     slug=r['id']; url=BASE+'papers/'+slug+'.html'; urls.append(url)
@@ -44,12 +45,58 @@ for r in rows:
     doi_text=e(doi) if author_copy else f'<a href="{e(target)}">{e(doi)}</a>'
     action='Read author copy' if author_copy else 'Read publisher version'
     meta={'@context':'https://schema.org','@type':'WebPage','name':title,'url':url,'mainEntity':{'@type':'ScholarlyArticle','headline':title,'datePublished':year,'identifier':{'@type':'PropertyValue','propertyID':'DOI','value':doi},'sameAs':target,'isPartOf':{'@type':'Periodical','name':journal}}}
+    work=works.get(doi.lower(),{})
+    names=[a['name'] for a in work.get('authors',[]) if a.get('name')]
+    topics=work.get('tags') or []
+    details=''
+    if names and not work.get('authors_truncated'):
+        meta['mainEntity']['author']=[{'@type':'Organization' if n.endswith('Working Group') else 'Person','name':n} for n in names]
+        details='<p>Authors (OpenAlex): '+e(', '.join(names))+'</p>'
+    if topics:
+        meta['mainEntity']['keywords']=topics
+        details+='<p>Research topics: '+e(', '.join(topics))+'</p>'
     structured=json.dumps(meta,ensure_ascii=False).replace('<','\\u003c')
-    page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | Jordy Schol</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(url)}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-js-20261227.png"><link rel="icon" type="image/svg+xml" href="/favicon-js-20261227.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-js-20261227.png"><link rel="stylesheet" href="../assets/css/style.css"><script type="application/ld+json">{structured}</script></head><body><main class="shell" style="max-width:850px;padding:4rem 1.25rem"><p><a class="text-link" href="../publications.html#{e(slug)}">← Publication archive</a></p><p class="eyebrow">Research publication · {e(year)}</p><h1 style="font-size:clamp(1.7rem,4vw,2.8rem);overflow-wrap:anywhere">{e(title)}</h1><p>{e(journal)} · {e(year)}</p><p>DOI: {doi_text}</p><p><a class="btn" href="{e(target)}">{action} ↗</a></p><p><a class="text-link" href="../research.html">Explore related research ↗</a></p></main></body></html>'''
+    page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | Jordy Schol</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(url)}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta name="twitter:card" content="summary"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-js-20261227.png"><link rel="icon" type="image/svg+xml" href="/favicon-js-20261227.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-js-20261227.png"><link rel="stylesheet" href="../assets/css/style.css"><script type="application/ld+json">{structured}</script></head><body><main class="shell" style="max-width:850px;padding:4rem 1.25rem"><p><a class="text-link" href="../publications.html#{e(slug)}">← Publication archive</a></p><p class="eyebrow">Research publication · {e(year)}</p><h1 style="font-size:clamp(1.7rem,4vw,2.8rem);overflow-wrap:anywhere">{e(title)}</h1>{details}<p>{e(journal)} · {e(year)}</p><p>DOI: {doi_text}</p><p><a class="btn" href="{e(target)}">{action} ↗</a></p><p><a class="text-link" href="../research.html">Explore related research ↗</a></p></main></body></html>'''
     (out/(slug+'.html')).write_text(page+'\n')
-# Keep landing pages discoverable through the sitemap without cluttering the archive.
-html=re.sub(r'<a class="publication-permalink"[^>]*>[^<]*</a>','',html)
+# Keep the publisher link on the title and add a local record inside each abstract.
+records={r['id']:r for r in rows}
+linked=set()
+def link_record(match):
+    block=match.group()
+    slug=re.search(r'\bid="(pub-[a-zA-Z0-9-]+)"',block.split('>',1)[0])
+    if not slug or slug[1] not in records: return block
+    key=slug[1]
+    block=re.sub(r'<a class="paper-record-link"[^>]*>[^<]*</a> · ','',block)
+    link=f'<a class="paper-record-link" href="papers/{key}.html">Publication record</a> · '
+    marker='<p class="abstract-source">'
+    if marker not in block:
+        # A newly imported article may not have an abstract control yet.
+        marker='<div class="pub-tags">'
+    if marker not in block: raise ValueError(key)
+    linked.add(key)
+    return block.replace(marker,marker+link,1)
+html=re.sub(r'<article\b[^>]*>.*?</article>',link_record,html,flags=re.S)
+if linked!=set(records): raise ValueError('Missing publication links')
 source.write_text(html)
+
+# The interactive timeline replaces this readable HTML when its data loads.
+career=ROOT/'career.html'
+data=json.loads((ROOT/'career-data.json').read_text())
+sections=[]
+for field,label in [('experience','Professional experience'),('education','Education')]:
+    items=[]
+    for entry in data[field]:
+        date=entry.get('dateLabel') or entry.get('year')
+        if entry.get('start'):
+            date=str(entry['start'])+' to '+str(entry.get('end') or 'present') if entry.get('end')!=entry['start'] else entry['start']
+        text=' · '.join(str(v) for v in (date,entry.get('title'),entry.get('place')) if v)
+        if entry.get('title'): items.append('<li>'+escape(text)+'</li>')
+    if items: sections.append('<h2>'+label+'</h2><ul>'+''.join(items)+'</ul>')
+fallback='<section class="cv-static">'+''.join(sections)+'</section>'
+template=career.read_text()
+updated,count=re.subn(r'(<div [^>]*id="cv-dynamic-track"[^>]*>)(?:<section class="cv-static">.*?</section>)?</div>',lambda m:m[1]+fallback+'</div>',template,flags=re.S)
+if count!=1: raise ValueError('Missing CV timeline')
+career.write_text(updated)
 sitemap=ROOT/'sitemap.xml'
 xml=sitemap.read_text()
 xml=re.sub(r'<url>\s*<loc>https://jordyschol\.com/papers/[^<]+</loc>\s*</url>\s*','',xml)
