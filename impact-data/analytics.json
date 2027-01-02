@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-02T08:33:29+00:00",
-  "last_attempt_at": "2027-01-02T08:33:29+00:00",
+  "updated_at": "2027-01-02T15:52:22+00:00",
+  "last_attempt_at": "2027-01-02T15:52:22+00:00",
   "date": "2027-01-02",
   "status": "partial",
   "source": "OpenAlex + curated bibliography",
@@ -14,10 +14,10 @@
     "annual_counts_works": 49,
     "open_access_works": 49,
     "altmetric_works": 0,
-    "citing_works": 856,
+    "citing_works": 857,
     "citing_status": "complete",
-    "citing_expected_matches": 914,
-    "citing_fetched_matches": 914,
+    "citing_expected_matches": 915,
+    "citing_fetched_matches": 915,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -25,8 +25,8 @@
     "citing_batches": [
       {
         "tracked_works": 20,
-        "expected_matches": 525,
-        "retrieved_matches": 525,
+        "expected_matches": 526,
+        "retrieved_matches": 526,
         "complete": true
       },
       {
@@ -47,8 +47,8 @@
     ],
     "citing_scope": "All retrieved pages in the default OpenAlex citing-work corpus; not identical to the cited_by_count corpus",
     "citing_match_basis": "Sum of per-query work matches, including overlaps between DOI batches; citing_works is globally deduplicated",
-    "citing_updated_at": "2027-01-02T08:33:29+00:00",
-    "citing_last_attempt_at": "2027-01-02T08:33:29+00:00"
+    "citing_updated_at": "2027-01-02T15:52:22+00:00",
+    "citing_last_attempt_at": "2027-01-02T15:52:22+00:00"
   },
   "works": [
     {
@@ -8773,9 +8773,9 @@
       "contribution": null,
       "author_role": "coauthor",
       "author_role_source": "openalex_identity",
-      "citations": 25,
-      "fwci": 3.6116,
-      "percentile": 0.93448544,
+      "citations": 26,
+      "fwci": 3.6112,
+      "percentile": 0.93433118,
       "top_1_percent": false,
       "top_10_percent": true,
       "counts_by_year": [
@@ -8801,7 +8801,7 @@
         },
         {
           "year": 2026,
-          "cited_by_count": 4
+          "cited_by_count": 5
         }
       ],
       "annual_counts_start": 2012,
@@ -13355,6 +13355,42 @@
   ],
   "citing_works": [
     {
+      "id": "https://openalex.org/W7255369450",
+      "doi": "10.5281/zenodo.25831209",
+      "title": "The Relationship between Diabetes Mellitus Type II and the Intervertebral Disc Degeneration in a Diabetic Chondrocyte Rat Model with a Focus on the Role of Cytokines and Vit. K2 (A Dual-Axis Research Containing an Experimental Study, and a Comprehensive, Analytical and Systematic Literature Review)",
+      "date": "2026-12-31",
+      "year": 2026,
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "url": "https://doi.org/10.5281/zenodo.25831209",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5120666498",
+          "name": "Mohamed Mahmoud",
+          "orcid": "https://orcid.org/0009-0000-1528-0648",
+          "position": "first",
+          "is_corresponding": true,
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4391012560",
+              "name": "Klinikum Fichtelgebirge",
+              "country_code": "DE"
+            }
+          ],
+          "countries": [
+            "DE"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "cites": [
+        "10.1002/jsp2.1147"
+      ],
+      "is_self_citation": false,
+      "authors_truncated": false
+    },
+    {
       "id": "https://openalex.org/W7255421335",
       "doi": "10.3390/bioengineering0004784745",
       "title": "From Surgery to Cell Culture: Neurosurgical Approaches to Intervertebral Disc Tissue Harvesting",
@@ -13621,11 +13657,6 @@
             {
               "id": "https://openalex.org/I2801323708",
               "name": "Ljubljana University Medical Centre",
-              "country_code": "SI"
-            },
-            {
-              "id": "https://openalex.org/I37696226",
-              "name": "University of Maribor",
               "country_code": "SI"
             }
           ],
@@ -14813,7 +14844,7 @@
         {
           "id": "https://openalex.org/A5146491657",
           "name": "Chi Zhang",
-          "orcid": null,
+          "orcid": "https://orcid.org/0009-0004-8194-7147",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -54639,7 +54670,7 @@
         {
           "id": "https://openalex.org/A5089096843",
           "name": "Yoshiyasu Arai",
-          "orcid": null,
+          "orcid": "https://orcid.org/0009-0003-9010-8700",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -55291,7 +55322,7 @@
         {
           "id": "https://openalex.org/A5089096843",
           "name": "Yoshiyasu Arai",
-          "orcid": null,
+          "orcid": "https://orcid.org/0009-0003-9010-8700",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -91535,7 +91566,7 @@
         {
           "id": "https://openalex.org/A5089096843",
           "name": "Yoshiyasu Arai",
-          "orcid": null,
+          "orcid": "https://orcid.org/0009-0003-9010-8700",
           "position": "middle",
           "is_corresponding": false,
           "institutions": [
@@ -148673,7 +148704,7 @@
     "name": "Jordy Schol",
     "h_index": 20,
     "i10_index": 38,
-    "citations": 1283,
+    "citations": 1284,
     "status": "measured",
     "scope": "OpenAlex author profile, which can differ from the curated DOI collection"
   },
@@ -148777,7 +148808,7 @@
       "https://docs.altmetric.com/details-page-api/endpoints/counts/"
     ]
   },
-  "collection_started_at": "2027-01-02T08:33:12+00:00",
+  "collection_started_at": "2027-01-02T15:52:06+00:00",
   "citation_baseline": {
     "at": "2027-01-01T20:41:09+00:00",
     "edges": [

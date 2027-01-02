@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:33:29+00:00",
+  "updated_at": "2027-01-02T15:52:22+00:00",
   "snapshots": [
     {
       "date": "2026-12-15",
@@ -15260,9 +15260,17 @@
     },
     {
       "date": "2027-01-02",
-      "collected_at": "2027-01-02T08:33:29+00:00",
-      "collection_started_at": "2027-01-02T08:33:12+00:00",
-      "new_references": {},
+      "collected_at": "2027-01-02T15:52:22+00:00",
+      "collection_started_at": "2027-01-02T15:52:06+00:00",
+      "new_references": {
+        "10.1002/jsp2.1147": [
+          {
+            "id": "https://openalex.org/W7255369450",
+            "title": "The Relationship between Diabetes Mellitus Type II and the Intervertebral Disc Degeneration in a Diabetic Chondrocyte Rat Model with a Focus on the Role of Cytokines and Vit. K2 (A Dual-Axis Research Containing an Experimental Study, and a Comprehensive, Analytical and Systematic Literature Review)",
+            "url": "https://doi.org/10.5281/zenodo.25831209"
+          }
+        ]
+      },
       "reference_comparison": {
         "status": "partial",
         "source": "OpenAlex",
@@ -15510,7 +15518,7 @@
           "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration and regeneration in rabbit models-An initiative of the ORSspine section",
           "year": 2021,
           "dimensions_citations": 23,
-          "openalex_citations": 25
+          "openalex_citations": 26
         },
         "10.1002/jsp2.1150": {
           "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration in rat models: An initiative of the ORS spine section",
@@ -15625,7 +15633,7 @@
         "google_scholar": null,
         "researchgate": null,
         "scopus": null,
-        "openalex_author": 1283
+        "openalex_author": 1284
       },
       "profile_manual_recorded_on": null,
       "profile_provenance": {

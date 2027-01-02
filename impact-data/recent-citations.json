@@ -1,6 +1,6 @@
 {
   "source": "OpenAlex",
-  "updated_at": "2027-01-02T08:33:29+00:00",
+  "updated_at": "2027-01-02T15:52:22+00:00",
   "date_basis": "publication_date",
   "tracked_works": 49,
   "tracked_dois": [
@@ -56,10 +56,10 @@
   ],
   "collection_works": 50,
   "coverage": {
-    "citing_works": 856,
+    "citing_works": 857,
     "citing_status": "complete",
-    "citing_expected_matches": 914,
-    "citing_fetched_matches": 914,
+    "citing_expected_matches": 915,
+    "citing_fetched_matches": 915,
     "citing_tracked_works": 49,
     "missing_country_works": 26,
     "truncated_citing_authorship_works": 0,
@@ -67,8 +67,8 @@
     "citing_batches": [
       {
         "tracked_works": 20,
-        "expected_matches": 525,
-        "retrieved_matches": 525,
+        "expected_matches": 526,
+        "retrieved_matches": 526,
         "complete": true
       },
       {
@@ -94,6 +94,24 @@
     "bibliography_status": "partial"
   },
   "citations": [
+    {
+      "openalex_id": "https://openalex.org/W7255369450",
+      "title": "The Relationship between Diabetes Mellitus Type II and the Intervertebral Disc Degeneration in a Diabetic Chondrocyte Rat Model with a Focus on the Role of Cytokines and Vit. K2 (A Dual-Axis Research Containing an Experimental Study, and a Comprehensive, Analytical and Systematic Literature Review)",
+      "date": "2026-12-31",
+      "year": 2026,
+      "authors": [
+        "Mohamed Mahmoud"
+      ],
+      "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+      "doi": "https://doi.org/10.5281/zenodo.25831209",
+      "url": "https://doi.org/10.5281/zenodo.25831209",
+      "cites": [
+        {
+          "doi": "10.1002/jsp2.1147",
+          "title": "Development of a standardized histopathology scoring system for intervertebral disc degeneration and regeneration in rabbit models-An initiative of the ORSspine section"
+        }
+      ]
+    },
     {
       "openalex_id": "https://openalex.org/W7255421335",
       "title": "From Surgery to Cell Culture: Neurosurgical Approaches to Intervertebral Disc Tissue Harvesting",
@@ -1371,31 +1389,6 @@
         {
           "doi": "10.1016/j.redox.2024.103091",
           "title": "SOD2 orchestrates redox homeostasis in intervertebral discs: A novel insight into oxidative stress-mediated degeneration and therapeutic potential"
-        }
-      ]
-    },
-    {
-      "openalex_id": "https://openalex.org/W7214711018",
-      "title": "Intrawound antibiotic use and postoperative surgical site infection in instrumented spine surgery: a statewide registry analysis of 24,015 patients from the Spine Care Outcomes Assessment Program",
-      "date": "2026-09-30",
-      "year": 2026,
-      "authors": [
-        "Renzo A. Laynes",
-        "Aiyush Bansal",
-        "Kenneth T. Nguyen",
-        "Rafael Garcia de Oliveira",
-        "Philip K. Louie",
-        "Nicholas J Kassebaum",
-        "Jean‐Christophe Leveque",
-        "Vickie Kolios-Morris"
-      ],
-      "journal": "Journal of Neurosurgery: Spine",
-      "doi": "https://doi.org/10.3171/2026.4.spine251431",
-      "url": "https://doi.org/10.3171/2026.4.spine251431",
-      "cites": [
-        {
-          "doi": "10.3390/diagnostics12020551",
-          "title": "Predictive Factors for Successful Treatment of Deep Incisional Surgical Site Infections following Instrumented Spinal Surgeries: Retrospective Review of 1832 Cases"
         }
       ]
     }
