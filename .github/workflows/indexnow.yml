@@ -1,0 +1,49 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - sitemap.xml
+      - career-data.json
+      - updates.json
+      - publications.json
+      - scholarly-outputs.json
+      - data/featured-publications.json
+      - scripts/indexnow.py
+      - .github/workflows/indexnow.yml
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.html
+            /papers/*.html
+            /sitemap.xml
+            /scripts/indexnow.py
+      - name: Find last successful notification checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
+          echo "BASE_SHA=$base" >> "$GITHUB_ENV"
+      - name: Check live site and notify IndexNow
+        run: python3 -u scripts/indexnow.py
